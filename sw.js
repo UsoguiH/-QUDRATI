@@ -29,7 +29,7 @@
    The dev harnesses are never served from a cache, neither the page nor
    anything it loads: they exist to show the file on disk right now. */
 
-const VERSION = "102";
+const VERSION = "103";
 const SHELL = "qudrati-shell-" + VERSION;
 const RUNTIME = "qudrati-runtime-" + VERSION;
 
@@ -175,7 +175,13 @@ self.addEventListener("fetch", e => {
      nothing it asks for may come from a cache — and neither may anything loaded
      by a page opened with ?dev=1, which is the same request with the app's own
      URL on it */
-  if (DEV_PAGE.test(req.referrer || "") || /[?&]dev=1(&|$)/.test(req.referrer || "")) return;
+  /* the page that asked, by its path: the studio opens preview.html?t=…, and with the query on it the test
+     missed, so the studio was handed the pinned copy of every unversioned file — an old tab icon (2026-12-02).
+     A page in /tools/ is a lab and loads the working copy too */
+  const ref = req.referrer || "";
+  let refPath = "";
+  try { refPath = new URL(ref).pathname; } catch (err) { }
+  if (DEV_PAGE.test(refPath) || /^\/tools\//.test(refPath) || /[?&]dev=1(&|$)/.test(ref)) return;
 
   e.respondWith((async () => {
     const shell = await caches.open(SHELL);

@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>أيقونة الدروس</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root { --ink: #3C3C3C; --gray: #777; --line: #E5E5E5; --bg: #F7F7F7; --card: #fff; --snow: #fff;
+    --blue: #1CB0F6; --blue-light: #DDF4FF; --blue-border: #84D8FF; --red: #EA2B2B; --red-bg: #FFDFE0; --green-dk: #58A700; --green-bg: #D7FFB8; }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --ink: #F1F7FB; --gray: #A8B6BF; --line: #37464F; --bg: #131F24; --card: #1B2A31; --red-bg: #3D1F22; --green-bg: #1F3A12; } }
+  :root[data-theme="dark"] { --ink: #F1F7FB; --gray: #A8B6BF; --line: #37464F; --bg: #131F24; --card: #1B2A31; --red-bg: #3D1F22; --green-bg: #1F3A12; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font-family: 'Baloo Bhaijaan 2', system-ui, sans-serif; line-height: 1.6; }
+  main { max-width: 940px; margin: 0 auto; padding: 28px 16px 60px; }
+  h1 { font-size: 28px; margin: 0 0 4px; }
+  .lead { color: var(--gray); font-weight: 600; margin: 0 0 22px; }
+  .pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px; }
+  .side { background: var(--card); border: 2px solid var(--line); border-bottom-width: 5px; border-radius: 20px; padding: 18px; }
+  .tag { display: inline-block; font-size: 13px; font-weight: 800; border-radius: 8px; padding: 1px 10px; margin-bottom: 10px; }
+  .old .tag { background: var(--blue-light); color: var(--blue); }
+  .new .tag { background: var(--green-bg); color: var(--green-dk); }
+  .big { display: grid; place-items: center; height: 170px; }
+  .big img, .big svg { width: 140px; height: auto; }
+  .what { font-weight: 600; margin: 6px 0 14px; }
+  .label { font-size: 13.5px; font-weight: 700; color: var(--gray); margin: 0 0 6px; }
+  /* the app's tab bar, as style.css draws it: 40px buttons, the active one on --blue-light inside --blue-border */
+  .bar { display: flex; justify-content: space-around; align-items: center; height: 80px; background: #fff; border: 1px solid #E5E5E5; border-radius: 14px; }
+  .navbtn { width: 40px; height: 40px; border-radius: 8px; border: 2px solid transparent; display: grid; place-items: center; }
+  .navbtn.active { background: #DDF4FF; border-color: #84D8FF; }
+  .navbtn img, .navbtn svg { height: 28px; width: auto; }
+  .note { color: var(--gray); font-size: 14.5px; margin-top: 20px; }
+  @media (max-width: 560px) { h1 { font-size: 24px; } }
+</style>
+</head>
+<body>
+<main>
+  <h1>أيقونة «الدروس» في الشريط تحت</h1>
+  <p class="lead">اليمين اللي في الموقع الحين. اليسار البيت الجديد بنفس الستايل، بدل المضلع الأخضر. ما انرفع.</p>
+
+  <div class="pair">
+    <div class="side old">
+      <span class="tag">الموقع الحين</span>
+      <div class="big">
+        <svg viewBox="0 0 34 29" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="بيت">
+          <path d="M7.62513 28.4996L4.50018 10.8198L17 2.49996L29.4998 10.8198L25.854 28.4996H7.62513Z" fill="#FFC800"/>
+          <path d="M15 21.9997H19.5" stroke="#CD7900" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M2.50021 12.4998L17 2.49996L31.4998 12.4998" stroke="#FF4B4B" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="17" cy="14.9998" r="3.99994" fill="#AA572A"/>
+        </svg>
+      </div>
+      <p class="what">بيت أصفر بسقف أحمر. الفتحة الدائرية والجدران اللي تضيق تحت تخليه يشبه بيت العصافير.</p>
+      <p class="label">في الشريط (الدروس مختارة):</p>
+      <div class="bar">
+        <span class="navbtn active"><svg viewBox="0 0 34 29" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M7.62513 28.4996L4.50018 10.8198L17 2.49996L29.4998 10.8198L25.854 28.4996H7.62513Z" fill="#FFC800"/><path d="M15 21.9997H19.5" stroke="#CD7900" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M2.50021 12.4998L17 2.49996L31.4998 12.4998" stroke="#FF4B4B" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="17" cy="14.9998" r="3.99994" fill="#AA572A"/></svg></span>
+        <span class="navbtn"><img src="../assets/icons/nav-league.svg" alt=""></span>
+        <span class="navbtn"><img src="../assets/icons/nav-exam-64.png" alt=""></span>
+        <span class="navbtn"><img src="../assets/icons/nav-stats.svg" alt=""></span>
+        <span class="navbtn"><img src="../assets/icons/nav-more.svg" alt=""></span>
+      </div>
+    </div>
+
+    <div class="side new">
+      <span class="tag">الجديد</span>
+      <div class="big"><img src="home-icon-door.svg" alt="بيت فيه باب"></div>
+      <p class="what">أبسط: نفس السقف الأحمر والجدار الأصفر، جدران مستقيمة، وباب بني في النص. بس.</p>
+      <p class="label">في الشريط (الدروس مختارة):</p>
+      <div class="bar">
+        <span class="navbtn active"><img src="home-icon-door.svg" alt=""></span>
+        <span class="navbtn"><img src="../assets/icons/nav-league.svg" alt=""></span>
+        <span class="navbtn"><img src="../assets/icons/nav-exam-64.png" alt=""></span>
+        <span class="navbtn"><img src="../assets/icons/nav-stats.svg" alt=""></span>
+        <span class="navbtn"><img src="../assets/icons/nav-more.svg" alt=""></span>
+      </div>
+    </div>
+  </div>
+
+  <p class="note">إذا عجبك نرفعه.</p>
+</main>
+</body>
+</html>

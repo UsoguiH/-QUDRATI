@@ -537,12 +537,71 @@ svg.ic { display: block; }
   display: flex; justify-content: space-around; align-items: center; z-index: 336;
   padding-bottom: env(safe-area-inset-bottom);
 }
+/* bigger than Figma's 40px since the bar went to four tabs (the user, 2026-12-02, twice: «make the tabs bigger,
+   little bit»): 52px buttons, 36px icons. Where the phone's bottom safe area eats into the bar (an installed
+   iPhone app), the button is only as tall as the room left, so it never pokes over the bar's top line */
 .navbtn {
-  width: 40px; height: 40px; border-radius: 8px;
+  width: 52px; height: min(52px, calc(var(--nav-h) - env(safe-area-inset-bottom) - 1px)); border-radius: 12px;
   border: 2px solid transparent; background: none;
   display: flex; align-items: center; justify-content: center; padding: 0;
 }
 .navbtn.active { background: var(--blue-light); border-color: var(--blue-border); }
+
+/* ============================================================
+   «المزيد» — the last tab raises a sheet from behind the bar
+   (Duolingo's «More»; the user, 2026-12-02: «like this idea but
+   better», then «make it above each other»): two rows, إحصائياتي
+   over الإعدادات. The veil sits one
+   layer under the bar, so the bar stays in reach and the sheet
+   comes out from behind it
+   ============================================================ */
+.bottomnav.more-open .navbtn.active { background: none; border-color: transparent; }
+.bottomnav.more-open .navbtn.nav-more { background: var(--blue-light); border-color: var(--blue-border); }
+.more-veil { position: fixed; inset: 0; z-index: 335; }
+.more-veil::before { content: ""; position: absolute; inset: 0; background: var(--scrim); animation: moreDim .2s ease both; }
+.more-sheet {
+  position: absolute; bottom: var(--nav-h); left: calc(50% + var(--col-off)); transform: translateX(-50%);
+  width: 100%; max-width: var(--col-max); padding: 16px 16px 18px;
+  background: var(--snow); border-radius: 22px 22px 0 0;
+  animation: moreUp .3s cubic-bezier(.2,.8,.25,1) both;
+}
+.more-sheet:focus-visible { outline: none; }   /* the sheet takes the focus as it opens; the ring is for its cards */
+.more-cards { display: flex; flex-direction: column; gap: 10px; }
+.more-card {
+  display: flex; align-items: center; gap: 14px; width: 100%; min-width: 0; padding: 12px 16px 11px;
+  border: 2px solid var(--line); border-bottom-width: 4px; border-radius: 18px; background: var(--snow);
+  font-family: inherit; color: var(--ink); text-align: start; cursor: pointer;
+  animation: moreCard .32s cubic-bezier(.2,.8,.25,1) .07s backwards;
+}
+.mr-tx { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.more-card:nth-child(2) { animation-delay: .12s; }
+.more-card:hover { background: var(--surface-hover); }
+.more-card:active { transform: translateY(2px); border-bottom-width: 2px; margin-bottom: 2px; }
+.more-card.on, .more-card.on:hover { background: var(--blue-light); border-color: var(--blue-border); }
+.more-card b { font-size: 17px; font-weight: 800; line-height: 1.35; }
+.more-card small { font-size: 13px; font-weight: 600; color: var(--gray); }
+.more-card.on small, .more-card.on .set-chev { color: var(--blue-dk); }
+.mr-ic { width: 42px; height: 42px; flex: none; }
+.mb-a { fill: var(--blue); } .mb-b { fill: var(--green); } .mb-c { fill: var(--gold); }
+.mg-f { fill: var(--purple); stroke: var(--purple); stroke-width: 1.8; stroke-linejoin: round; }
+.mg-hub { fill: var(--snow); }
+.more-card.on .mg-hub { fill: var(--blue-light); }
+.mr-bars rect { transform-box: fill-box; transform-origin: 50% 100%; animation: mrGrow .42s cubic-bezier(.3,1.5,.5,1) .16s backwards; }
+.mr-bars rect:nth-child(2) { animation-delay: .22s; }
+.mr-bars rect:nth-child(3) { animation-delay: .28s; }
+.mr-gear .mg-f { transform-box: fill-box; transform-origin: 50% 50%; animation: mrTurn .62s cubic-bezier(.3,1.3,.5,1) .16s backwards; }
+@keyframes moreDim { from { opacity: 0; } }
+@keyframes moreUp { from { translate: 0 100%; } }
+@keyframes moreCard { from { opacity: 0; translate: 0 14px; } }
+@keyframes mrGrow { from { transform: scaleY(.12); } }
+@keyframes mrTurn { from { transform: rotate(-135deg); } }
+.more-veil.out { pointer-events: none; }
+.more-veil.out::before { animation: moreDimOut .18s ease forwards; }
+.more-veil.out .more-sheet { animation: moreDown .18s cubic-bezier(.5,0,.9,.6) forwards; }
+@keyframes moreDimOut { to { opacity: 0; } }
+@keyframes moreDown { to { translate: 0 100%; } }
+:root[data-motion="reduced"] .more-veil::before, :root[data-motion="reduced"] .more-sheet,
+:root[data-motion="reduced"] .more-card, :root[data-motion="reduced"] .mr-ic * { animation: none; }
 
 /* ============================================================
    Lesson / exam session
@@ -1519,7 +1578,7 @@ button.dom-stat:active { transform: scale(.99); }
 .node-dia svg { display: block; width: 100%; height: 100%; }
 
 /* --- bottom nav --- */
-.navbtn img { transition: transform .12s; height: 28px; width: auto; }
+.navbtn img { transition: transform .12s; height: 36px; width: auto; }
 .navbtn:active img { transform: scale(.8); }
 .navbtn.active img { animation: springIn .4s cubic-bezier(.3,1.8,.5,1); }
 
@@ -3303,7 +3362,7 @@ sub.pw { vertical-align: -.3em; }
 .screen-session:has(.rf-chk):has(#fb.show) :is(.rf-tiles, .rf-hint) { visibility: hidden; }   /* hidden in place, so the solved line never jumps (the student tester, 2026-11-08: 155–190px) */
 body:has(.screen-session) { overflow: hidden; }
 /* a ceremony or a sheet over the path holds the page still under it: nothing scrolls behind it (the user, 2026-10-29) */
-body:has(.ask-veil, .method-veil, .chest-veil, .streak-veil, .lesson-pop-veil, .modal-veil, .rankup-veil) { overflow: hidden; }
+body:has(.ask-veil, .method-veil, .chest-veil, .streak-veil, .lesson-pop-veil, .modal-veil, .rankup-veil, .more-veil) { overflow: hidden; }
 
 /* ============================================================
    Pointer and keyboard affordances

@@ -668,7 +668,7 @@ function render() {
 /* the tab bar sits over the lesson card's veil, so a tab can be pressed with
    the card open: leaving the screen closes it, or it stayed on the next one */
 function go(v) {
-  document.querySelectorAll(".lesson-pop-veil").forEach(x => x._close ? x._close(true) : x.remove());
+  document.querySelectorAll(".lesson-pop-veil, .more-veil").forEach(x => x._close ? x._close(true) : x.remove());
   sfxHush(); sayStop(); wstStop(); wvStop(); view = v; render(); window.scrollTo(0, 0);
 }
 
@@ -797,15 +797,62 @@ function chestTip(msg) {
   clearTimeout(chestTipT);
   chestTipT = setTimeout(() => { tip.classList.add("out"); setTimeout(() => tip.remove(), 240); }, 2600);
 }
+/* four tabs. The last, «المزيد», holds what is not a daily stop — إحصائياتي and الإعدادات — and raises them in a
+   sheet (A.moreTap); it is lit on either page, and on the mistakes review opened from the stats page */
+const MORE_VIEWS = ["stats", "settings"];
 function bottomnav(active) {
   /* the labels were the state keys — "path", "league" — read aloud in Arabic */
-  const items = [["path", "nav-home", "الدروس"], ["league", "nav-league", "الدوري"],
-    ["mock", "nav-exam", "اختبار تجريبي"], ["stats", "nav-stats", "إحصائياتي"], ["settings", "nav-more", "الإعدادات"]];
+  const items = [["path", "nav-home", "الدروس"], ["league", "nav-league", "الدوري"], ["mock", "nav-exam", "اختبار تجريبي"]];
+  const more = MORE_VIEWS.includes(active) || (active === "review" && reviewFrom === "stats");
   return `<nav class="bottomnav">` + items.map(([k, i, label]) => {
     const act = active === k;
     return `<button class="navbtn ${act ? "active" : ""}" onclick="A.go('${k}')" aria-label="${label}"${act ? ' aria-current="page"' : ""}>${ico(i, 30)}</button>`;
-  }).join("") + `</nav>`;
+  }).join("") + `<button class="navbtn nav-more ${more ? "active" : ""}" onclick="A.moreTap()" aria-label="المزيد" aria-haspopup="dialog" aria-expanded="false"${more ? ' aria-current="page"' : ""}>${ico("nav-more", 30)}</button></nav>`;
 }
+
+/* ---------------- «المزيد» ----------------
+   The sheet rises from behind the bar as Duolingo's «More» does (the user, 2026-12-02, with Duolingo's sheet: «like
+   this idea but better», then «make it above each other»): two rows, one over the other, each a card on its lip
+   saying what it holds today, the bars growing and the gear turning as the sheet lands. The bar stays in reach under it; the tab again, the dim, Escape or the
+   phone's back closes it, and the page it is on is the card that is lit. */
+const MORE_BARS = `<svg class="mr-ic mr-bars" viewBox="0 0 34 34" aria-hidden="true"><rect class="mb-a" x="4" y="18" width="7" height="12" rx="2.2"/><rect class="mb-b" x="13.5" y="11" width="7" height="19" rx="2.2"/><rect class="mb-c" x="23" y="5" width="7" height="25" rx="2.2"/></svg>`;
+const MORE_GEAR = `<svg class="mr-ic mr-gear" viewBox="0 0 34 34" aria-hidden="true"><path class="mg-f" d="M14.46 7.53L14.94 3.96L19.06 3.96L19.54 7.53A9.8 9.8 0 0 1 21.9 8.51L24.76 6.32L27.68 9.24L25.49 12.1A9.8 9.8 0 0 1 26.47 14.46L30.04 14.94L30.04 19.06L26.47 19.54A9.8 9.8 0 0 1 25.49 21.9L27.68 24.76L24.76 27.68L21.9 25.49A9.8 9.8 0 0 1 19.54 26.47L19.06 30.04L14.94 30.04L14.46 26.47A9.8 9.8 0 0 1 12.1 25.49L9.24 27.68L6.32 24.76L8.51 21.9A9.8 9.8 0 0 1 7.53 19.54L3.96 19.06L3.96 14.94L7.53 14.46A9.8 9.8 0 0 1 8.51 12.1L6.32 9.24L9.24 6.32L12.1 8.51A9.8 9.8 0 0 1 14.46 7.53Z"/><circle class="mg-hub" cx="17" cy="17" r="4.5"/></svg>`;
+let MORE = null;
+function moreSheet() {
+  let r = 0, w = 0;
+  Object.values(S.qstats).forEach(s => { r += s.r; w += s.w; });
+  const card = (k, icon, t, s) => `<button type="button" class="more-card${view === k ? " on" : ""}" onclick="A.moreGo('${k}')"${view === k ? ' aria-current="page"' : ""}>${icon}<span class="mr-tx"><b>${t}</b><small>${s}</small></span>${setChev()}</button>`;
+  return `<div class="more-sheet" role="dialog" aria-label="المزيد"><div class="more-cards">
+    ${card("stats", MORE_BARS, "إحصائياتي", (r + w) ? "دقتك " + toAr(Math.round(r / (r + w) * 100)) + "٪" : "تقدّمك وأرقامك")}
+    ${card("settings", MORE_GEAR, "الإعدادات", "هدفك " + qCount(dailyGoal()) + " يومياً")}
+  </div></div>`;
+}
+A.moreTap = function () {
+  if (MORE) { MORE(); return; }
+  const nav = document.querySelector(".bottomnav"), tab = nav && nav.querySelector(".nav-more");
+  if (!tab) return;
+  buzz(8);
+  const veil = document.createElement("div");
+  veil.className = "more-veil";
+  veil.innerHTML = moreSheet();
+  let untrap = null;
+  const close = now => {
+    if (MORE !== close) return;
+    MORE = null;
+    if (untrap) { untrap(); untrap = null; }
+    nav.classList.remove("more-open"); tab.setAttribute("aria-expanded", "false");
+    if (now === true || motionReduced()) veil.remove();
+    else { veil.classList.add("out"); setTimeout(() => veil.remove(), 190); }
+  };
+  veil._close = close;
+  veil.onclick = e => { if (e.target === veil) close(); };
+  document.body.appendChild(veil);
+  nav.classList.add("more-open"); tab.setAttribute("aria-expanded", "true");
+  untrap = trapOverlay(veil, close, { label: "المزيد", focus: ".more-sheet" });
+  MORE = close;
+};
+/* the sheet slides away over the page it opens */
+A.moreGo = function (k) { if (MORE) MORE(); A.go(k); };
 
 /* ---------------- exam countdown card (top of path) ---------------- */
 /* ============================================================
@@ -8305,7 +8352,7 @@ const qLessons = n => arPlural(n, "درس واحد", "درسان", "دروس", "
    there is one way out of it and it is the button), and puts the focus back
    where it was. When two sheets are open — the method sheet can open the
    guidebook on top of itself — only the topmost one answers a key. */
-const OVERLAY_SEL = ".ask-veil, .method-veil, .chest-veil, .streak-veil, .lesson-pop-veil, .modal-veil, .rankup-veil, .lw-veil";
+const OVERLAY_SEL = ".ask-veil, .method-veil, .chest-veil, .streak-veil, .lesson-pop-veil, .modal-veil, .rankup-veil, .lw-veil, .more-veil";
 const FOCUS_SEL = 'button:not([disabled]), [href], input:not([disabled]), textarea:not([disabled]), select:not([disabled]), [tabindex]:not([tabindex="-1"])';
 function trapOverlay(veil, close, opts) {
   const o = opts || {};
@@ -9896,7 +9943,7 @@ function keyboardBlocked() {
   const t = document.activeElement;
   if (t && /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)) return true;
   return !!document.querySelector(
-    ".modal-veil, .chest-veil, .rankup-veil, .streak-veil, .lesson-pop-veil, .method-veil.show");
+    ".modal-veil, .chest-veil, .rankup-veil, .streak-veil, .lesson-pop-veil, .more-veil, .method-veil.show");
 }
 
 /* A radiogroup that does not answer its arrows is a lie told to a screen

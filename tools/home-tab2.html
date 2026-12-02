@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>أيقونة الدروس: خمس أفكار</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root { --ink: #3C3C3C; --gray: #777; --line: #E5E5E5; --bg: #F7F7F7; --card: #fff; --blue: #1CB0F6; --blue-light: #DDF4FF; --blue-border: #84D8FF;
+    --green: #58CC02; --green-dk: #58A700; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font-family: 'Baloo Bhaijaan 2', system-ui, sans-serif; line-height: 1.55; }
+  main { max-width: 1240px; margin: 0 auto; padding: 28px 16px 60px; }
+  h1 { font-size: 28px; margin: 0 0 4px; }
+  .lead { color: var(--gray); font-weight: 600; margin: 0 0 20px; max-width: 760px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(268px, 1fr)); gap: 16px; }
+  .opt { background: var(--card); border: 2px solid var(--line); border-bottom-width: 5px; border-radius: 20px; padding: 16px 16px 14px; display: flex; flex-direction: column; gap: 10px; }
+  .opt.picked { border-color: var(--green); }
+  .opt.now { opacity: .8; }
+  .head { display: flex; align-items: center; gap: 10px; min-height: 30px; }
+  .n { display: inline-grid; place-items: center; min-width: 30px; height: 30px; padding: 0 8px; border-radius: 15px; background: var(--blue-light); color: var(--blue); font-weight: 800; }
+  .opt.now .n { background: var(--line); color: var(--gray); }
+  .opt.mine { border-color: var(--green); }
+  .opt.mine .n { background: #D7FFB8; color: var(--green-dk); }
+  .name { font-size: 19px; font-weight: 800; }
+  .big { display: grid; place-items: center; height: 132px; }
+  .big svg { width: 112px; height: 112px; }
+  .big img { width: 124px; height: auto; }
+  .idea { margin: 0; font-weight: 600; font-size: 14.5px; min-height: 68px; }
+  .cap { font-size: 12.5px; font-weight: 700; color: var(--gray); margin: 2px 0 -4px; }
+  /* the app's tab bar as style.css draws it: 40px buttons, icons 30px, the active one on --blue-light inside --blue-border */
+  .bar { display: flex; justify-content: space-around; align-items: center; height: 64px; background: #fff; border: 1px solid #E5E5E5; border-radius: 14px; }
+  .nb { width: 40px; height: 40px; border-radius: 8px; border: 2px solid transparent; display: grid; place-items: center; }
+  .nb.on { background: #DDF4FF; border-color: #84D8FF; }
+  .nb svg, .nb img { width: 30px; height: 30px; }
+  .nb img.app { height: 28px; width: auto; }   /* the app's own rule for a tab icon */
+  .pick { margin-top: 4px; font: 800 15px/1 'Baloo Bhaijaan 2', system-ui, sans-serif; padding: 10px 0 12px; border: 2px solid var(--line); border-bottom-width: 4px; border-radius: 14px; background: var(--card); color: var(--blue); cursor: pointer; }
+  .pick:active { transform: translateY(2px); border-bottom-width: 2px; }
+  .opt.picked .pick { background: var(--green); border-color: var(--green-dk); color: #fff; }
+  @media (max-width: 560px) { h1 { font-size: 24px; } }
+</style>
+</head>
+<body>
+<main>
+  <h1>أيقونة «الدروس»: أيقونة الكمي حقتك، وخمس أفكار غير البيت</h1>
+  <p class="lead">خمس أشكال جديدة بدل البيت، كلها بألوان الشريط ورسمه المسطّح. كل وحدة كبيرة، وتحتها في الشريط مرتين: وهي مختارة، وأنت في تبويب ثاني. قل لي رقم اللي يعجبك وأركّبها. ما تغيّر شي في التطبيق.</p>
+  <div class="grid" id="grid"></div>
+</main>
+<script>
+/* every icon on the same 34-unit square, in the tab icons' own grammar: flat faces, a darker lip, no outlines */
+const S = inner => `<svg viewBox="0 0 34 34" fill="none" xmlns="http://www.w3.org/2000/svg">${inner}</svg>`;
+const BOOK = "M17 8.2C14.6 5.4 10.4 4.3 5.9 4.9C4.8 5.05 4 6 4 7.1V22.9C4 24.2 5.1 25.2 6.4 25.05C10.5 24.6 14.4 25.3 17 27.8C19.6 25.3 23.5 24.6 27.6 25.05C28.9 25.2 30 24.2 30 22.9V7.1C30 6 29.2 5.05 28.1 4.9C23.6 4.3 19.4 5.4 17 8.2Z";
+const tile = (x, y, face, lip, sign) => `<rect x="${x}" y="${y + 1.9}" width="14" height="13" rx="3.6" fill="${lip}"/><rect x="${x}" y="${y}" width="14" height="13" rx="3.6" fill="${face}"/><g transform="translate(${x + 7} ${y + 6.5})" stroke="#fff" stroke-width="2.4" stroke-linecap="round" fill="#fff">${sign}</g>`;
+const IDEAS = [
+  { id: "book", name: "كتاب مفتوح", idea: "الدروس نفسها: كتاب أخضر مفتوح وعليه فاصل أحمر، كأنك تكمّل من وين وقفت.",
+    svg: S(`<path d="${BOOK}" fill="#58A700" transform="translate(0 2.6)"/><path d="${BOOK}" fill="#58CC02"/>
+      <path d="M17 9V27" stroke="#58A700" stroke-width="1.5" stroke-linecap="round"/>
+      <g stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M7.6 10.4C9.9 10.3 12 10.8 13.8 12"/><path d="M7.6 15C9.9 14.9 12 15.4 13.8 16.6"/><path d="M7.6 19.6C9.1 19.55 10.4 19.8 11.6 20.3"/><path d="M26.4 17C24.1 16.9 22 17.4 20.2 18.6"/><path d="M26.4 21.4C24.9 21.35 23.6 21.6 22.4 22.1"/></g>
+      <path d="M22 3.2H26.8V13.6L24.4 11.5L22 13.6Z" fill="#FF4B4B" stroke="#FF4B4B" stroke-width="1" stroke-linejoin="round"/>`) },
+  { id: "map", name: "خريطة الدرب", idea: "المسار كخريطة: طريق منقّط يمشي لين الدبوس الأحمر، مكانك الحين.",
+    svg: S(`<g stroke-width="1.6" stroke-linejoin="round"><path d="M3.5 13L12 10V28L3.5 31Z" fill="#58CC02" stroke="#58CC02"/><path d="M12 10L22 13V31L12 28Z" fill="#58A700" stroke="#58A700"/><path d="M22 13L30.5 10V28L22 31Z" fill="#58CC02" stroke="#58CC02"/></g>
+      <path d="M7 26C8 21.5 12.5 24 14.5 20.5S19 22.5 22.5 21" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="0.01 3.7"/>
+      <path d="M24 2.4C20.4 2.4 17.7 5.15 17.7 8.55C17.7 13 24 19.4 24 19.4C24 19.4 30.3 13 30.3 8.55C30.3 5.15 27.6 2.4 24 2.4Z" fill="#FF4B4B"/><circle cx="24" cy="8.6" r="2.6" fill="#fff"/>`) },
+  { id: "peak", name: "القمة", idea: "جبل وعلى راسه علم: كل درس خطوة لفوق، والعلم هدفك.",
+    svg: S(`<path d="M10.5 16.5L3 30H18Z" fill="#58A700" stroke="#58A700" stroke-width="2.4" stroke-linejoin="round"/>
+      <path d="M20 11.5L8.5 30H31Z" fill="#58CC02" stroke="#58CC02" stroke-width="2.4" stroke-linejoin="round"/>
+      <path d="M20 11.5L31 30H25L20.5 23.5L23 19.5Z" fill="#7EDB2C" stroke="#7EDB2C" stroke-width="2.4" stroke-linejoin="round"/>
+      <path d="M20 11.5V3" stroke="#AA572A" stroke-width="2" stroke-linecap="round"/>
+      <path d="M21.2 3.2L28.6 6L21.2 8.8Z" fill="#FF4B4B" stroke="#FF4B4B" stroke-width="1.4" stroke-linejoin="round"/>`) },
+  { id: "ops", name: "العمليات الأربع", idea: "القسم الكمي بأزراره: جمع وطرح وضرب وقسمة، كل زر بلون.",
+    svg: S(tile(18, 1.6, "#58CC02", "#58A700", `<path d="M-3.3 0H3.3M0-3.3V3.3"/>`) + tile(2, 1.6, "#1CB0F6", "#1899D6", `<path d="M-3.3 0H3.3"/>`) +
+      tile(18, 17.6, "#FFC800", "#E6A000", `<path d="M-2.5-2.5L2.5 2.5M2.5-2.5L-2.5 2.5"/>`) + tile(2, 17.6, "#FF4B4B", "#EA2B2B", `<path d="M-3.3 0H3.3"/><circle cy="-3.6" r="1.5" stroke="none"/><circle cy="3.6" r="1.5" stroke="none"/>`)) },
+  { id: "cap", name: "قبعة التخرج", idea: "وين يودّيك كل هذا: القبول في الجامعة.",
+    svg: S(`<path d="M8.4 16.5V23.2C8.4 26.3 12.2 28.8 17 28.8C21.8 28.8 25.6 26.3 25.6 23.2V16.5L17 20.8Z" fill="#1899D6"/>
+      <path d="M17 6L31 13L17 20L3 13Z" fill="#1CB0F6" stroke="#1CB0F6" stroke-width="2.4" stroke-linejoin="round"/>
+      <path d="M17 13L28.4 14.6V21.5" stroke="#FFC800" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M26.8 21H30V26.4C30 27.3 29.3 28 28.4 28C27.5 28 26.8 27.3 26.8 26.4Z" fill="#FFC800"/><rect x="26.8" y="21" width="3.2" height="1.8" fill="#E6A000"/>
+      <circle cx="17" cy="13" r="1.8" fill="#FFC800"/>`) },
+];
+const MINE = { id: "mine", name: "أيقونة الكمي حقتك", idea: "الآلة الحاسبة والمثلث اللي حطيتهم للقسم الكمي. هذي اللي ركّبتها الحين في التطبيق عندك، ما انرفعت.",
+  svg: `<img class="app" src="../assets/icons/nav-home.svg" alt="">` };
+const NOW = { id: "now", name: "", idea: "البيت اللي في الموقع الحين، للمقارنة.",
+  svg: `<svg viewBox="0 0 34 29" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M7.62513 28.4996L4.50018 10.8198L17 2.49996L29.4998 10.8198L25.854 28.4996H7.62513Z" fill="#FFC800"/><path d="M15 21.9997H19.5" stroke="#CD7900" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M2.50021 12.4998L17 2.49996L31.4998 12.4998" stroke="#FF4B4B" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="17" cy="14.9998" r="3.99994" fill="#AA572A"/></svg>` };
+const REST = ["nav-league.svg", "nav-exam-64.png", "nav-stats.svg", "nav-more.svg"].map(f => `<span class="nb"><img src="../assets/icons/${f}" alt=""></span>`);
+const bar = (svg, on) => `<div class="bar"><span class="nb${on ? " on" : ""}">${svg}</span>${REST.map((r, i) => i === 2 && !on ? r.replace('class="nb"', 'class="nb on"') : r).join("")}</div>`;
+let picked = null; try { picked = localStorage.getItem("qudrati.hometab2.pick"); } catch (e) {}
+const AR = n => String(n).replace(/\d/g, d => "٠١٢٣٤٥٦٧٨٩"[d]);
+document.getElementById("grid").innerHTML = [MINE, ...IDEAS, NOW].map((o, i) => `
+  <div class="opt${o.id === "now" ? " now" : ""}${o.id === "mine" ? " mine" : ""}${picked === o.id ? " picked" : ""}" data-id="${o.id}">
+    <div class="head"><span class="n">${o.id === "now" ? "الحالي" : o.id === "mine" ? "اختيارك" : AR(i)}</span><span class="name">${o.name}</span></div>
+    <div class="big">${o.svg}</div>
+    <p class="idea">${o.idea}</p>
+    <p class="cap">وهي مختارة:</p>${bar(o.svg, true)}
+    <p class="cap">وأنت في تبويب ثاني:</p>${bar(o.svg, false)}
+    ${o.id === "now" || o.id === "mine" ? "" : `<button type="button" class="pick">${picked === o.id ? "اخترتها" : "اختار هذي"}</button>`}
+  </div>`).join("");
+document.querySelectorAll(".pick").forEach(b => b.onclick = () => {
+  const card = b.closest(".opt"), id = card.dataset.id;
+  document.querySelectorAll(".opt").forEach(o => { o.classList.toggle("picked", o === card); const p = o.querySelector(".pick"); if (p) p.textContent = o === card ? "اخترتها" : "اختار هذي"; });
+  try { localStorage.setItem("qudrati.hometab2.pick", id); } catch (e) {}
+});
+</script>
+</body>
+</html>
