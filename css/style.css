@@ -537,11 +537,12 @@ svg.ic { display: block; }
   display: flex; justify-content: space-around; align-items: center; z-index: 336;
   padding-bottom: env(safe-area-inset-bottom);
 }
-/* bigger than Figma's 40px since the bar went to four tabs (the user, 2026-12-02, twice: «make the tabs bigger,
-   little bit»): 52px buttons, 36px icons. Where the phone's bottom safe area eats into the bar (an installed
-   iPhone app), the button is only as tall as the room left, so it never pokes over the bar's top line */
+/* bigger than Figma's 40px since the bar went to four tabs: 48px buttons, 34px icons (the user, 2026-12-02:
+   «make the tabs bigger, little bit» twice, to 46px and then 52px, then «little too big» on the live site, so
+   it rests between the two). Where the phone's bottom safe area eats into the bar (an installed iPhone app),
+   the button is only as tall as the room left, so it never pokes over the bar's top line */
 .navbtn {
-  width: 52px; height: min(52px, calc(var(--nav-h) - env(safe-area-inset-bottom) - 1px)); border-radius: 12px;
+  width: 48px; height: min(48px, calc(var(--nav-h) - env(safe-area-inset-bottom) - 1px)); border-radius: 11px;
   border: 2px solid transparent; background: none;
   display: flex; align-items: center; justify-content: center; padding: 0;
 }
@@ -1578,7 +1579,7 @@ button.dom-stat:active { transform: scale(.99); }
 .node-dia svg { display: block; width: 100%; height: 100%; }
 
 /* --- bottom nav --- */
-.navbtn img { transition: transform .12s; height: 36px; width: auto; }
+.navbtn img { transition: transform .12s; height: 34px; width: auto; }
 .navbtn:active img { transform: scale(.8); }
 .navbtn.active img { animation: springIn .4s cubic-bezier(.3,1.8,.5,1); }
 
@@ -5586,7 +5587,7 @@ body:has(.ask-veil, .method-veil, .chest-veil, .streak-veil, .lesson-pop-veil, .
 .wst-gray .wst-v .ic { filter: grayscale(1); }
 
 /* ============================================================
-   «فهيم يتحدّاك» — the path's top once an exam date is set (fqCard
+   «فهيم يتحدّاك» — the path's top once two lessons are finished (fqCard
    in app.js; the user picked it from tools/home-top.html round 4):
    فهيم beside a bubble with one quick question and two answers.
    The exam's days moved to the stat bar (.stat-exam).
@@ -5609,12 +5610,27 @@ body:has(.ask-veil, .method-veil, .chest-veil, .streak-veil, .lesson-pop-veil, .
 .fq-run img { width: 16px; height: 16px; }
 .fq-run.bump { animation: fqHop .4s ease-out; }
 .fq-ch { display: flex; gap: 8px; margin-top: 6px; }
-.fq-b { flex: 1; font: 800 19px/1 var(--font); color: var(--ink); background: var(--snow); border: 2px solid var(--line); border-bottom-width: 4px; border-radius: 12px;
-  padding: 9px 0 7px; cursor: pointer; -webkit-tap-highlight-color: transparent; touch-action: manipulation; transition: opacity .2s; }
+/* The answers play the lesson's own answer animation (the user, 2026-12-02: «make the animation of answering like what
+   we have, the same animation»): hinged at the foot, carrying the lesson's band of light and sparkles (.ch-shine,
+   .ch-spk) and its right and wrong colours — .screen-session's own values, declared again as the teaching cards do.
+   No grey base under them (the same day: «there is this grey thing, please remove it»). The motion is fqFx() in app.js */
+.fq { --grn-face: #d0ffb5; --grn-edge: #95ed63; --grn-ink: #58a700; --red-face: #ffdfe0; --red-edge: #ff8f8f; --red-ink: #ea2b2b; }
+/* the lesson's confetti flies on the lesson's own canvas, here only as tall as the card's corner of the path needs */
+.storm.fq-storm { bottom: auto; height: 440px; }
+.fq-b { position: relative; flex: 1; overflow: hidden; transform-origin: 50% 100%; will-change: transform;
+  font: 800 19px/1 var(--font); color: var(--ink); background: var(--snow); border: 2px solid var(--line); border-bottom-width: 4px; border-radius: 12px;
+  padding: 9px 0 7px; cursor: pointer; -webkit-tap-highlight-color: transparent; touch-action: manipulation;
+  transition: background-color .06s linear, border-color .06s linear, color .06s linear, opacity .2s; }
 .fq-b:active { transform: translateY(2px); border-bottom-width: 2px; }
 .fq-b:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
-.fq-b.ok { background: var(--green-bg); border-color: var(--green-pale); color: var(--green-dk); }
-.fq-b.bad { background: var(--red-bg); border-color: var(--red-soft); color: var(--red-dk2); animation: fqShake .4s; }
+.fq-n { position: relative; z-index: 2; }
+.fq-b .ch-spk { width: 9px; height: 9px; }
+.fq-b .ch-spk.k1 { top: 5px; left: 9px; }
+.fq-b .ch-spk.k2 { top: 6px; right: 10px; }
+.fq-b .ch-spk.k3 { bottom: 5px; right: 30%; }
+.fq-b.ok { background: var(--grn-face); border-color: var(--grn-edge); color: var(--grn-ink); }
+.fq-b.bad { background: var(--red-face); border-color: var(--red-edge); color: var(--red-ink); }
+.fq-b.shk { animation: fqShake .4s; }
 .fq-b.dim { opacity: .4; }
 .fq-say { font-size: 13px; font-weight: 800; color: var(--gray); margin-top: 6px; min-height: 18px; }
 .fq-say em { font-style: normal; color: var(--green-dk); }

@@ -951,10 +951,17 @@ function fqSay(t) {
 }
 function fqBub(first) {
   return `<div class="fq-top"><span class="fq-q">${FQ.Q.q} = ؟</span><span class="fq-run${FQ.run > 1 ? " on" : ""}" aria-label="${toAr(FQ.run)} ورا بعض">${ico("streak", 16)}<b>${toAr(FQ.run)}</b></span></div>
-    <div class="fq-ch">${FQ.Q.ch.map((c, i) => `<button type="button" class="fq-b" onclick="A.fqPick(${i})">${toAr(c)}</button>`).join("")}</div>
+    <div class="fq-ch">${FQ.Q.ch.map((c, i) => `<button type="button" class="fq-b" onclick="A.fqPick(${i})"><span class="ch-shine" aria-hidden="true"></span><i class="ch-spk k1" aria-hidden="true"></i><i class="ch-spk k2" aria-hidden="true"></i><i class="ch-spk k3" aria-hidden="true"></i><span class="fq-n">${toAr(c)}</span></button>`).join("")}</div>
     <div class="fq-say" aria-live="polite">${first ? fqSay("حلّها بدون ورقة!") : ""}</div>`;
 }
+/* he waits until two lessons are finished (the user, 2026-12-02: «I don't want him to appear until after the
+   second lesson»): a new student's path opens on its first node with nothing over it. Every finished lesson, a
+   short one too, is a play of its node */
+const FQ_AFTER = 2;
+const lessonsPlayed = () => Object.values(S.lessons || {}).reduce((n, x) => n + ((x && x.plays) || 0), 0);
+const fqOn = () => lessonsPlayed() >= FQ_AFTER;
 function fqCard() {
+  if (!fqOn()) return "";
   if (!FQ.Q) FQ.Q = fqMake();
   sndWarm(["incorrect", "toggle-on", "streak-celebration"]);
   return `<section class="fq" aria-label="فهيم يتحدّاك">
@@ -963,6 +970,40 @@ function fqCard() {
   </section>`;
 }
 function fqHop(el, cls) { if (!el) return; el.classList.remove(cls); void el.offsetWidth; el.classList.add(cls); }
+/* His answers play the lesson's own answer animation, from the lesson's own code (the user, 2026-12-02: «make the
+   animation of answering like what we have, the same animation», and three rounds later «take the same code for answer
+   animation exactly and put it here»). A right answer is fxAddJump untouched — the launch, the hang, the band of light,
+   the three sparkles, the squash and the spring back up — with the lesson's green confetti (fxAddBits, drawn on the
+   path's own #storm and launched from under the answers, since no sheet rises here); a miss is fxAddFail, the drop and
+   the shake (its sheet and cross find nothing on the path). What this card adds is only the end: with no grey base
+   under it («there is this grey thing, please remove it, and the answer is like above little bit») the answer sinks
+   back level after its spring, as the first run's «جرّب» answer does. Two things tried here made it worse and are
+   gone: a landing changed to end flat lost the spring («it is not the same animation»), and a blue «picked» beat before
+   the verdict read as lag («why it is slow??», «not smooth and slow») — the tap is judged at once. No strike and no
+   run tag. `win` is the student's own right answer; the right answer shown after a miss only hops */
+function fqBits(tl, at) {
+  const bub = document.querySelector(".fq-bub");
+  if (!bub || !fxCanvas()) return;
+  const st = document.getElementById("storm").getBoundingClientRect(), r = bub.getBoundingClientRect();
+  /* as thick as a lesson's: 28 across the column there, so fewer across a bubble */
+  const bits = fxSeedBits(FX_THEMES.none, Math.max(6, Math.round((fxLite() ? 12 : 28) * r.width / Math.max(1, st.width))));
+  bits.forEach(p => { p.x0 = r.left - st.left + Math.random() * r.width; p.y0 = r.bottom - st.top; });
+  fxAddBits(tl, bits, at, true);
+}
+function fqFx(card, ok, win) {
+  if (!card) return;
+  if (!window.gsap || !fxOn()) { if (!ok) card.classList.add("shk"); return; }
+  if (win) fxClear();
+  const tl = gsap.timeline(win ? { onUpdate: fxTick, onComplete: fxDone } : {});
+  if (win) fxTl = tl;
+  if (fxReduced()) { if (ok) tl.fromTo(card, { scale: .97 }, { scale: 1, duration: .18, ease: "power2.out" }); return; }
+  if (ok) {
+    fxAddJump(tl, card, 0);
+    tl.to(card, { y: 0, duration: .22, ease: "power2.inOut" }, Object.values(FX_JUMP).reduce((a, b) => a + b, 0) + .06);
+    if (win) fqBits(tl, 0);
+  }
+  else { fxAddFail(tl, card, 0); tl.to(card, { y: 0, duration: .14, ease: "power2.out" }, .3); }
+}
 function fqPose(state) { const img = document.querySelector(".fq-guy img"); if (img && MASCOT_STATES[state]) img.src = `assets/mascot/qaddour-${state}.png`; }
 A.fqPick = function (i) {
   if (FQ.busy || !FQ.Q) return;
@@ -975,7 +1016,7 @@ A.fqPick = function (i) {
     FQ.run++;
     const five = FQ.run % 5 === 0;
     b.classList.add("ok"); btns.forEach(x => x !== b && x.classList.add("dim"));
-    obJump(b);
+    fqFx(b, true, true);
     fqPose(five ? "celebrate" : "cheer"); fqHop(guy, "hop");
     say.innerHTML = fqSay(five ? `*${toAr(FQ.run)}* ورا بعض! أسطورة` : ["صح!", "كفو!", "سريع!", "ما شاء الله!", "عليك نور!"][FQ.run % 5]);
     run.querySelector("b").textContent = toAr(FQ.run);
@@ -984,7 +1025,8 @@ A.fqPick = function (i) {
     if (five) setTimeout(() => snd("fq-five"), 300);
   } else {
     FQ.run = 0;
-    b.classList.add("bad"); setTimeout(() => { if (ok) { ok.classList.add("ok"); obJump(ok); } }, 380);
+    b.classList.add("bad"); fqFx(b, false);
+    setTimeout(() => { if (ok) { ok.classList.add("ok"); fqFx(ok, true); } }, 380);
     fqPose("encourage"); fqHop(guy, "sad");
     say.innerHTML = fqSay(`الجواب *${toAr(FQ.Q.a)}*، الجاية لك!`);
     run.classList.remove("on");
@@ -1969,7 +2011,7 @@ function renderPath() {
   /* the rules due and the day's review are off the path for now (the user, 2026-11-11: «we will put them in a
      better place»); the rules a level test just placed still join the reviews as it draws */
   if (window.LAWX) try { LAWX.backfill(); } catch (e) {}
-  $app.innerHTML = statbar() + `<div class="screen">${NODE_GOLD_DEFS}${fqCard()}${html}<div class="path-tail"></div></div>` + floatingQuest() + PATH_FAB + bottomnav("path");
+  $app.innerHTML = statbar() + `<div class="screen">${NODE_GOLD_DEFS}${fqCard()}${html}<div class="path-tail"></div></div>` + floatingQuest() + PATH_FAB + (fqOn() ? `<div class="storm fq-storm" id="storm" aria-hidden="true"></div>` : "") + bottomnav("path");
   requestAnimationFrame(() => {
     pathReveal();
     /* a rank-up on top would hide the beat: it waits, and plays when the rank-up closes and repaints the path */
@@ -3640,6 +3682,25 @@ function fxSheetIn(tl, bad, at) {
   }
 }
 
+/* confetti: same launch window, a shorter flight — the tail used to outlive
+   the sheet by a third of a second, which read as the screen still "doing
+   something" after the answer had already landed */
+function fxAddBits(tl, bitEls, at, unseen) {
+  bitEls.forEach(el => {
+    const w = at + .173 + Math.random() * .16;
+    tl.fromTo(el, { o: 1, y: 0, x: 0, r: 0, s: .5 },
+      {
+        y: -(60 + Math.random() * 130), x: (Math.random() - .5) * 120,
+        r: (Math.random() - .5) * 420, s: 1,
+        duration: .34 + Math.random() * .14, ease: 'power2.out',
+        /* a lesson's bits wait in a row where its sheet is about to rise; with no sheet coming (فهيم's card) they
+           stay unseen until each one launches, or they sit as dots on the card's edge */
+        immediateRender: !unseen
+      }, w)
+      .to(el, { y: '+=170', o: 0, r: '+=140', duration: .40, ease: 'power1.in' }, w + .32);
+  });
+}
+
 /* ---------- the strike ---------- */
 function fxAddStrike(tl, TH, at, run) {
   if (!fxGeo) return;
@@ -3704,19 +3765,7 @@ function fxAddStrike(tl, TH, at, run) {
     ], onUpdate: fxDrawCrest
   }, at + .153);
 
-  /* confetti: same launch window, a shorter flight — the tail used to outlive
-     the sheet by a third of a second, which read as the screen still "doing
-     something" after the answer had already landed */
-  bitEls.forEach(el => {
-    const w = at + .173 + Math.random() * .16;
-    tl.fromTo(el, { o: 1, y: 0, x: 0, r: 0, s: .5 },
-      {
-        y: -(60 + Math.random() * 130), x: (Math.random() - .5) * 120,
-        r: (Math.random() - .5) * 420, s: 1,
-        duration: .34 + Math.random() * .14, ease: 'power2.out'
-      }, w)
-      .to(el, { y: '+=170', o: 0, r: '+=140', duration: .40, ease: 'power1.in' }, w + .32);
-  });
+  fxAddBits(tl, bitEls, at);
 
   if (TH.bolts === false) return;
 
