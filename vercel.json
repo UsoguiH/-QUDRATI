@@ -4,25 +4,25 @@
       "source": "/",
       "has": [{ "type": "host", "value": "qudrati.xyz" }],
       "destination": "https://learnqudrati.com/",
-      "statusCode": 308
+      "statusCode": 301
     },
     {
       "source": "/(.*)",
       "has": [{ "type": "host", "value": "qudrati.xyz" }],
       "destination": "https://learnqudrati.com/$1",
-      "statusCode": 308
+      "statusCode": 301
     },
     {
       "source": "/",
       "has": [{ "type": "host", "value": "www.qudrati.xyz" }],
       "destination": "https://learnqudrati.com/",
-      "statusCode": 308
+      "statusCode": 301
     },
     {
       "source": "/(.*)",
       "has": [{ "type": "host", "value": "www.qudrati.xyz" }],
       "destination": "https://learnqudrati.com/$1",
-      "statusCode": 308
+      "statusCode": 301
     },
     {
       "source": "/",
