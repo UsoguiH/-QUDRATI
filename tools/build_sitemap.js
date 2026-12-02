@@ -49,7 +49,7 @@ const path = require("path");
 const { execFileSync } = require("child_process");
 
 const ROOT = path.join(__dirname, "..");
-const SITE = "https://qudrati.xyz/";
+const SITE = "https://learnqudrati.com/";
 const ORDER = ["skills", "numbers", "ratios", "geometry"];
 const ARGS = process.argv.slice(2);
 
@@ -379,7 +379,7 @@ function homeContent(html) {
     .replace(/"dateModified": "[^"]*"/g, "");
   return (landing + head).replace(/\r\n/g, "\n");
 }
-const HOME_DATE_RE = /("@id": "https:\/\/qudrati\.xyz\/#webpage"[\s\S]*?"dateModified": ")(\d{4}-\d{2}-\d{2})(")/;
+const HOME_DATE_RE = /("@id": "https:\/\/learnqudrati\.com\/#webpage"[\s\S]*?"dateModified": ")(\d{4}-\d{2}-\d{2})(")/;
 function homeDated(before, after) {
   const today = new Date().toISOString().slice(0, 10);
   const m = after.match(HOME_DATE_RE);
@@ -450,7 +450,7 @@ const pagesMd = GROUPS.map(g => [
 
 const today = new Date().toISOString().slice(0, 10);
 const full = [
-  `# قدراتي (Qudrati) — النص الكامل لصفحات qudrati.xyz`,
+  `# قدراتي (Qudrati) — النص الكامل لصفحات learnqudrati.com`,
   "",
   `> النص الكامل لكل صفحة عامة في قدراتي، صفحةً بعد صفحة، كما في الموقع. الفهرس المختصر: ${SITE}llms.txt`,
   `> كُتب هذا الملف آلياً من صفحات الموقع (tools/build_sitemap.js)، وعدد صفحاته ${toAr(pages.length)}.`,

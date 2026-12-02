@@ -63,7 +63,7 @@ $subFont = New-Object System.Drawing.Font("Segoe UI", 31, [System.Drawing.FontSt
 $g.DrawString($sub, $subFont, $soft, (New-Object System.Drawing.RectangleF(0, 418, $W, 70)), $fmt)
 
 # white pill with the domain
-$pillW = 340; $pillH = 66; $pillX = ($W - $pillW) / 2; $pillY = 506
+$pillW = 440; $pillH = 66; $pillX = ($W - $pillW) / 2; $pillY = 506
 $path = New-Object System.Drawing.Drawing2D.GraphicsPath
 $rr = 33
 $path.AddArc($pillX, $pillY, $rr * 2, $rr * 2, 90, 180)

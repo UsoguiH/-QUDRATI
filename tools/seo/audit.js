@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-/* SEO / AEO monitor for qudrati.xyz. Zero dependencies (Node 18+, built-in fetch).
+/* SEO / AEO monitor for learnqudrati.com. Zero dependencies (Node 18+, built-in fetch).
 
    It crawls the site the way a search or answer engine would, compares it against
    the app's own data and ETEC's published facts, and appends one line of numbers
@@ -8,7 +8,7 @@
    usage:
      node tools/seo/audit.js                         # http://localhost:8080 (node tools/serve.js first)
      node tools/seo/audit.js http://localhost:8204   # any local port
-     node tools/seo/audit.js https://qudrati.xyz     # the live site (adds host / redirect / header checks)
+     node tools/seo/audit.js https://learnqudrati.com     # the live site (adds host / redirect / header checks)
 
    flags:
      --render=sitemap|all|home|none   pages to render in headless Chrome (default sitemap)
@@ -129,7 +129,7 @@
      llms.txt     every link resolves, every sitemap page is listed, the same text checks
      llms-full    the whole-site text: counts and claims, a section for every sitemap page and
                   none other, each section's date equal to the page's sitemap lastmod; every
-                  Markdown table well formed; every qudrati.xyz link and #fragment resolving to a
+                  Markdown table well formed; every learnqudrati.com link and #fragment resolving to a
                   page and an id on it; ETEC's guide PDF cited; no broken exponent marks
                   («^(^٢)», «_(_», «^^»); every rule table row the data's formula; under each
                   page section's «### heading» the page's own «القانون:» (error) and «مثال:»
@@ -160,7 +160,7 @@
      orphans      inbound links counted on the rendered DOM where a page was rendered, so a page
                   linked only from the home's pre-render (which the app replaces) shows up
      live only    http → https, www and qudrati-lime.vercel.app → apex (root, a deep path and
-                  /x.html/), qudrati.xyz/x.html/ → 308 /x.html, /dir/ sitemap URLs stay 200, a real
+                  /x.html/), learnqudrati.com/x.html/ → 308 /x.html, /dir/ sitemap URLs stay 200, a real
                   404, Cache-Control on versioned assets and sw.js, the IndexNow key file,
                   X-Robots-Tag on internal files (.md, /tools/, harnesses)
      local only   vercel.json run as Vercel would run it (path-to-regexp sources, `has`, header
@@ -178,7 +178,7 @@
                   query in tools/seo/ai-queries.json: does a crawled page answer it, in the DOM
                   Google renders or only in raw HTML (AI fetchers)?
      history      one compact JSON line per run, the last 200 (every localhost port is «local»,
-                  qudrati.xyz is «live»; font CLS kept as the worst run a page; a Lighthouse run
+                  learnqudrati.com is «live»; font CLS kept as the worst run a page; a Lighthouse run
                   that crashed, retried once, kept as an error and never compared), with
                   a hash of the sitemap pages' bytes, the local commit (local runs) or the
                   deployed sw.js VERSION and shell ?v= (live runs), a hash of js/data, the check
@@ -200,8 +200,8 @@ const { spawn, execFileSync } = require("child_process");
 /* the site's files on disk; QSEO_ROOT points a copy of the monitor at another tree (a fixture) */
 const ROOT = process.env.QSEO_ROOT ? path.resolve(process.env.QSEO_ROOT) : path.join(__dirname, "..", "..");
 const SEO = __dirname;
-const CANON = "https://qudrati.xyz";
-const CANON_HOSTS = ["qudrati.xyz", "www.qudrati.xyz"];
+const CANON = "https://learnqudrati.com";
+const CANON_HOSTS = ["learnqudrati.com", "www.learnqudrati.com"];
 const argv = process.argv.slice(2);
 const flag = (name, def) => {
   const a = argv.find(x => x === "--" + name || x.startsWith("--" + name + "="));
@@ -248,7 +248,7 @@ function fclsWorst(row) {
   return { worst: ok.length ? ok[0][1].cls : null, at: ok.length ? ok[0][0] : null, runs: runs.length, failed: runs.filter(([, v]) => v && v.error).length, ...(local ? { local: true } : {}) };
 }
 const MAX_PAGES = 400;
-const UA = "QudratiSEOAudit/1.0 (+https://qudrati.xyz/)";
+const UA = "QudratiSEOAudit/1.0 (+https://learnqudrati.com/)";
 const GOOGLEBOT_MOBILE = "Mozilla/5.0 (Linux; Android 6.0.1; Nexus 5X Build/MMB29P) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Mobile Safari/537.36 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)";
 const BOTS = [
   { name: "Googlebot", kind: "search", ua: GOOGLEBOT_MOBILE },
@@ -304,11 +304,11 @@ const toBase = u => {
 const toCanon = u => { try { const x = new URL(u); if (x.origin === BASE_ORIGIN) return CANON + x.pathname + x.search + x.hash; return x.href; } catch (e) { return u; } };
 const isSite = u => { try { const x = new URL(u); return x.origin === BASE_ORIGIN || CANON_HOSTS.includes(x.hostname); } catch (e) { return false; } };
 const stripHash = u => u.split("#")[0];
-/* a URL meant for this site that is not written https://qudrati.xyz/…: http://, www. or an old
+/* a URL meant for this site that is not written https://learnqudrati.com/…: http://, www. or an old
    host. Local runs map those onto the local server (toBase), so without this a link that
    redirects on the live site passes every check until after it ships. */
-const OLD_HOSTS = ["qudrati-lime.vercel.app"];
-const offCanon = u => { try { const x = new URL(u); if (!CANON_HOSTS.includes(x.hostname) && !OLD_HOSTS.includes(x.hostname)) return null; if (x.protocol === "https:" && x.hostname === "qudrati.xyz" && !x.port) return null; return x.protocol !== "https:" ? x.protocol.replace(":", "") + "://" : x.hostname !== "qudrati.xyz" ? x.hostname : "port " + x.port; } catch (e) { return null; } };
+const OLD_HOSTS = ["qudrati-lime.vercel.app", "qudrati.xyz", "www.qudrati.xyz"];
+const offCanon = u => { try { const x = new URL(u); if (!CANON_HOSTS.includes(x.hostname) && !OLD_HOSTS.includes(x.hostname)) return null; if (x.protocol === "https:" && x.hostname === "learnqudrati.com" && !x.port) return null; return x.protocol !== "https:" ? x.protocol.replace(":", "") + "://" : x.hostname !== "learnqudrati.com" ? x.hostname : "port " + x.port; } catch (e) { return null; } };
 
 /* ---------- HTTP ---------- */
 const cache = new Map();
@@ -1500,7 +1500,7 @@ function checkJsonLd(pg) {
     if (T.includes("HowTo")) add("info", "jsonld-howto", where, "HowTo: Google stopped showing HowTo rich results (2023)");
   }
   for (const u of siteUrlsIn(meta.ld)) if (isSite(u)) pg.ldLinks.push(u);
-  { const bad = [...new Set(siteUrlsIn(meta.ld).concat(meta.hreflang.map(h => h.href), [meta.ogImage, meta.twImage].filter(Boolean)).filter(u => offCanon(u)))]; if (bad.length) add("warn", "link-noncanonical-host", pg.url, `${bad.length} JSON-LD / hreflang / image URL(s) for this site use ${[...new Set(bad.map(offCanon))].join(", ")} instead of https://qudrati.xyz`, bad.slice(0, 6).join(", ")); }
+  { const bad = [...new Set(siteUrlsIn(meta.ld).concat(meta.hreflang.map(h => h.href), [meta.ogImage, meta.twImage].filter(Boolean)).filter(u => offCanon(u)))]; if (bad.length) add("warn", "link-noncanonical-host", pg.url, `${bad.length} JSON-LD / hreflang / image URL(s) for this site use ${[...new Set(bad.map(offCanon))].join(", ")} instead of https://learnqudrati.com`, bad.slice(0, 6).join(", ")); }
 }
 
 /* ---------- vercel.json, simulated: which redirect and which headers a request gets ----------
@@ -1542,7 +1542,7 @@ function vercelHas(rule, req) {
   return (rule.has || []).every(test) && !(rule.missing || []).some(test);
 }
 function vercelSim(vj, reqPath, req = {}) {
-  req = { host: "qudrati.xyz", ...req };
+  req = { host: "learnqudrati.com", ...req };
   const sub = (dest, m, names) => dest.replace(/\$(\d+)/g, (x, n) => m[Number(n)] == null ? "" : m[Number(n)]).replace(/:(\w+)\*?/g, (x, n) => { const k = names.indexOf(n); return k < 0 ? x : m[k + 1] == null ? "" : m[k + 1]; });
   let redirect = null;
   for (const r of vj.redirects || []) {
@@ -2661,7 +2661,7 @@ function dataHash() {
   const seenLoc = new Set();
   for (const s of SITEMAP) {
     if (seenLoc.has(s.loc)) add("error", "sitemap-dup", s.loc, "listed twice in the sitemap"); seenLoc.add(s.loc);
-    if (!s.loc.startsWith(CANON + "/")) add("error", "sitemap-host", s.loc, "sitemap URL is not on https://qudrati.xyz");
+    if (!s.loc.startsWith(CANON + "/")) add("error", "sitemap-host", s.loc, "sitemap URL is not on https://learnqudrati.com");
     if (s.loc !== s.loc.trim() || /\s/.test(s.loc)) add("error", "sitemap-loc", s.loc, "whitespace in <loc>");
     if (/[A-Z]/.test(new URL(s.loc).pathname)) add("warn", "sitemap-case", s.loc, "uppercase in URL path (slugs should be lowercase)");
     if (!s.lastmod) add("warn", "sitemap-lastmod", s.loc, "no <lastmod>");
@@ -2722,7 +2722,7 @@ function dataHash() {
     }
   }
   const htmlPages = [...pages.values()].filter(p => p.root);
-  /* every qudrati.xyz link in llms.txt and llms-full.txt: 200, and its #fragment an id on that page */
+  /* every learnqudrati.com link in llms.txt and llms-full.txt: 200, and its #fragment an id on that page */
   for (const [file, list] of [["/llms.txt", llmsLinks], ["/llms-full.txt", llmsFullUrls]]) {
     let frags = 0, fragBad = [], off = [];
     for (const u of list.filter(isSite)) {
@@ -2734,7 +2734,7 @@ function dataHash() {
       if (h && p.ids) { frags++; let id = h; try { id = decodeURIComponent(h); } catch (e) { } if (!p.ids.has(id) && !p.ids.has(h)) fragBad.push(u); }
     }
     for (const u of fragBad) add("error", "llms-link-fragment", file, "#fragment names no id on that page (an answer engine following it lands at the top)", u);
-    if (off.length) add("warn", "link-noncanonical-host", file, `${off.length} link(s) use ${[...new Set(off.map(offCanon))].join(", ")} instead of https://qudrati.xyz`, off.slice(0, 5).join(", "));
+    if (off.length) add("warn", "link-noncanonical-host", file, `${off.length} link(s) use ${[...new Set(off.map(offCanon))].join(", ")} instead of https://learnqudrati.com`, off.slice(0, 5).join(", "));
     if (list.length) log(`${file.slice(1)}: ${list.filter(isSite).length} site link(s), ${frags} with a #fragment, ${fragBad.length} broken fragment(s)`);
   }
   log(`crawl: ${pages.size} URLs fetched, ${htmlPages.length} HTML pages`);
@@ -2850,7 +2850,7 @@ function dataHash() {
       const seenF = new Set(), seenEq = new Set();
       for (const [lbl, v] of fields) {
         if (!v || seenF.has(lbl + "\u0000" + v)) continue; seenF.add(lbl + "\u0000" + v);
-        const bare = v.replace(/https?:\/\/\S+/g, "").replace(/\b[\w.-]+\.(xyz|com|sa|org|net|txt|apk|html|json|md|png|jpe?g|webp|svg)\b/gi, "").replace(/[\w.+-]+@[\w.-]+/g, "").replace(/Qudrati|qudrati\.xyz/g, "").replace(/[A-Za-z][A-Za-z.-]*(?:\s+[A-Za-z][A-Za-z.-]*)*\s+\d+\b|\b[A-Za-z]+\d+[A-Za-z\d]*\b/g, "");
+        const bare = v.replace(/https?:\/\/\S+/g, "").replace(/\b[\w.-]+\.(xyz|com|sa|org|net|txt|apk|html|json|md|png|jpe?g|webp|svg)\b/gi, "").replace(/[\w.+-]+@[\w.-]+/g, "").replace(/Qudrati|learnqudrati.com/g, "").replace(/[A-Za-z][A-Za-z.-]*(?:\s+[A-Za-z][A-Za-z.-]*)*\s+\d+\b|\b[A-Za-z]+\d+[A-Za-z\d]*\b/g, "");
         if (/·/.test(v)) add("error", "middle-dot", w, `«·» in ${lbl}`, v.slice(0, 200));
         if (/\p{Extended_Pictographic}|️/u.test(v.replace(/[✔✘✓★↔©®™]/g, ""))) add("error", "emoji", w, `emoji in ${lbl}`, v.slice(0, 200));
         if (/[0-9]/.test(bare)) add("error", "latin-digits", w, `Latin digits in ${lbl} (the project writes ٠–٩)`, v.slice(0, 200));
@@ -2860,7 +2860,7 @@ function dataHash() {
     }
     if (canon.length !== 1) add("error", "canonical", w, `${canon.length} canonical links`);
     else {
-      if (!m.canon[0].startsWith(CANON + "/")) add("error", "canonical-host", w, "canonical is not absolute on https://qudrati.xyz", m.canon[0]);
+      if (!m.canon[0].startsWith(CANON + "/")) add("error", "canonical-host", w, "canonical is not absolute on https://learnqudrati.com", m.canon[0]);
       if (m.ogUrl && m.ogUrl !== m.canon[0]) add("warn", "og-url", w, "og:url differs from the canonical", m.ogUrl + " vs " + m.canon[0]);
       if (m.ogUrl && offCanon(m.ogUrl)) add("warn", "link-noncanonical-host", w, `og:url uses ${offCanon(m.ogUrl)}`, m.ogUrl);
       if (!inSm && canon[0] === w) add("warn", "sitemap-unlisted", w, "indexable page not in the sitemap");
@@ -2927,7 +2927,7 @@ function dataHash() {
       if (!l.text.trim() && !l.aria.trim() && !l.img.trim()) add("warn", "anchor-empty", w, "link with no text", l.href);
       else if (/^(اضغط هنا|هنا|المزيد|اقرأ المزيد|click here|here|more)$/i.test(l.text.trim())) add("info", "anchor-generic", w, "generic link text", l.text + " → " + l.href);
       if (l.abs && isSite(l.abs) && /\.html\/$/.test(new URL(l.abs).pathname)) add("error", "link-trailing-slash", w, "link to an .html/ URL (relative URLs break there)", l.href);
-      if (/^(https?:)?\/\//i.test(l.href.trim())) { const why = offCanon(new URL(l.href.trim(), "https://qudrati.xyz/").href); if (why) add("warn", "link-noncanonical-host", w, `internal link uses ${why}, which redirects on the live site (one hop for every crawler and reader)`, l.href); }
+      if (/^(https?:)?\/\//i.test(l.href.trim())) { const why = offCanon(new URL(l.href.trim(), "https://learnqudrati.com/").href); if (why) add("warn", "link-noncanonical-host", w, `internal link uses ${why}, which redirects on the live site (one hop for every crawler and reader)`, l.href); }
     }
     // visible text
     checkVisibleChars(w, byTag(pg.root, "body")[0] || pg.root);
@@ -3196,9 +3196,10 @@ function dataHash() {
       /* every rule is run against sample requests (vercelSim), so the check judges what a request
          would get, not how a rule is spelled */
       const sim = (p, req) => vercelSim(vj, p, req);
-      const want = (p, req, to, label) => { const r = sim(p, req).redirect; if (!r || r.to !== to || !/^30[178]$/.test(String(r.status))) add("warn", "vercel-redirect", "vercel.json", `${label}: ${req && req.host || "qudrati.xyz"}${p} should redirect (308) to ${to}; the rules give ${r ? r.status + " " + r.to + " (" + r.rule + ")" : "no redirect"}`); return r; };
+      const want = (p, req, to, label) => { const r = sim(p, req).redirect; if (!r || r.to !== to || !/^30[178]$/.test(String(r.status))) add("warn", "vercel-redirect", "vercel.json", `${label}: ${req && req.host || "learnqudrati.com"}${p} should redirect (308) to ${to}; the rules give ${r ? r.status + " " + r.to + " (" + r.rule + ")" : "no redirect"}`); return r; };
       const vcfg = {};
-      for (const host of ["qudrati-lime.vercel.app", "www.qudrati.xyz"]) {
+      /* the site moved from qudrati.xyz on 2026-12-02: that domain and its www redirect too */
+      for (const host of ["qudrati-lime.vercel.app", "www.learnqudrati.com", "qudrati.xyz", "www.qudrati.xyz"]) {
         want("/", { host }, CANON + "/", host + " root");
         want("/qudrat-kami.html", { host }, CANON + "/qudrat-kami.html", host + " deep path");
       }
@@ -3259,11 +3260,15 @@ function dataHash() {
   /* live-only: hosts, redirects, headers */
   if (LIVE) {
     const expect = async (u, want, label, why) => { const r = await http(u, { noCache: true }); const ok = r.status >= 300 && r.status < 400 && r.location === want; if (!ok) add("error", "host-redirect", u, `${label}: expected a redirect to ${want}, got ${r.status} ${r.location || ""}${r.status === 200 && why ? " — " + why : ""}`); else if (r.status !== 308 && r.status !== 301) add("warn", "host-redirect-temp", u, `${label} redirects with ${r.status}; a permanent 308 passes the signals`); return r; };
-    await expect("http://qudrati.xyz/", CANON + "/", "http → https");
-    await expect("https://www.qudrati.xyz/", CANON + "/", "www → apex");
-    await expect("https://www.qudrati.xyz/qudrat-kami.html", CANON + "/qudrat-kami.html", "www deep path");
+    await expect("http://learnqudrati.com/", CANON + "/", "http → https");
+    await expect("https://www.learnqudrati.com/", CANON + "/", "www → apex");
+    await expect("https://www.learnqudrati.com/qudrat-kami.html", CANON + "/qudrat-kami.html", "www deep path");
+    /* the domain the site lived on until 2026-12-02; its www is redirected to it in the Vercel
+       dashboard first, so only the apex is asked for a single hop */
+    await expect("https://qudrati.xyz/", CANON + "/", "old domain root");
+    await expect("https://qudrati.xyz/qudrat-kami.html", CANON + "/qudrat-kami.html", "old domain deep path");
     /* the old host's root once served the site with 200 while its deep paths redirected */
-    await expect("https://qudrati-lime.vercel.app/", CANON + "/", "old vercel.app root", "the old host's root still serves the site. vercel.json's explicit «/» host rule covers it once deployed; if this persists after a deploy, the cause is outside vercel.json: set the domain to redirect in the Vercel dashboard (Domains → qudrati-lime.vercel.app → Redirect to qudrati.xyz, 308)");
+    await expect("https://qudrati-lime.vercel.app/", CANON + "/", "old vercel.app root", "the old host's root still serves the site. vercel.json's explicit «/» host rule covers it once deployed; if this persists after a deploy, the cause is outside vercel.json: set the domain to redirect in the Vercel dashboard (Domains → qudrati-lime.vercel.app → Redirect to learnqudrati.com, 308)");
     await expect("https://qudrati-lime.vercel.app/qudrat-kami.html", CANON + "/qudrat-kami.html", "old vercel.app deep path");
     if (SITEMAP.some(s => s.loc === CANON + "/qudrat/")) {
       await expect(CANON + "/qudrat", CANON + "/qudrat/", "/qudrat → the hub's canonical /qudrat/");

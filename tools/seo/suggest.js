@@ -78,7 +78,7 @@ async function get(url) {
   const rules = []; for (const [k, u] of Object.entries(ctx.window.QBANK || {})) for (const l of u.lessons) for (const r of l.rules || []) if (skel(r.name).length >= 6) rules.push({ lesson: k + "." + l.key, name: r.name, s: skel(r.name), s2: skel(r.name).replace(/^ال/, "") });
   const heads = [];
   const sm = fs.existsSync(path.join(ROOT, "sitemap.xml")) ? fs.readFileSync(path.join(ROOT, "sitemap.xml"), "utf8") : "";
-  for (const m of sm.matchAll(/<loc>\s*https:\/\/qudrati\.xyz\/([^<]*?)\s*<\/loc>/g)) {
+  for (const m of sm.matchAll(/<loc>\s*https:\/\/learnqudrati\.com\/([^<]*?)\s*<\/loc>/g)) {
     const f = path.join(ROOT, decodeURIComponent(m[1]) || "index.html"); if (!fs.existsSync(f) || fs.statSync(f).isDirectory()) continue;
     for (const h of fs.readFileSync(f, "utf8").matchAll(/<h[1-4][^>]*>([\s\S]*?)<\/h[1-4]>/g)) heads.push(skel(h[1].replace(/<[^>]+>/g, " ")));
   }

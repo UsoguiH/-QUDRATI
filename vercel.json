@@ -2,26 +2,50 @@
   "redirects": [
     {
       "source": "/",
-      "has": [{ "type": "host", "value": "qudrati-lime.vercel.app" }],
-      "destination": "https://qudrati.xyz/",
+      "has": [{ "type": "host", "value": "qudrati.xyz" }],
+      "destination": "https://learnqudrati.com/",
       "statusCode": 308
     },
     {
       "source": "/(.*)",
-      "has": [{ "type": "host", "value": "qudrati-lime.vercel.app" }],
-      "destination": "https://qudrati.xyz/$1",
+      "has": [{ "type": "host", "value": "qudrati.xyz" }],
+      "destination": "https://learnqudrati.com/$1",
       "statusCode": 308
     },
     {
       "source": "/",
       "has": [{ "type": "host", "value": "www.qudrati.xyz" }],
-      "destination": "https://qudrati.xyz/",
+      "destination": "https://learnqudrati.com/",
       "statusCode": 308
     },
     {
       "source": "/(.*)",
       "has": [{ "type": "host", "value": "www.qudrati.xyz" }],
-      "destination": "https://qudrati.xyz/$1",
+      "destination": "https://learnqudrati.com/$1",
+      "statusCode": 308
+    },
+    {
+      "source": "/",
+      "has": [{ "type": "host", "value": "qudrati-lime.vercel.app" }],
+      "destination": "https://learnqudrati.com/",
+      "statusCode": 308
+    },
+    {
+      "source": "/(.*)",
+      "has": [{ "type": "host", "value": "qudrati-lime.vercel.app" }],
+      "destination": "https://learnqudrati.com/$1",
+      "statusCode": 308
+    },
+    {
+      "source": "/",
+      "has": [{ "type": "host", "value": "www.learnqudrati.com" }],
+      "destination": "https://learnqudrati.com/",
+      "statusCode": 308
+    },
+    {
+      "source": "/(.*)",
+      "has": [{ "type": "host", "value": "www.learnqudrati.com" }],
+      "destination": "https://learnqudrati.com/$1",
       "statusCode": 308
     },
     {

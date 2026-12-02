@@ -12,8 +12,8 @@
   "date": "YYYY-MM-DD",
   "engine": "one of engines",
   "id": "query id",
-  "cited": "true if a qudrati.xyz URL is cited or linked",
-  "url": "the qudrati.xyz URL cited, if any",
+  "cited": "true if a learnqudrati.com URL is cited or linked (qudrati.xyz in entries before the move of 2026-12-02)",
+  "url": "the learnqudrati.com URL cited, if any",
   "top": "the first source the engine cited",
   "note": "anything else seen, verbatim where it matters"
  },
@@ -881,7 +881,7 @@
   },
   {
    "id": "brand",
-   "query": "قدراتي qudrati.xyz",
+   "query": "قدراتي learnqudrati.com",
    "alt": [
     "موقع قدراتي",
     "تطبيق قدراتي"

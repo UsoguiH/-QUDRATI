@@ -7,7 +7,7 @@
    WebSocket — no npm, in keeping with the rest of the project.
 
    usage:
-     node tools/audit.js                      # audits https://qudrati.xyz/
+     node tools/audit.js                      # audits https://learnqudrati.com/
      node tools/audit.js http://localhost:8080/index.html
      node tools/audit.js <url> --fast         # no throttling
 
@@ -26,7 +26,7 @@ const CHROME = process.env.CHROME || [
   "/usr/bin/chromium",
 ].find(p => { try { return fs.statSync(p).isFile(); } catch (e) { return false; } });
 
-const URL = process.argv[2] && !process.argv[2].startsWith("--") ? process.argv[2] : "https://qudrati.xyz/";
+const URL = process.argv[2] && !process.argv[2].startsWith("--") ? process.argv[2] : "https://learnqudrati.com/";
 const FAST = process.argv.includes("--fast");
 const PORT = 9222 + (process.pid % 700);
 const PROFILE = path.join(os.tmpdir(), "qudrati-audit-" + process.pid);

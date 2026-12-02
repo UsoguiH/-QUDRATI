@@ -58,7 +58,7 @@ const crypto = require("crypto");
 const { execFileSync } = require("child_process");
 
 const ROOT = path.join(__dirname, "..");
-const SITE = "https://qudrati.xyz";
+const SITE = "https://learnqudrati.com";
 const ORDER = ["skills", "numbers", "ratios", "geometry"];
 const ARGS = process.argv.slice(2);
 const FLAGS = ["--check", "--images", "--allow-id-change"];
@@ -985,7 +985,7 @@ function foot(self, date) {
   <ul class="links">
 ${SITE_LINKS.filter(([h]) => h !== self).map(([h, t]) => `    <li><a href="${h}">${t}</a></li>`).join("\n")}
   </ul>
-  <p class="note">قدراتي (qudrati.xyz) لعبة مستقلة للتدريب على القسم الكمي في اختبار القدرات العامة، غير تابعة لهيئة تقويم التعليم والتدريب وغير معتمدة منها، وليست <a href="${SRC.qudratiTests.url}" rel="noopener">«اختبارات قدراتي»</a> التي تقدّمها الهيئة لطلاب الصفوف من الثالث الابتدائي إلى الأول الثانوي. أسئلتها أصلية بأسلوب الاختبار ولا تمثّل أسئلة الاختبار الفعلية. <a href="/about.html#method">كيف تُكتب الأسئلة وتُراجع</a>.</p>
+  <p class="note">قدراتي (learnqudrati.com) لعبة مستقلة للتدريب على القسم الكمي في اختبار القدرات العامة، غير تابعة لهيئة تقويم التعليم والتدريب وغير معتمدة منها، وليست <a href="${SRC.qudratiTests.url}" rel="noopener">«اختبارات قدراتي»</a> التي تقدّمها الهيئة لطلاب الصفوف من الثالث الابتدائي إلى الأول الثانوي. أسئلتها أصلية بأسلوب الاختبار ولا تمثّل أسئلة الاختبار الفعلية. <a href="/about.html#method">كيف تُكتب الأسئلة وتُراجع</a>.</p>
   <p class="updated">آخر تحديث: <time datetime="${date}">${arDate(date)}</time></p>
 </footer>`;
 }
@@ -1679,7 +1679,7 @@ ${drawn ? `.fr{display:inline-flex;flex-direction:column;vertical-align:middle;f
 .fr-n{padding:0 .22em .08em;border-bottom:.11em solid currentColor}.fr-d{padding:.1em .22em 0}
 .fr-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}sup{font-size:.6em;line-height:0}
 ` : ""}</style></head><body>
-<div class="top"><img src="${icon}" alt="">قدراتي — qudrati.xyz</div>
+<div class="top"><img src="${icon}" alt="">قدراتي — learnqudrati.com</div>
 <span class="k">${esc(c.kicker)}</span>
 <h1>${esc(c.title)}</h1>
 <div class="rule"><b>${esc(c.rule)}</b><p>${f}</p></div>
@@ -1850,7 +1850,7 @@ function auditLinks(pages) {
   const byPath = new Map(pages.map(p => ["/" + p.file.replace(/\\/g, "/").replace(/index\.html$/, ""), p.html]));
   for (const p of pages) {
     const base = "/" + path.posix.dirname(p.file.replace(/\\/g, "/")) + "/";
-    for (const m of p.html.matchAll(/(?:href|src|content)="((?:https:\/\/qudrati\.xyz)?\/[^"#?]*|[a-z][a-z0-9-]*\.html)(?:\?[^"#]*)?(?:#([^"]+))?"/g)) {
+    for (const m of p.html.matchAll(/(?:href|src|content)="((?:https:\/\/learnqudrati\.com)?\/[^"#?]*|[a-z][a-z0-9-]*\.html)(?:\?[^"#]*)?(?:#([^"]+))?"/g)) {
       let [, target, frag] = m;
       if (!/^(https:|\/)/.test(target)) target = base + target;
       target = target.replace(SITE, "");

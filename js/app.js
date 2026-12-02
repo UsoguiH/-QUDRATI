@@ -10228,12 +10228,12 @@ A.setMotion = function (btn) {
 };
 /* the phone's own share sheet, or the link copied where there is none */
 A.shareApp = function () {
-  const data = { title: "قدراتي", text: "تدرّب على القسم الكمي في القدرات — درس بعد درس، مجاناً:", url: "https://qudrati.xyz/" };
+  const data = { title: "قدراتي", text: "تدرّب على القسم الكمي في القدرات — درس بعد درس، مجاناً:", url: "https://learnqudrati.com/" };
   try {
     if (navigator.share) { navigator.share(data).catch(() => {}); return; }
   } catch (e) {}
   const done = () => toast("نسخت الرابط ✓");
-  try { navigator.clipboard.writeText(data.url).then(done, () => toast("qudrati.xyz")); } catch (e) { toast("qudrati.xyz"); }
+  try { navigator.clipboard.writeText(data.url).then(done, () => toast("learnqudrati.com")); } catch (e) { toast("learnqudrati.com"); }
 };
 
 /* ---------------- installing, and losing the network ----------------

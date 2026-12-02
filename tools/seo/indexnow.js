@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-/* IndexNow submitter for qudrati.xyz. Zero dependencies (Node 18+).
+/* IndexNow submitter for learnqudrati.com. Zero dependencies (Node 18+).
 
    Bing, Yandex, Seznam, Naver and the engines that read Bing's index (DuckDuckGo, Copilot,
    ChatGPT search) recrawl a URL within hours of an IndexNow ping. Google does not use IndexNow.
@@ -10,7 +10,7 @@
    same 32 characters).
 
    What is sent is what is deployed: with --submit (or --live) the sitemap is read from
-   https://qudrati.xyz/sitemap.xml, every candidate URL is fetched live, and a URL that does
+   https://learnqudrati.com/sitemap.xml, every candidate URL is fetched live, and a URL that does
    not answer 200 (not deployed yet, or redirected) is left out, printed, and not recorded.
    The state keeps each URL's lastmod, the sha-256 of its live bytes and when it was sent, so
    a page that changes twice on one day is still sent the second time, and a submit made
@@ -25,18 +25,18 @@
      node tools/seo/indexnow.js --live                  # dry run on the live sitemap and pages
      node tools/seo/indexnow.js --all                   # dry run with every sitemap URL
      node tools/seo/indexnow.js --since=2026-10-01      # URLs with lastmod on or after a date
-     node tools/seo/indexnow.js --url=https://qudrati.xyz/qudrat-kami.html   # one URL (repeatable)
+     node tools/seo/indexnow.js --url=https://learnqudrati.com/qudrat-kami.html   # one URL (repeatable)
      node tools/seo/indexnow.js --submit                # send it (live sitemap, live pages, key file checked)
      node tools/seo/indexnow.js --help
 
    flags:
-     --sitemap=PATH|URL   default: the repo's sitemap.xml; https://qudrati.xyz/sitemap.xml with
+     --sitemap=PATH|URL   default: the repo's sitemap.xml; https://learnqudrati.com/sitemap.xml with
                           --submit or --live
      --endpoint=URL       default https://api.indexnow.org/indexnow (a test server can be given)
      --state=FILE         default tools/seo/indexnow-state.json
-     --no-key-check       skip fetching https://qudrati.xyz/<key>.txt before submitting
-     --base=URL           where the live pages are fetched from (default https://qudrati.xyz;
-                          a test server can be given — the URLs sent stay on qudrati.xyz)
+     --no-key-check       skip fetching https://learnqudrati.com/<key>.txt before submitting
+     --base=URL           where the live pages are fetched from (default https://learnqudrati.com;
+                          a test server can be given — the URLs sent stay on learnqudrati.com)
 
    The state file is only written after the endpoint answers 200 or 202, so a failed or
    dry run never marks anything as sent. Unknown flags exit 2 before anything is fetched.
@@ -47,7 +47,7 @@ const path = require("path");
 const crypto = require("crypto");
 
 const ROOT = path.join(__dirname, "..", "..");
-const HOST = "qudrati.xyz";
+const HOST = "learnqudrati.com";
 const SITE = "https://" + HOST;
 const argv = process.argv.slice(2);
 if (argv.includes("--help") || argv.includes("-h")) {
@@ -116,7 +116,7 @@ function die(msg) { console.error(msg); process.exit(1); }
   if (LIVE) {
     const out = [];
     for (const e of pick) {
-      let r; try { r = await fetch(live(e.loc), { redirect: "manual", headers: { "user-agent": "QudratiIndexNow/1.0 (+https://qudrati.xyz/)" } }); } catch (x) { r = null; }
+      let r; try { r = await fetch(live(e.loc), { redirect: "manual", headers: { "user-agent": "QudratiIndexNow/1.0 (+https://learnqudrati.com/)" } }); } catch (x) { r = null; }
       if (!r || r.status !== 200) { skipped.push(`${e.loc} → ${r ? r.status + (r.headers.get("location") ? " " + r.headers.get("location") : "") : "no response"}`); continue; }
       e.hash = crypto.createHash("sha256").update(Buffer.from(await r.arrayBuffer())).digest("hex").slice(0, 16);
       const s = sentOf(state.submitted[e.loc]);
