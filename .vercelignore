@@ -4,6 +4,7 @@
 # lab loads may go here: MASCOT-EDITS.md stays deployed because
 # mascot-edits.html fetches it, and tools/, llms*.txt and README.md stay too.
 /CLAUDE.md
+/notes/
 /REMAINING.md
 /design.md
 /MASCOT-PLAN.md
