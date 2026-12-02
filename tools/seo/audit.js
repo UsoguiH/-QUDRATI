@@ -3306,9 +3306,19 @@ function dataHash() {
   let etec = null;
   if (FACTS && !OFFLINE) {
     etec = { checked: today };
+    /* seen 2026-12-02: ETEC's item pages answer 200 with a shell, and the browser then fetches the
+       item from ETEC's content service, which refuses a request that is not a browser's (403). The
+       pages still open for a visitor. A page without its item's id can no longer be told from a
+       removed one by fetching it, so it is reported once as unreadable, to be opened and compared by
+       eye, and nothing is concluded from it */
+    const itemId = u => (/\/p\/p-([0-9a-f-]{36})/.exec(u) || [])[1];
+    const shell = (res, u) => { const id = itemId(u); return !!id && res.status === 200 && !res.body.includes(id); };
+    const unreadable = new Map();
+    const blind = (u, what) => { if (!unreadable.has(u)) unreadable.set(u, new Set()); unreadable.get(u).add(what); };
     const r = await http(FACTS.gatPage, { ua: "Mozilla/5.0", timeout: 40000 });
     etec.status = r.status;
     if (r.status !== 200) add("warn", "etec-unreachable", FACTS.gatPage, `ETEC GAT page returned ${r.status || r.error}; facts could not be re-checked`);
+    else if (shell(r, FACTS.gatPage)) blind(FACTS.gatPage, "the GAT tables and the statements facts.json quotes");
     else {
       const tables = []; const re = /"markup":"((?:[^"\\]|\\.)*)"/g; let mm;
       while ((mm = re.exec(r.body))) { let h; try { h = JSON.parse('"' + mm[1] + '"'); } catch (e) { continue; } if (!/الجزء الكمي|الجزء اللفظي/.test(h)) continue; for (const tb of h.match(/<table[\s\S]*?<\/table>/g) || []) tables.push((tb.match(/<tr[\s\S]*?<\/tr>/g) || []).map(row => (row.match(/<td[\s\S]*?<\/td>/g) || []).map(c => c.replace(/<[^>]+>/g, "").replace(/&nbsp;/g, " ").trim()))); }
@@ -3343,7 +3353,8 @@ function dataHash() {
     etec.pdfs = {};
     for (const d of FACTS.pdfs || []) etec.pdfs[d.url] = await watchPdf(d, false);
     const qs = await http(FACTS.qudratiSeries.url, { ua: "Mozilla/5.0", timeout: 40000 });
-    if (qs.status === 200 && !qs.body.includes(FACTS.qudratiSeries.name)) add("info", "etec-series", FACTS.qudratiSeries.url, "ETEC's «اختبارات قدراتي» page no longer names the series");
+    if (shell(qs, FACTS.qudratiSeries.url)) blind(FACTS.qudratiSeries.url, "whether it still names the series");
+    else if (qs.status === 200 && !qs.body.includes(FACTS.qudratiSeries.name)) add("info", "etec-series", FACTS.qudratiSeries.url, "ETEC's «اختبارات قدراتي» page no longer names the series");
     /* ETEC's items carry their own updateDate in the page's embedded JSON («"updateDate":…,"id":"<guid>"») */
     const itemDate = (body, id) => { let i = -1; const got = []; while ((i = body.indexOf('"id":"' + id + '"', i + 1)) >= 0) { const m = [...body.slice(Math.max(0, i - 1500), i).matchAll(/"updateDate":"([^"]+)"/g)].pop(); if (m) got.push(m[1]); } return got[0] || null; };
     etec.items = {};
@@ -3352,7 +3363,8 @@ function dataHash() {
       const d = src.status === 200 ? itemDate(src.body, it.id) : null;
       etec.items[it.id] = d;
       if (src.status !== 200) continue;
-      if (!d) add("warn", "etec-item-missing", it.url, `ETEC's page no longer carries the item ${it.id} («${it.name}»)`);
+      if (!d && shell(src, it.url)) blind(it.url, `the update date of «${it.name}»`);
+      else if (!d) add("warn", "etec-item-missing", it.url, `ETEC's page no longer carries the item ${it.id} («${it.name}»)`);
       else if (d !== it.updateDate) add("warn", "etec-item-updated", it.url, `ETEC updated «${it.name}» on ${d} (facts.json read it at ${it.updateDate}); re-read it and the pages quoting it (${(it.quotedOn || []).join(", ") || "see facts.json"}), then update facts.json`);
     }
     /* every ETEC / Qiyas link our indexable pages cite: it must resolve, and an item page must still carry its item */
@@ -3368,10 +3380,13 @@ function dataHash() {
       const from = [...cited.get(u)].slice(0, 4).join(", ");
       if (res.status >= 400 || res.status === 0) add("error", "etec-link-broken", u, `cited ETEC link returns ${res.status || res.error}`, "from " + from);
       else if (res.status >= 300 && res.status < 400) add(/not-found|404/.test(res.location || "") ? "error" : "warn", "etec-link-redirect", u, `cited ETEC link redirects to ${res.location}`, "from " + from);
+      else if (id && !d && shell(res, u)) blind(u, "whether the page our pages cite still carries its item");
       else if (id && !d) add("error", "etec-link-empty", u, "cited ETEC item page returns 200 but no longer carries its item (the SPA's not-found)", "from " + from);
       else if (id && !(FACTS.items || []).some(x => x.id === id)) add("info", "etec-link-unwatched", u, `cited ETEC item (updateDate ${d}) is not in facts.json items, so a change to it would go unnoticed`, "from " + from);
       else if (isPdf && res.status === 200 && u !== stripHash(FACTS.guidePdf.url) && !(FACTS.pdfs || []).some(x => stripHash(x.url) === u)) add("info", "etec-pdf-unwatched", u, "cited ETEC PDF is not in facts.json (guidePdf or pdfs), so a new version of it would go unnoticed", "from " + from);
     });
+    for (const [u, what] of unreadable) add("warn", "etec-unreadable", u, `ETEC's page answers 200 without its content (its site loads the item in the browser, from a service that refuses automated requests), so this run could not re-check ${[...what].join("; ")} — open it in a browser and compare by eye with tools/seo/facts.json`);
+    etec.unreadable = [...unreadable.keys()];
     log(`ETEC watch: GAT page ${r.status}, guide ${g.status} (${etec.guide.length} B, ModDate ${etec.guide.modDate || "?"}), ${Object.keys(etec.pdfs).length} other PDF(s) (${Object.values(etec.pdfs).map(p => p.status + " " + (p.modDate || "?")).join(", ") || "none"}), ${cited.size} cited ETEC link(s)`);
   }
 

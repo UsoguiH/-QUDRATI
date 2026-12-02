@@ -3,7 +3,7 @@
   "etec": {
     "gatPage": "https://etec.gov.sa/ar/centers/qiyas/p/p-7d1870ff-a881-4e9a-9f9d-8f2a2c4df032",
     "checked": "2026-11-17",
-    "how": "curl of gatPage (200, 1,234,388 bytes); the tables are in the page's embedded JSON as `markup` strings, decoded with JSON.parse and read cell by cell",
+    "how": "curl of gatPage (200, 1,234,388 bytes); the tables are in the page's embedded JSON as `markup` strings, decoded with JSON.parse and read cell by cell. Since 2026-12-02 the page answers 200 as a 176,799-byte shell without that JSON: the browser fetches the item from ETEC's content service, which answers 403 to a request that is not a browser's. The page still opens for a visitor (seen that day), but the audit can no longer re-read it and reports `etec-unreadable`; until ETEC's HTML carries the item again, re-check these facts by eye in a browser and move `checked` forward only then",
     "quant": {
       "sci": {
         "حساب": 23,
