@@ -6751,25 +6751,17 @@ A.reviewMissed = function () {
 
 const arNum = t => +String(t).replace(/[٠-٩]/g, d => "٠١٢٣٤٥٦٧٨٩".indexOf(d));
 
-/* Win-screen hero: the streak flame (exact paths from the Figma streak icon,
-   assets/icons/streak.svg) drops in over rotating sunrays, then burns:
-   body flickers, inner flame dances, embers rise, shards burst on impact */
-const FLAME_OUTER = "M0 15.4517V5.69495C0 3.64091 1.54054 3.64089 2.56757 4.1544L4.62162 5.18143C5.47748 3.98323 7.39459 1.38144 8.21622 0.559817C9.24324 -0.46721 10.2703 0.0463035 11.2973 1.07333C12.3243 2.10036 15.4054 6.20847 16.9459 8.26252C18.4865 10.3166 19 12.3706 19 15.4517C19 18.5328 15.4054 23.6679 9.24324 23.6679C3.08108 23.6679 0 18.0193 0 15.4517Z";
-const FLAME_INNER = "M6.16212 13.9112C6.98374 12.6787 8.21617 11.0013 8.72969 10.3166C8.90087 9.97423 9.44865 9.49495 10.2703 10.3166C11.2973 11.3436 12.3243 13.3977 12.8378 13.9112C13.3514 14.4247 13.8649 16.4787 12.8378 18.0193C11.8108 19.5598 10.2703 20.0733 9.24324 20.0733C8.21622 20.0733 6.67563 19.0463 6.16212 18.0193C5.64861 16.9922 5.13509 15.4517 6.16212 13.9112Z";
+/* The mock's and the review's result hero is the user's own streak flame (js/streak-flame.js),
+   relighting once and then burning in its embers, as on the streak screen (the user, 2026-12-07:
+   «any fire in game replace it with the new one»). flameHeroPlay starts it once the screen is
+   drawn; a page without the script gets the flame's icon, which is the same flame. */
 function flameHero(size) {
-  const embers = Array.from({ length: 8 }, (_, i) =>
-    `<i class="fh-ember" style="right:${18 + i * 8}%;--dx:${(i % 3 - 1) * 26}px;width:${4 + i % 4 * 2}px;height:${4 + i % 4 * 2}px;background:${["#FFC800", "#FF9600", "#FFE700"][i % 3]};animation-delay:${1.1 + i * .4}s;animation-duration:${1.5 + i % 4 * .4}s"></i>`).join("");
-  const licks = [0, 1, 2, 3].map(i =>
-    `<svg class="fh-lick fl${i + 1}" viewBox="0 0 19 24"><path d="${FLAME_OUTER}" fill="${i % 2 ? "#FFC800" : "#FF9600"}"/></svg>`).join("");
-  return `<div class="win-hero win-hero-big flame-hero" style="--wh:${size}px">
-    ${embers}${licks}
-    <div class="fh-wrap">
-      <svg class="fh-flame" viewBox="-2.5 -3 24 29.5">
-        <path class="fh-outer" d="${FLAME_OUTER}" fill="#FF9600"/>
-        <path class="fh-inner" d="${FLAME_INNER}" fill="#FFC800"/>
-      </svg>
-    </div>
-  </div>`;
+  return `<div class="win-hero win-hero-big flame-hero" style="--wh:${size}px"><canvas class="fh-fire" aria-hidden="true"></canvas></div>`;
+}
+function flameHeroPlay() {
+  const c = document.querySelector(".flame-hero .fh-fire"); if (!c) return;
+  if (window.STREAKFLAME) STREAKFLAME.play(c, { still: motionReduced() });
+  else c.outerHTML = ico("streak", 96);
 }
 function countUp(el, to, suffix, ms) {
   const t0 = performance.now(), dur = ms || 900;
@@ -7159,6 +7151,7 @@ function finishMock(timedOut) {
       <button class="btn btn-ghost" onclick="A.go('mock')">رجوع</button>
     </div>
   </div></div>`;
+  flameHeroPlay();
   window.scrollTo(0, 0);
   setTimeout(() => {
     const s = document.getElementById("mv-score"), e = document.getElementById("mv-est");
@@ -7942,8 +7935,9 @@ A.closeRankUp = function () {
 };
 
 /* ============================================================
-   FIRE-STREAK CELEBRATION — Duolingo's real shipped Rive flame + rolling
-   odometer + Lottie day-check pops (assets in assets/streak/). Plays once
+   FIRE-STREAK CELEBRATION — the user's own canvas flame (js/streak-flame.js,
+   2026-12-07) + rolling odometer + Lottie day-check pops (assets in
+   assets/streak/). Plays once
    when the daily streak advances (first lesson of a new day), then the user
    taps متابعة. Runtimes are lazy-loaded only when this first plays.
    Asset contracts per duolingo-fire-streak/HANDOFF.md.
@@ -7982,7 +7976,7 @@ function warmStreak() {
     } catch (e) {}
   }).catch(() => { streakWarmed = false; });
   ["lcDone", "lcPerfect", "stat1", "stat2", "stat3"].forEach(sfxLoad);   // the win screen's sounds, so the first win is not silent
-  ["assets/streak/rive.wasm", "assets/streak/big.riv", "assets/streak/daycheck.json", "assets/fx/lesson-complete.riv", "assets/fonts/baloo-bhaijaan-2.ttf"]
+  ["assets/streak/rive.wasm", "assets/streak/daycheck.json", "assets/fx/lesson-complete.riv", "assets/fonts/baloo-bhaijaan-2.ttf"]
     .forEach(u => { try { fetch(u).catch(() => {}); } catch (e) {} });   // warm the HTTP cache (wasm is the big one)
 }
 function streakDayLabel(c) {
@@ -8000,6 +7994,9 @@ A.winContinue = function () {
   if (pendingStreak > 0) { const c = pendingStreak; pendingStreak = 0; showStreakCelebration(c, next); }
   else next();
 };
+/* frames before the flame's pop (STREAKFLAME.POP) that the number starts its roll, so
+   it lands on the pop: the roll's curve has done 95% of its travel 20 frames in */
+const SK_ROLL_LEAD = 20;
 function showStreakCelebration(count, onDone) {
   const todayIdx = new Date().getDay();
   const days = STREAK_WK.map((lbl, d) => {
@@ -8010,7 +8007,7 @@ function showStreakCelebration(count, onDone) {
   const veil = document.createElement("div");
   veil.className = "streak-veil";
   veil.innerHTML = `<div class="streak-scene">
-    <div class="sk-flame"><canvas id="skFlame" width="400" height="400"></canvas></div>
+    <div class="sk-flame"><canvas id="skFlame" aria-hidden="true"></canvas></div>
     <div class="sk-num" aria-hidden="true"><div class="skn-roll" id="sknRoll"><b>${toAr(Math.max(0, count - 1))}</b><b>${toAr(count)}</b></div></div>
     <div class="sk-sub" id="skSub">${streakDayLabel(count)}</div>
     <div class="sk-cal" id="skCal"><div class="sk-days">${days}</div></div>
@@ -8019,9 +8016,9 @@ function showStreakCelebration(count, onDone) {
   document.body.appendChild(veil);
   requestAnimationFrame(() => veil.classList.add("show"));
   const sub = veil.querySelector("#skSub"), cal = veil.querySelector("#skCal"), foot = veil.querySelector("#skFoot");
-  streakInst = { flame: null, checks: [], flameIns: null, onDone, ran: false };
+  streakInst = { flame: null, checks: [], onDone, ran: false };
   snd("streak-open", () => { sndWin && sndWin(); });
-  /* whatever the runtimes do, the way out must appear: if the flame has not fired
+  /* whatever the runtimes do, the way out must appear: if they have not loaded
      within a few seconds, show the copy, the tracker and the button as they are */
   /* The count used to be drawn by flame.riv's odometer artboard, whose digit
      glyphs are Latin — a «1» on the one screen every student reaches on their
@@ -8036,12 +8033,22 @@ function showStreakCelebration(count, onDone) {
   const showAll = () => { roll(); sub.classList.add("show"); cal.classList.add("show"); foot.classList.add("show"); };
   setTimeout(() => { if (!streakInst.ran) showAll(); }, 4500);
 
+  /* The flame is the user's own canvas animation (js/streak-flame.js): a coal that
+     winds up into a core, the burst on its pop, then the flame with its idle embers for
+     as long as the screen is up. It needs no runtime, so it starts with the screen, and
+     the number rolls on the flame's own clock to land on the pop. Reduced motion draws
+     the settled flame, still. */
+  const SF = window.STREAKFLAME, fc = veil.querySelector("#skFlame");
+  if (SF && motionReduced()) SF.play(fc, { still: true });
+  else if (SF) {
+    let rolled = false;
+    streakInst.flame = SF.play(fc, { onFrame: f => { if (!rolled && f >= SF.POP - SK_ROLL_LEAD) { rolled = true; roll(); } } });
+  }
+
   function tryRun() {
-    if (streakInst.ran || !streakInst.flameIns) return;
+    if (streakInst.ran) return;
     streakInst.ran = true;
-    const fireI = (ins, n) => { const i = ins.find(x => x.name === n); if (i) i.fire(); };
-    fireI(streakInst.flameIns, "play_trig");                          // flame ignites
-    roll();                                                           // number rolls up to the streak
+    if (!streakInst.flame) roll();                                    // no flame to land on: the number rolls at once
     /* Duolingo's order, after the flame and the number: the label slides up, then the
        tracker slides up with its grey dots, and only once it has SETTLED do the checks
        pop in one after another — a pop under a half-faded row is a pop nobody sees,
@@ -8059,16 +8066,6 @@ function showStreakCelebration(count, onDone) {
   }
 
   loadStreakLibs().then(() => {
-    streakInst.flame = new rive.Rive({
-      src: "assets/streak/big.riv", canvas: veil.querySelector("#skFlame"),
-      artboard: "IDLE", stateMachines: "State Machine", autoplay: true,
-      onLoad: () => {
-        streakInst.flame.resizeDrawingSurfaceToCanvas();
-        const ins = streakInst.flame.stateMachineInputs("State Machine"), g = n => ins.find(i => i.name === n);
-        g("darkmode_bool").value = false; g("streakselect_num").value = 0;   // light UI
-        streakInst.flameIns = ins; tryRun();
-      }
-    });
     const coin = veil.querySelector("#skCoin");
     if (coin && !motionReduced()) streakInst.coin = new rive.Rive({ src: "assets/fx/coin.riv", canvas: coin, artboard: "Coin", stateMachines: "coin_state_machine", autoplay: true,
       onLoad: () => {
@@ -8086,6 +8083,7 @@ function showStreakCelebration(count, onDone) {
         animationData: JSON.parse(JSON.stringify(data)), rendererSettings: { preserveAspectRatio: "xMidYMid meet" }
       }));
     }).catch(() => {});
+    tryRun();
   }).catch(showAll);   /* runtime failed to load — the static text, days and button */
 }
 /* Today's day is Duolingo's calendar coin (calendar_streak_coinflip_012.riv,
@@ -8106,7 +8104,7 @@ A.closeStreak = function () {
   snd("continue");
   const v = document.querySelector(".streak-veil"), done = streakInst.onDone;
   try {
-    streakInst.flame && streakInst.flame.cleanup();
+    streakInst.flame && streakInst.flame.stop();
     streakInst.coin && streakInst.coin.cleanup();
     streakInst.checks.forEach(a => a.destroy());
   } catch (e) {}
@@ -8160,6 +8158,7 @@ function reviewComplete() {
         : `<button class="btn" onclick="A.go('path')">متابعة</button>`}
     </div>
   </div></div>`;
+  flameHeroPlay();
   setTimeout(() => { const x = document.getElementById("cv-xp"); if (x) countUp(x, xpWon); }, 700);
   SES = null;
 }

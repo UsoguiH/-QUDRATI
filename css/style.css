@@ -1617,84 +1617,11 @@ button.dom-stat:active { transform: scale(.99); }
   margin-bottom: 10px;
 }
 
-/* === lesson-complete scene: the streak flame slams in clean on white,
-   then keeps burning — no particles, no rays, just motion === */
-/* the flame lands clean now — no screen shake (removed for a smoother feel) */
+/* the result hero's flame: js/streak-flame.js's 92-unit view at 130% of the box, so the flame
+   (45 units tall) stands about as tall as the old drawn one, centred on the box; the burst runs
+   past the box without taking space */
 .flame-hero { display: flex; align-items: center; justify-content: center; }
-
-/* --- the fire itself (exact streak-flame paths from the design icons) --- */
-/* wrapper does the cinematic moves (land, then a periodic happy hop) */
-.fh-wrap {
-  width: 66%; height: 84%; position: relative; z-index: 2;
-  transform-origin: 50% 96%;
-  will-change: transform; backface-visibility: hidden;
-  animation:
-    heartLand .65s .15s cubic-bezier(.3,1.5,.5,1) backwards,
-    flameHop 3.4s 1.6s ease-in-out infinite;
-}
-@keyframes flameHop { /* Duolingo-style squash → jump → land bounce */
-  0%, 52%, 100% { transform: translateY(0) scale(1); }
-  57%  { transform: translateY(3px) scale(1.12, .82); }
-  66%  { transform: translateY(-16px) scale(.92, 1.14); }
-  74%  { transform: translateY(2px) scale(1.1, .86); }
-  82%  { transform: translateY(-4px) scale(.97, 1.05); }
-  90%  { transform: translateY(0) scale(1.02, .98); }
-}
-/* the flame itself flickers continuously on top of the wrapper's moves */
-.fh-flame {
-  width: 100%; height: 100%; overflow: visible;
-  filter: drop-shadow(0 6px 0 rgba(230,120,0,.30));
-  transform-origin: 50% 92%;
-  will-change: transform; backface-visibility: hidden;
-  animation: flameFlick 1.1s .9s ease-in-out infinite;
-}
-@keyframes flameFlick { /* breathes, leans & licks like real fire */
-  0%, 100% { transform: scale(1, 1) rotate(-2deg) skewX(0); }
-  20%      { transform: scale(.98, 1.06) rotate(1.4deg) skewX(2deg); }
-  40%      { transform: scale(1.03, .96) rotate(-1.2deg) skewX(-1.5deg); }
-  60%      { transform: scale(.985, 1.07) rotate(2.2deg) skewX(1deg); }
-  80%      { transform: scale(1.015, .98) rotate(-1.6deg) skewX(-2deg); }
-}
-.fh-inner { /* the yellow inner flame dances on its own beat */
-  transform-box: fill-box; transform-origin: 50% 82%;
-  will-change: transform;
-  animation: innerFlick .85s 1s ease-in-out infinite;
-}
-@keyframes innerFlick {
-  0%, 100% { transform: scale(1); }
-  25%      { transform: scale(1.16, .88) rotate(2.5deg); }
-  55%      { transform: scale(.9, 1.14) rotate(-2.5deg); }
-  80%      { transform: scale(1.08, .94) rotate(1deg); }
-}
-/* fire sparkles around the flame (no background circle, just stars) */
-/* small flame tongues leaping up around the base of the fire */
-.fh-lick {
-  position: absolute; bottom: 12%; width: 26%; height: 32%;
-  opacity: 0; pointer-events: none; z-index: 1;
-  transform-origin: 50% 100%;
-  animation: lickRise 1.6s ease-out infinite;
-}
-.fh-lick.fl1 { right: 12%; animation-delay: 1.2s; }
-.fh-lick.fl2 { right: 58%; animation-delay: 1.7s; animation-duration: 1.4s; width: 20%; }
-.fh-lick.fl3 { right: 30%; animation-delay: 2.1s; animation-duration: 1.8s; width: 17%; }
-.fh-lick.fl4 { right: 66%; animation-delay: 2.5s; width: 14%; }
-@keyframes lickRise {
-  0%   { opacity: 0; transform: translateY(8px) scale(.3) rotate(-6deg); }
-  25%  { opacity: .95; }
-  60%  { opacity: .55; transform: translateY(calc(var(--wh, 150px) * -.34)) scale(.75) rotate(5deg); }
-  100% { opacity: 0; transform: translateY(calc(var(--wh, 150px) * -.55)) scale(.25) rotate(-8deg); }
-}
-/* embers floating up off the flame, forever */
-.fh-ember {
-  position: absolute; bottom: 20%; border-radius: 50%;
-  opacity: 0; pointer-events: none; z-index: 3;
-  animation: emberRise 2s ease-out infinite;
-}
-@keyframes emberRise {
-  0%   { opacity: 0; transform: translate(0, 0) scale(1); }
-  12%  { opacity: 1; }
-  100% { opacity: 0; transform: translate(var(--dx, 0px), calc(var(--wh, 150px) * -.9)) scale(.15); }
-}
+.flame-hero .fh-fire { position: absolute; left: -15%; top: -20.6%; width: 130%; height: 130%; display: block; pointer-events: none; }
 /* sub-line under the win title */
 .win-sub {
   color: var(--gray); font-weight: 600; font-size: 13px; line-height: 1.5;
@@ -2928,13 +2855,18 @@ sub.pw { vertical-align: -.3em; }
   transition-duration: .01ms !important;
 }
 
-/* ===== Fire-streak celebration (Duolingo Rive flame + odometer + Lottie checks) ===== */
-.streak-veil { position: fixed; inset: 0; z-index: 120; background: #fff; display: flex; align-items: center; justify-content: center; opacity: 0; transition: opacity .3s ease; }
+/* ===== Fire-streak celebration (the user's canvas flame + odometer + Lottie checks) ===== */
+.streak-veil { position: fixed; inset: 0; z-index: 120; overflow: hidden; background: #fff; display: flex; align-items: center; justify-content: center; opacity: 0; transition: opacity .3s ease; }
 .streak-veil.show { opacity: 1; }
 .streak-veil.out { opacity: 0; }
 .streak-scene { display: flex; flex-direction: column; align-items: center; width: 100%; max-width: 360px; padding: 0 24px; }
-.sk-flame { width: 310px; height: 310px; }
-.sk-flame canvas { width: 100%; height: 100%; display: block; }
+.sk-flame { position: relative; width: 310px; height: 310px; }
+/* js/streak-flame.js draws on the file's own view, 92 flame units square. At 119.14% of the
+   box a unit is the box / 77.2: the flame 1.8 times the size big.riv's was (the user, 2026-12-07:
+   «make the fire 2x bigger», then «little bit smaller lets say 1.8x»), centred, its foot where big.riv's stood, growing upward; the
+   burst's flash, ring and rays fit the canvas, which runs past the box on every side without
+   taking space (the veil clips it at the phone's edges) */
+.sk-flame canvas { position: absolute; left: -9.57%; top: -2.36%; width: 119.14%; height: 119.14%; display: block; pointer-events: none; }
 /* The streak count: a window one number tall, with the old number above the new
    one inside it. .go slides the pair up by exactly one row, so the number the
    student had rolls off the top as the number they now have arrives, and it

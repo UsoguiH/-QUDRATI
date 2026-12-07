@@ -1055,11 +1055,15 @@
     WIN = null;
     const list = (pending || []).filter(p => p.fresh); pending = [];
     if (!W || !W.learn) return '';
-    const was = RULES().filter(r => real(r.key)).length, Rs = [];
-    list.forEach(p => { const R = rule(p.k); if (!R || real(R.key)) return; ST[R.key] = { lv: 1, due: day() + 1, met: day() }; Rs.push(R); });
-    if (!Rs.length) return '';
+    const fresh = [];
+    list.forEach(p => { const R = rule(p.k); if (R && !real(R.key) && fresh.indexOf(R) < 0) fresh.push(R); });
+    if (!fresh.length) return '';
+    /* the count is the node's own rules, not all of them (the user, 2026-12-07: «just in the lessons of the node so if a node
+       have 8 laws then just 8»): «١ من ٨» in the order of operations' node, never «١ من ٣٥» */
+    const node = WHERE[fresh[0].key][0], ks = lawsOf(node), was = ks.filter(real).length, Rs = [];
+    fresh.forEach(R => { ST[R.key] = { lv: 1, due: day() + 1, met: day() }; Rs.push(R); });
     save();
-    WIN = { Rs, was, now: was + Rs.length };
+    WIN = { Rs, was, now: was + Rs.filter(R => WHERE[R.key][0] === node).length, of: ks.length };
     const still = !!call('motionReduced') || !window.gsap, one = Rs.length === 1;
     /* a name that asks is quoted, as on the node's card, and a name is never cut at a line's end («كم / مكان؟», QA, 2026-11-08) */
     const nm = Rs.map(x => `<span class="ln-nw">${Rs.length > 1 ? `«${x.name}»` : x.name}</span>`);
@@ -1071,7 +1075,7 @@
       <span class="wl-clip" aria-hidden="true"><i class="wl-band"></i></span>
       <span class="wl-hx n${Math.min(Rs.length, 3)}">${Rs.slice(0, 3).map(x => hexSvg(x)).join('')}<i class="wl-spark a"></i><i class="wl-spark b"></i></span>
       <span class="wn-tx">
-        <span class="wl-kick">${one ? 'قانون جديد في مجموعتك' : `${Rs.length === 2 ? 'قانونين جديدين' : A(Rs.length) + ' قوانين جديدة'} في مجموعتك`}<span class="wn-count"><span id="wlN">${A(still ? WIN.now : was)}</span> من ${A(RULES().length)}</span></span>
+        <span class="wl-kick">${one ? 'قانون جديد في مجموعتك' : `${Rs.length === 2 ? 'قانونين جديدين' : A(Rs.length) + ' قوانين جديدة'} في مجموعتك`}<span class="wn-count"><span id="wlN">${A(still ? WIN.now : was)}</span> من ${A(WIN.of)}</span></span>
         <b><span class="wl-name">${names}</span></b>
         <span class="wn-bar wl-bar" role="img" aria-label="المراجعة الأولى من ${A(LADDER.length)}">${LADDER.map((x, i) => `<i${i === 0 && still ? ' class="on"' : ''}><u></u></i>`).join('')}</span>
         <span class="wn-next wl-next">${one ? 'ثبّته' : 'ثبّتها'} في ${A(LADDER.length)}\u00A0مراجعات — ${one ? 'يرجع' : 'ترجع'} لك بكرة</span>

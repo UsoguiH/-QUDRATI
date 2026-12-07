@@ -29,7 +29,7 @@
    The dev harnesses are never served from a cache, neither the page nor
    anything it loads: they exist to show the file on disk right now. */
 
-const VERSION = "104";
+const VERSION = "105";
 const SHELL = "qudrati-shell-" + VERSION;
 const RUNTIME = "qudrati-runtime-" + VERSION;
 
@@ -56,6 +56,8 @@ const CORE = [
   "js/law/law-more-probstats.js?v=" + VERSION,
   "js/law/law-deck.js?v=" + VERSION,
   "js/law/law.js?v=" + VERSION,
+  /* the streak screen's flame, the user's own canvas animation: drawn with no runtime, so it plays offline */
+  "js/streak-flame.js?v=" + VERSION,
   "manifest.webmanifest",
   "favicon.ico",
   /* the interface's own glyphs: without these a lesson still works but reads as
