@@ -654,12 +654,19 @@ function robotsAllowed(rb, agent, urlPath) {
 
 /* ---------- JSON-LD ---------- */
 const typesOf = n => [].concat(n["@type"] || []);
+/* a typed node found inside another typed node's property (a publisher's parentOrganization, a
+   Dataset's DataDownload), not at the top of a block or in its @graph */
+const NESTED_LD = new WeakSet();
 function ldNodes(data) {
   const out = [];
-  (function rec(v) {
-    if (Array.isArray(v)) return v.forEach(rec);
-    if (v && typeof v === "object") { if (v["@type"]) out.push(v); for (const k of Object.keys(v)) if (k !== "@context") rec(v[k]); }
-  })(data);
+  (function rec(v, inNode) {
+    if (Array.isArray(v)) return v.forEach(x => rec(x, inNode));
+    if (v && typeof v === "object") {
+      const typed = !!v["@type"];
+      if (typed) { out.push(v); if (inNode) NESTED_LD.add(v); }
+      for (const k of Object.keys(v)) if (k !== "@context") rec(v[k], inNode || (typed && k !== "@graph"));
+    }
+  })(data, false);
   return out;
 }
 /* every string a JSON-LD block says, for the text checks (counts, claims, «·»). Only the keywords
@@ -1448,7 +1455,11 @@ function checkJsonLd(pg) {
       }
       if (!ONCE.has("faq")) { ONCE.add("faq"); add("info", "faq-rich-result", where, "FAQPage: Google retired the FAQ rich result for every site on 2026-05-07 (developers.google.com/search/updates, 2026-05-08: «This feature will no longer appear in Google Search starting May 7, 2026»; its documentation was removed); the markup gets nothing in Google Search and is kept only as valid schema.org that Bing and answer engines can read, so it must still match the visible Q&A word for word"); }
     }
-    if (T.includes("Organization") || T.includes("EducationalOrganization")) {
+    if ((T.includes("Organization") || T.includes("EducationalOrganization")) && NESTED_LD.has(n) && !has(n, "@id")) {
+      /* an organization named inside another, as the site's parentOrganization «تحقق» (2026-12-11, no
+         website given): schema.org needs only its name, and Google's url and logo are for the site's own */
+      miss(["name"], "warn");
+    } else if (T.includes("Organization") || T.includes("EducationalOrganization")) {
       miss(["name", "url"], "warn"); miss(["logo"], "info", "Google: recommended for the logo in results");
       if (!has(n, "sameAs")) NO_SAMEAS.add(shortUrl(where));
     }
