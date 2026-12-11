@@ -1,129 +1,281 @@
 {
-  "redirects": [
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "routes": [
     {
-      "source": "/",
-      "has": [{ "type": "host", "value": "qudrati.xyz" }],
-      "destination": "https://learnqudrati.com/",
-      "statusCode": 301
+      "src": "^/$",
+      "has": [
+        {
+          "type": "host",
+          "value": "qudrati.xyz"
+        }
+      ],
+      "status": 301,
+      "headers": {
+        "Location": "https://learnqudrati.com/"
+      }
     },
     {
-      "source": "/(.*)",
-      "has": [{ "type": "host", "value": "qudrati.xyz" }],
-      "destination": "https://learnqudrati.com/$1",
-      "statusCode": 301
+      "src": "^/(.*)$",
+      "has": [
+        {
+          "type": "host",
+          "value": "qudrati.xyz"
+        }
+      ],
+      "status": 301,
+      "headers": {
+        "Location": "https://learnqudrati.com/$1"
+      }
     },
     {
-      "source": "/",
-      "has": [{ "type": "host", "value": "www.qudrati.xyz" }],
-      "destination": "https://learnqudrati.com/",
-      "statusCode": 301
+      "src": "^/$",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.qudrati.xyz"
+        }
+      ],
+      "status": 301,
+      "headers": {
+        "Location": "https://learnqudrati.com/"
+      }
     },
     {
-      "source": "/(.*)",
-      "has": [{ "type": "host", "value": "www.qudrati.xyz" }],
-      "destination": "https://learnqudrati.com/$1",
-      "statusCode": 301
+      "src": "^/(.*)$",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.qudrati.xyz"
+        }
+      ],
+      "status": 301,
+      "headers": {
+        "Location": "https://learnqudrati.com/$1"
+      }
     },
     {
-      "source": "/",
-      "has": [{ "type": "host", "value": "qudrati-lime.vercel.app" }],
-      "destination": "https://learnqudrati.com/",
-      "statusCode": 308
+      "src": "^/$",
+      "has": [
+        {
+          "type": "host",
+          "value": "qudrati-lime.vercel.app"
+        }
+      ],
+      "status": 308,
+      "headers": {
+        "Location": "https://learnqudrati.com/"
+      }
     },
     {
-      "source": "/(.*)",
-      "has": [{ "type": "host", "value": "qudrati-lime.vercel.app" }],
-      "destination": "https://learnqudrati.com/$1",
-      "statusCode": 308
+      "src": "^/(.*)$",
+      "has": [
+        {
+          "type": "host",
+          "value": "qudrati-lime.vercel.app"
+        }
+      ],
+      "status": 308,
+      "headers": {
+        "Location": "https://learnqudrati.com/$1"
+      }
     },
     {
-      "source": "/",
-      "has": [{ "type": "host", "value": "www.learnqudrati.com" }],
-      "destination": "https://learnqudrati.com/",
-      "statusCode": 308
+      "src": "^/$",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.learnqudrati.com"
+        }
+      ],
+      "status": 308,
+      "headers": {
+        "Location": "https://learnqudrati.com/"
+      }
     },
     {
-      "source": "/(.*)",
-      "has": [{ "type": "host", "value": "www.learnqudrati.com" }],
-      "destination": "https://learnqudrati.com/$1",
-      "statusCode": 308
+      "src": "^/(.*)$",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.learnqudrati.com"
+        }
+      ],
+      "status": 308,
+      "headers": {
+        "Location": "https://learnqudrati.com/$1"
+      }
     },
     {
-      "source": "/(.*)\\.html/",
-      "destination": "/$1.html",
-      "statusCode": 308
+      "src": "^/(.*)\\.html/$",
+      "status": 308,
+      "headers": {
+        "Location": "/$1.html"
+      }
     },
     {
-      "source": "/qudrat/index.html",
-      "destination": "/qudrat/",
-      "statusCode": 308
+      "src": "^/qudrat/index\\.html$",
+      "status": 308,
+      "headers": {
+        "Location": "/qudrat/"
+      }
     },
     {
-      "source": "/qudrat",
-      "destination": "/qudrat/",
-      "statusCode": 308
-    }
-  ],
-  "headers": [
-    {
-      "source": "/assets/(.*)",
-      "headers": [{ "key": "Cache-Control", "value": "public, max-age=0, must-revalidate" }]
+      "src": "^/qudrat$",
+      "status": 308,
+      "headers": {
+        "Location": "/qudrat/"
+      }
     },
     {
-      "source": "/assets/vendor/(.*)",
-      "has": [{ "type": "query", "key": "v" }],
-      "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }]
+      "src": "^/home\\.html$",
+      "status": 308,
+      "headers": {
+        "Location": "/"
+      }
     },
     {
-      "source": "/(js|css)/(.*)",
-      "has": [{ "type": "query", "key": "v" }],
-      "headers": [{ "key": "Cache-Control", "value": "public, max-age=604800, stale-while-revalidate=86400" }]
+      "src": "^/app/$",
+      "status": 308,
+      "headers": {
+        "Location": "/app"
+      }
     },
     {
-      "source": "/css/content.css",
-      "has": [{ "type": "query", "key": "v" }],
-      "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }]
+      "src": "^/assets/(.*)$",
+      "headers": {
+        "Cache-Control": "public, max-age=0, must-revalidate"
+      },
+      "continue": true
     },
     {
-      "source": "/qudrat/assets/(.*)",
-      "headers": [{ "key": "Cache-Control", "value": "public, max-age=604800, stale-while-revalidate=2592000" }]
+      "src": "^/assets/vendor/(.*)$",
+      "has": [
+        {
+          "type": "query",
+          "key": "v"
+        }
+      ],
+      "headers": {
+        "Cache-Control": "public, max-age=31536000, immutable"
+      },
+      "continue": true
     },
     {
-      "source": "/qudrat/assets/(.*)",
-      "has": [{ "type": "query", "key": "v" }],
-      "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }]
+      "src": "^/(js|css)/(.*)$",
+      "has": [
+        {
+          "type": "query",
+          "key": "v"
+        }
+      ],
+      "headers": {
+        "Cache-Control": "public, max-age=604800, stale-while-revalidate=86400"
+      },
+      "continue": true
     },
     {
-      "source": "/sw.js",
-      "headers": [{ "key": "Cache-Control", "value": "public, max-age=0, must-revalidate" }]
+      "src": "^/css/content\\.css$",
+      "has": [
+        {
+          "type": "query",
+          "key": "v"
+        }
+      ],
+      "headers": {
+        "Cache-Control": "public, max-age=31536000, immutable"
+      },
+      "continue": true
     },
     {
-      "source": "/tools/(.*)",
-      "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }]
+      "src": "^/qudrat/assets/(.*)$",
+      "headers": {
+        "Cache-Control": "public, max-age=604800, stale-while-revalidate=2592000"
+      },
+      "continue": true
     },
     {
-      "source": "/research/(.*)",
-      "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }]
+      "src": "^/qudrat/assets/(.*)$",
+      "has": [
+        {
+          "type": "query",
+          "key": "v"
+        }
+      ],
+      "headers": {
+        "Cache-Control": "public, max-age=31536000, immutable"
+      },
+      "continue": true
     },
     {
-      "source": "/deck/(.*)",
-      "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }]
+      "src": "^/sw\\.js$",
+      "headers": {
+        "Cache-Control": "public, max-age=0, must-revalidate"
+      },
+      "continue": true
     },
     {
-      "source": "/assets/(.*)\\.html",
-      "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }]
+      "src": "^/tools/(.*)$",
+      "headers": {
+        "X-Robots-Tag": "noindex, nofollow"
+      },
+      "continue": true
     },
     {
-      "source": "/(.*)\\.(md|zip|mp4|pptx|py|ps1)",
-      "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }]
+      "src": "^/research/(.*)$",
+      "headers": {
+        "X-Robots-Tag": "noindex, nofollow"
+      },
+      "continue": true
     },
     {
-      "source": "/(preview|mobile|chest-animation|chest-animation-tiers|chest-animation-clashroyale|mascot-lab|mascot-edits|mascot-prompts|exam-date-picker|quiz-two-bolts|_tmp_spark|404)\\.html",
-      "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }]
+      "src": "^/deck/(.*)$",
+      "headers": {
+        "X-Robots-Tag": "noindex, nofollow"
+      },
+      "continue": true
     },
     {
-      "source": "/llms-full.txt",
-      "headers": [{ "key": "X-Robots-Tag", "value": "noindex" }]
+      "src": "^/assets/(.*)\\.html$",
+      "headers": {
+        "X-Robots-Tag": "noindex, nofollow"
+      },
+      "continue": true
+    },
+    {
+      "src": "^/(.*)\\.(md|zip|mp4|pptx|py|ps1)$",
+      "headers": {
+        "X-Robots-Tag": "noindex, nofollow"
+      },
+      "continue": true
+    },
+    {
+      "src": "^/(preview|mobile|chest-animation|chest-animation-tiers|chest-animation-clashroyale|mascot-lab|mascot-edits|mascot-prompts|exam-date-picker|quiz-two-bolts|_tmp_spark|404)\\.html$",
+      "headers": {
+        "X-Robots-Tag": "noindex, nofollow"
+      },
+      "continue": true
+    },
+    {
+      "src": "^/llms-full\\.txt$",
+      "headers": {
+        "X-Robots-Tag": "noindex"
+      },
+      "continue": true
+    },
+    {
+      "src": "^/(app|index\\.html)$",
+      "headers": {
+        "X-Robots-Tag": "noindex"
+      },
+      "continue": true
+    },
+    {
+      "src": "^/$",
+      "dest": "/home.html"
+    },
+    {
+      "src": "^/app$",
+      "dest": "/index.html"
     }
   ]
 }

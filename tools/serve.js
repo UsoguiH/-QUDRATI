@@ -38,6 +38,9 @@ const MIME = {
 
 http.createServer((req, res) => {
   let rel = decodeURIComponent(req.url.split("?")[0].split("#")[0]);
+  // as vercel.json routes it: the front page at "/", the app at "/app"
+  if (rel === "/" && fs.existsSync(path.join(ROOT, "home.html"))) rel = "/home.html";
+  else if (rel === "/app") rel = "/index.html";
   if (rel.endsWith("/")) rel += "index.html";
   const file = path.join(ROOT, path.normalize(rel));
 
@@ -65,10 +68,11 @@ http.createServer((req, res) => {
   console.log("");
   console.log("  قدراتي — dev server running");
   console.log("");
-  console.log("  app             http://localhost:" + PORT + "/");
+  console.log("  front page      http://localhost:" + PORT + "/");
+  console.log("  app             http://localhost:" + PORT + "/app");
   console.log("  mobile preview  http://localhost:" + PORT + "/mobile.html");
   console.log("  screen harness  http://localhost:" + PORT + "/preview.html#path");
-  if (lan) console.log("  on your phone   http://" + lan.address + ":" + PORT + "/   (same Wi-Fi)");
+  if (lan) console.log("  on your phone   http://" + lan.address + ":" + PORT + "/app   (same Wi-Fi)");
   console.log("");
   console.log("  Ctrl+C to stop.");
   console.log("");

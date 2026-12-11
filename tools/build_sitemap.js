@@ -109,7 +109,7 @@ const SKIP_DIRS = new Set([".git", ".claude", ".vercel", "node_modules", "tools"
 /* the dev harnesses: noindex already, listed again so a lost meta tag never lists one */
 const DEV_PAGES = /^(preview|mobile|chest-animation|chest-animation-tiers|chest-animation-clashroyale|mascot-lab|mascot-edits|mascot-prompts|exam-date-picker|quiz-two-bolts|_tmp_spark|404)\.html$/;
 /* the order the guide pages are listed in; any other guide follows, by its URL */
-const ROOT_ORDER = ["index.html", "qudrat-kami.html", "qudrat-score.html", "qudrat/index.html", "qudrat/laws.html", "qudrat-methods.html", "qudrat/comparisons.html", "qudrat-mock-test.html", "about.html", "privacy.html"];
+const ROOT_ORDER = ["index.html", "qudrat-kami.html", "qudrat-score.html", "qudrat/index.html", "qudrat/laws.html", "qudrat/top-laws.html", "qudrat-methods.html", "qudrat/comparisons.html", "qudrat-mock-test.html", "qudrat-resources.html", "about.html", "privacy.html"];
 
 const AR = "٠١٢٣٤٥٦٧٨٩";
 const toAr = n => String(n).replace(/[0-9]/g, d => AR[d]);
@@ -363,7 +363,8 @@ function plain(html, base) {
 }
 function bodyText(p) {
   let h = p.html;
-  if (p === home) { const m = h.match(/<div class="landing(?: [^"]*)?">([\s\S]*)<\/section>/); h = m ? m[1] : ""; }
+  if (p === home && !/<div class="landing/.test(h)) { const m = h.match(/<main\b[\s\S]*<\/main>/i); h = m ? m[0] : ""; }   // home.html: its hero, sections and text, no footer
+  else if (p === home) { const m = h.match(/<div class="landing(?: [^"]*)?">([\s\S]*)<\/section>/); h = m ? m[1] : ""; }
   else { const m = h.match(/<main\b[\s\S]*<\/main>/i) || h.match(/<body\b[\s\S]*<\/body>/i); h = m ? m[0] : h; }
   return plain(h, p.url);
 }
@@ -434,6 +435,41 @@ idx = homeDated(idxNow, idx);
 home.html = idx;
 home.modified = home.lastmod = (idx.match(HOME_DATE_RE) || [])[2] || home.lastmod;
 
+/* home.html is the front page served at "/" (vercel.json routes "/" to it; index.html, the app, is
+   served at /app with a noindex). It is what Google and the answer engines read for the site, so
+   it carries the home's JSON-LD (copied from index.html's head, with its own dateModified), the
+   same two generated blocks as the pre-render, and a FAQPage built from its own visible questions.
+   When it exists, it is the home record the sitemap, llms-full.txt and the checks use. */
+let front = null;
+if (fs.existsSync(path.join(ROOT, "home.html"))) {
+  const frontNow = rd("home.html");
+  front = between(frontNow, "<!-- seo-facts:start -->", "<!-- seo-facts:end -->", factsHtml, "home.html");
+  front = between(front, "<!-- seo-pages:start -->", "<!-- seo-pages:end -->", pagesHtml, "home.html");
+  const ld = (idx.match(/<script type="application\/ld\+json">[\s\S]*?<\/script>/) || [""])[0];
+  if (!ld) throw new Error("index.html: no JSON-LD in its head to copy into home.html");
+  const qa = [...front.matchAll(/<details[^>]*>\s*<summary[^>]*>([\s\S]*?)<\/summary>\s*<p>([\s\S]*?)<\/p>\s*<\/details>/g)]
+    .map(m => ({ "@type": "Question", name: unesc(m[1].replace(/<[^>]+>/g, "").trim()),
+      acceptedAnswer: { "@type": "Answer", text: unesc(m[2].replace(/<[^>]+>/g, "").replace(/\s+/g, " ").trim()) } }));
+  const faq = qa.length ? "\n<script type=\"application/ld+json\">\n" +
+    JSON.stringify({ "@context": "https://schema.org", "@type": "FAQPage", "@id": SITE + "#faq", url: SITE, inLanguage: "ar", mainEntity: qa }, null, 1) +
+    "\n</script>" : "";
+  front = between(front, "<!-- home-ld:start -->", "<!-- home-ld:end -->", ld + faq, "home.html");
+  /* its date: kept while nothing on the page changes, today when something does */
+  const undated = t => t.replace(/"dateModified": "[^"]*"/g, "").replace(/\r\n/g, "\n");
+  const was = (frontNow.match(HOME_DATE_RE) || [])[2];
+  const today = new Date().toISOString().slice(0, 10);
+  let due = !was || undated(frontNow) !== undated(front);
+  if (!due) {
+    const committed = git(["show", "HEAD:home.html"]);
+    const committedDay = day(git(["log", "-1", "--format=%cs", "--", "home.html"]));
+    due = !committed || (undated(committed) !== undated(front) && was <= committedDay);   // a page not yet committed is new today
+  }
+  const date = due ? today : was;
+  front = front.replace(HOME_DATE_RE, (all, x, d, y) => x + date + y);
+  home.html = front;
+  home.modified = home.lastmod = date;
+}
+
 const factsMd = [
   factsLine,
   "",
@@ -491,6 +527,7 @@ llms = between(llms, "<!-- facts:start -->", "<!-- facts:end -->", factsMd, "llm
 llms = between(llms, "<!-- pages:start -->", "<!-- pages:end -->", pagesMd, "llms.txt");
 out.set("llms.txt", llms);
 out.set("index.html", idx);
+if (front) out.set("home.html", front);
 /* the 404 uses the content pages' font: the same URL (one cache entry) and the same fallback faces */
 const contentCss = rd("css/content.css").replace(/\r\n/g, "\n");
 const fontFaces = contentCss.match(/@font-face\s*\{[^}]*\}/g) || [];
@@ -522,6 +559,11 @@ const landing = (idx.match(/<div class="landing(?: [^"]*)?">[\s\S]*?<\/section>/
 const head = (idx.match(/<head>[\s\S]*?<\/head>/) || [""])[0].replace(/<style[\s\S]*?<\/style>|<script>[\s\S]*?<\/script>/g, "");
 checkCounts("index.html pre-render", landing);
 checkCounts("index.html head", head);
+if (front) {
+  const frontText = front.replace(/<!-- seo-pages:start -->[\s\S]*?<!-- seo-pages:end -->/, "").replace(/<(script|style)[\s\S]*?<\/\1>/g, "");
+  checkCounts("home.html", frontText);
+  if (/·/.test(frontText)) problems.push("home.html: uses «·» as a separator — use «—» or «،»");
+}
 checkCounts("llms.txt", llms
   .replace(/<!-- pages:start -->[\s\S]*?<!-- pages:end -->/, "")            // the pages block quotes other pages' own descriptions
   .replace(/<!-- exam-facts:start[\s\S]*?<!-- exam-facts:end -->/, ""));    // and this one quotes ETEC's guide

@@ -1,0 +1,195 @@
+{
+ "_about": "Where Qudrati stood in search and in AI answers on 2026-12-10, before the front page, the comparison page, the rules PDF and the summary tables, and what the work is aiming for. Every baseline was read by hand that day: Google Search Console (the last three months, positions averaged by Google), Bing Webmaster Tools, Brave Search, and Google's own URL inspection of the home page. Fill `checks` once a month from the same places, on the same queries, and never from memory. A target is an aim, not a promise: rankings also move with Google's updates and with what other sites do.",
+ "measured": "2026-12-10",
+ "baseline": {
+  "homeWordsGoogleSees": {
+   "value": 12,
+   "how": "Search Console URL inspection of https://learnqudrati.com/, «view crawled page»: the app replaces the pre-render on load"
+  },
+  "indexedPages": {
+   "google": {
+    "value": 14,
+    "of": 37,
+    "how": "Search Console, Pages: 14 indexed under learnqudrati.com, 17 still filed under qudrati.xyz eight days after the move"
+   },
+   "bing": {
+    "value": 0,
+    "of": 37,
+    "how": "Bing Webmaster Tools: the site «discovered» since 2026-12-02, nothing indexed. ChatGPT and Copilot search Bing"
+   },
+   "brave": {
+    "value": 0,
+    "of": 37,
+    "how": "Brave Search site: query: one page of the old address, none of the new. Claude searches Brave"
+   }
+  },
+  "sitesLinkingToUs": {
+   "value": 0,
+   "how": "Search Console, Links: no external site; GitHub is the only outside page naming learnqudrati.com"
+  },
+  "aiAnswersNamingUs": {
+   "value": 8,
+   "of": 20,
+   "measured": "2026-12-11",
+   "unprompted": {
+    "value": 4,
+    "of": 16,
+    "how": "questions 1, 2, 4 and 5: question 3 carries the address itself"
+   },
+   "byEngine": {
+    "ChatGPT": "4 of 5",
+    "Perplexity": "2 of 5",
+    "Gemini": "1 of 5",
+    "Claude": "1 of 5"
+   },
+   "how": "the five `aiQuestions` asked of ChatGPT, Perplexity, Gemini and Claude by a subagent in the owner's Chrome on 2026-12-11 (Copilot asks for a sign-in, so it was not measured); each answer is in ai-queries.json's log under that date. ChatGPT ran on the owner's signed-in account, whose memory may have shaped 3 of the 4 unprompted namings; Perplexity named the old qudrati.xyz address for question 1. No engine named us for the square-area formula, and only ChatGPT for the rules PDF"
+  },
+  "googlePositions": [
+   {
+    "query": "قانون السرعة والمسافة والزمن",
+    "page": "/qudrat/speed-distance-time.html",
+    "position": 1.5
+   },
+   {
+    "query": "جدول الاسس",
+    "page": "/qudrat/exponents.html",
+    "position": 3.3
+   },
+   {
+    "query": "قوانين المربع",
+    "page": "/qudrat/square.html",
+    "position": 4.1,
+    "searches3mo": 21
+   },
+   {
+    "query": "قوانين الدائرة",
+    "page": "/qudrat/circle.html",
+    "position": 4.6,
+    "searches3mo": 30
+   },
+   {
+    "query": "الاسس المشهوره",
+    "page": "/qudrat/exponents.html",
+    "position": 5.9,
+    "searches3mo": 17
+   },
+   {
+    "query": "الفرق بين مربعين والمربع الكامل",
+    "page": "/qudrat/equations-squares.html",
+    "position": 7.4,
+    "searches3mo": 15
+   },
+   {
+    "query": "قانون الزمن",
+    "page": "/qudrat/speed-distance-time.html",
+    "position": 8.1,
+    "searches3mo": 18
+   },
+   {
+    "query": "قانون نصف قطر الدائرة",
+    "page": "/qudrat/circle.html",
+    "position": 8.2,
+    "searches3mo": 16
+   },
+   {
+    "query": "مساحة المربع بالقطر",
+    "page": "/qudrat/square.html",
+    "position": 9.8,
+    "searches3mo": 29
+   },
+   {
+    "query": "قدراتي",
+    "page": "/",
+    "position": 9.5,
+    "searches3mo": 290,
+    "note": "ETEC's «اختبارات قدراتي» holds the top places for our own name"
+   }
+  ]
+ },
+ "aiQuestions": [
+  "ما أفضل موقع مجاني للتدريب على القسم الكمي في القدرات؟",
+  "قوانين القدرات كمي pdf",
+  "وش هو موقع learnqudrati.com؟",
+  "هل فيه تطبيق مثل دولينجو للقدرات؟",
+  "قانون مساحة المربع بالقطر في القدرات"
+ ],
+ "targets": [
+  {
+   "metric": "homeWordsGoogleSees",
+   "from": 12,
+   "to": 1500,
+   "by": "the week of the deploy",
+   "lever": "home.html, the front page at /, with the app at /app"
+  },
+  {
+   "metric": "indexedPages.bing",
+   "from": 0,
+   "to": 38,
+   "by": "2027-01-15",
+   "lever": "IndexNow after the deploy and «Request indexing» in Bing Webmaster Tools (the user's steps)"
+  },
+  {
+   "metric": "indexedPages.google",
+   "from": 14,
+   "to": 38,
+   "by": "2027-01-31",
+   "lever": "the move settling, plus «Request indexing» for the front page, the comparison page and the five reworked pages"
+  },
+  {
+   "metric": "indexedPages.brave",
+   "from": 0,
+   "to": 10,
+   "by": "2027-02-28",
+   "lever": "links from other sites: Brave has no submit button"
+  },
+  {
+   "metric": "sitesLinkingToUs",
+   "from": 0,
+   "to": 10,
+   "by": "2027-03-31",
+   "lever": "the outreach list in tools/seo-plan.html, sent by the user"
+  },
+  {
+   "metric": "aiAnswersNamingUs.unprompted",
+   "from": "4 of 16 (2026-12-11; 3 of them ChatGPT on the owner's own account)",
+   "to": "10 of 20, Copilot included",
+   "by": "2027-03-31",
+   "lever": "Bing indexing (ChatGPT, Copilot), links (Claude, Perplexity), the front page, the comparison page and the rules PDF (all of them)"
+  },
+  {
+   "metric": "aiAnswersNamingUs.unprompted",
+   "from": "the March count",
+   "to": "15 of 20",
+   "by": "2027-06-30",
+   "lever": "the same, plus mentions on other sites over time"
+  },
+  {
+   "metric": "googlePositions",
+   "aim": "five of the eight queries at 4.1 to 9.8 inside the top 3, and «قدراتي» on page one with learnqudrati.com",
+   "by": "2027-03-31",
+   "lever": "the summary tables at the top of square, circle, exponents, equations-squares and speed-distance-time; the topic strip's exact words on the front page; outside links"
+  },
+  {
+   "metric": "googleImpressionsPerDay",
+   "from": "about 10 a day from 2026-11-12 (the GEO check of 2026-11-17); read the current figure off Search Console before the deploy",
+   "to": 200,
+   "by": "2027-04-30",
+   "lever": "all of the above; the twentyfold aim the user asked for, measured on Search Console's daily impressions"
+  }
+ ],
+ "checks": [
+  {
+   "date": "2026-12-11",
+   "what": "AI answers, before the deploy",
+   "aiAnswersNamingUs": "8 of 20",
+   "unprompted": "4 of 16",
+   "byEngine": {
+    "ChatGPT": "4 of 5",
+    "Perplexity": "2 of 5",
+    "Gemini": "1 of 5",
+    "Claude": "1 of 5"
+   },
+   "copilot": "not measured: sign-in required"
+  }
+ ]
+}

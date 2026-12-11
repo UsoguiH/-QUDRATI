@@ -5,7 +5,7 @@
  "fastest-methods": "613e38",
  "patterns-cycles": "ca90c5",
  "divisibility-simplify": "784ceb",
- "equations-squares": "80ed36",
+ "equations-squares": "a35c6a",
  "lcm-gcd": "82b82a",
  "decimals": "cd7815",
  "fractions": "71de9a",
@@ -30,5 +30,7 @@
  "comparisons": "6a101d",
  "methods": "40b3dd",
  "kami": "6ca2c0",
- "score": "01f899"
+ "score": "01f899",
+ "laws.pdf": "2b63e68634f1",
+ "top-laws": "5a9c34"
 }

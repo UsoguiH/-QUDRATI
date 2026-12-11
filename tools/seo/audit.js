@@ -1541,8 +1541,31 @@ function vercelHas(rule, req) {
   };
   return (rule.has || []).every(test) && !(rule.missing || []).some(test);
 }
+/* vercel.json in the legacy «routes» form (2026-12-10: "/" is served from home.html and "/app"
+   from index.html, which only routes can do over files that exist): each route's src is a
+   regex; a status with a Location ends it as a redirect, headers with continue add and go on,
+   a dest ends it as a rewrite */
+function vercelRoutesSim(vj, reqPath, req) {
+  let redirect = null, dest = null;
+  const headers = {}, hits = {};
+  for (const r of vj.routes) {
+    if (r.handle) continue;
+    let re; try { re = new RegExp(r.src); } catch (e) { continue; }
+    const m = re.exec(reqPath); if (!m || !vercelHas(r, req)) continue;
+    const loc = r.headers && (r.headers.Location || r.headers.location);
+    if (r.status && /^30[1278]$/.test(String(r.status)) && loc) {
+      redirect = { to: loc.replace(/\$(\d+)/g, (x, n) => m[Number(n)] == null ? "" : m[Number(n)]), status: r.status, rule: r.src };
+      break;
+    }
+    for (const [k0, v] of Object.entries(r.headers || {})) { const k = k0.toLowerCase(); headers[k] = v; (hits[k] = hits[k] || []).push(r.src + " → " + v); }
+    if (r.dest) { dest = r.dest; break; }
+    if (!r.continue) break;
+  }
+  return { redirect, headers, hits, dest };
+}
 function vercelSim(vj, reqPath, req = {}) {
   req = { host: "learnqudrati.com", ...req };
+  if (Array.isArray(vj.routes)) return vercelRoutesSim(vj, reqPath, req);
   const sub = (dest, m, names) => dest.replace(/\$(\d+)/g, (x, n) => m[Number(n)] == null ? "" : m[Number(n)]).replace(/:(\w+)\*?/g, (x, n) => { const k = names.indexOf(n); return k < 0 ? x : m[k + 1] == null ? "" : m[k + 1]; });
   let redirect = null;
   for (const r of vj.redirects || []) {
@@ -2829,7 +2852,7 @@ function dataHash() {
       else if (title.length > 60) add("info", "title-long", w, `title is ${title.length} chars; Google may cut it near 600 px`, title);
       if (!/قدراتي|Qudrati/.test(title)) add("warn", "title-brand", w, "title does not carry the brand «قدراتي»", title);
       if (!/القدرات|قدرات/.test(title.replace(/قدراتي/g, "")) && !/(about|privacy|terms|contact)/i.test(w) && !m.ld.flatMap(ldNodes).some(n => typesOf(n).some(t => /AboutPage|ContactPage/.test(t)))) add("warn", "title-topic", w, "title has no «القدرات» beside the topic (without it Google reads «الكمي» / «قانون» as other subjects — keyword research 2026-10-31)", title);
-      if (!titles.has(title)) titles.set(title, []); titles.get(title).push(w);
+      if (pg.indexable !== false) { if (!titles.has(title)) titles.set(title, []); titles.get(title).push(w); }
     }
     if (m.desc.length !== 1) add(m.desc.length ? "warn" : "error", "description", w, `${m.desc.length} meta descriptions`);
     const d = m.desc[0] || "";
@@ -2920,8 +2943,8 @@ function dataHash() {
     if (pg.brBytes > 60 * 1024 || pg.bytes > 400 * 1024) add("warn", "html-heavy", w, `HTML is ${kb(pg.bytes)}, ${kb(pg.brBytes)} brotli (budget: 60 KB on the wire, 400 KB raw)`);
     else if (pg.bytes > 100 * 1024) add("info", "html-heavy", w, `HTML is ${kb(pg.bytes)} raw but ${kb(pg.brBytes)} brotli on the wire (budget 60 KB); fine unless parse time shows in Lighthouse`);
     const heavyBlock = [];
-    for (const b of blocking) { if (!b) continue; const u = new URL(b, pg.finalUrl).href; if (!isSite(u)) { heavyBlock.push(b + " (other origin)"); continue; } const r = await sizeOf(toBase(u)); if (r.raw == null) { heavyBlock.push(shortUrl(u) + " (size unknown)"); continue; } const n = r.raw; if (n > 20 * 1024) heavyBlock.push(shortUrl(u) + " " + kbBoth(r)); if (n > 100 * 1024) add(w === BASE + "/" ? "info" : "warn", "css-heavy", w, `render-blocking ${shortUrl(u.split("?")[0])} is ${kbBoth(r)} and blocks the first paint (Lighthouse 2026-10-31 on the live content pages with the app stylesheet: mobile 87, FCP 3.0 s)`); }
-    if (heavyBlock.length) add(w === BASE + "/" ? "info" : "warn", "render-blocking", w, `${heavyBlock.length} render-blocking resource(s) in <head> that are cross-origin or over 20 KB`, heavyBlock.join(", "));
+    for (const b of blocking) { if (!b) continue; const u = new URL(b, pg.finalUrl).href; if (!isSite(u)) { heavyBlock.push(b + " (other origin)"); continue; } const r = await sizeOf(toBase(u)); if (r.raw == null) { heavyBlock.push(shortUrl(u) + " (size unknown)"); continue; } const n = r.raw; if (n > 20 * 1024) heavyBlock.push(shortUrl(u) + " " + kbBoth(r)); if (n > 100 * 1024) add((w === BASE + "/" || w === BASE + "/app") ? "info" : "warn", "css-heavy", w, `render-blocking ${shortUrl(u.split("?")[0])} is ${kbBoth(r)} and blocks the first paint (Lighthouse 2026-10-31 on the live content pages with the app stylesheet: mobile 87, FCP 3.0 s)`); }
+    if (heavyBlock.length) add((w === BASE + "/" || w === BASE + "/app") ? "info" : "warn", "render-blocking", w, `${heavyBlock.length} render-blocking resource(s) in <head> that are cross-origin or over 20 KB`, heavyBlock.join(", "));
     // anchors
     for (const l of pg.links) {
       if (!l.text.trim() && !l.aria.trim() && !l.img.trim()) add("warn", "anchor-empty", w, "link with no text", l.href);
@@ -3165,7 +3188,7 @@ function dataHash() {
       if (!pg.visibleDate && nodes.some(n => typesOf(n).some(t => /Article|BlogPosting/.test(t)))) add("info", "date-visible", s.loc, "Article with no visible <time> «آخر تحديث» (answer engines prefer a dated page)");
     }
     if (localRun) {
-      const rel = decodeURIComponent(new URL(s.loc).pathname).replace(/^\//, "") || "index.html";
+      const rel = decodeURIComponent(new URL(s.loc).pathname).replace(/^\//, "") || (fs.existsSync(path.join(ROOT, "home.html")) ? "home.html" : "index.html");
       const file = path.join(ROOT, rel.endsWith("/") ? rel + "index.html" : rel);
       if (!fs.existsSync(file)) { add("error", "sitemap-file", s.loc, "no file on disk for this sitemap URL", rel); continue; }
       const dirty = gitDirty(file); const cd = dirty ? fs.statSync(file).mtime.toISOString().slice(0, 10) : gitDate(file);
@@ -3180,7 +3203,7 @@ function dataHash() {
     (function rec(dir, rel) { for (const e of fs.readdirSync(dir, { withFileTypes: true })) { if (e.isDirectory()) { if (!skipDirs.has(e.name)) rec(path.join(dir, e.name), rel + e.name + "/"); } else if (/\.html$/.test(e.name)) files.push(rel + e.name); } })(ROOT, "");
     for (const f of files) {
       const u = BASE + "/" + f.split("/").map(encodeURIComponent).join("/");
-      if (smSet.has(u) || f === "index.html" || (/\/index\.html$/.test(f) && smSet.has(BASE + "/" + f.replace(/index\.html$/, "")))) continue;
+      if (smSet.has(u) || f === "index.html" || f === "home.html" || (/\/index\.html$/.test(f) && smSet.has(BASE + "/" + f.replace(/index\.html$/, "")))) continue;
       const src = fs.readFileSync(path.join(ROOT, f), "utf8");
       const noidx = /<meta[^>]+name=["']robots["'][^>]+noindex/i.test(src) || /<meta[^>]+content=["'][^"']*noindex[^>]+name=["']robots/i.test(src);
       const dis = !robotsAllowed(ROBOTS, "Googlebot", "/" + f).allow;

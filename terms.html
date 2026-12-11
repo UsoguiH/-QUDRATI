@@ -89,7 +89,7 @@ td a{display:inline-flex;align-items:center;justify-content:center;min-height:44
    "description": "شروط استخدام قدراتي (learnqudrati.com): خدمة مجانية مستقلة للتدريب على القسم الكمي في اختبار القدرات، غير تابعة لهيئة تقويم التعليم والتدريب.",
    "inLanguage": "ar",
    "datePublished": "2026-11-14",
-   "dateModified": "2026-12-02",
+   "dateModified": "2026-12-10",
    "isPartOf": { "@id": "https://learnqudrati.com/#website" },
    "publisher": { "@id": "https://learnqudrati.com/#org" },
    "breadcrumb": { "@id": "https://learnqudrati.com/terms.html#breadcrumb" }
@@ -171,7 +171,7 @@ td a{display:inline-flex;align-items:center;justify-content:center;min-height:44
 
   <main>
     <h1>شروط استخدام قدراتي</h1>
-    <p class="upd">آخر تحديث: <time datetime="2026-12-02">٢ ديسمبر ٢٠٢٦</time></p>
+    <p class="upd">آخر تحديث: <time datetime="2026-12-10">١٠ ديسمبر ٢٠٢٦</time></p>
 
     <p class="lead">هذه الشروط تنظّم استخدامك لقدراتي: الموقع learnqudrati.com وتطبيقه. باستخدامك قدراتي، أو بإنشائك حساباً فيه، فأنت توافق على هذه الشروط وعلى <a href="privacy.html">سياسة الخصوصية</a>. إذا لم توافق عليها فلا تستخدم قدراتي.</p>
 
@@ -244,14 +244,14 @@ td a{display:inline-flex;align-items:center;justify-content:center;min-height:44
     <section class="cta" aria-labelledby="cta-h">
       <h2 id="cta-h">تدرّب على القسم الكمي مجاناً</h2>
       <p>درس قصير كل يوم، بحيل تختصر عليك الوقت.</p>
-      <a class="btn" href="./">افتح قدراتي</a>
+      <a class="btn" href="/app">افتح قدراتي</a>
     </section>
   </main>
 
   <footer class="foot">
     <nav aria-label="صفحات قدراتي">
       <ul>
-        <li><a href="./">ابدأ التدريب</a></li>
+        <li><a href="/app">ابدأ التدريب</a></li>
         <li><a href="qudrat-kami.html">دليل القسم الكمي</a></li>
         <li><a href="qudrat-score.html">حساب درجة القدرات</a></li>
         <li><a href="qudrat/">دروس القسم الكمي</a></li>
@@ -266,5 +266,6 @@ td a{display:inline-flex;align-items:center;justify-content:center;min-height:44
     <p>قدراتي مشروع مستقل مفتوح المصدر، غير تابع لهيئة تقويم التعليم والتدريب ولا معتمد منها.</p>
   </footer>
 </div>
+<script>/* the app at /app does not register the worker itself: «ابدأ» registers it, then goes */document.querySelectorAll('a[href$="/app"]').forEach(function(a){a.addEventListener("click",function(e){var sw=navigator.serviceWorker;if(!sw||sw.controller||location.protocol!=="https:"||e.ctrlKey||e.metaKey||e.shiftKey)return;e.preventDefault();var to=a.href,done=0,go=function(){if(!done){done=1;location.href=to}};try{sw.register("/sw.js").then(go,go)}catch(x){go()}setTimeout(go,800)})})</script>
 </body>
 </html>

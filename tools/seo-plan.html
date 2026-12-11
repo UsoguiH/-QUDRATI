@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Qudrati — search and AI work, ready to go live (11 Dec 2026)</title>
+<style>
+  @font-face { font-family: "Baloo Bhaijaan 2"; src: url("../qudrat/assets/baloo-bhaijaan-2.woff2") format("woff2"); font-weight: 400 800; font-display: swap; }
+  :root {
+    --ink: #3c3c3c; --soft: #777; --line: #e5e5e5; --bg: #f7f7f7;
+    --green: #58cc02; --green-bg: #d7ffb8; --green-dk: #58a700;
+    --blue: #1cb0f6; --blue-bg: #ddf4ff; --blue-dk: #1899d6;
+    --red: #ff4b4b; --red-bg: #ffdfe0; --red-dk: #ea2b2b;
+    --gold: #ffc800; --gold-bg: #fff5d3; --gold-dk: #cd7900;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.55 "Segoe UI", system-ui, sans-serif; }
+  .ar { font-family: "Baloo Bhaijaan 2", "Segoe UI", Tahoma, sans-serif; font-weight: 600; }
+  main { max-width: 900px; margin: 0 auto; padding: 32px 20px 80px; }
+  header h1 { font-size: 30px; line-height: 1.2; margin: 0 0 6px; }
+  header p { margin: 0; color: var(--soft); }
+  .big { margin: 24px 0 8px; padding: 20px 22px; border-radius: 16px; background: var(--green-bg); border: 2px solid var(--green); border-bottom-width: 5px; font-size: 20px; font-weight: 700; color: #2b6b00; }
+  .big span { display: block; font-size: 16px; font-weight: 500; color: var(--ink); margin-top: 6px; }
+  section { background: #fff; border: 2px solid var(--line); border-bottom-width: 5px; border-radius: 18px; padding: 22px 24px; margin-top: 26px; }
+  section h2 { margin: 0 0 4px; font-size: 23px; }
+  section > p.sub { margin: 0 0 16px; color: var(--soft); }
+  h3 { font-size: 18px; margin: 22px 0 10px; }
+  table { width: 100%; border-collapse: collapse; }
+  th { text-align: left; font-size: 14px; color: var(--soft); font-weight: 600; padding: 8px 10px; border-bottom: 2px solid var(--line); }
+  td { padding: 11px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  tr:last-child td { border-bottom: 0; }
+  .note { font-size: 14px; color: var(--soft); display: block; }
+  .pill { display: inline-block; padding: 2px 10px; border-radius: 99px; font-size: 13px; font-weight: 700; white-space: nowrap; }
+  .pill.red { background: var(--red-bg); color: var(--red-dk); }
+  .pill.green { background: var(--green-bg); color: var(--green-dk); }
+  .pill.gold { background: var(--gold-bg); color: var(--gold-dk); }
+  .pill.blue { background: var(--blue-bg); color: var(--blue-dk); }
+  .num { font-weight: 800; font-size: 20px; color: var(--blue-dk); width: 34px; }
+  a { color: var(--blue-dk); font-weight: 600; }
+  ul.built { padding-left: 20px; margin: 0; }
+  ul.built li { margin: 0 0 10px; }
+  .msg { background: var(--bg); border: 2px solid var(--line); border-radius: 14px; padding: 14px 16px; margin: 10px 0 18px; direction: rtl; text-align: right; white-space: pre-line; font-size: 17px; line-height: 1.8; }
+  .msg.en { direction: ltr; text-align: left; font-family: "Segoe UI", system-ui, sans-serif; font-weight: 500; }
+  .warn { background: var(--gold-bg); border: 2px solid var(--gold); border-radius: 14px; padding: 12px 16px; margin: 12px 0; }
+  ol.steps { padding-left: 22px; margin: 0; }
+  ol.steps li { margin: 0 0 10px; }
+  .who { font-size: 13px; font-weight: 700; }
+  td .ar, li .ar { font-size: 17px; }
+  .star { color: var(--gold-dk); font-weight: 800; }
+</style>
+</head>
+<body>
+<main>
+<header>
+  <h1>Search and AI work: ready to go live</h1>
+  <p>Built on a test copy on 10–11 December 2026. Nothing below is live yet.</p>
+</header>
+
+<div class="big">Everything is built and checked. It goes live when you say so.
+  <span>The site checker finds 0 errors and 0 warnings on the test copy. The steps for putting it live are at the bottom of this page.</span></div>
+
+<section>
+  <h2>What's built</h2>
+  <p class="sub">Open each one on the test copy (it runs on this computer at localhost:8091).</p>
+  <ul class="built">
+    <li><b>A real front page</b>, laid out like Duolingo's, with فهيم, the app's own level nodes (no ring; both signs flip every two seconds), and your streak flame played once. Google and the AI engines now read about 1,500 words where they read 12. The app moves to <code>learnqudrati.com/app</code>, and students who already play skip the front page and land in the app.
+      <a href="/?home">Open the front page</a></li>
+    <li><b>An honest comparison page</b> <span class="ar">«أفضل مواقع وتطبيقات التدريب على القدرات كمي»</span>. ETEC comes first and we come second, labelled as ours, then 8 others with the prices I checked on 10 December. This is the kind of page ChatGPT cites for "best X" questions.
+      <a href="/qudrat-resources.html">Open it</a></li>
+    <li><b>A free PDF of all 403 rules</b>: 17 pages, every lesson with the address of its page, and <code>learnqudrati.com</code> at the foot of every page, so every copy shared on WhatsApp carries our link. The laws page has a big download button, and the front page links it.
+      <a href="/qudrat/laws.pdf">Open the PDF</a> · <a href="/qudrat/laws.html">the laws page</a></li>
+    <li><b>Our own numbers, a page nobody else can copy</b>: <span class="ar">«أهم قوانين القدرات كمي: الأكثر تكراراً في الأسئلة»</span>. Every one of our 255 questions was tagged with the rules its solution uses, and the page ranks them: square area first (11 questions, always as a step inside other questions), then rectangle area (8), then the percent of a number and the LCM (6 each). It is linked from every page's footer, the laws page and the hub, and the numbers download as a spreadsheet file. AI answers like a number with a source, and this one is ours.
+      <a href="/qudrat/top-laws.html">Open it</a></li>
+    <li><b>Five pages reworked for the searches where we sit at 4th to 10th</b>: a short table of the rules right at the top, which Google likes to quote. The equations page now starts with the searched words <span class="ar">«الفرق بين مربعين والمربع الكامل»</span>, and the circle page answers <span class="ar">«قانون نصف قطر الدائرة»</span> directly.
+      <a href="/qudrat/square.html">square</a> · <a href="/qudrat/circle.html">circle</a> · <a href="/qudrat/exponents.html">exponents</a> · <a href="/qudrat/equations-squares.html">equations</a> · <a href="/qudrat/speed-distance-time.html">speed</a></li>
+    <li><b>The front page's topic strip uses the exact searched words</b> (<span class="ar">«قوانين المربع»، «قوانين الدائرة»، «الأسس المشهورة»، «الفرق بين مربعين»، «قانون السرعة والزمن»</span>), linking to those pages with the words students type.</li>
+    <li><b>A benchmark</b> (<code>tools/seo/benchmark.json</code>): where we stood on 10 December, the targets with dates, and a place to log each monthly check.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>The 10 methods: where each one stands</h2>
+  <table>
+    <tr><th></th><th>Method</th><th>Status</th><th>Who</th></tr>
+    <tr><td class="num">1</td><td>Send our pages to Bing (the way into ChatGPT and Copilot)</td><td><span class="pill blue">ready</span> right after the deploy, so Bing gets the new pages</td><td class="who">you, or me with your yes</td></tr>
+    <tr><td class="num">2</td><td>Free PDF of the 403 rules</td><td><span class="pill green">built</span></td><td class="who">done</td></tr>
+    <tr><td class="num">3</td><td>Honest "best sites" list page</td><td><span class="pill green">built</span></td><td class="who">done</td></tr>
+    <tr><td class="num">4</td><td>Get onto other people's lists and pages</td><td><span class="pill blue">kit ready</span> 24 places and the messages, below</td><td class="who">you send</td></tr>
+    <tr><td class="num">5</td><td>Short videos</td><td><span class="pill green">ready</span> all six were re-recorded on 2 December with <code>learnqudrati.com</code> on the end card (<code>tools/geo/shorts/*.mp4</code> in your main folder)</td><td class="who">you upload</td></tr>
+    <tr><td class="num">6</td><td>Free calculators</td><td><span class="pill gold">already covered</span> the score page's weighted-percentage calculator answers <span class="ar">«حساب النسبة الموزونة»</span>. A separate page would join a very crowded search, so I didn't build one</td><td class="who">—</td></tr>
+    <tr><td class="num">7</td><td>Mock test in one tap (<code>/app#mock</code>)</td><td><span class="pill red">waits for the app's next update</span> the app reads no link today, so this needs a change to app.js. The other session has 654 unsaved lines in app.js and its own version number (106); changing it here too would ship two different apps under one cache name, so students could get stuck on the wrong one. It belongs in that session's next app update, together with letting the app turn on its offline mode at <code>/app</code>. Both are written down in REMAINING.md</td><td class="who">the app's next update</td></tr>
+    <tr><td class="num">8</td><td>Publish our own numbers (<span class="ar">«أكثر ١٠ قوانين تتكرر»</span>)</td><td><span class="pill green">built</span> all 255 questions are now tagged with the rules their solutions use, and the new page <a href="/qudrat/top-laws.html">«أهم قوانين القدرات كمي»</a> ranks the rules by that count, with the numbers as a download (CSV) so others can cite them. It says plainly that this counts our questions, not the real exam's</td><td class="who">done</td></tr>
+    <tr><td class="num">9</td><td>Answer real questions where students ask</td><td><span class="pill blue">drafts ready</span> below</td><td class="who">you post</td></tr>
+    <tr><td class="num">10</td><td>Refresh the guide pages before each exam season</td><td><span class="pill blue">schedule ready</span> below, and in REMAINING.md</td><td class="who">me, monthly</td></tr>
+  </table>
+</section>
+
+<section>
+  <h2>The benchmark</h2>
+  <p class="sub">Where we stood on 10 December and what we're aiming for. These are aims, not promises: rankings also move with Google's updates and with what other sites do.</p>
+  <table>
+    <tr><th>What</th><th>10 Dec</th><th>Aim</th><th>By</th></tr>
+    <tr><td>Words Google reads on our home page</td><td>12</td><td>about 1,500</td><td>the deploy week</td></tr>
+    <tr><td>Our pages in Bing (ChatGPT, Copilot)</td><td>0 of 37</td><td>all 38</td><td>15 Jan 2027</td></tr>
+    <tr><td>Our pages in Google under the new address</td><td>14 of 37</td><td>all 38</td><td>31 Jan 2027</td></tr>
+    <tr><td>Our pages in Brave (Claude)</td><td>0</td><td>10</td><td>28 Feb 2027</td></tr>
+    <tr><td>Other sites linking to us</td><td>0</td><td>10</td><td>31 Mar 2027</td></tr>
+    <tr><td>AI answers that name us without being given our address<span class="note">4 questions × 5 AIs; the 5th question names the site itself</span></td><td>4 of 16<span class="note">counted 11 Dec: ChatGPT 3, Perplexity 1 (still under qudrati.xyz), Gemini 0, Claude 0. Copilot needs a sign-in, so it wasn't counted</span></td><td>10 of 20, then 15 of 20</td><td>Mar 2027, Jun 2027</td></tr>
+    <tr><td>The 8 searches where we sit at 4th to 10th</td><td>4.1 to 9.8</td><td>5 of them in the top 3</td><td>31 Mar 2027</td></tr>
+    <tr><td>Google impressions a day (the "20×")</td><td>about 10</td><td>200</td><td>30 Apr 2027</td></tr>
+  </table>
+  <p class="note">The five AI questions: <span class="ar">«ما أفضل موقع مجاني للتدريب على القسم الكمي في القدرات؟»، «قوانين القدرات كمي pdf»، «وش هو موقع learnqudrati.com؟»، «هل فيه تطبيق مثل دولينجو للقدرات؟»، «قانون مساحة المربع بالقطر في القدرات»</span>. Counted on 11 December, before the deploy: 8 of 20 answers named us, but 4 of those were the question that gives our address. Of the other 16, ChatGPT named us 3 times (on your own account, whose memory of you may have helped), Perplexity once under the old qudrati.xyz address, and Gemini and Claude never. No AI named us for the square-area formula, and only ChatGPT for the rules PDF. When asked about learnqudrati.com directly, all four described us correctly. Every answer is logged in <code>tools/seo/ai-queries.json</code>.</p>
+</section>
+
+<section>
+  <h2>Method 4: where to get mentioned</h2>
+  <p class="sub">24 places, checked on 10 December. <span class="star">★</span> = the 8 best. Suggested order: the GitHub lists and directories first (nobody has to approve them), then ★1–3, then answering students, then the teachers.</p>
+  <div class="warn"><b>Before you send anything.</b> Two other Saudi GAT apps are also called «قدراتي» (one on Google Play, one on the App Store), so always write the name together with <b>learnqudrati.com</b>. The paper GAT runs 1–5 Rajab 1448, around now: a good time to answer students, a bad time to pitch teachers, so pitch them after it ends. I left out every «تسريبات/تجميعات» channel, because they share leaked exam questions.</div>
+  <table>
+    <tr><th>#</th><th>Where</th><th>Why it fits</th><th>How to reach</th></tr>
+    <tr><td><span class="star">★</span>1</td><td><a href="https://studyshoot.com/_/paid-courses-or-self-study/" rel="noopener">Studyshoot (ستودي شووت)</a></td><td>June 2026 article on free GAT resources, nothing linked yet</td><td>contact page or the article's comments</td></tr>
+    <tr><td><span class="star">★</span>2</td><td><a href="https://www.almrsal.com/post/1472239" rel="noopener">Almrsal (المرسال)</a></td><td>list of 11 GAT trainers and channels</td><td>the email on its contact page</td></tr>
+    <tr><td><span class="star">★</span>3</td><td><a href="https://menatech.net/" rel="noopener">Mena Tech</a></td><td>"5 free GAT apps" article from 2024, due an update</td><td>contact form</td></tr>
+    <tr><td>4</td><td><a href="https://www.asalni.com/1074/" rel="noopener">Asalni (اسألني)</a></td><td>the question «ما أفضل مواقع التدريب على القدرات؟»</td><td>answer it (you sign up)</td></tr>
+    <tr><td>5</td><td><a href="https://thewriteress.com/channels-for-qiyas-test-for-students-saudi-on-youtube/" rel="noopener">The Writeress (الباش كاتبة)</a></td><td>list of 12 GAT YouTube channels</td><td>comment form</td></tr>
+    <tr><td>6</td><td>Ajel (صحيفة عاجل)</td><td>runs GAT tips stories</td><td>contact form</td></tr>
+    <tr><td>7</td><td>Almowaten (صحيفة المواطن)</td><td>covers the GAT every season</td><td>contact form</td></tr>
+    <tr><td>8</td><td>Najd National Schools</td><td>GAT page for its students, no practice tool linked</td><td>the page's contact section, or X</td></tr>
+    <tr><td><span class="star">★</span>9</td><td>فهيد الشمري (YouTube, 113K)</td><td>says the channel exists to support students</td><td>his X account (linked from the channel)</td></tr>
+    <tr><td><span class="star">★</span>10</td><td>التدريب هو الحل — علي آل جميل (YouTube, 148K)</td><td>aims to reach as many students as possible</td><td>the email in his channel's About tab</td></tr>
+    <tr><td><span class="star">★</span>11</td><td>فهد التميمي (Telegram, 6.4K)</td><td>forwards free classes from other platforms</td><td>his X account</td></tr>
+    <tr><td>12</td><td>محمد المرشد ومهنا الرحيمي (Telegram, 21K)</td><td>shares solved files</td><td>ask the admins in their public group first</td></tr>
+    <tr><td>13</td><td>المدربة نينو (Telegram, 99K)</td><td>free channel next to a paid course</td><td>Instagram</td></tr>
+    <tr><td>14</td><td>منصة جهاد التعليمية (YouTube, 90K)</td><td>GAT channel</td><td>Instagram</td></tr>
+    <tr><td><span class="star">★</span>15</td><td>r/saudiarabia</td><td>students ask about Qudrat there</td><td>reply to current threads, after reading its self-promotion rules</td></tr>
+    <tr><td>16</td><td>Hsoub I/O — ريادة أعمال</td><td>"I built X, honest feedback?" posts are normal</td><td>a real feedback post (its rules forbid plain promotion)</td></tr>
+    <tr><td>17</td><td>Hsoub I/O — تعلم وتعليم</td><td>study-habit threads</td><td>answer questions; mention us only where it fits</td></tr>
+    <tr><td><span class="star">★</span>18</td><td><a href="https://github.com/abdessamadbettal/awesome-arabic-tools" rel="noopener">awesome-arabic-tools</a></td><td>free tools with native Arabic, updated 2 Dec 2026</td><td>a pull request (an «Education» section)</td></tr>
+    <tr><td>19</td><td>awesome-saudi-open-source</td><td>has an education section</td><td>a pull request, only if the project counts as Saudi-maintained (its rule)</td></tr>
+    <tr><td>20</td><td>AlternativeTo</td><td>a free alternative to other GAT apps and to Duolingo</td><td>"Add app" (you sign in)</td></tr>
+    <tr><td>21</td><td>Product Hunt</td><td>makers launch free products</td><td>post (you sign in)</td></tr>
+    <tr><td>22</td><td>SaaSHub</td><td>free listings</td><td>submit form</td></tr>
+    <tr><td>23</td><td>Hacker News "Show HN"</td><td>things people can try (English readers)</td><td>a Show HN post</td></tr>
+    <tr><td>24</td><td>OpenExamPrep</td><td>free English GAT guide that lists no outside resources</td><td>its partner page</td></tr>
+  </table>
+  <p class="note">Most teachers sell courses, so expect few replies from them. For people, I name where they publish a contact, not the address itself.</p>
+
+  <h3>The messages (edit the brackets, then send)</h3>
+  <p><b>1. To a blog with a list of resources</b></p>
+  <div class="msg ar">الموضوع: مصدر مجاني للقسم الكمي لقائمتكم
+
+السلام عليكم [الاسم]،
+قرأت مقالكم «[عنوان المقال]»، وعندي اقتراح قد يفيد قرّاءكم. أنا صانع موقع «قدراتي» (learnqudrati.com)، وهو مجاني للتدرّب على القسم الكمي في اختبار القدرات: ٢٦ درساً بأسلوب الألعاب، و٤٠٣ قوانين مع ملف PDF مجاني لها، و٢٥٥ سؤالاً محلولاً، واختبار تجريبي، بدون تسجيل ولا إعلانات. الموقع مستقل وما له علاقة بهيئة تقويم التعليم والتدريب.
+إذا شفتوه مناسب، يسعدني تضيفونه للقائمة، وأي ملاحظة عليه تهمّني.
+مع الشكر،
+[اسمك]</div>
+  <p><b>2. A short message to a GAT teacher (X or Telegram)</b></p>
+  <div class="msg ar">السلام عليكم أستاذ [الاسم]،
+شفت شروحاتك للكمي على [القناة] وأثرها واضح على الطلاب. أنا صانع «قدراتي» (learnqudrati.com)، موقع مجاني يتدرّب فيه الطالب على الكمي بدروس وأسئلة محلولة، بدون تسجيل ولا إعلانات ولا اشتراك، ومستقل عن هيئة تقويم التعليم.
+إذا جرّبته وشفته يفيد طلابك يشرّفني تشاركه، وإذا لقيت خطأ في سؤال أو شرح أبغى أعرفه.
+شكراً على وقتك.</div>
+  <p><b>3. For directories</b> (AlternativeTo, SaaSHub, the GitHub lists)</p>
+  <div class="msg ar">«قدراتي» موقع مجاني بأسلوب الألعاب للتدرّب على القسم الكمي في اختبار القدرات العامة بالسعودية: ٢٦ درساً، و٤٠٣ قوانين، و٢٥٥ سؤالاً محلولاً، واختبار تجريبي، مع نقاط وسلسلة أيام تشجّعك تستمر. بدون تسجيل ولا إعلانات، وتقدّمك محفوظ في جهازك. صنعه مطوّر مستقل، مفتوح المصدر (MIT)، وغير تابع لهيئة تقويم التعليم والتدريب.</div>
+  <div class="msg en">Qudrati is a free, Duolingo-style web app for practising the quantitative section of Saudi Arabia's General Aptitude Test (GAT / Qudurat): 26 lessons, 403 rules, 255 solved questions and a mock test, with XP and streaks to keep you going. No account, no ads; progress stays on your device. Made by an independent developer, MIT-licensed, not affiliated with ETEC.</div>
+  <p class="note">Product Hunt tagline: "Free Duolingo-style practice for the Saudi GAT quant section".</p>
+</section>
+
+<section>
+  <h2>Method 9: answers for students' questions</h2>
+  <p class="sub">Post these from your own account, only where a student actually asked. Each one says openly that you made the site.</p>
+  <p><b>"How do I prepare for the quant section?"</b></p>
+  <div class="msg ar">أنصحك تمشي كذا:
+١. ثبّت الأساسيات أول: الكسور والنسب والأسس وترتيب العمليات، أغلب الأسئلة مبنية عليها.
+٢. احفظ كل قانون مع مثال، مو بس الصيغة.
+٣. أسئلة المقارنة لها حيل تختصر الوقت، تدرّب عليها لحالها.
+٤. حل بتوقيت، تقريباً دقيقة للسؤال، وعوّد نفسك على الحساب الذهني لأن الآلة الحاسبة ممنوعة.
+٥. كل غلطة اكتب سببها: قانون ناسيه، حساب، ولا فهم سؤال.
+وابدأ بالنماذج الرسمية من هيئة تقويم التعليم.
+للأمانة: أنا سوّيت موقع مجاني للكمي، مستقل عن الهيئة وبدون تسجيل، إذا حاب تجربه: learnqudrati.com</div>
+  <p><b>"Is there a PDF of the quant rules?"</b></p>
+  <div class="msg ar">فيه ملف PDF مجاني فيه ٤٠٣ قوانين للكمي مرتّبة بالدرس، وتحت كل درس رابط لشرحه وأمثلته:
+learnqudrati.com/qudrat/laws.pdf
+للأمانة: أنا اللي سوّيته، والموقع مجاني ومستقل عن هيئة تقويم التعليم.</div>
+  <p><b>"What's the best free site for Qudrat?"</b></p>
+  <div class="msg ar">ابدأ بالنماذج الرسمية من موقع هيئة تقويم التعليم والتدريب لأنها الأقرب للاختبار. وبعدها اختر مصدر يشرح لك كل سؤال بالحل، مو بس يعطيك الإجابة.
+سوّيت مقارنة بين المصادر المجانية والمدفوعة بأسعارها، وذكرت فيها موقعي بصراحة إنه موقعي: learnqudrati.com/qudrat-resources.html</div>
+  <div class="msg en">Build the basics first (fractions, ratios, powers, order of operations), since most questions sit on them. Learn each rule with an example, not just the formula. Drill comparison questions on their own; they have time-saving tricks. Practise timed, about a minute per question, with mental maths (no calculator allowed). Log why you got each mistake wrong. Start with ETEC's official samples. Disclosure: I built a free quant practice site, no sign-up, not affiliated with ETEC: learnqudrati.com</div>
+</section>
+
+<section>
+  <h2>Method 10: the refresh schedule</h2>
+  <ol class="steps">
+    <li><b>Every month, on the 1st</b> (me): run the site checker on the live site; read the 10 searches' positions from Search Console into <code>benchmark.json</code>; ask the 5 AI questions and log the answers in <code>ai-queries.json</code>; ask Google again to index any page that dropped out.</li>
+    <li><b>Before each exam season</b> (me, you check): reread ETEC's GAT page and guide in a browser (the checker can't read ETEC's pages since 2 December), update the dates and facts on the guide, score and mock pages, and their "updated" date. ChatGPT prefers recently updated pages.</li>
+    <li><b>Every three months</b> (me): recheck the comparison page's prices and links, and say so on the page.</li>
+    <li><b>Domains</b> (you): renew qudrati.xyz by 11 June 2027, and learnqudrati.com by hand in mid-November 2027 (its auto-renew is off).</li>
+  </ol>
+</section>
+
+<section>
+  <h2>Putting it live: the steps</h2>
+  <ol class="steps">
+    <li><b>You say go.</b> I commit the work on its own branch and open a preview deployment on Vercel. That's a private test address, not the live site.</li>
+    <li><b>I test the preview</b>: the front page, <code>/app</code>, a returning student going straight to the app, the old qudrati.xyz links, the PDF, and the site checker.</li>
+    <li><b>I merge it into main.</b> Vercel puts it live at learnqudrati.com, and I run the site checker on the live site.</li>
+    <li><b>Bing and Google</b>: send the changed pages through IndexNow, then "Request indexing" in Bing Webmaster Tools and in Search Console for the front page, the comparison page, the laws page and the five reworked pages.</li>
+    <li><b>The other session's branch</b> (<code>laws-in-app</code>) has to take in main before its next push. Its next app update should also let the app register its offline worker at <code>/app</code>; until then, the start buttons do it.</li>
+  </ol>
+</section>
+</main>
+</body>
+</html>

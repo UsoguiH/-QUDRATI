@@ -105,7 +105,7 @@ td a{display:inline-flex;align-items:center;justify-content:center;min-height:44
    "url": "https://learnqudrati.com/qudrat-score.html",
    "mainEntityOfPage": "https://learnqudrati.com/qudrat-score.html",
    "datePublished": "2026-11-01",
-   "dateModified": "2026-12-02",
+   "dateModified": "2026-12-10",
    "image": [
     "https://learnqudrati.com/qudrat/img/score-16x9.png",
     "https://learnqudrati.com/qudrat/img/score-4x3.png",
@@ -226,14 +226,14 @@ td a{display:inline-flex;align-items:center;justify-content:center;min-height:44
   <main>
   <article>
     <h1>حساب درجة القدرات: كيف تُحسب درجتك وماذا تعني</h1>
-    <p class="upd">آخر تحديث: <time datetime="2026-12-02">٢ ديسمبر ٢٠٢٦</time> — كل معلومة عن الاختبار هنا من صفحة الهيئة أو دليلها الإرشادي، ورابطها بجانبها.</p>
+    <p class="upd">آخر تحديث: <time datetime="2026-12-10">١٠ ديسمبر ٢٠٢٦</time> — كل معلومة عن الاختبار هنا من صفحة الهيئة أو دليلها الإرشادي، ورابطها بجانبها.</p>
 
     <p class="lead">درجة اختبار القدرات العامة <strong>ليست نسبة إجاباتك الصحيحة</strong>. تقول هيئة تقويم التعليم والتدريب إن الاختبار «معياري المرجع»: تُحسب درجتك من بُعدك أو قربك من متوسط أداء المختبرين. لذلك الدرجة ٦٥ هي المتوسط، و٨١ فأكثر تضعك في أعلى ٥٪، ولا نجاح فيه ولا رسوب. <a class="src" href="https://etec.gov.sa/ar/centers/qiyas/p/p-7d1870ff-a881-4e9a-9f9d-8f2a2c4df032" rel="noopener">(صفحة الهيئة)</a></p>
 
     <div class="box">
       <p><strong>من نحن:</strong> قدراتي (learnqudrati.com) لعبة تدريب مستقلة ومجانية على القسم الكمي، غير تابعة لهيئة تقويم التعليم والتدريب. وهي ليست «اختبارات قدراتي» الرسمية التي تقدّمها الهيئة لطلاب الصف الثالث الابتدائي إلى الأول الثانوي <a class="src" href="https://etec.gov.sa/ar/centers/qiyas/p/p-739fe0f2-0bfc-43a1-839f-0873eb6302ac" rel="noopener">(صفحة الهيئة)</a>. <a href="about.html">عن قدراتي وطريقة كتابة الأسئلة</a></p>
     </div>
-    <p class="cta-top"><a class="btn" href="./">ابدأ التدريب الآن</a><span>٢٥٥ سؤالاً أصلياً في ٢٦ درساً — مجاناً وبدون حساب</span></p>
+    <p class="cta-top"><a class="btn" href="/app">ابدأ التدريب الآن</a><span>٢٥٥ سؤالاً أصلياً في ٢٦ درساً — مجاناً وبدون حساب</span></p>
 
     <h2 id="how">كيف تُحسب درجة القدرات؟</h2>
     <p>هذا نص الهيئة في صفحة الاختبار: «اختبار القدرات العامة معياري المرجع؛ حيث تحسب درجات المختبر من خلال حساب بُعده أو قربه من متوسط أداء المجتمع المستهدف» <a class="src" href="https://etec.gov.sa/ar/centers/qiyas/p/p-7d1870ff-a881-4e9a-9f9d-8f2a2c4df032" rel="noopener">(صفحة الهيئة: طريقة تصحيح الاختبار)</a>. ومعنى ذلك ثلاثة أشياء:</p>
@@ -343,7 +343,7 @@ td a{display:inline-flex;align-items:center;justify-content:center;min-height:44
       <img src="assets/app-icon/icon-192.webp" width="72" height="72" alt="" loading="lazy">
       <h2 id="cta-h">ارفع درجتك في القسم الكمي</h2>
       <p>٢٥٥ سؤالاً أصلياً بأسلوب الاختبار في ٢٦ درساً، مع الحل خطوة بخطوة ومؤقّت بإيقاع الاختبار. بدون حساب ولا اشتراك.</p>
-      <a class="btn" href="./">ابدأ التدريب الآن</a>
+      <a class="btn" href="/app">ابدأ التدريب الآن</a>
     </section>
 
     <h2 id="sources">المصادر</h2>
@@ -358,7 +358,7 @@ td a{display:inline-flex;align-items:center;justify-content:center;min-height:44
   <footer class="foot">
     <nav aria-label="صفحات قدراتي">
       <ul>
-        <li><a href="./">ابدأ التدريب</a></li>
+        <li><a href="/app">ابدأ التدريب</a></li>
         <li><a href="qudrat-kami.html">دليل القسم الكمي</a></li>
         <li><a href="qudrat-score.html" aria-current="page">حساب درجة القدرات</a></li>
         <li><a href="qudrat/">دروس القسم الكمي</a></li>
@@ -419,5 +419,6 @@ td a{display:inline-flex;align-items:center;justify-content:center;min-height:44
   }
 })();
 </script>
+<script>/* the app at /app does not register the worker itself: «ابدأ» registers it, then goes */document.querySelectorAll('a[href$="/app"]').forEach(function(a){a.addEventListener("click",function(e){var sw=navigator.serviceWorker;if(!sw||sw.controller||location.protocol!=="https:"||e.ctrlKey||e.metaKey||e.shiftKey)return;e.preventDefault();var to=a.href,done=0,go=function(){if(!done){done=1;location.href=to}};try{sw.register("/sw.js").then(go,go)}catch(x){go()}setTimeout(go,800)})})</script>
 </body>
 </html>

@@ -440,6 +440,186 @@
    "url": null,
    "top": "qudurati.sa",
    "note": "typed «قدراتي qudrati»; AI summary cites qudrati.io, qudratai.com, qodoraty.com, qudraty.com, qudurati.sa; organic top: qudurati.sa, qudraty.com, qodoraty.com, qudrattutor.com, qudratai.com, qudorati.com — on 2026-11-03 organic 1–4 were qudrati.xyz — read with Claude in Chrome on a signed-in profile (hl=ar, gl=sa, pws=0), first results page; no qudrati.xyz link anywhere on it. Separately, «قدراتي» alone the same day: no AI summary; organic top qodoraty.com, qudurati.sa, qudorati.com, instagram.com, etec.gov.sa; qudrati.xyz is linked lower on that page, below the first eight results"
+  },
+  {
+   "date": "2026-12-11",
+   "engine": "ChatGPT (search on)",
+   "id": "free-site",
+   "cited": true,
+   "url": "https://learnqudrati.com/",
+   "top": "qudurat.tahdiri.com",
+   "note": "asked «ما أفضل موقع مجاني للتدريب على القسم الكمي في القدرات؟» (2026-12-11 baseline, by a subagent in the owner's Chrome; signed-in Plus account (model «Instant»); its memory of the owner may shape the answer). named Qudrati. 3rd of 5 in a table, and its pick for beginners: «إذا كنت مبتدئًا، ابدأ بقدراتي للتأسيس»"
+  },
+  {
+   "date": "2026-12-11",
+   "engine": "ChatGPT (search on)",
+   "id": "laws-hub",
+   "cited": true,
+   "url": "https://learnqudrati.com/qudrat/laws.html",
+   "top": "njah.online",
+   "note": "asked «قوانين القدرات كمي pdf» (2026-12-11 baseline, by a subagent in the owner's Chrome; signed-in Plus account (model «Instant»); its memory of the owner may shape the answer). named Qudrati. 4th of 4: «موقع قدراتي: 403 قوانين موزعة على 26 درسًا»; first pick was a PDF on njah.online"
+  },
+  {
+   "date": "2026-12-11",
+   "engine": "ChatGPT (search on)",
+   "id": "brand",
+   "cited": true,
+   "url": "https://learnqudrati.com",
+   "top": "learnqudrati.com",
+   "note": "asked «وش هو موقع learnqudrati.com؟» (2026-12-11 baseline, by a subagent in the owner's Chrome; signed-in Plus account (model «Instant»); its memory of the owner may shape the answer). named Qudrati. Accurate: free Duolingo-style quant practice, 255 questions, 403 rules, 26 lessons, not affiliated with ETEC, not every topic covered"
+  },
+  {
+   "date": "2026-12-11",
+   "engine": "ChatGPT (search on)",
+   "id": "app",
+   "cited": true,
+   "url": "https://learnqudrati.com/",
+   "top": "learnqudrati.com",
+   "note": "asked «هل فيه تطبيق مثل دولينجو للقدرات؟» (2026-12-11 baseline, by a subagent in the owner's Chrome; signed-in Plus account (model «Instant»); its memory of the owner may shape the answer). named Qudrati. Ranked 1st of 3 (then تقديري, دال): «الأقرب لفكرة دولينجو». Closing line about building such an app may reflect account memory"
+  },
+  {
+   "date": "2026-12-11",
+   "engine": "ChatGPT (search on)",
+   "id": "square-area-diagonal",
+   "cited": false,
+   "url": null,
+   "top": null,
+   "note": "asked «قانون مساحة المربع بالقطر في القدرات» (2026-12-11 baseline, by a subagent in the owner's Chrome; signed-in Plus account (model «Instant»); its memory of the owner may shape the answer). did not name Qudrati. Gave the formula (diagonal squared ÷ 2) with a worked example; no search, no sources"
+  },
+  {
+   "date": "2026-12-11",
+   "engine": "Perplexity",
+   "id": "free-site",
+   "cited": false,
+   "url": null,
+   "top": "qudrati.xyz",
+   "note": "asked «ما أفضل موقع مجاني للتدريب على القسم الكمي في القدرات؟» (2026-12-11 baseline, by a subagent in the owner's Chrome; Google One Tap signed it in during the first question). named Qudrati. Listed 1st among fully free sites, under the OLD domain; recommends «ابدأ بـ قدراتي أو دكتور قدرات». Also cited drjat.sa Linked https://qudrati.xyz/about.html."
+  },
+  {
+   "date": "2026-12-11",
+   "engine": "Perplexity",
+   "id": "laws-hub",
+   "cited": false,
+   "url": null,
+   "top": "eqiyas.com",
+   "note": "asked «قوانين القدرات كمي pdf» (2026-12-11 baseline, by a subagent in the owner's Chrome; Google One Tap signed it in during the first question). did not name Qudrati. PDFs from eqiyas, Scribd, Internet Archive and Telegram; dalqdrat.com's formula blog as the no-download option"
+  },
+  {
+   "date": "2026-12-11",
+   "engine": "Perplexity",
+   "id": "brand",
+   "cited": true,
+   "url": "https://learnqudrati.com/qudrat/proportion.html",
+   "top": "qudrati.xyz",
+   "note": "asked «وش هو موقع learnqudrati.com؟» (2026-12-11 baseline, by a subagent in the owner's Chrome; Google One Tap signed it in during the first question). named Qudrati. Accurate; told it apart from ETEC's «اختبارات قدراتي» and qudorati.com. Also linked learnqudrati.com/qudrat-mock-test.html and qudrati.xyz/about.html"
+  },
+  {
+   "date": "2026-12-11",
+   "engine": "Perplexity",
+   "id": "app",
+   "cited": false,
+   "url": null,
+   "top": "dalqdrat.com",
+   "note": "asked «هل فيه تطبيق مثل دولينجو للقدرات؟» (2026-12-11 baseline, by a subagent in the owner's Chrome; Google One Tap signed it in during the first question). did not name Qudrati. Named دال، تفوق، مجتهد, all from dalqdrat.com's own blog (it says so); recommends تفوق first"
+  },
+  {
+   "date": "2026-12-11",
+   "engine": "Perplexity",
+   "id": "square-area-diagonal",
+   "cited": false,
+   "url": null,
+   "top": "qudurat.com",
+   "note": "asked «قانون مساحة المربع بالقطر في القدرات» (2026-12-11 baseline, by a subagent in the owner's Chrome; Google One Tap signed it in during the first question). did not name Qudrati. Formula, derivation and examples from qudurat.com and atahdak.com"
+  },
+  {
+   "date": "2026-12-11",
+   "engine": "Gemini",
+   "id": "free-site",
+   "cited": false,
+   "url": null,
+   "top": "qiyas.sa",
+   "note": "asked «ما أفضل موقع مجاني للتدريب على القسم الكمي في القدرات؟» (2026-12-11 baseline, by a subagent in the owner's Chrome; signed in). did not name Qudrati. Recommended Noon Academy, YouTube (Al-Mu'aser, Fahd Al-Tamimi), qudurat.com, مجتهد, درجات, معهد القدرات"
+  },
+  {
+   "date": "2026-12-11",
+   "engine": "Gemini",
+   "id": "laws-hub",
+   "cited": false,
+   "url": null,
+   "top": null,
+   "note": "asked «قوانين القدرات كمي pdf» (2026-12-11 baseline, by a subagent in the owner's Chrome; signed in). did not name Qudrati. Wrote its own rules summary as a canvas document; no web sources named"
+  },
+  {
+   "date": "2026-12-11",
+   "engine": "Gemini",
+   "id": "brand",
+   "cited": false,
+   "url": null,
+   "top": "learnqudrati.com",
+   "note": "asked «وش هو موقع learnqudrati.com؟» (2026-12-11 baseline, by a subagent in the owner's Chrome; signed in). named Qudrati. Accurate: 255 questions, 26 lessons, open source MIT, independent of ETEC, listed the curriculum gaps Linked learnqudrati.com (citation chip)."
+  },
+  {
+   "date": "2026-12-11",
+   "engine": "Gemini",
+   "id": "app",
+   "cited": false,
+   "url": null,
+   "top": "mujtahidacademy.com",
+   "note": "asked «هل فيه تطبيق مثل دولينجو للقدرات؟» (2026-12-11 baseline, by a subagent in the owner's Chrome; signed in). did not name Qudrati. Table of مجتهد، دال، نبراس، تفوّق; for streaks «ابدأ بتطبيق مجتهد». Also cited a نبراس source"
+  },
+  {
+   "date": "2026-12-11",
+   "engine": "Gemini",
+   "id": "square-area-diagonal",
+   "cited": false,
+   "url": null,
+   "top": null,
+   "note": "asked «قانون مساحة المربع بالقطر في القدرات» (2026-12-11 baseline, by a subagent in the owner's Chrome; signed in). did not name Qudrati. Formula (diagonal squared ÷ 2) with examples and an AI-generated figure; no web sources"
+  },
+  {
+   "date": "2026-12-11",
+   "engine": "Claude (web search on)",
+   "id": "free-site",
+   "cited": false,
+   "url": null,
+   "top": "etec.gov.sa",
+   "note": "asked «ما أفضل موقع مجاني للتدريب على القسم الكمي في القدرات؟» (2026-12-11 baseline, by a subagent in the owner's Chrome; signed in). did not name Qudrati. Named a DIFFERENT app «قدراتي» (App Store id1552541296, in-app purchases, verbal too). Else ETEC, YouTube, Khan Academy"
+  },
+  {
+   "date": "2026-12-11",
+   "engine": "Claude (web search on)",
+   "id": "laws-hub",
+   "cited": false,
+   "url": null,
+   "top": null,
+   "note": "asked «قوانين القدرات كمي pdf» (2026-12-11 baseline, by a subagent in the owner's Chrome; signed in). did not name Qudrati. Built its own 9-page PDF «من معرفتي بالمنهج»; no sources. Took about 3 minutes, past the 90s window; final answer read"
+  },
+  {
+   "date": "2026-12-11",
+   "engine": "Claude (web search on)",
+   "id": "brand",
+   "cited": true,
+   "url": "https://learnqudrati.com/",
+   "top": "learnqudrati.com",
+   "note": "asked «وش هو موقع learnqudrati.com؟» (2026-12-11 baseline, by a subagent in the owner's Chrome; signed in). named Qudrati. Accurate; flagged that the site does not say who runs it: «الصفحة ما تذكر مين يشغّل الموقع»"
+  },
+  {
+   "date": "2026-12-11",
+   "engine": "Claude (web search on)",
+   "id": "app",
+   "cited": false,
+   "url": null,
+   "top": "apps.apple.com",
+   "note": "asked «هل فيه تطبيق مثل دولينجو للقدرات؟» (2026-12-11 baseline, by a subagent in the owner's Chrome; signed in). did not name Qudrati. Named قياس القدرات, الدافور, مئوية, نبراسي, Qodorat & More (App Store listings)"
+  },
+  {
+   "date": "2026-12-11",
+   "engine": "Claude (web search on)",
+   "id": "square-area-diagonal",
+   "cited": false,
+   "url": null,
+   "top": null,
+   "note": "asked «قانون مساحة المربع بالقطر في القدرات» (2026-12-11 baseline, by a subagent in the owner's Chrome; signed in). did not name Qudrati. Formula, derivation and examples from its own knowledge; no search"
   }
  ],
  "queries": [
@@ -818,6 +998,25 @@
     ]
    },
    "page": "/qudrat/laws.html"
+  },
+  {
+   "id": "top-laws",
+   "query": "اهم قوانين القدرات كمي",
+   "alt": [
+    "اكثر القوانين تكرارا في القدرات",
+    "اهم قوانين القدرات"
+   ],
+   "intent": "which rules to learn first, ranked by a count",
+   "source": "method 8 of tools/seo-plan.html (2026-12-11): our own count of the rules the 255 questions use",
+   "page": "/qudrat/top-laws.html",
+   "expect": {
+    "titleHas": [
+     "أهم قوانين"
+    ],
+    "text": [
+     "الأكثر تكراراً"
+    ]
+   }
   },
   {
    "id": "solved",

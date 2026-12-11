@@ -89,7 +89,7 @@ td a{display:inline-flex;align-items:center;justify-content:center;min-height:44
    "description": "سياسة الخصوصية في قدراتي (learnqudrati.com): لا خادم ولا أدوات تحليل ولا إعلانات ولا ملفات تعريف ارتباط. تقدّمك يبقى في متصفحك وتحذفه من الإعدادات.",
    "inLanguage": "ar",
    "datePublished": "2026-10-31",
-   "dateModified": "2026-12-02",
+   "dateModified": "2026-12-10",
    "isPartOf": { "@id": "https://learnqudrati.com/#website" },
    "publisher": { "@id": "https://learnqudrati.com/#org" },
    "breadcrumb": { "@id": "https://learnqudrati.com/privacy.html#breadcrumb" }
@@ -171,7 +171,7 @@ td a{display:inline-flex;align-items:center;justify-content:center;min-height:44
 
   <main>
     <h1>سياسة الخصوصية في قدراتي: تقدّمك يبقى على جهازك</h1>
-    <p class="upd">آخر تحديث: <time datetime="2026-12-02">٢ ديسمبر ٢٠٢٦</time></p>
+    <p class="upd">آخر تحديث: <time datetime="2026-12-10">١٠ ديسمبر ٢٠٢٦</time></p>
 
     <p class="lead">قدراتي (learnqudrati.com) لا يملك خادماً يحفظ بياناتك. كل ما تفعله في اللعبة يُحفظ في متصفحك على جهازك أنت، ولا يُرسل إلينا ولا إلى أحد. لا أدوات تحليل، ولا إعلانات، ولا ملفات تعريف ارتباط (cookies)، ولا حساب إلزامي. وتحذف كل شيء متى شئت من الإعدادات.</p>
     <p>هذه الصفحة تصف ما تفعله الشيفرة فعلاً، وشيفرة قدراتي منشورة على <a href="https://github.com/UsoguiH/-QUDRATI" rel="noopener">GitHub</a> لمن يريد أن يتحقق بنفسه.</p>
@@ -226,14 +226,14 @@ td a{display:inline-flex;align-items:center;justify-content:center;min-height:44
     <section class="cta" aria-labelledby="cta-h">
       <h2 id="cta-h">تدرّب على القسم الكمي بلا حساب</h2>
       <p>تقدّمك يبقى على جهازك.</p>
-      <a class="btn" href="./">افتح قدراتي</a>
+      <a class="btn" href="/app">افتح قدراتي</a>
     </section>
   </main>
 
   <footer class="foot">
     <nav aria-label="صفحات قدراتي">
       <ul>
-        <li><a href="./">ابدأ التدريب</a></li>
+        <li><a href="/app">ابدأ التدريب</a></li>
         <li><a href="qudrat-kami.html">دليل القسم الكمي</a></li>
         <li><a href="qudrat-score.html">حساب درجة القدرات</a></li>
         <li><a href="qudrat/">دروس القسم الكمي</a></li>
@@ -249,5 +249,6 @@ td a{display:inline-flex;align-items:center;justify-content:center;min-height:44
     <p>قدراتي مشروع مستقل مفتوح المصدر، غير تابع لهيئة تقويم التعليم والتدريب ولا معتمد منها.</p>
   </footer>
 </div>
+<script>/* the app at /app does not register the worker itself: «ابدأ» registers it, then goes */document.querySelectorAll('a[href$="/app"]').forEach(function(a){a.addEventListener("click",function(e){var sw=navigator.serviceWorker;if(!sw||sw.controller||location.protocol!=="https:"||e.ctrlKey||e.metaKey||e.shiftKey)return;e.preventDefault();var to=a.href,done=0,go=function(){if(!done){done=1;location.href=to}};try{sw.register("/sw.js").then(go,go)}catch(x){go()}setTimeout(go,800)})})</script>
 </body>
 </html>

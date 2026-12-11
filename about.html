@@ -97,7 +97,7 @@ td a{display:inline-flex;align-items:center;justify-content:center;min-height:44
    "description": "قدراتي (learnqudrati.com) لعبة مجانية مستقلة مفتوحة المصدر للتدريب على القسم الكمي: ٢٥٥ سؤالاً أصلياً في ٢٦ درساً. كيف نكتبها ونفحصها ونصحّحها.",
    "inLanguage": "ar",
    "datePublished": "2026-10-31",
-   "dateModified": "2026-12-02",
+   "dateModified": "2026-12-10",
    "isPartOf": { "@id": "https://learnqudrati.com/#website" },
    "breadcrumb": { "@id": "https://learnqudrati.com/about.html#breadcrumb" },
    "mainEntity": { "@id": "https://learnqudrati.com/#org" },
@@ -168,7 +168,7 @@ td a{display:inline-flex;align-items:center;justify-content:center;min-height:44
 
   <main>
     <h1>عن قدراتي (Qudrati): من نحن، ومن أين تأتي الأسئلة، وكيف نصحّحها</h1>
-    <p class="upd">آخر تحديث: <time datetime="2026-12-02">٢ ديسمبر ٢٠٢٦</time></p>
+    <p class="upd">آخر تحديث: <time datetime="2026-12-10">١٠ ديسمبر ٢٠٢٦</time></p>
 
     <p class="lead">قدراتي (learnqudrati.com) لعبة مجانية ومفتوحة المصدر للتدريب على القسم الكمي في اختبار القدرات العامة لطلاب الثانوية في السعودية، على طريقة دولينجو: دروس قصيرة، وأسئلة بأسلوب الاختبار مع حلها خطوة بخطوة، وهدف يومي وسلسلة أيام. مشروع مستقل غير تابع لهيئة تقويم التعليم والتدريب، يعمل في المتصفح بلا حساب إلزامي (الملف اختياري: اسم يُحفظ على جهازك فقط)، ويحفظ تقدّمك على جهازك.</p>
 
@@ -245,14 +245,14 @@ td a{display:inline-flex;align-items:center;justify-content:center;min-height:44
       <img src="assets/app-icon/icon-192.webp" width="72" height="72" alt="" loading="lazy">
       <h2 id="cta-h">ابدأ التدريب على القسم الكمي</h2>
       <p>مجاني، بلا حساب إلزامي، ويُحفظ تقدّمك على جهازك.</p>
-      <a class="btn" href="./">افتح قدراتي</a>
+      <a class="btn" href="/app">افتح قدراتي</a>
     </section>
   </main>
 
   <footer class="foot">
     <nav aria-label="صفحات قدراتي">
       <ul>
-        <li><a href="./">ابدأ التدريب</a></li>
+        <li><a href="/app">ابدأ التدريب</a></li>
         <li><a href="qudrat-kami.html">دليل القسم الكمي</a></li>
         <li><a href="qudrat-score.html">حساب درجة القدرات</a></li>
         <li><a href="qudrat/">دروس القسم الكمي</a></li>
@@ -268,5 +268,6 @@ td a{display:inline-flex;align-items:center;justify-content:center;min-height:44
     <p>قدراتي مشروع مستقل مفتوح المصدر، غير تابع لهيئة تقويم التعليم والتدريب ولا معتمد منها. أسئلته أصلية ولا تمثّل أسئلة الاختبار الفعلية.</p>
   </footer>
 </div>
+<script>/* the app at /app does not register the worker itself: «ابدأ» registers it, then goes */document.querySelectorAll('a[href$="/app"]').forEach(function(a){a.addEventListener("click",function(e){var sw=navigator.serviceWorker;if(!sw||sw.controller||location.protocol!=="https:"||e.ctrlKey||e.metaKey||e.shiftKey)return;e.preventDefault();var to=a.href,done=0,go=function(){if(!done){done=1;location.href=to}};try{sw.register("/sw.js").then(go,go)}catch(x){go()}setTimeout(go,800)})})</script>
 </body>
 </html>

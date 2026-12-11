@@ -16,6 +16,9 @@
      qudrat/index.html        the hub: every unit and lesson
      qudrat/laws.html         «قوانين القدرات كمي»: the rules students search for most, the official
                               domains beside our lessons, every rule of every lesson, an FAQ
+     qudrat/top-laws.html     «أهم قوانين القدرات كمي»: the rules ranked by how many bank questions
+                              use them (tools/question-rules.json tags each question), with
+                              qudrat/top-laws.csv, the same counts as a file
      qudrat/comparisons.html  the comparison format, from the official guide, with solved examples
      qudrat-methods.html      «أسئلة قدرات كمي مع طريقة الحل»: each lesson's tricks and two solved
                               questions (tools/build_methods_page.js runs the same build)
@@ -55,7 +58,7 @@ const fs = require("fs");
 const os = require("os");
 const path = require("path");
 const crypto = require("crypto");
-const { execFileSync } = require("child_process");
+const { execFileSync, spawn } = require("child_process");
 
 const ROOT = path.join(__dirname, "..");
 const SITE = "https://learnqudrati.com";
@@ -116,7 +119,8 @@ const META = {
     faq: [["قابلية القسمة على ٣", "ما قاعدة قابلية القسمة على ٣ في القدرات؟", "divisible-by-3"],
           ["قابلية القسمة على ٧", "ما قاعدة قابلية القسمة على ٧ في القدرات؟", "divisible-by-7"],
           ["باقي القسمة", "كيف أجد العدد من ناتج القسمة والباقي في القدرات؟", "remainder"]] },
-  equations:  { slug: "equations-squares", d: "جبر", h: "المعادلات والمربع الكامل والفرق بين مربعين في القدرات", t: "المعادلات والمربع الكامل",
+  equations:  { slug: "equations-squares", d: "جبر", h: "الفرق بين مربعين والمربع الكامل والمعادلات في القدرات", t: "المعادلات والمربع الكامل",
+    sum: { cap: "قانون الفرق بين مربعين والمربع الكامل", ids: ["difference-of-squares", "square-of-sum", "r-7f165d", "r-34a917"] },
     faq: [["الفرق بين مربعين", "ما قانون الفرق بين مربعين في القدرات؟", "difference-of-squares"],
           ["مربع مجموع", "ما قانون مربع مجموع حدين في القدرات؟", "square-of-sum"],
           ["الميل بنقطتين", "كيف أحسب ميل المستقيم من نقطتين في القدرات؟", "slope-two-points"],
@@ -144,6 +148,7 @@ const META = {
           ["ضرب الأساسات المتشابهة", "ما قانون ضرب الأسس في القدرات؟", "multiply-powers"],
           ["الأس السالب", "كيف أتعامل مع الأس السالب في القدرات؟", "negative-exponent"]] },
   speed:      { slug: "speed-distance-time", d: "حساب", h: "قانون السرعة والمسافة والزمن في القدرات", t: "السرعة والمسافة والزمن",
+    sum: { cap: "قانون السرعة وقانون المسافة وقانون الزمن", ids: ["distance-speed-time", "r-1bcf7e", "r-459bc0", "opposite-directions", "r-86520f", "average-speed"] },
     faq: [["مثلث «فَزَع»", "ما قانون السرعة والمسافة والزمن في القدرات؟", "distance-speed-time"],
           ["زمن الالحاق (١)", "ما قانون زمن اللحاق في القدرات؟", "catch-up-time"],
           ["اتجاهان متعاكسان", "ما قانون الالتقاء والتباعد في اتجاهين متعاكسين في القدرات؟", "opposite-directions"],
@@ -185,6 +190,7 @@ const META = {
           ["محيط المستطيل", "ما قانون محيط المستطيل في القدرات؟", "rectangle-perimeter"],
           ["طول القطر", "كيف أحسب قطر المستطيل في القدرات؟", "rectangle-diagonal"]] },
   square:     { slug: "square", d: "هندسة", h: "قوانين المربع في القدرات: المساحة والمحيط والقطر", t: "المربع",
+    sum: { cap: "قوانين المربع", ids: ["r-aeffaf", "square-area-diagonal", "square-perimeter", "square-diagonal"] },
     faq: [["مساحة المربع بالقطر", "كيف أحسب مساحة المربع من قطره في القدرات؟", "square-area-diagonal"],
           ["قطر المربع", "ما قانون قطر المربع في القدرات؟", "square-diagonal"],
           ["محيط المربع", "ما قانون محيط المربع في القدرات؟", "square-perimeter"],
@@ -200,6 +206,12 @@ const META = {
     faq: [["المبدأ العام", "كيف أحسب المساحة المظللة في القدرات؟", "shaded-area"],
           ["مربع المنتصفات", "كم مساحة المربع المرسوم من منتصفات أضلاع مربع في القدرات؟", "midpoint-square"]] },
   circle:     { slug: "circle", d: "هندسة", h: "قوانين الدائرة في القدرات", t: "الدائرة",
+    /* «قانون نصف قطر الدائرة» (#8.2) has no rule of its own: its two lines are the area and the
+       circumference rules solved for the radius, each linked to the rule it comes from */
+    sum: { cap: "قوانين الدائرة ونصف القطر", ids: ["circle-area", "circumference",
+      { name: "نصف القطر من المحيط", f: "نصف القطر = المحيط ÷ (٢ × ط) ، والقطر = ٢ × نصف القطر", of: "circumference" },
+      { name: "نصف القطر من المساحة", f: "نصف القطر = √(المساحة ÷ ط)", of: "circle-area" },
+      "arc-length", "sector-area", "r-87b49a"] },
     faq: [["مساحة الدائرة", "ما قانون مساحة الدائرة في القدرات؟", "circle-area"],
           ["محيط الدائرة", "ما قانون محيط الدائرة في القدرات؟", "circumference"],
           ["طول القوس", "ما قانون طول القوس في القدرات؟", "arc-length"],
@@ -970,9 +982,11 @@ const SITE_LINKS = [
   ["/", "قدراتي — العب وتدرّب على القسم الكمي"],
   ["/qudrat/", "دروس القسم الكمي في القدرات"],
   ["/qudrat/laws.html", "قوانين القدرات كمي"],
+  ["/qudrat/top-laws.html", "أهم قوانين القدرات كمي: الأكثر تكراراً"],
   ["/qudrat/comparisons.html", "أسئلة المقارنة في القدرات"],
   ["/qudrat-methods.html", "أسئلة قدرات كمي مع طريقة الحل"],
   ["/qudrat-mock-test.html", "اختبار قدرات كمي تجريبي مجاني"],
+  ["/qudrat-resources.html", "أفضل مواقع التدريب على القدرات: مقارنة"],
   ["/qudrat-kami.html", "دليل القسم الكمي في اختبار القدرات"],
   ["/qudrat-score.html", "حساب درجة القدرات وتوزيع الدرجات"],
   ["/about.html", "عن قدراتي وطريقة كتابة الأسئلة"],
@@ -990,19 +1004,23 @@ ${SITE_LINKS.filter(([h]) => h !== self).map(([h, t]) => `    <li><a href="${h}"
 </footer>`;
 }
 
+/* the app at /app does not register its worker yet (app.js registers it only on "/" or index.html),
+   so the call to play registers it before it goes */
+const SW_GO = "<script>/* the app at /app does not register the worker itself: «ابدأ» registers it, then goes */document.querySelectorAll('a[href$=\"/app\"]').forEach(function(a){a.addEventListener(\"click\",function(e){var sw=navigator.serviceWorker;if(!sw||sw.controller||location.protocol!==\"https:\"||e.ctrlKey||e.metaKey||e.shiftKey)return;e.preventDefault();var to=a.href,done=0,go=function(){if(!done){done=1;location.href=to}};try{sw.register(\"/sw.js\").then(go,go)}catch(x){go()}setTimeout(go,800)})})</script>";
 function cta(h, p) {
   return `
 <section class="cta" aria-labelledby="cta-h">
   <img src="/assets/app-icon/icon-192.webp" width="72" height="72" alt="">
   <h2 id="cta-h">${h}</h2>
   <p>${p}</p>
-  <a class="btn" href="${SITE}/">ابدأ التدريب مجاناً</a>
-</section>`;
+  <a class="btn" href="${SITE}/app">ابدأ التدريب مجاناً</a>
+</section>
+${SW_GO}`;
 }
 /* the call to play, early on the page, in the flow (no bar, no overlay) */
 const ctaIn = line => `<aside class="cta-in" aria-label="تدرّب في قدراتي">
   <p>${line}</p>
-  <a class="btn" href="${SITE}/">ابدأ التدريب مجاناً</a>
+  <a class="btn" href="${SITE}/app">ابدأ التدريب مجاناً</a>
 </aside>`;
 /* back up to the page's index, at the end of each unit on the long pages */
 const upLink = t => `    <p class="up"><a href="#toc">↑ ${t}</a></p>`;
@@ -1209,6 +1227,28 @@ function lessonPageCounted(l, M, dates, cssV) {
   if (c.ex !== l.nEx) throw new Error(`${l.slug}: says ${l.nEx} rules with an example, shows ${c.ex}`);
   return html;
 }
+/* META `sum`: the lesson's searched rules in one table at the top, each row linked to its section.
+   An entry is a rule id, or { name, f, of } for a line the page derives from rule `of` */
+function sumTable(l) {
+  const rows = l.sum.ids.map(x => {
+    if (typeof x === "object") {
+      const r = l.rules.find(y => y.id === x.of);
+      if (!r) throw new Error(`${l.slug}: sum row «${x.name}» comes from ${x.of}, which is not a rule of the lesson`);
+      return `      <tr><th scope="row">${T(x.name)}</th><td>${T(x.f)}</td></tr>`;
+    }
+    const r = l.rules.find(y => y.id === x);
+    if (!r) throw new Error(`${l.slug}: sum names ${x}, which is not a rule of the lesson`);
+    return `      <tr><th scope="row"><a href="#${r.id}">${T(r.name)}</a></th><td>${T(r.formula)}</td></tr>`;
+  });
+  return `  <div class="tw"><table class="laws">
+    <caption>${esc(l.sum.cap)} باختصار</caption>
+    <thead><tr><th scope="col">القانون</th><th scope="col">الصيغة</th></tr></thead>
+    <tbody>
+${rows.join("\n")}
+    </tbody>
+  </table></div>
+`;
+}
 function lessonPage(l, M, dates, cssV) {
   const url = l.url, head1 = l.top[0].r;
   /* «قوانين الدائرة …» already says «قوانين»: its suffix says what else the page has */
@@ -1260,7 +1300,7 @@ ${crumbHtml(trail)}
   <p class="lead"><a href="#${head1.id}">${T(lawOf)}</a> في القدرات: ${T(line1)}.${O1.ex !== false && exampleOf(head1) ? ` مثال: ${T(exampleOf(head1))}` : ""}</p>
   <p>في هذه الصفحة ${nRules(l.rules.length)} من درس «${esc(l.title)}» في قدراتي، كل قانون تحت عنوانه بصيغته ومتى تستخدمه، ${toAr(nCards)} منها بالشرح والمثال، ثم ${nQsA(l.practice.length, "asl")} بأسلوب الاختبار مع الحل خطوة بخطوة.</p>
   <p class="note"><span class="lab">هدف الدرس:</span> ${T(l.goal)}</p>
-  <nav class="toc" aria-label="في هذه الصفحة"><ul>
+${l.sum ? sumTable(l) : ""}  <nav class="toc" aria-label="في هذه الصفحة"><ul>
 ${toc.map(([id, t]) => `    <li><a href="#${id}">${t}</a></li>`).join("\n")}
   </ul></nav>
 ${ctaIn(`تدرّب على ${esc(l.t)} بأسئلة بأسلوب الاختبار في لعبة قدراتي — مجاناً وبدون تسجيل.`)}
@@ -1345,6 +1385,7 @@ ${crumbHtml(trail)}
   <nav class="toc" aria-label="الوحدات"><ul>
 ${units.map(u => `    <li><a href="#${u.key}">${esc(u.title)}</a></li>`).join("\n")}
     <li><a href="/qudrat/laws.html">ورقة القوانين</a></li>
+    <li><a href="/qudrat/top-laws.html">أهم القوانين: الأكثر تكراراً</a></li>
     <li><a href="/qudrat/comparisons.html">أسئلة المقارنة</a></li>
   </ul></nav>
 ${ctaIn("تدرّب على هذه الدروس بالترتيب في لعبة قدراتي، واختبار تحديد المستوى يتخطّى بك ما تعرفه — مجاناً وبدون تسجيل.")}
@@ -1383,7 +1424,7 @@ function lawsPage(M, dates, cssV) {
   const faq = [
     { q: "كم عدد قوانين القدرات الكمي في قدراتي؟", a: `${nRules(totals.rules)} في ${nLessons(totals.lessons)}، مرتّبة في ${toAr(totals.units)} وحدات: ${units.map(u => `${plain(u.title)} (${nRules(u.lessons.reduce((n, l) => n + l.rules.length, 0))})`).join("، ")}.` },
     { q: "ما أهم قوانين القدرات الكمي؟", a: `من أهمها: ${joinTitles(top.slice(0, 10).map(x => bare(x.r.name)))}. وصيغة كل واحد في جدول «أهم قوانين القدرات الكمي» أعلى هذه الصفحة.` },
-    { q: "هل أستطيع طباعة قوانين القدرات؟", a: "نعم. اطبع هذه الصفحة من المتصفح أو احفظها ملف PDF، فتخرج القوانين جداول بلا قوائم ولا أزرار." },
+    { q: "هل توجد قوانين القدرات كمي PDF؟", a: `نعم. في أعلى هذه الصفحة زر «حمّل قوانين القدرات كمي PDF»: ملف مجاني فيه ${nRules(totals.rules)} مرتّبة بالوحدة والدرس، وتحت كل درس عنوان صفحته بالشرح والأمثلة. ويمكنك أيضاً طباعة هذه الصفحة من المتصفح.` },
     { q: "هل تغطي هذه القوانين القسم الكمي كله؟", a: "لا. تغطي الحساب والجبر والهندسة والإحصاء كما في دروس قدراتي، ولا يوجد بعد درس لتفسير البيانات (الأعمدة والقطاعات والجداول وأشكال فِن)، ولا لمقياس الرسم والتحويل بين العملات، وهي من مفاهيم الدليل الإرشادي الرسمي." },
   ];
   const trail = [{ name: "قدراتي", url: SITE + "/", href: "/" }, { name: "دروس القسم الكمي", url: HUB_URL, href: "/qudrat/" }, { name: "قوانين القدرات كمي" }];
@@ -1409,6 +1450,8 @@ ${crumbHtml(trail)}
   <h1>${esc(h1)}</h1>
   <p class="lead">قوانين القسم الكمي في قدراتي في ورقة واحدة، مرتّبة بالوحدة والدرس: اسم القانون وصيغته. اضغط اسم أي قانون لتفتح درسه بالشرح والمثال ومتى تستخدمه، أو اطبع الصفحة واحفظها PDF من المتصفح لتراجعها قبل الاختبار.</p>
   <p class="note">لا تغطي القسم الكمي كله بعد: <a href="#domains">لا درس لتفسير البيانات</a>.</p>
+  <p><a class="btn" href="${PDF_HREF}" download>حمّل قوانين القدرات كمي PDF</a></p>
+  <p class="note">${nRules(totals.rules)} في ملف PDF واحد، مجاناً، وتحت كل درس عنوان صفحته.</p>
   <nav class="toc" id="toc" aria-label="في هذه الصفحة"><ul>
     <li><a href="#top">أهم القوانين</a></li>
     <li><a href="#domains">المجالات الرسمية</a></li>
@@ -1426,6 +1469,7 @@ ${ctaIn("احفظ هذه القوانين بالتطبيق: في لعبة قدر
 ${top.map(({ l, r }) => `      <tr><th scope="row"><a href="${rel(l)}#${r.id}">${T(r.name)}</a></th><td>${formulaCell(r)}</td></tr>`).join("\n")}
     </tbody>
   </table></div>
+  <p>وأيّ القوانين تحتاجها الأسئلة أكثر؟ <a href="/qudrat/top-laws.html">رتّبناها بعدد أسئلة قدراتي التي تستعملها</a>.</p>
 
   <h2 id="domains">مجالات القسم الكمي الرسمية ودروس قدراتي</h2>
   <p>يقسم <a href="${guideAt(5)}" rel="noopener">الدليل الإرشادي لاختبار القدرات العامة</a> الجزء الكمي إلى أربعة مجالات: الحساب والهندسة والجبر وتفسير البيانات، ويذكر مفاهيم كل مجال <a href="${guideAt(6)}" rel="noopener">في الصفحة السادسة</a>. هذا الجدول يضع دروس قدراتي تحت المجالات بحسب موضوعها، وهو تصنيف منّا لا من الدليل. ونسبة كل مجال في الاختبار في <a href="/qudrat-kami.html#share">دليل القسم الكمي</a>.</p>
@@ -1465,6 +1509,183 @@ ${cta("احفظ القوانين بالتطبيق لا بالقراءة", "في 
 </article>
 </main>
 ${foot("/qudrat/laws.html", dates.modified)}
+</div>
+</body>
+</html>
+`;
+}
+
+/* ------------------------------------------------------------------ the rules the questions use most */
+/* tools/question-rules.json tags every bank question with the rules its worked solution applies
+   (`rules`) and the one it tests (`main`), by «unit.lesson:n». This counts them: a public number of
+   our own, never the official exam's, and the page says so in its first lines. A rule the curriculum
+   prints in two lessons is one rule here (the same name, or a pair in RULE_TWINS), counted once a
+   question whichever copy the question was tagged with; its row links the copy the questions use most. */
+const TAGS = path.join(ROOT, "tools", "question-rules.json");
+const RULE_TWINS = {
+  "geometry.square:13": "ratios.profit:1", "numbers.speed:5": "skills.simplify:19", "skills.fastest:5": "skills.equations:4",
+  "geometry.parallel:8": "geometry.angles:15", "geometry.parallel:5": "geometry.angles:22", "numbers.speed:4": "skills.simplify:21",
+};
+const TOP_N = 10;
+const TOP_CSV = "/qudrat/top-laws.csv";
+function ruleUse(M) {
+  if (M.use) return M.use;
+  const file = JSON.parse(fs.readFileSync(TAGS, "utf8")), tags = file.questions;
+  const at = new Map();
+  for (const l of M.all) for (const r of l.rules) at.set(`${l.tk}:${r.n}`, { l, r, key: `${l.tk}:${r.n}` });
+  for (const [a, b] of Object.entries(RULE_TWINS)) if (!at.has(a) || !at.has(b)) throw new Error(`RULE_TWINS: ${a} or ${b} is not a rule`);
+  /* one group per rule: twins by name, then the pairs named above */
+  const groupOf = new Map(), byName = new Map();
+  for (const x of at.values()) { const n = bare(x.r.orig); if (!byName.has(n)) byName.set(n, []); byName.get(n).push(x); }
+  for (const list of byName.values()) for (const x of list) groupOf.set(x.key, list[0].key);
+  for (const [a, b] of Object.entries(RULE_TWINS)) { const ga = groupOf.get(a), gb = groupOf.get(b); for (const x of at.values()) if (groupOf.get(x.key) === ga) groupOf.set(x.key, gb); }
+  const qs = M.all.flatMap(l => l.questions.map(q => ({ q, l })));
+  const ids = new Set(qs.map(x => x.q.id));
+  const extra = Object.keys(tags).filter(id => !ids.has(id));
+  const missing = qs.filter(x => !tags[x.q.id]).map(x => x.q.id);
+  if (extra.length || missing.length) throw new Error(`tools/question-rules.json: ${missing.length ? "no tags for " + missing.join(", ") : ""}${extra.length ? " tags for questions not in the bank: " + extra.join(", ") : ""} — tag every question of js/data`);
+  const groups = new Map();
+  let none = 0;
+  for (const { q, l } of qs) {
+    const t = tags[q.id];
+    for (const k of t.rules) if (!at.has(k)) throw new Error(`tools/question-rules.json: ${q.id} names ${k}, which is not a rule (the curriculum changed? tag it again)`);
+    if (t.main != null && !t.rules.includes(t.main)) throw new Error(`tools/question-rules.json: ${q.id}'s main rule ${t.main} is not among its rules`);
+    if (!t.rules.length) none++;
+    const seen = new Set();
+    for (const k of t.rules) {
+      const g = groupOf.get(k);
+      if (!groups.has(g)) groups.set(g, { members: new Map(), n: 0, main: 0, away: 0, lessons: new Set() });
+      const G = groups.get(g);
+      G.members.set(k, (G.members.get(k) || 0) + 1);
+      if (seen.has(g)) continue;
+      seen.add(g); G.n++; G.lessons.add(l.tk);
+      if (t.main != null && groupOf.get(t.main) === g) G.main++;
+      if (![...at.values()].some(x => groupOf.get(x.key) === g && x.l === l)) G.away++;
+    }
+  }
+  const order = new Map([...at.keys()].map((k, i) => [k, i]));
+  const ranked = [...groups.values()].map(G => {
+    const home = [...G.members.entries()].sort((a, b) => b[1] - a[1] || order.get(a[0]) - order.get(b[0]))[0][0];
+    return { ...at.get(home), n: G.n, main: G.main, away: G.away, lessons: G.lessons.size };
+  }).sort((a, b) => b.n - a.n || b.main - a.main || order.get(a.key) - order.get(b.key));
+  /* competition ranks: rules with the same count share a place */
+  ranked.forEach((x, i) => { x.rank = i && ranked[i - 1].n === x.n ? ranked[i - 1].rank : i + 1; });
+  const groupsTotal = new Set(groupOf.values()).size;
+  return (M.use = { ranked, none, tagged: qs.length - none, total: qs.length, used: ranked.length, rules: groupsTotal, counted: file.counted });
+}
+function topLawsCsv(M) {
+  const U = ruleUse(M);
+  const cell = s => /[",\n]/.test(s) ? `"${String(s).replace(/"/g, '""')}"` : String(s);
+  const rows = [["rank", "rule", "formula", "page", "questions_using", "questions_testing", "questions_from_other_lessons"]];
+  for (const x of U.ranked) rows.push([x.rank, plain(x.r.name), plain(x.r.formula), `${SITE}${x.l.href}#${x.r.id}`, x.n, x.main, x.away]);
+  /* a byte-order mark first, so a spreadsheet opens the Arabic as UTF-8 */
+  return String.fromCharCode(0xFEFF) + rows.map(r => r.map(cell).join(",")).join("\n") + "\n";
+}
+function topLawsPage(M, dates, cssV) {
+  const { units, totals } = M;
+  const U = ruleUse(M);
+  const url = SITE + "/qudrat/top-laws.html";
+  const cut = U.ranked[TOP_N - 1].n;
+  const top = U.ranked.filter(x => x.n >= cut && x.rank <= TOP_N);
+  /* the next count down, named under the table so the tail is linked too */
+  const nextN = (U.ranked.find(x => x.n < cut) || {}).n, next = U.ranked.filter(x => x.n === nextN);
+  const sq = U.ranked[0];
+  const away = U.ranked.filter(x => x.away >= 2).sort((a, b) => b.away - a.away || a.rank - b.rank).slice(0, 8);
+  const perUnit = units.map(u => ({ u, x: U.ranked.find(x => x.l.unit === u.key) }));
+  const [a, b, c] = U.ranked;
+  const rel = l => l.href.replace("/qudrat/", "");
+  const link = x => `<a href="${rel(x.l)}#${x.r.id}">${T(x.r.name)}</a>`;
+  const h1 = "أهم قوانين القدرات كمي: الأكثر تكراراً في الأسئلة";
+  const title = `أهم قوانين القدرات كمي: الأكثر تكراراً في ${nQs(U.total)} | قدراتي`;
+  const desc = fit([`أهم قوانين القدرات كمي مرتّبة بعدد الأسئلة التي تحتاجها: عددنا القوانين في حلول ${nQs(U.total)} من أسئلة قدراتي، وأولها ${bare(a.r.name)} ثم ${bare(b.r.name)}.`]);
+  const faq = [
+    { q: "ما أكثر قوانين القدرات كمي تكراراً؟", a: `في أسئلة قدراتي أولها ${bare(a.r.name)}: يحتاجه ${nQs(a.n)}، ثم ${bare(b.r.name)} في ${nQs(b.n)}، ثم ${bare(c.r.name)} في ${nQs(c.n)}. والجدول أعلى هذه الصفحة يرتّب أكثر ${nRules(top.length)} مع صيغها.` },
+    { q: "هل هذا ترتيب القوانين في اختبار القدرات الرسمي؟", a: "لا. هذا عدّ لأسئلة قدراتي الأصلية، لا لأسئلة الاختبار: هيئة تقويم التعليم والتدريب لا تنشر أسئلتها ولا عدد مرات كل قانون فيها، وأي موقع يذكر نسباً للاختبار نفسه لا يملك مصدراً لها. الترتيب يدلّك من أين تبدأ، لا ما سيأتي في اختبارك." },
+    { q: "بأي قوانين القدرات أبدأ المذاكرة؟", a: `ابدأ بأعلى الجدول: هذه القوانين تحتاجها أسئلة أكثر، وبعضها يظهر في دروس غير درسه. ثم انتقل إلى ورقة القوانين كاملة (${nRules(totals.rules)})، ولكل قانون درسه بالشرح والمثال.` },
+    { q: "كيف عددتم القوانين؟", a: `صُنّف كل سؤال من ${nQs(U.total)} بالقوانين التي يستعملها حلّه خطوة خطوة، ثم عُدّ لكل قانون عدد الأسئلة التي تحتاجه، مرة واحدة في السؤال. لا يُعدّ الحساب العادي (الجمع والضرب وترتيب العمليات) إلا في سؤال يختبره. والقانون الذي يتكرر في درسين يُعدّ قانوناً واحداً.` },
+  ];
+  const trail = [{ name: "قدراتي", url: SITE + "/", href: "/" }, { name: "دروس القسم الكمي", url: HUB_URL, href: "/qudrat/" }, { name: "قوانين القدرات كمي", url: SITE + "/qudrat/laws.html", href: "/qudrat/laws.html" }, { name: "أهم القوانين" }];
+  const ld = [
+    { "@type": "Article", "@id": url + "#article", headline: h1, description: desc, inLanguage: "ar", url, mainEntityOfPage: url,
+      datePublished: dates.published, dateModified: dates.modified, image: imgUrls("top-laws"),
+      author: { "@id": SITE + "/#org" }, publisher: { "@id": SITE + "/#org" }, isPartOf: { "@id": SITE + "/#website" },
+      about: { "@type": "Thing", name: "قوانين القسم الكمي في اختبار القدرات العامة" },
+      mentions: { "@id": url + "#data" } },
+    { "@type": "Dataset", "@id": url + "#data", name: "قوانين القدرات كمي وعدد أسئلة قدراتي التي تستعملها",
+      description: `لكل قانون من قوانين القسم الكمي في قدراتي: عدد الأسئلة من ${nQs(U.total)} التي يستعمل حلّها القانون، وعدد الأسئلة التي تختبره أساساً، وعدد الأسئلة من دروس غير درسه. عدٌّ لأسئلة قدراتي الأصلية، لا لأسئلة اختبار القدرات الرسمي.`,
+      url, inLanguage: "ar", isAccessibleForFree: true, dateModified: dates.modified,
+      creator: { "@id": SITE + "/#org" }, publisher: { "@id": SITE + "/#org" },
+      variableMeasured: ["عدد الأسئلة التي يستعمل حلّها القانون", "عدد الأسئلة التي تختبر القانون أساساً", "عدد الأسئلة من دروس غير درس القانون"],
+      distribution: { "@type": "DataDownload", encodingFormat: "text/csv", contentUrl: SITE + TOP_CSV } },
+    ORG, WEBSITE, crumbLd(url, trail), faqLd(url, faq),
+  ];
+  return `${head({ title, desc, url, type: "article", ld, cssV, img: "top-laws", imgAlt: h1 })}
+<body>
+<a class="skip" href="#main">انتقل إلى المحتوى</a>
+<div class="page">
+${crumbHtml(trail)}
+<main id="main">
+<article>
+  <h1>${esc(h1)}</h1>
+  <p class="lead">أي القوانين تحتاجها الأسئلة أكثر؟ صُنّف كل سؤال من أسئلة قدراتي الأصلية (${nQs(U.total)}) بالقوانين التي يستعملها حلّه، ثم عُدّت. أولها ${link(a)}: يحتاجه ${nQs(a.n)}، ثم ${link(b)} في ${nQs(b.n)}، ثم ${link(c)} في ${nQs(c.n)}.</p>
+  <p class="note">هذا عدّ لأسئلة قدراتي، لا لأسئلة الاختبار الرسمي: هيئة تقويم التعليم والتدريب لا تنشر أسئلتها ولا عدد مرات كل قانون فيها. الترتيب يدلّك من أين تبدأ، لا ما سيأتي في اختبارك.</p>
+  <nav class="toc" id="toc" aria-label="في هذه الصفحة"><ul>
+    <li><a href="#top">أكثر ${nRules(top.length)} تكراراً</a></li>
+    <li><a href="#units">الأكثر في كل وحدة</a></li>
+    <li><a href="#across">قوانين تحتاجها خارج درسها</a></li>
+    <li><a href="#how">كيف عددناها</a></li>
+    <li><a href="#faq">أسئلة شائعة</a></li>
+  </ul></nav>
+
+  <h2 id="top">أكثر ${nRules(top.length)} تكراراً في الأسئلة</h2>
+  <p>القانون، ثم صيغته، ثم عدد الأسئلة التي تحتاجه من ${nQs(U.total)}. اضغط اسم القانون لتفتح درسه بالشرح والمثال.</p>
+${top.some(x => FIG_NUM.test(x.r.formula)) ? `  ${ANGLE_FIG}
+` : ""}  <div class="tw"><table class="laws">
+    <caption>أهم قوانين القدرات كمي بعدد الأسئلة التي تحتاجها</caption>
+    <thead><tr><th scope="col">القانون</th><th scope="col">الصيغة</th><th scope="col">الأسئلة</th></tr></thead>
+    <tbody>
+${top.map(x => `      <tr><th scope="row"><span class="rk">${toAr(x.rank)}</span> ${link(x)}</th><td>${formulaCell(x.r)}</td><td class="n">${toAr(x.n)}</td></tr>`).join("\n")}
+    </tbody>
+  </table></div>
+${next.length ? `  <p>ثم ${nRules(next.length)} يحتاج كلّاً منها ${nQs(nextN)}: ${next.map(link).join("، ")}.</p>\n` : ""}${sq.main === 0 && sq.away ? `  <p>لاحظ أن ${link(sq)} في أول القائمة مع أن الأسئلة لا تسأل عنه وحده: يأتي خطوةً داخل أسئلة أخرى، منها ${nQs(sq.away)} من دروس غير درسه. القانون الذي تحتاجه في منتصف الحل يستحق الحفظ كما يستحقه القانون الذي يسأل عنه السؤال.</p>\n` : ""}${ctaIn("تدرّب على هذه القوانين بالترتيب: في لعبة قدراتي يأتي كل قانون في درسه، ثم أسئلة بأسلوب الاختبار — مجاناً وبدون تسجيل.")}
+
+  <h2 id="units">أكثر قانون تكراراً في كل وحدة</h2>
+  <div class="tw"><table>
+    <caption>القانون الذي تحتاجه أسئلة أكثر في كل وحدة من الوحدات الأربع</caption>
+    <thead><tr><th scope="col">الوحدة</th><th scope="col">القانون</th><th scope="col">الأسئلة</th></tr></thead>
+    <tbody>
+${perUnit.map(({ u, x }) => `      <tr><th scope="row">${esc(u.title)}</th><td>${link(x)}</td><td class="n">${toAr(x.n)}</td></tr>`).join("\n")}
+    </tbody>
+  </table></div>
+
+  <h2 id="across">قوانين تحتاجها خارج درسها</h2>
+  <p>هذه القوانين تظهر في أسئلة دروس أخرى غير درسها، فإتقانها يفيدك في أكثر من موضوع.</p>
+  <div class="tw"><table>
+    <caption>القوانين التي تستعملها أسئلة من دروس أخرى</caption>
+    <thead><tr><th scope="col">القانون</th><th scope="col">الصيغة</th><th scope="col">أسئلة من دروس أخرى</th></tr></thead>
+    <tbody>
+${away.map(x => `      <tr><th scope="row">${link(x)}</th><td>${formulaCell(x.r)}</td><td class="n">${toAr(x.away)}</td></tr>`).join("\n")}
+    </tbody>
+  </table></div>
+
+  <h2 id="how">كيف عددنا القوانين</h2>
+  <ul>
+    <li>صُنّف كل سؤال من أسئلة قدراتي (${nQs(U.total)}) بالقوانين التي يستعملها حلّه خطوة خطوة، والقانون الذي يختبره أساساً. وكل الأسئلة بحلولها في <a href="/qudrat/">دروس القسم الكمي</a>.</li>
+    <li>يُعدّ القانون مرة واحدة في السؤال، والسؤال قد يحتاج أكثر من قانون، فمجموع الأعداد أكبر من عدد الأسئلة.</li>
+    <li>لا يُعدّ الحساب العادي: الجمع والضرب وترتيب العمليات وتبسيط الكسر، إلا في سؤال يختبره.${U.none ? ` و${nQs(U.none)} لا يحتاج قانوناً من القائمة، حسابه مباشر.` : ""}</li>
+    <li>القانون الذي يأتي في درسين، مثل ${link(U.ranked.find(x => bare(x.r.name) === "الوسط الحسابي") || a)}، يُعدّ قانوناً واحداً.</li>
+    <li>استعملت الأسئلة ${nRules(U.used)} مختلفاً، والباقي قوانين تحتاجها لأسئلة لم نكتبها بعد، فلا تتركها: <a href="/qudrat/laws.html">ورقة القوانين كاملة (${nRules(totals.rules)})</a>.</li>
+    <li>الأعداد كلها في ملف واحد تستطيع تنزيله: <a href="${TOP_CSV}" download>جدول القوانين وعدد أسئلتها (CSV)</a>. عُدّت في <time datetime="${U.counted}">${arDate(U.counted)}</time>، وتُعدّ من جديد كلما تغيّرت الأسئلة.</li>
+  </ul>
+
+  <h2 id="faq">أسئلة شائعة عن أهم قوانين القدرات</h2>
+  <dl class="faq">
+${faq.map(f => `    <dt>${T(f.q)}</dt>\n    <dd>${T(f.a)}</dd>`).join("\n")}
+  </dl>
+${cta("ابدأ بالقوانين التي تتكرر", "في قدراتي كل قانون يأتي في وقته: بطاقة قصيرة، ثم سؤال سريع، ثم أسئلة بأسلوب الاختبار، ومراجعة لما أخطأت فيه. مجاناً وبدون تسجيل.")}
+</article>
+</main>
+${foot("/qudrat/top-laws.html", dates.modified)}
 </div>
 </body>
 </html>
@@ -1648,6 +1869,8 @@ function imageCards(M) {
   cards.push({ name: "lessons", kicker: "دروس القسم الكمي", title: `${nLessons(M.totals.lessons)} للقسم الكمي في اختبار القدرات`, rule: "بالقوانين والأمثلة المحلولة", formula: `${nRules(M.totals.rules)} و${nQsA(M.totals.questions, "asl")}` });
   const hs = M.all.find(l => l.key === "keylaws").top[0].r;
   cards.push({ name: "laws", kicker: "ورقة القوانين", title: `قوانين القدرات كمي — ${nRules(M.totals.rules)}`, rule: bare(hs.name), formula: plain(hs.formula) });
+  const U = ruleUse(M);
+  cards.push({ name: "top-laws", kicker: "أهم القوانين", title: "أهم قوانين القدرات كمي: الأكثر تكراراً", rule: bare(U.ranked[0].r.name), formula: plain(U.ranked[0].r.formula) });
   cards.push({ name: "comparisons", kicker: "أسئلة المقارنة", title: "أسئلة المقارنة في اختبار القدرات", rule: "الخيارات الأربعة", formula: M.D.CMP.join(" ، ") });
   cards.push({ name: "methods", kicker: "أسئلة محلولة", title: "أسئلة قدرات كمي مع طريقة الحل", rule: `${nLessons(M.totals.lessons)}`, formula: "سؤالان من كل درس مع الحل خطوة بخطوة" });
   /* for qudrat-kami.html, which the guides build by hand: its Article points here (the shares are
@@ -1712,8 +1935,109 @@ function drawImages(M) {
     manifest[c.name] = cardKey(c);
   }
   fs.writeFileSync(MANIFEST, JSON.stringify(manifest, null, 1) + "\n");
-  fs.rmSync(tmp, { recursive: true, force: true });
+  try { fs.rmSync(tmp, { recursive: true, force: true }); } catch { /* Chrome may still hold its profile: the folder is in the system's temp */ }
   return manifest;
+}
+
+/* ------------------------------------------------------------------ the rules as a PDF */
+/* «قوانين القدرات pdf» and its kind are searched a lot (42 of the suggestions of 2026-11 end in
+   «pdf»), and students pass a PDF round on WhatsApp and Telegram. qudrat/laws.pdf is every rule,
+   by unit and lesson as on the laws page, each lesson with the address of its page, and the
+   site's address at the foot of every page. Headless Chrome prints it from pdfHtml on --images
+   whenever its words change (its key sits in the image manifest beside the share images) */
+const PDF = path.join(ROOT, "qudrat", "laws.pdf"), PDF_HREF = "/qudrat/laws.pdf";
+const PDF_FONT = "QUDRATI_PDF_FONT";                 // the font's file URL, put in at print time
+const PDF_FOOT = '<div style="width:100%;font:9px Arial,sans-serif;color:#777;text-align:center;direction:rtl">قدراتي — تدرّب على هذه القوانين مجاناً في learnqudrati.com</div>';
+function pdfHtml(M) {
+  const { units, totals } = M;
+  const n = M.all.reduce((k, l) => k + l.rules.length, 0);
+  if (n !== totals.rules) throw new Error(`laws.pdf: ${n} rules listed for ${totals.rules}`);
+  const css = fs.readFileSync(path.join(ROOT, "css", "content.css"), "utf8").replace(/url\([^)]*baloo-bhaijaan-2\.woff2[^)]*\)/, `url(${PDF_FONT})`);
+  const host = l => SITE.replace(/^https:\/\//, "") + l.href;
+  return `<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>قوانين القدرات كمي — قدراتي</title>
+<style>${css}
+@page { size: A4; margin: 13mm 12mm 16mm; }
+html, body { background: #fff; }
+body { font-size: 12.5px; line-height: 1.55; margin: 0; }
+.cover { text-align: center; padding: 70mm 6mm 0; break-after: page; }
+.cover h1 { font-size: 40px; color: var(--green); margin: 0 0 6px; }
+.cover .sub { font-size: 17px; font-weight: 800; color: var(--ink); margin: 0 0 26px; }
+.cover p { font-size: 14px; margin: 0 auto 12px; max-width: 150mm; }
+.cover .site { font-size: 18px; font-weight: 800; color: var(--blue-dk, #1899D6); margin: 22px 0 0; }
+.cover .note { font-size: 12px; color: var(--gray); margin-top: 28px; }
+.cover ul { list-style: none; padding: 0; margin: 18px auto 0; font-size: 13px; max-width: 120mm; text-align: start; }
+.cover li { border-top: 1px solid var(--line); padding: 5px 2px; display: flex; justify-content: space-between; gap: 10px; }
+h2.unit { font-size: 17px; color: #fff; background: var(--green); border-radius: 10px; padding: 6px 12px; margin: 0 0 8px; break-after: avoid; }
+h2.unit:not(:first-of-type) { break-before: page; }
+h3 { font-size: 14px; margin: 14px 0 0; break-after: avoid; }
+.src { font-size: 10.5px; color: var(--gray); margin: 0 0 5px; break-after: avoid; }
+.src a { color: #1899D6; text-decoration: none; }
+.tw { border-width: 1.5px; border-radius: 10px; margin: 0; break-inside: auto; overflow: visible; }
+table { font-size: 12px; }
+tr { break-inside: avoid; }
+th, td { padding: 4px 8px; border-top-width: 1px; }
+th { width: 34%; }
+</style></head><body>
+<section class="cover">
+  <h1>قوانين القدرات كمي</h1>
+  <p class="sub">${nRules(totals.rules)} في ${nLessons(totals.lessons)} — القسم الكمي في اختبار القدرات العامة</p>
+  <p>من <b>قدراتي</b>، لعبة مجانية للتدريب على القسم الكمي في اختبار القدرات. لكل درس صفحة فيها شرح كل قانون ومثاله وأسئلة محلولة بأسلوب الاختبار، وعنوانها تحت اسم الدرس.</p>
+  <ul>
+${units.map(u => `    <li><span>${esc(plain(u.title))}</span><span>${nLessons(u.lessons.length)}، ${nRules(u.lessons.reduce((k, l) => k + l.rules.length, 0))}</span></li>`).join("\n")}
+  </ul>
+  <p class="site">تدرّب عليها مجاناً: <a href="${SITE}/">learnqudrati.com</a></p>
+  <p class="note">قدراتي مشروع مستقل، غير تابع لهيئة تقويم التعليم والتدريب. أسئلته أصلية ولا تمثّل أسئلة الاختبار الفعلية.</p>
+</section>
+${units.map((u, ui) => `<h2 class="unit">الوحدة ${toAr(ui + 1)}: ${esc(plain(u.title))}</h2>
+${u.lessons.map(l => `<h3>الدرس ${toAr(l.n)}: ${esc(l.h)}</h3>
+<p class="src">الشرح والأمثلة والأسئلة المحلولة: <a href="${l.url}">${host(l)}</a></p>
+<div class="tw"><table>
+<tbody>
+${l.rules.map(r => `<tr><th scope="row">${T(r.name)}</th><td>${formulaCell(r)}</td></tr>`).join("\n")}
+</tbody>
+</table></div>`).join("\n")}`).join("\n")}
+</body></html>`;
+}
+const pdfKey = M => crypto.createHash("sha1").update(pdfHtml(M) + PDF_FOOT).digest("hex").slice(0, 12);
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+/* Chrome's own printToPDF over the DevTools protocol (Node's WebSocket), for the footer on every page */
+async function drawPdf(M) {
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "qudrat-pdf-"));
+  const src = path.join(tmp, "laws.html"), prof = path.join(tmp, "profile");
+  fs.writeFileSync(src, pdfHtml(M).replace(PDF_FONT, "file:///" + path.join(ROOT, FONT).replace(/\\/g, "/")));
+  console.log("printing qudrat/laws.pdf");
+  const ch = spawn(CHROME, ["--headless=new", "--disable-gpu", "--no-first-run", "--allow-file-access-from-files",
+    `--user-data-dir=${prof}`, "--remote-debugging-port=0", "about:blank"], { stdio: "ignore" });
+  try {
+    const portFile = path.join(prof, "DevToolsActivePort");
+    for (const until = Date.now() + 30000; !fs.existsSync(portFile) && Date.now() < until;) await sleep(100);
+    const [port, wsPath] = fs.readFileSync(portFile, "utf8").split("\n");
+    const ws = new WebSocket(`ws://127.0.0.1:${port}${wsPath}`);
+    await new Promise((res, rej) => { ws.onopen = res; ws.onerror = () => rej(new Error("no DevTools connection")); });
+    let id = 0;
+    const wait = new Map(), seen = [];
+    ws.onmessage = e => {
+      const m = JSON.parse(e.data);
+      if (m.id && wait.has(m.id)) { const w = wait.get(m.id); wait.delete(m.id); m.error ? w.rej(new Error(m.error.message)) : w.res(m.result); }
+      else if (m.method) seen.push(m.method);
+    };
+    const send = (method, params, sessionId) => new Promise((res, rej) => { const i = ++id; wait.set(i, { res, rej }); ws.send(JSON.stringify({ id: i, method, params: params || {}, sessionId })); });
+    const { targetId } = await send("Target.createTarget", { url: "about:blank" });
+    const { sessionId } = await send("Target.attachToTarget", { targetId, flatten: true });
+    await send("Page.enable", {}, sessionId);
+    await send("Page.navigate", { url: "file:///" + src.replace(/\\/g, "/") }, sessionId);
+    for (const until = Date.now() + 30000; !seen.includes("Page.loadEventFired") && Date.now() < until;) await sleep(100);
+    await send("Runtime.evaluate", { expression: "document.fonts.ready.then(() => document.fonts.size)", awaitPromise: true }, sessionId);
+    const { data } = await send("Page.printToPDF", { printBackground: true, preferCSSPageSize: true, displayHeaderFooter: true,
+      headerTemplate: "<span></span>", footerTemplate: PDF_FOOT, marginTop: .51, marginBottom: .63, marginLeft: .47, marginRight: .47 }, sessionId);
+    fs.writeFileSync(PDF, Buffer.from(data, "base64"));
+    ws.close();
+  } finally {
+    ch.kill();
+    await sleep(500);
+    try { fs.rmSync(tmp, { recursive: true, force: true }); } catch { /* Chrome may still hold its profile: the folder is in the system's temp */ }
+  }
 }
 
 /* ------------------------------------------------------------------ checks on the output */
@@ -1856,7 +2180,10 @@ function auditLinks(pages) {
       target = target.replace(SITE, "");
       const html = byPath.get(target);
       if (html == null) {
-        if (!fs.existsSync(path.join(ROOT, target === "/" ? "index.html" : target.endsWith("/") ? target + "index.html" : target))) throw new Error(`${p.file}: link to ${target}, which is not on disk`);
+        /* vercel.json serves "/" from home.html and "/app" from index.html */
+        const onDisk = target === "/" ? "home.html" : target === "/app" ? "index.html" : target.endsWith("/") ? target + "index.html" : target;
+        /* the counts' CSV is written by this same build, after the pages are checked */
+        if (target !== TOP_CSV && !fs.existsSync(path.join(ROOT, onDisk))) throw new Error(`${p.file}: link to ${target}, which is not on disk`);
         if (frag && /\.html$/.test(target) && !fs.readFileSync(path.join(ROOT, target), "utf8").includes(`id="${frag}"`)) throw new Error(`${p.file}: link to ${target}#${frag}, which has no such id`);
         continue;
       }
@@ -1892,6 +2219,7 @@ function build() {
     ...M.all.map(l => ({ file: `qudrat/${l.slug}.html`, render: d => lessonPageCounted(l, M, d, cssV) })),
     { file: "qudrat/index.html", render: d => hubPage(M, d, cssV) },
     { file: "qudrat/laws.html", render: d => lawsPage(M, d, cssV) },
+    { file: "qudrat/top-laws.html", render: d => topLawsPage(M, d, cssV) },
     { file: "qudrat/comparisons.html", render: d => comparisonsPage(M, d, cssV) },
     { file: "qudrat-methods.html", render: d => methodsPage(M, d, cssV) },
   ];
@@ -1914,7 +2242,7 @@ function build() {
   return { M, pages };
 }
 
-function main() {
+async function main() {
   if (ARGS.includes("--help") || ARGS.includes("-h")) {
     console.log(fs.readFileSync(__filename, "utf8").split("*/")[0].replace(/^#!.*\n\/\* ?/, ""));
     return;
@@ -1924,20 +2252,35 @@ function main() {
   const check = ARGS.includes("--check");
   if (ARGS.includes("--images") && check) { console.error("--images and --check do not go together"); process.exit(2); }
   /* the share images: drawn on --images (before the pages, which link them), otherwise only checked */
-  if (ARGS.includes("--images")) drawImages(buildModel());
+  if (ARGS.includes("--images")) {
+    const MI = buildModel();
+    drawImages(MI);
+    const man = readManifest();
+    if (man["laws.pdf"] !== pdfKey(MI) || !fs.existsSync(PDF)) {
+      await drawPdf(MI);
+      fs.writeFileSync(MANIFEST, JSON.stringify(Object.assign(readManifest(), { "laws.pdf": pdfKey(MI) }), null, 1) + "\n");
+    }
+  }
   const { M, pages } = build();
   const manifest = readManifest();
+  const stalePdf = readManifest()["laws.pdf"] !== pdfKey(M) || !fs.existsSync(PDF);
   const staleImg = imageCards(M).filter(c => manifest[c.name] !== cardKey(c) || Object.keys(IMG_SIZES).some(r => !fs.existsSync(path.join(ROOT, "qudrat", "img", `${c.name}-${r}.png`)))).map(c => c.name);
   const stale = pages.filter(p => p.changed);
+  /* the counts behind «أهم القوانين» as a file anyone may download (the page's Dataset) */
+  const csv = topLawsCsv(M), csvFile = path.join(ROOT, ...TOP_CSV.split("/").filter(Boolean));
+  const staleCsv = !fs.existsSync(csvFile) || fs.readFileSync(csvFile, "utf8") !== csv;
   if (check) {
     for (const p of stale) console.log("out of date: " + p.file);
     for (const n of staleImg) console.log("image out of date: qudrat/img/" + n + "-*.png (run with --images)");
+    if (stalePdf) console.log("out of date: qudrat/laws.pdf (run with --images)");
+    if (staleCsv) console.log("out of date: " + TOP_CSV.slice(1));
     console.log(`${pages.length} pages checked, ${stale.length} out of date; ${staleImg.length} images out of date`);
-    process.exit(stale.length || staleImg.length ? 1 : 0);
+    process.exit(stale.length || staleImg.length || stalePdf || staleCsv ? 1 : 0);
   }
-  if (staleImg.length) { console.error(`share images out of date or missing: ${staleImg.join(", ")}\nrun: node tools/build_lesson_pages.js --images`); process.exit(1); }
+  if (staleImg.length || stalePdf) { console.error(`share images or the PDF out of date or missing: ${[...staleImg, ...(stalePdf ? ["laws.pdf"] : [])].join(", ")}\nrun: node tools/build_lesson_pages.js --images`); process.exit(1); }
   fs.mkdirSync(path.join(ROOT, "qudrat"), { recursive: true });
   for (const p of stale) fs.writeFileSync(path.join(ROOT, p.file), p.html);
+  if (staleCsv) fs.writeFileSync(csvFile, csv);
   const t = M.totals;
   console.log(`${t.units} units, ${t.lessons} lessons, ${t.rules} rules, ${t.questions} questions (${t.cmp} comparisons)`);
   console.log(`questions shown: ${M.comparisons.length + M.insuffQs.length} on comparisons, ${M.all.reduce((n, l) => n + l.practice.length, 0)} on lesson pages, ${M.all.length * 2} on the methods page; ${M.D.mockIds.length} left to the mock-test page`);
@@ -1949,5 +2292,5 @@ function main() {
 /* the tables of what the pages print differently from the data, for tools/seo/audit.js to read */
 module.exports = { build, buildModel, badDesc, badTitle, DATA_FIX, TEXT_FIX, NAME_FIX, undot, plain };
 if (require.main === module) {
-  try { main(); } catch (e) { console.error(e.message); process.exit(1); }
+  main().catch(e => { console.error(e.message); process.exit(1); });
 }

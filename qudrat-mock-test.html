@@ -119,7 +119,7 @@ td a{display:inline-flex;align-items:center;justify-content:center;min-height:44
    "description": "اختبار قدرات كمي تجريبي مجاني في قدراتي: قسمان، في كل قسم ٢٤ سؤالاً ومؤقّت ٢٥ دقيقة، مع تنقّل حر وعلامات على الأسئلة ومراجعة كل إجابة بحلها. بدون تسجيل.",
    "inLanguage": "ar",
    "datePublished": "2026-10-31",
-   "dateModified": "2026-12-02",
+   "dateModified": "2026-12-10",
    "isPartOf": {
     "@id": "https://learnqudrati.com/#website"
    },
@@ -349,11 +349,11 @@ td a{display:inline-flex;align-items:center;justify-content:center;min-height:44
 
   <main>
     <h1>اختبار قدرات كمي تجريبي مجاني: قسمان بمؤقّت ٢٥ دقيقة لكل قسم</h1>
-    <p class="upd">آخر تحديث: <time datetime="2026-12-02">٢ ديسمبر ٢٠٢٦</time></p>
+    <p class="upd">آخر تحديث: <time datetime="2026-12-10">١٠ ديسمبر ٢٠٢٦</time></p>
 
     <p class="lead">في قدراتي اختبار تجريبي مجاني للقسم الكمي من قسمين، في كل قسم ٢٤ سؤالاً ومؤقّت مستقل مدته ٢٥ دقيقة. تتنقّل بين أسئلة القسم بحرية وتضع علامة على ما تريد الرجوع إليه، ولا رجوع إلى القسم بعد إنهائه. في النهاية ترى نتيجتك وأداءك في كل وحدة، وتراجع كل سؤال بحله. لا يحتاج تسجيلاً ولا حساباً، وأسئلته تُختار عشوائياً في كل مرة من بنك فيه ٢٥٥ سؤالاً أصلياً. وكل أسئلته كمية، أما قسم الاختبار الرسمي فيخلط الكمي باللفظي، فقسم قدراتي فيه أكثر من ضعف ما في القسم الرسمي من أسئلة كمية في الزمن نفسه (التفصيل في <a href="#real">الفرق بينه وبين الاختبار الحقيقي</a>).</p>
 
-    <p><a class="btn" href="./">افتح قدراتي وابدأ</a></p>
+    <p><a class="btn" href="/app">افتح قدراتي وابدأ</a></p>
     <p class="upd">أول مرة تفتح قدراتي: بعد أسئلة البداية يبدأ درسك الأول (قرابة ثلاث دقائق)، أو اختبار تحديد المستوى إن اخترته، ولك أن تخرج من أيهما. بعدها تجد «اختبار تجريبي» في الشريط السفلي، وهو الأيقونة الوسطى على الجوال (لوح عليه دوائر إجابة وقلم)، وفي القائمة الجانبية باسمه على الشاشة العريضة. وعنوان شاشته «محاكاة الاختبار».</p>
 
     <h2 id="how">كيف يعمل الاختبار التجريبي؟</h2>
@@ -455,14 +455,14 @@ td a{display:inline-flex;align-items:center;justify-content:center;min-height:44
       <img src="assets/app-icon/icon-192.webp" width="72" height="72" alt="" loading="lazy">
       <h2 id="cta-h">جرّب الاختبار التجريبي الآن</h2>
       <p>مجاني، بدون حساب، ويُحفظ تقدّمك على جهازك.</p>
-      <a class="btn" href="./">افتح قدراتي</a>
+      <a class="btn" href="/app">افتح قدراتي</a>
     </section>
   </main>
 
   <footer class="foot">
     <nav aria-label="صفحات قدراتي">
       <ul>
-        <li><a href="./">ابدأ التدريب</a></li>
+        <li><a href="/app">ابدأ التدريب</a></li>
         <li><a href="qudrat-kami.html">دليل القسم الكمي</a></li>
         <li><a href="qudrat-score.html">حساب درجة القدرات</a></li>
         <li><a href="qudrat/">دروس القسم الكمي</a></li>
@@ -477,5 +477,6 @@ td a{display:inline-flex;align-items:center;justify-content:center;min-height:44
     <p>قدراتي مشروع مستقل مفتوح المصدر، غير تابع لهيئة تقويم التعليم والتدريب ولا معتمد منها. أسئلته أصلية ولا تمثّل أسئلة الاختبار الفعلية.</p>
   </footer>
 </div>
+<script>/* the app at /app does not register the worker itself: «ابدأ» registers it, then goes */document.querySelectorAll('a[href$="/app"]').forEach(function(a){a.addEventListener("click",function(e){var sw=navigator.serviceWorker;if(!sw||sw.controller||location.protocol!=="https:"||e.ctrlKey||e.metaKey||e.shiftKey)return;e.preventDefault();var to=a.href,done=0,go=function(){if(!done){done=1;location.href=to}};try{sw.register("/sw.js").then(go,go)}catch(x){go()}setTimeout(go,800)})})</script>
 </body>
 </html>
