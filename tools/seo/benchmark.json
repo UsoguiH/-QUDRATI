@@ -223,7 +223,8 @@
     "bing": "0 in Site Explorer. IndexNow received 122 URLs on 12-11; the sitemap had been read at 39 URLs and was resubmitted; the 50 new pages were sent through URL Submission (50 of the day's 100)",
     "brave": "0: search.brave.com «site:learnqudrati.com» says too few matches. Brave has no submit button; it finds a site through links from pages it already has, which is why the owner's posts and any outside mention matter for Claude"
    },
-   "liveAudit": "0 errors, 2 warnings (ETEC's pages unreadable by script), 89 sitemap URLs, 89 indexable pages"
+   "liveAudit": "0 errors, 2 warnings (ETEC's pages unreadable by script), 89 sitemap URLs, 89 indexable pages",
+   "whyBingAndBraveAreZero": "Looked into the same day at the owner's question. Nothing on the site blocks them: robots.txt allows Bingbot, a fetch as Bingbot answers 200 with no noindex, Vercel has no firewall rules, and Bing's live URL test says «URL can be indexed by Bing». Bing has simply never crawled the site: the home page is «Discovered but not crawled» since 2026-12-02, as qudrati.xyz was from 2026-11-01. Bing crawls a new domain with no links to it late, sometimes for months; its documented remedy is a support request for a domain review. Brave has no submission for new sites and finds them through links and the Web Discovery Project. What was done: the front page's description cut to 147 characters (Bing's live test called the 166 an error; main 7eacda1, live test clean after it), its four screenshots given alt text, «Request indexing» on the home page in Bing, a Bing Webmaster support request for a domain review (submitted 2026-12-11; the reply goes to the Bing account's e-mail), and Brave's re-fetch form (search.brave.com/submit-url) for /, /qudrat/rules/, /qudrat/laws.html and /qudrat-resources.html"
   }
  ]
 }
