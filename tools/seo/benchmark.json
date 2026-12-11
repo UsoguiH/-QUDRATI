@@ -190,6 +190,24 @@
     "Claude": "1 of 5"
    },
    "copilot": "not measured: sign-in required"
+  },
+  {
+   "date": "2026-12-11",
+   "what": "the deploy day (main 494cd75), after it went live",
+   "bingCopilotCitations": {
+    "value": 0,
+    "window": "the 90 days to 2026-12-10",
+    "how": "Bing Webmaster Tools, AI Performance (Microsoft Copilots and partners)"
+   },
+   "lighthouseMobile": {
+    "/": 97,
+    "/qudrat/laws.html": 97,
+    "/qudrat-kami.html": 98,
+    "/qudrat/percent.html": 100,
+    "/qudrat-methods.html": 98
+   },
+   "searchConsole": "front page indexed (old version, re-requested); /qudrat/laws.html, /qudrat/circle.html, /qudrat/top-laws.html and /qudrat-resources.html unknown to Google at the new address; square «Discovered, not indexed»; exponents, equations-squares and the hub «Google chose a different canonical» (the move from qudrati.xyz); speed-distance-time indexed. Indexing requested for all ten",
+   "liveAudit": "0 errors, 2 warnings (ETEC's pages unreadable by script), 39 indexable pages"
   }
  ]
 }

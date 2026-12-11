@@ -83,7 +83,7 @@
   <h2>The 10 methods: where each one stands</h2>
   <table>
     <tr><th></th><th>Method</th><th>Status</th><th>Who</th></tr>
-    <tr><td class="num">1</td><td>Send our pages to Bing (the way into ChatGPT and Copilot)</td><td><span class="pill blue">ready</span> right after the deploy, so Bing gets the new pages</td><td class="who">you, or me with your yes</td></tr>
+    <tr><td class="num">1</td><td>Send our pages to Bing (the way into ChatGPT and Copilot)</td><td><span class="pill green">done</span> on 11 December, right after the deploy: IndexNow sent the 39 pages (Bing answered 200 OK), and the sitemap was resubmitted in Bing Webmaster Tools. Bing's «AI Performance» report says Copilot cited us 0 times in the three months before, the starting point to watch</td><td class="who">done</td></tr>
     <tr><td class="num">2</td><td>Free PDF of the 403 rules</td><td><span class="pill green">built</span></td><td class="who">done</td></tr>
     <tr><td class="num">3</td><td>Honest "best sites" list page</td><td><span class="pill green">built</span></td><td class="who">done</td></tr>
     <tr><td class="num">4</td><td>Get onto other people's lists and pages</td><td><span class="pill blue">kit ready</span> 24 places and the messages, below</td><td class="who">you send</td></tr>
@@ -199,7 +199,8 @@ learnqudrati.com/qudrat/laws.pdf
 </section>
 
 <section>
-  <h2>Putting it live: the steps</h2>
+  <h2>Putting it live: done on 11 December</h2>
+  <p>It went live on 11 December (main <code>494cd75</code>). A test script checked 31 things on the private preview and then on learnqudrati.com, and all of them passed on the live site: the front page at <code>/</code>, the app at <code>/app</code> (hidden from Google), the redirects, the new files, the offline worker, and a returning student going straight to the app. The old qudrati.xyz links still go to the same page on learnqudrati.com. The site checker found 0 errors on the live site; Lighthouse on a phone: the front page 97, the laws page 97, the guide 98, the percent page 100. Search Console: the sitemap was resubmitted (39 pages) and indexing requested for the front page, the most-used-rules page, the comparison page, the laws page, square, circle, exponents, equations-squares, speed-distance-time and the lessons hub (about Google's daily limit). The laws page and circle page were «unknown to Google» at their new address until then. The GitHub repository now links learnqudrati.com, with a description and topics. These were the steps:</p>
   <ol class="steps">
     <li><b>You say go.</b> I commit the work on its own branch and open a preview deployment on Vercel. That's a private test address, not the live site.</li>
     <li><b>I test the preview</b>: the front page, <code>/app</code>, a returning student going straight to the app, the old qudrati.xyz links, the PDF, and the site checker.</li>
