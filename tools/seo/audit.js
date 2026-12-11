@@ -3429,6 +3429,11 @@ function dataHash() {
   /* opportunities */
   const opp = {};
   const LESSON_PAGE = new Map(); // lesson key -> its own indexable page (by its structured data or H1)
+  /* a rule's own page (/qudrat/rules/<slug>.html, tools/rule_pages.js): «lesson:n» -> its paths. It is
+     about that one rule, so it is a home for the rule's query as the lesson page is, and it names the
+     rule though its heading is the searched name («قانون المصافحات») rather than the data's («عدد المصافحات») */
+  const RULE_PAGES = new Map();
+  try { for (const [slug, rp] of Object.entries(require(path.join(ROOT, "tools", "rule_pages.js")))) { RULE_PAGES.set(rp.key, (RULE_PAGES.get(rp.key) || []).concat("/qudrat/rules/" + slug + ".html")); } } catch (e) { if (e.code !== "MODULE_NOT_FOUND") throw e; }
   /* a rule's name with its running number dropped: «السرعة المتوسطة (١)» and a heading
      «السرعة المتوسطة (٢)» name the same rule */
   const unNum = s => skel(norm(s).replace(/\(\s*[0-9٠-٩]+\s*\)/g, " "));
@@ -3501,7 +3506,8 @@ function dataHash() {
       /* a heading that names the rule; on a hub query (titleHas: «قوانين القدرات») a table row whose
          first cell names it counts the same, since a hub lists its rules as rows */
       const rowHeads = p => all(p.rRoot || p.root, n => n.tag === "tr").map(tr => { const c = all(tr, x => x.tag === "th" || x.tag === "td")[0]; return c ? unNum(textOf(c)) : ""; });
-      const headed = p => ruleNames.some(rn => headsOf(p).some(h => h.includes(rn)) || (!!e.titleHas && rowHeads(p).some(h => h.includes(rn))));
+      const ownPages = rq ? RULE_PAGES.get(rq.lesson + ":" + rq.n) || [] : [];
+      const headed = p => ownPages.includes(shortUrl(p.url)) || ruleNames.some(rn => headsOf(p).some(h => h.includes(rn)) || (!!e.titleHas && rowHeads(p).some(h => h.includes(rn))));
       /* the page an engine should pick: a heading naming the rule first, then the most query
          words in its title and H1, then a dedicated page over the all-rules hub */
       const qWords = norm(q.query).split(/\s+/).filter(x => x.length > 2 && !/^(قدرات|القدرات|اختبار|في|من|مع)$/.test(x));
@@ -3513,7 +3519,7 @@ function dataHash() {
       /* a query about one rule is meant for that rule's lesson page; ai-queries.json names it
          (`page`), and a `page` that is not the lesson's own page is a stale row */
       const lessonPg = rq && !e.titleHas ? LESSON_PAGE.get(rq.lesson) : null;
-      if (lessonPg && q.page && q.page !== shortUrl(lessonPg.url) && !q.pageWhy) add("warn", "ai-query-page-lesson", "tools/seo/ai-queries.json", `${q.id}: \`page\` is ${q.page}, but the rule ${rq.lesson} #${rq.n} «${rq.pName}» is taught on ${shortUrl(lessonPg.url)}; point the query at its lesson page (or say why not)`);
+      if (lessonPg && q.page && q.page !== shortUrl(lessonPg.url) && !ownPages.includes(q.page) && !q.pageWhy) add("warn", "ai-query-page-lesson", "tools/seo/ai-queries.json", `${q.id}: \`page\` is ${q.page}, but the rule ${rq.lesson} #${rq.n} «${rq.pName}» is taught on ${shortUrl(lessonPg.url)}; point the query at its lesson page (or say why not)`);
       const intended = q.page || (lessonPg ? shortUrl(lessonPg.url) : null);
       if (rq && !e.titleHas && !intended) add("warn", "ai-query-page-lesson", "tools/seo/ai-queries.json", `${q.id}: the rule's lesson ${rq.lesson} has no page of its own, so no page is meant to answer «${q.query}»`);
       if (intended) { // the page we mean to answer it

@@ -234,6 +234,8 @@ function readPage(file) {
 const pages = walk(ROOT, []).map(readPage).filter(Boolean);
 /* the guides: the root pages and any folder page that is not a lesson (a hub) */
 const isGuide = p => p.lesson < 0;
+/* a rule's own page (qudrat/rules/<slug>.html, 2026-12-11): listed in a group of its own after the lessons, not among the guides; the index of them stays a guide */
+const isRulePage = p => /^qudrat\/rules\/(?!index\.html$)/.test(p.rel);
 const guideRank = p => { const i = ROOT_ORDER.indexOf(p.rel); return i < 0 ? ROOT_ORDER.length + (p.rel.includes("/") ? 0 : 1) : i; };
 pages.sort((a, b) => {
   if (a.rel === "index.html" || b.rel === "index.html") return a.rel === "index.html" ? -1 : 1;
@@ -246,8 +248,9 @@ if (!home) throw new Error("index.html is not public: its canonical must be " + 
 
 /* groups for the lists: the guides, then each unit's lesson pages in the app's order */
 function groups() {
-  const out = [{ name: "أدلّة القسم الكمي في اختبار القدرات", pages: pages.filter(p => p !== home && isGuide(p)) }];
+  const out = [{ name: "أدلّة القسم الكمي في اختبار القدرات", pages: pages.filter(p => p !== home && isGuide(p) && !isRulePage(p)) }];
   for (const u of UNITS) out.push({ name: `دروس وحدة «${u.title}»`, pages: pages.filter(p => !isGuide(p) && LESSON_ORDER[p.lesson].unit === u) });
+  out.push({ name: "قوانين القدرات بالتفصيل: صفحة لكل قانون", pages: pages.filter(isRulePage) });
   return out.filter(g => g.pages.length);
 }
 const GROUPS = groups();

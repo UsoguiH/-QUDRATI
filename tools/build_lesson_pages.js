@@ -662,6 +662,7 @@ function buildModel() {
     const slugOf = new Map(m.faq.map(([name, , slug]) => [name, slug]));
     for (const r of l.rules) {
       r.id = slugOf.get(r.name) || RULE_IDS[tk + "|" + r.name] || "r-" + hash6(r.name); r.ex = EX[tk + "|" + r.name] || null;
+      r.key = tk + ":" + r.n;
       r.except = EXCEPT[tk + "|" + r.name] || null; r.seePage = SEE_PAGE[tk + "|" + r.name] || null;
       /* `orig` is the data's name, which every table here is keyed by; `name` is what the page shows */
       r.orig = r.name; r.name = NAME_FIX[tk + "|" + r.name] || r.name;
@@ -983,6 +984,8 @@ const SITE_LINKS = [
   ["/qudrat/", "دروس القسم الكمي في القدرات"],
   ["/qudrat/laws.html", "قوانين القدرات كمي"],
   ["/qudrat/top-laws.html", "أهم قوانين القدرات كمي: الأكثر تكراراً"],
+  ["/qudrat/rules/", "قوانين القدرات بالتفصيل: صفحة لكل قانون"],
+  ["/qudrat/tables.html", "جداول التأسيس للقدرات"],
   ["/qudrat/comparisons.html", "أسئلة المقارنة في القدرات"],
   ["/qudrat-methods.html", "أسئلة قدرات كمي مع طريقة الحل"],
   ["/qudrat-mock-test.html", "اختبار قدرات كمي تجريبي مجاني"],
@@ -1117,7 +1120,7 @@ ${showPlain ? `  <p><span class="lab">بالكلمات:</span> ${T(c.plain)}</p>
 ${r.fig ? `  <div class="fig" role="img" aria-label="${esc(plain("رسم يوضّح: " + c.example))}">${svgFig(r.fig)}</div>\n` : ""}${condHtml(r)}  <p><span class="lab">مثال:</span> ${T(r.ex && r.ex.replace ? r.ex.ex : c.example)}</p>
 ${r.ex && !r.ex.replace ? `  <p><span class="lab">مثال كامل:</span> ${T(r.ex.ex)}</p>
 ` : ""}${whenHtml(r, true)}  <p class="hook"><span class="lab">تذكّر:</span> ${T(c.hook)}</p>
-${seeHtml(r)}${trapsHtml(r.traps)}</section>`;
+${seeHtml(r)}${rulePageLink(r)}${trapsHtml(r.traps)}</section>`;
 }
 /* a rule with no teaching card: its own heading, its formula and when to use it */
 function ruleMini(r) {
@@ -1125,11 +1128,12 @@ function ruleMini(r) {
   <h3 id="${r.id}-h">${T(r.name)}</h3>
   ${formulaHtml(r)}
 ${condHtml(r)}${r.ex ? `  <p><span class="lab">مثال:</span> ${T(r.ex.ex)}</p>
-` : ""}${whenHtml(r, !!r.ex)}${seeHtml(r)}${trapsHtml(r.traps)}</section>`;
+` : ""}${whenHtml(r, !!r.ex)}${seeHtml(r)}${rulePageLink(r)}${trapsHtml(r.traps)}</section>`;
 }
 /* a condition the data's line leaves out */
-const condHtml = r => (r.ex && r.ex.cond ? `  <p class="cond"><span class="lab">الشرط:</span> ${T(r.ex.cond)}</p>
-` : "") + (r.except ? `  <p class="cond"><span class="lab">انتبه:</span> ${T(r.except.text)}${r.except.see ? ` (<a href="#${r.except.see}">${esc(r.except.seeName)}</a>)` : ""}</p>
+/* `base`: the lesson page's path when the line is drawn on another page (a rule page), so the companion rule's link still lands */
+const condHtml = (r, base = "") => (r.ex && r.ex.cond ? `  <p class="cond"><span class="lab">الشرط:</span> ${T(r.ex.cond)}</p>
+` : "") + (r.except ? `  <p class="cond"><span class="lab">انتبه:</span> ${T(r.except.text)}${r.except.see ? ` (<a href="${base}#${r.except.see}">${esc(r.except.seeName)}</a>)` : ""}</p>
 ` : "");
 /* the formula in a table cell, with its condition */
 const formulaCell = r => T(r.formula) + (r.ex && r.ex.cond ? ` <span class="cond">(${T(r.ex.cond)})</span>` : "")
@@ -1386,6 +1390,8 @@ ${crumbHtml(trail)}
 ${units.map(u => `    <li><a href="#${u.key}">${esc(u.title)}</a></li>`).join("\n")}
     <li><a href="/qudrat/laws.html">ورقة القوانين</a></li>
     <li><a href="/qudrat/top-laws.html">أهم القوانين: الأكثر تكراراً</a></li>
+    <li><a href="/qudrat/rules/">القوانين بالتفصيل: صفحة لكل قانون</a></li>
+    <li><a href="/qudrat/tables.html">جداول التأسيس</a></li>
     <li><a href="/qudrat/comparisons.html">أسئلة المقارنة</a></li>
   </ul></nav>
 ${ctaIn("تدرّب على هذه الدروس بالترتيب في لعبة قدراتي، واختبار تحديد المستوى يتخطّى بك ما تعرفه — مجاناً وبدون تسجيل.")}
@@ -1686,6 +1692,363 @@ ${cta("ابدأ بالقوانين التي تتكرر", "في قدراتي كل
 </article>
 </main>
 ${foot("/qudrat/top-laws.html", dates.modified)}
+</div>
+</body>
+</html>
+`;
+}
+
+/* ------------------------------------------------------------------ rule pages */
+/* One page per rule that students search by name («قانون مساحة الدائرة», «قانون المصافحات»,
+   «جدول الأسس المشهورة»): the shape that holds first place for these searches (a short page per
+   rule: when, steps, a solved example, the usual mistake, how often it comes, related rules, FAQ),
+   filled with what only we have: the rule's card and figure from the data, a second worked
+   example, a practice question, and how many of our 255 questions use it, linked to where each is
+   solved. The words that are not the data's are in tools/rule_pages.js, each page's numbers
+   recomputed by its `verify` before anything is written. Pages live at /qudrat/rules/<slug>.html;
+   a slug never changes once published. Wave 1 (2026-12-11): the 48 rules Search Console and
+   Google Saudi showed students typing. */
+const RULE_PAGES = require("./rule_pages.js");
+const RULES_DIR = "/qudrat/rules/";
+const RULE_PAGE_LIST = Object.entries(RULE_PAGES).map(([slug, p]) => ({ slug, ...p, href: `${RULES_DIR}${slug}.html`, url: `${SITE}${RULES_DIR}${slug}.html` }));
+const RULE_PAGE_BY_KEY = RULE_PAGE_LIST.reduce((m, p) => ((m[p.key] = m[p.key] || []).push(p), m), {});
+function checkRulePages(M) {
+  const keys = new Set(M.all.flatMap(l => l.rules.map(r => r.key)));
+  const DIGIT = /[0-9]/, BAD = /[\u{1F300}-\u{1FAFF}\u{2600}-\u{26FF}·]/u;
+  const texts = p => [p.h1, p.title, p.desc, p.lead, p.formula || "", ...p.steps, p.example2.q, ...p.example2.sol, p.mistake,
+    p.tryQ.q, ...p.tryQ.choices, p.tryQ.sol, ...p.faq.flat(), ...p.related];
+  for (const p of RULE_PAGE_LIST) {
+    if (!/^[a-z0-9-]+$/.test(p.slug)) throw new Error(`rule page «${p.slug}»: a slug is lowercase ASCII`);
+    if (!keys.has(p.key)) throw new Error(`rule page «${p.slug}»: no rule ${p.key} in the data`);
+    if (!p.verify()) throw new Error(`rule page «${p.slug}»: its numbers do not compute`);
+    if (p.tryQ.choices.length !== 4 || !(p.tryQ.a >= 0 && p.tryQ.a < 4) || new Set(p.tryQ.choices).size !== 4) throw new Error(`rule page «${p.slug}»: its question needs four different choices and an answer`);
+    if (p.title.length > 62) throw new Error(`rule page «${p.slug}»: title over 62 characters`);
+    for (const t of texts(p)) { if (DIGIT.test(t)) throw new Error(`rule page «${p.slug}»: a Latin digit in «${t}»`); if (BAD.test(t)) throw new Error(`rule page «${p.slug}»: an emoji or «·» in «${t}»`); }
+  }
+}
+/* where each bank question is solved on the site, and its heading */
+function questionHomes(M) {
+  const home = new Map();
+  for (const l of M.all) for (const q of l.practice) home.set(q.id, { href: `${l.href}#q-${q.id}`, q });
+  for (const l of M.all) for (const q of l.methodQs || []) if (!home.has(q.id)) home.set(q.id, { href: `/qudrat-methods.html#q-${q.id}`, q });
+  for (const q of [...M.comparisons, ...M.insuffQs]) if (!home.has(q.id)) home.set(q.id, { href: `/qudrat/comparisons.html#q-${q.id}`, q });
+  const all = new Map(M.all.flatMap(l => l.questions.map(q => [q.id, q])));
+  for (const id of M.D.mockIds) if (!home.has(id) && all.has(id)) home.set(id, { href: `/qudrat-mock-test.html#q-${id}`, q: all.get(id) });
+  return home;
+}
+const ruleOfKey = (M, key) => { for (const l of M.all) for (const r of l.rules) if (r.key === key) return { l, r }; throw new Error("no rule " + key); };
+/* a related rule: its own page when it has one, else its card on its lesson page */
+function relatedLink(M, l, name) {
+  const r = l.rules.find(x => x.name === name || x.orig === name);
+  if (!r) throw new Error(`rule page: «${name}» is not a rule of ${l.tk}`);
+  const own = (RULE_PAGE_BY_KEY[r.key] || [])[0];
+  return own ? `<a href="${own.href}">${T(own.h1.replace(/ في القدرات$/, ""))}</a>` : `<a href="${l.href}#${r.id}">${T(r.name)}</a>`;
+}
+function rulePage(p, M, dates, cssV) {
+  const { l, r } = ruleOfKey(M, p.key);
+  const tags = JSON.parse(fs.readFileSync(TAGS, "utf8")).questions;
+  const homes = questionHomes(M);
+  const uses = Object.entries(tags).filter(([, t]) => t.rules.includes(p.key)).map(([id]) => id);
+  const shown = uses.filter(id => homes.has(id));
+  const main = uses.filter(id => tags[id].main === p.key).length;
+  const name = p.h1.replace(/ في القدرات$/, "");
+  const title = `${p.title} | قدراتي`;
+  const card = r.card;
+  const ex1 = r.ex && r.ex.replace ? r.ex.ex : card ? card.example : null;
+  const trail = [{ name: "قدراتي", url: SITE + "/", href: "/" }, { name: "دروس القسم الكمي", url: HUB_URL, href: "/qudrat/" },
+    { name: l.h, url: l.url, href: l.href }, { name }];
+  const faq = p.faq.map(([q, a]) => ({ q, a }));
+  const ld = [
+    { "@type": "Article", "@id": p.url + "#article", headline: p.h1, description: p.desc, inLanguage: "ar", url: p.url, mainEntityOfPage: p.url,
+      datePublished: dates.published, dateModified: dates.modified, image: imgUrls(l.slug),
+      author: { "@id": SITE + "/#org" }, publisher: { "@id": SITE + "/#org" }, isPartOf: { "@id": SITE + "/#website" },
+      about: { "@type": "Thing", name: `${bare(r.name)} في القسم الكمي من اختبار القدرات العامة` },
+      educationalLevel: "المرحلة الثانوية" },
+    ORG, WEBSITE, crumbLd(p.url, trail), faqLd(p.url, faq),
+  ];
+  const formula = p.formula ? `<p class="f"><span class="k">القانون:</span> ${T(p.formula)}</p>` + `
+  <p><span class="lab">من قانون الدرس «${esc(r.name)}»:</span> ${T(r.formula)}</p>` : (memoRows(r) ? memoTable(r, memoRows(r)) : formulaHtml(r));
+  const showPlain = card && !p.formula && plain(card.plain) !== plain(r.formula);
+  const letter = i => LETTERS[i];
+  const qList = shown.slice(0, 6).map(id => { const h = homes.get(id); return `    <li><a href="${h.href}">${T(qHeadText(h.q))}</a></li>`; });
+  return `${head({ title, desc: p.desc, url: p.url, type: "article", ld, cssV, img: l.slug, imgAlt: p.h1 })}
+<body>
+<a class="skip" href="#main">انتقل إلى المحتوى</a>
+<div class="page">
+${crumbHtml(trail)}
+<main id="main">
+<article>
+  <h1>${T(p.h1)}</h1>
+  <p class="lead">${T(p.lead)}</p>
+  <section class="rule" aria-label="${esc(bare(name))}">
+  ${formula}
+${showPlain ? `  <p><span class="lab">بالكلمات:</span> ${T(card.plain)}</p>\n` : ""}${card && !p.formula ? `  <p>${T(card.say)}</p>\n` : ""}${r.fig && !p.formula ? `  <div class="fig" role="img" aria-label="${esc(plain("رسم يوضّح: " + (card ? card.example : r.name)))}">${svgFig(r.fig)}</div>\n` : ""}${card ? `  <p class="hook"><span class="lab">تذكّر:</span> ${T(card.hook)}</p>\n` : ""}  </section>
+  <nav class="toc" id="toc" aria-label="في هذه الصفحة"><ul>
+    <li><a href="#when">متى تستخدمه</a></li>
+    <li><a href="#steps">خطوات الحل</a></li>
+    <li><a href="#examples">أمثلة محلولة</a></li>
+    <li><a href="#mistake">الخطأ الشائع</a></li>
+    <li><a href="#try">جرّب بنفسك</a></li>
+    <li><a href="#faq">أسئلة شائعة</a></li>
+  </ul></nav>
+
+  <h2 id="when">متى تستخدم ${T(bare(name))}؟</h2>
+${whenHtml(r, !!ex1)}${condHtml(r, l.href)}
+  <h2 id="steps">خطوات الحل</h2>
+  <ol>
+${p.steps.map(s => `    <li>${T(s)}</li>`).join("\n")}
+  </ol>
+
+  <h2 id="examples">أمثلة محلولة</h2>
+${ex1 ? `  <p><span class="lab">مثال ١:</span> ${T(ex1)}</p>\n` : ""}  <p><span class="lab">مثال ${ex1 ? "٢" : "١"}:</span> ${T(p.example2.q)}</p>
+  <ol>
+${p.example2.sol.map(s => `    <li>${T(s)}</li>`).join("\n")}
+  </ol>
+
+  <h2 id="mistake">الخطأ الشائع في ${T(bare(name))}</h2>
+  <p>${T(p.mistake)}</p>
+${trapsHtml(r.traps)}
+  <h2 id="try">جرّب بنفسك</h2>
+  <article class="qcard" id="try-q">
+  <h3><span class="qn">سؤال:</span> ${T(p.tryQ.q)}</h3>
+  <ol class="choices pick">
+${p.tryQ.choices.map((c, i) => `    <li${i === p.tryQ.a ? ' class="c"' : ""}>${pickInput("a-try", i)} <span class="l">${letter(i)}</span> <span>${T(c)}</span></label></li>`).join("\n")}
+  </ol>
+  <details>
+    <summary>اعرض الحل</summary>
+    <div class="ans">
+      <p class="ok">الإجابة الصحيحة: (${letter(p.tryQ.a)}) ${T(p.tryQ.choices[p.tryQ.a])}</p>
+      <p>${T(p.tryQ.sol)}</p>
+    </div>
+  </details>
+  </article>
+${ctaIn(`تدرّب على ${T(bare(name))} وأخواته في لعبة قدراتي: الدرس، ثم أسئلة بأسلوب الاختبار، ومراجعة لما أخطأت فيه — مجاناً وبدون تسجيل.`)}
+${uses.length ? `
+  <h2 id="count">كم يتكرر في الأسئلة؟</h2>
+  <p>من أسئلة قدراتي الأصلية (${nQs(Object.keys(tags).length)}) يحتاج حلُّ ${nQs(uses.length)} هذا القانون${main ? `، ${main === uses.length ? "وكلها تختبره أساساً" : `منها ${nQs(main)} تختبره أساساً`}` : "، خطوةً داخل الحل"}. هذا عدّ لأسئلتنا، لا لأسئلة الاختبار الرسمي. <a href="/qudrat/top-laws.html">أهم القوانين بالترتيب</a>.</p>
+${qList.length ? `  <ul>\n${qList.join("\n")}\n  </ul>\n` : ""}` : ""}
+  <h2 id="related">قوانين قريبة منه</h2>
+  <ul>
+${p.related.map(n => `    <li>${relatedLink(M, l, n)}</li>`).join("\n")}
+    <li><a href="${l.href}">كل قوانين درس ${esc(l.t)} بالأمثلة</a></li>
+    <li><a href="${RULES_DIR}">قوانين القدرات بالتفصيل: صفحة لكل قانون</a></li>
+  </ul>
+
+  <h2 id="faq">أسئلة شائعة عن ${T(bare(name))}</h2>
+  <dl class="faq">
+${faq.map(f => `    <dt>${T(f.q)}</dt>\n    <dd>${T(f.a)}</dd>`).join("\n")}
+  </dl>
+${cta(`ثبّت ${T(bare(name))} بالتمرين`, "في قدراتي يأتي كل قانون في درسه القصير، ثم أسئلة بأسلوب الاختبار ومؤقّت بإيقاعه، ومراجعة لأخطائك. مجاناً وبدون تسجيل.")}
+</article>
+</main>
+${foot(p.href, dates.modified)}
+</div>
+</body>
+</html>
+`;
+}
+/* the index of the rule pages, by unit and lesson */
+function rulesIndexPage(M, dates, cssV) {
+  const url = SITE + RULES_DIR;
+  const h1 = "قوانين القدرات كمي بالتفصيل: صفحة لكل قانون";
+  const title = `${h1} | قدراتي`;
+  const desc = fit([`أشهر قوانين القدرات كمي، لكل قانون صفحة: الصيغة ومتى تستخدمها وخطوات الحل ومثالان محلولان والخطأ الشائع وسؤال تجرّبه. ${nRules(RULE_PAGE_LIST.length)} حتى الآن.`]);
+  const trail = [{ name: "قدراتي", url: SITE + "/", href: "/" }, { name: "دروس القسم الكمي", url: HUB_URL, href: "/qudrat/" }, { name: "القوانين بالتفصيل" }];
+  const byUnit = M.units.map(u => ({ u, ls: u.lessons.map(l => ({ l, ps: RULE_PAGE_LIST.filter(p => l.rules.some(r => r.key === p.key)) })).filter(x => x.ps.length) })).filter(x => x.ls.length);
+  const ld = [
+    { "@type": "CollectionPage", "@id": url + "#collection", name: h1, headline: h1, description: desc, url, inLanguage: "ar",
+      datePublished: dates.published, dateModified: dates.modified, isPartOf: { "@id": SITE + "/#website" }, publisher: { "@id": SITE + "/#org" }, image: imgUrls("laws"),
+      mainEntity: { "@type": "ItemList", "@id": url + "#rules", numberOfItems: RULE_PAGE_LIST.length,
+        itemListElement: byUnit.flatMap(x => x.ls.flatMap(y => y.ps)).map((p, i) => ({ "@type": "ListItem", position: i + 1, name: p.h1, url: p.url })) } },
+    ORG, WEBSITE, crumbLd(url, trail),
+  ];
+  const line = p => { const { r } = ruleOfKey(M, p.key); return `      <li><a href="${p.href}"><span class="t">${T(p.h1.replace(/ في القدرات$/, ""))}</span> <span class="s">${T(p.formula || r.formula)}</span></a></li>`; };
+  return `${head({ title, desc, url, type: "website", ld, cssV, img: "laws", imgAlt: h1 })}
+<body>
+<a class="skip" href="#main">انتقل إلى المحتوى</a>
+<div class="page">
+${crumbHtml(trail)}
+<main id="main">
+  <h1>${esc(h1)}</h1>
+  <p class="lead">لكل قانون هنا صفحته: الصيغة، ومتى تستخدمه في القدرات، وخطوات الحل، ومثالان محلولان، والخطأ الذي يقع فيه الطلاب، وسؤال تجرّبه بحلّه، وكم سؤالاً من أسئلتنا يحتاجه. وكل القوانين (${nRules(M.totals.rules)}) في <a href="/qudrat/laws.html">ورقة القوانين</a>.</p>
+  <nav class="toc" aria-label="الوحدات"><ul>
+${byUnit.map(x => `    <li><a href="#${x.u.key}">${esc(x.u.title)}</a></li>`).join("\n")}
+  </ul></nav>
+${byUnit.map(x => `
+  <section class="unit" id="${x.u.key}" aria-labelledby="${x.u.key}-h">
+    <h2 id="${x.u.key}-h">${esc(x.u.title)}</h2>
+${x.ls.map(y => `    <h3><a href="${y.l.href}">${esc(y.l.h)}</a></h3>
+    <ul class="cards two">
+${y.ps.map(line).join("\n")}
+    </ul>`).join("\n")}
+  </section>`).join("\n")}
+${cta("تدرّب على هذه القوانين وأنت تلعب", "قدراتي لعبة مجانية على طريقة دولينجو: دروس قصيرة، وأسئلة بأسلوب الاختبار، ومراجعة لأخطائك. بدون تسجيل.")}
+</main>
+${foot(RULES_DIR, dates.modified)}
+</div>
+</body>
+</html>
+`;
+}
+/* under a rule on its lesson page: its own page, when it has one */
+const rulePageLink = r => (RULE_PAGE_BY_KEY[r.key] || []).map(p => `  <p class="see"><span class="lab">بالتفصيل:</span> <a href="${p.href}">${T(p.h1)}: الخطوات ومثالان وسؤال بحلّه</a></p>\n`).join("");
+
+/* ------------------------------------------------------------------ foundation tables */
+/* «جداول التأسيس للقدرات»: the tables students learn before the rules (the search family «جداول
+   التأسيس», «جدول الأسس المشهورة», «جدول المربعات», «جدول الكسور والنسب»), every number computed
+   here, none typed: the multiplication table, squares and cubes, the powers that come up, the
+   roots, the fractions as decimals and percents, the primes under a hundred. */
+const TABLES_URL = SITE + "/qudrat/tables.html";
+/* a fraction's decimal: exact when it ends, else its first three digits and «…» */
+function decAr(n, d) {
+  let x = n / d; const s = String(Math.round(x * 1e6) / 1e6);
+  const ends = (() => { let k = d; for (const p of [2, 5]) while (k % p === 0) k /= p; return k === 1; })();
+  if (ends) return toAr(s).replace(".", "٫");
+  /* cut, never rounded: ١/٦ is ٠٫١٦٦…, not ٠٫١٦٧ */
+  return toAr((Math.floor(x * 1000 + 1e-9) / 1000).toFixed(3)).replace(".", "٫") + "…";
+}
+/* a fraction's percent: whole, a decimal that ends, or a whole and a fraction («٣٣ و١/٣٪») */
+function pctAr(n, d) {
+  const p = n * 100 / d;
+  if (Number.isInteger(p)) return toAr(p) + "٪";
+  const whole = Math.floor(p), rest = n * 100 - whole * d;
+  const g = (a, b) => b ? g(b, a % b) : a, k = g(rest, d);
+  const ends = (() => { let q = d / k; for (const f of [2, 5]) while (q % f === 0) q /= f; return q === 1; })();
+  if (ends) return toAr(String(p)).replace(".", "٫") + "٪";
+  return `${toAr(whole)} و${toAr(rest / k)}/${toAr(d / k)}٪`;
+}
+function tablesPage(M, dates, cssV) {
+  const url = TABLES_URL;
+  const h1 = "جداول التأسيس للقدرات: الضرب والمربعات والأسس والجذور والكسور";
+  const title = "جداول التأسيس للقدرات: الضرب والأسس والجذور والكسور | قدراتي";
+  const desc = fit(["جداول التأسيس للقدرات كمي في صفحة: جدول الضرب، والمربعات إلى ٢٥، والمكعبات، والأسس المشهورة، والجذور، والكسور بالعشري والنسبة المئوية، والأعداد الأولية."]);
+  const range = (a, b) => Array.from({ length: b - a + 1 }, (_, i) => a + i);
+  const mult = `  <div class="tw"><table class="grid">
+    <caption>جدول الضرب من ١ إلى ١٢</caption>
+    <thead><tr><th scope="col">×</th>${range(1, 12).map(c => `<th scope="col">${toAr(c)}</th>`).join("")}</tr></thead>
+    <tbody>
+${range(1, 12).map(r => `      <tr><th scope="row">${toAr(r)}</th>${range(1, 12).map(c => `<td>${toAr(r * c)}</td>`).join("")}</tr>`).join("\n")}
+    </tbody>
+  </table></div>`;
+  const sq = range(1, 25), half = Math.ceil(sq.length / 2);
+  const squares = `  <div class="tw"><table>
+    <caption>مربعات الأعداد من ١ إلى ٢٥، ومنها جذورها</caption>
+    <thead><tr><th scope="col">العدد</th><th scope="col">مربعه</th><th scope="col">العدد</th><th scope="col">مربعه</th></tr></thead>
+    <tbody>
+${range(0, half - 1).map(i => { const a = sq[i], b = sq[i + half]; return `      <tr><th scope="row">${toAr(a)}</th><td>${toAr(a * a)}</td>${b ? `<th scope="row">${toAr(b)}</th><td>${toAr(b * b)}</td>` : "<td></td><td></td>"}</tr>`; }).join("\n")}
+    </tbody>
+  </table></div>`;
+  const cubes = `  <div class="tw"><table>
+    <caption>مكعبات الأعداد من ١ إلى ١٢، ومنها الجذور التكعيبية</caption>
+    <thead><tr><th scope="col">العدد</th>${range(1, 12).map(c => `<th scope="col">${toAr(c)}</th>`).join("")}</tr></thead>
+    <tbody><tr><th scope="row">مكعبه</th>${range(1, 12).map(c => `<td>${toAr(c ** 3)}</td>`).join("")}</tr></tbody>
+  </table></div>`;
+  const POW = [[2, 10], [3, 6], [4, 5], [5, 4], [6, 3], [7, 3], [8, 3], [9, 3], [10, 6]];
+  const powers = `  <div class="tw"><table>
+    <caption>الأسس المشهورة في القدرات</caption>
+    <thead><tr><th scope="col">الأساس</th><th scope="col">قواه</th></tr></thead>
+    <tbody>
+${POW.map(([b, n]) => `      <tr><th scope="row">${toAr(b)}</th><td>${T(range(1, n).map(e => `${toAr(b)}^${toAr(e)} = ${toAr(b ** e)}`).join(" ، "))}</td></tr>`).join("\n")}
+    </tbody>
+  </table></div>`;
+  const ROOTS = [2, 3, 5, 6, 7, 8, 10, 11, 12];
+  const roots = `  <div class="tw"><table>
+    <caption>جذور تربيعية تقريبية لأعداد ليست مربعات كاملة</caption>
+    <thead><tr><th scope="col">الجذر</th>${ROOTS.map(n => `<th scope="col">√${toAr(n)}</th>`).join("")}</tr></thead>
+    <tbody><tr><th scope="row">تقريباً</th>${ROOTS.map(n => `<td>${toAr(Math.sqrt(n).toFixed(2)).replace(".", "٫")}</td>`).join("")}</tr></tbody>
+  </table></div>`;
+  const FR = [[1, 2], [1, 3], [2, 3], [1, 4], [3, 4], [1, 5], [2, 5], [3, 5], [4, 5], [1, 6], [5, 6], [1, 8], [3, 8], [5, 8], [7, 8], [1, 9], [1, 10], [1, 20], [1, 25], [1, 50]];
+  const fractions = `  <div class="tw"><table>
+    <caption>الكسور المشهورة بالعدد العشري والنسبة المئوية</caption>
+    <thead><tr><th scope="col">الكسر</th><th scope="col">العدد العشري</th><th scope="col">النسبة المئوية</th></tr></thead>
+    <tbody>
+${FR.map(([n, d]) => `      <tr><th scope="row">${T(`${toAr(n)}/${toAr(d)}`)}</th><td>${T(decAr(n, d))}</td><td>${T(pctAr(n, d))}</td></tr>`).join("\n")}
+    </tbody>
+  </table></div>`;
+  const primes = range(2, 100).filter(n => range(2, Math.floor(Math.sqrt(n))).every(k => n % k));
+  const powersRule = (RULE_PAGE_BY_KEY["numbers.powers:1"] || [])[0], rootsRule = (RULE_PAGE_BY_KEY["numbers.roots:1"] || [])[0], pctRule = (RULE_PAGE_BY_KEY["ratios.percent:4"] || [])[0];
+  const lessonOf = key => M.all.find(l => l.tk === key);
+  const div = lessonOf("skills.divisibility") || M.all.find(l => /القسمة/.test(l.title));
+  const faq = [
+    { q: "ما جداول التأسيس للقدرات؟", a: "هي جداول تحفظها قبل القوانين لأنها تختصر الحساب في أغلب أسئلة الكمي: جدول الضرب حتى ١٢، ومربعات الأعداد حتى ٢٥، والمكعبات حتى ١٢، والأسس المشهورة، والجذور التقريبية، والكسور المشهورة بالعشري والنسبة المئوية." },
+    { q: "هل تكفي جداول التأسيس للحصول على درجة عالية في القدرات؟", a: "لا. هي الأساس الذي يسرّع الحساب، وبعدها تحتاج القوانين وطرق الحل والتدريب على أسئلة بأسلوب الاختبار مع الوقت." },
+    { q: "وش أهم جدول أحفظه للقدرات؟", a: "جدول الضرب حتى ١٢ ومربعات الأعداد حتى ٢٥، لأنهما يدخلان في الجذور والمساحات وفيثاغورس والنسب. ثم الكسور المشهورة بنسبها المئوية." },
+    { q: "كم يوماً أحتاج لحفظ جداول التأسيس؟", a: "يكفي أغلب الطلاب أسبوع إلى أسبوعين بمراجعة قصيرة كل يوم: جدول في اليوم، ثم اختبار نفسك عليه في اليوم التالي قبل الجدول الجديد." },
+  ];
+  const trail = [{ name: "قدراتي", url: SITE + "/", href: "/" }, { name: "دروس القسم الكمي", url: HUB_URL, href: "/qudrat/" }, { name: "جداول التأسيس" }];
+  const ld = [
+    { "@type": "Article", "@id": url + "#article", headline: h1, description: desc, inLanguage: "ar", url, mainEntityOfPage: url,
+      datePublished: dates.published, dateModified: dates.modified, image: imgUrls("laws"),
+      author: { "@id": SITE + "/#org" }, publisher: { "@id": SITE + "/#org" }, isPartOf: { "@id": SITE + "/#website" },
+      about: { "@type": "Thing", name: "جداول التأسيس للقسم الكمي في اختبار القدرات العامة" } },
+    ORG, WEBSITE, crumbLd(url, trail), faqLd(url, faq),
+  ];
+  return `${head({ title, desc, url, type: "article", ld, cssV, img: "laws", imgAlt: h1 })}
+<body>
+<a class="skip" href="#main">انتقل إلى المحتوى</a>
+<div class="page">
+${crumbHtml(trail)}
+<main id="main">
+<article>
+  <h1>${esc(h1)}</h1>
+  <p class="lead">هذه جداول التأسيس للقدرات كمي في صفحة واحدة: احفظها قبل القوانين، فهي التي تجعل الحساب في رأسك أسرع من الورقة. كل رقم فيها محسوب، وتحت كل جدول متى تحتاجه في الاختبار.</p>
+  <nav class="toc" id="toc" aria-label="الجداول"><ul>
+    <li><a href="#mult">جدول الضرب</a></li>
+    <li><a href="#squares">المربعات والجذور</a></li>
+    <li><a href="#cubes">المكعبات</a></li>
+    <li><a href="#powers">الأسس المشهورة</a></li>
+    <li><a href="#roots">الجذور التقريبية</a></li>
+    <li><a href="#fractions">الكسور والنسب المئوية</a></li>
+    <li><a href="#primes">الأعداد الأولية</a></li>
+    <li><a href="#plan">كيف تحفظها</a></li>
+  </ul></nav>
+
+  <h2 id="mult">جدول الضرب من ١ إلى ١٢</h2>
+  <p>تحتاجه في كل شيء: القسمة والكسور والمضاعف المشترك والمساحات. احفظه حتى تقول ناتج ٧ × ٨ قبل أن تفكر.</p>
+${mult}
+
+  <h2 id="squares">مربعات الأعداد من ١ إلى ٢٥</h2>
+  <p>اقرأ الجدول في الاتجاهين: ١٤ × ١٤ = ١٩٦، و√١٩٦ = ١٤. تحتاجه في الجذور وفيثاغورس ومساحة المربع والدائرة.${rootsRule ? ` وتفصيله في <a href="${rootsRule.href}">${T(rootsRule.h1)}</a>.` : ""}</p>
+${squares}
+
+  <h2 id="cubes">المكعبات من ١ إلى ١٢</h2>
+  <p>تحتاجها في حجم المكعب والجذر التكعيبي: ∛٣٤٣ = ٧ لأن ٧ × ٧ × ٧ = ٣٤٣.</p>
+${cubes}
+
+  <h2 id="powers">قوى الأعداد التي تتكرر في القدرات</h2>
+  <p>قوى ٢ و٣ و٥ هي التي تتكرر في أسئلة الأسس والمعادلات الأسية: إذا رأيت ٢٥٦ فتذكّر أنها ${T("٢^٨")}، و${T("٤^٤")} أيضاً.${powersRule ? ` وطريقة استعمال الجدول في السؤال في <a href="${powersRule.href}">${T(powersRule.h1)}</a>.` : ""}</p>
+${powers}
+
+  <h2 id="roots">الجذور التربيعية التقريبية</h2>
+  <p>تكفيك لمقارنة الجذور وتقدير النواتج: √٢ أكبر قليلاً من ١٫٤، و√٣ أكبر قليلاً من ١٫٧.</p>
+${roots}
+
+  <h2 id="fractions">الكسور المشهورة بالعدد العشري والنسبة المئوية</h2>
+  <p>كل صف ثلاث كتابات لعدد واحد. حين ترى ١٢٫٥٪ في سؤال فهي الثُّمن، وحين ترى ٠٫٢ فهي الخُمس.${pctRule ? ` وتفصيلها في <a href="${pctRule.href}">${T(pctRule.h1)}</a>.` : ""}</p>
+${fractions}
+
+  <h2 id="primes">الأعداد الأولية أقل من ١٠٠</h2>
+  <p>العدد الأولي لا يقبل القسمة إلا على ١ وعلى نفسه. والواحد ليس أولياً، و٢ هو العدد الأولي الزوجي الوحيد. عددها تحت المئة ${toAr(primes.length)}:</p>
+  <p class="f">${primes.map(toAr).join(" ، ")}</p>
+${div ? `  <p>ولقابلية القسمة على ٢ و٣ و٤ و٥ و٩ وغيرها قواعدها في <a href="${div.href}">درس ${esc(div.t)}</a>.</p>\n` : ""}${ctaIn("بعد الجداول تأتي القوانين: في لعبة قدراتي يأتي كل قانون في درس قصير ثم أسئلة بأسلوب الاختبار — مجاناً وبدون تسجيل.")}
+
+  <h2 id="plan">كيف تحفظ جداول التأسيس في أسبوعين</h2>
+  <ol>
+    <li>جدول في اليوم: الضرب أولاً، ثم المربعات، ثم الأسس، ثم الكسور.</li>
+    <li>اكتبه من ذاكرتك قبل أن تنظر إليه، ثم صحّح ما أخطأت فيه فقط.</li>
+    <li>في اليوم التالي اختبر نفسك على جدول الأمس قبل الجدول الجديد.</li>
+    <li>استعمله في الأسئلة: الحفظ يثبت حين تحتاجه في حل، لا حين تقرؤه.</li>
+  </ol>
+  <p>بعد الجداول انتقل إلى <a href="/qudrat/top-laws.html">أهم القوانين: الأكثر تكراراً</a>، ثم <a href="${RULES_DIR}">القوانين بالتفصيل</a>.</p>
+
+  <h2 id="faq">أسئلة شائعة عن جداول التأسيس</h2>
+  <dl class="faq">
+${faq.map(f => `    <dt>${T(f.q)}</dt>\n    <dd>${T(f.a)}</dd>`).join("\n")}
+  </dl>
+${cta("من الجداول إلى الاختبار", "قدراتي لعبة مجانية على طريقة دولينجو: دروس قصيرة، وأسئلة بأسلوب الاختبار، ومراجعة لأخطائك. بدون تسجيل.")}
+</article>
+</main>
+${foot("/qudrat/tables.html", dates.modified)}
 </div>
 </body>
 </html>
@@ -2210,6 +2573,7 @@ const ruleIds = html => new Set([...String(html || "").matchAll(/<section class=
 
 function build() {
   const M = buildModel();
+  checkRulePages(M);
   const css = fs.readFileSync(path.join(ROOT, "css", "content.css"), "utf8");
   if (!css.includes(`url(${FONT_URL})`)) throw new Error(`css/content.css's @font-face must load url(${FONT_URL}), the font's current hash`);
   /* hashed as LF, the bytes git stores and Vercel serves, whatever the checkout's line endings */
@@ -2220,6 +2584,9 @@ function build() {
     { file: "qudrat/index.html", render: d => hubPage(M, d, cssV) },
     { file: "qudrat/laws.html", render: d => lawsPage(M, d, cssV) },
     { file: "qudrat/top-laws.html", render: d => topLawsPage(M, d, cssV) },
+    { file: "qudrat/rules/index.html", render: d => rulesIndexPage(M, d, cssV) },
+    { file: "qudrat/tables.html", render: d => tablesPage(M, d, cssV) },
+    ...RULE_PAGE_LIST.map(p => ({ file: `qudrat/rules/${p.slug}.html`, render: d => rulePage(p, M, d, cssV) })),
     { file: "qudrat/comparisons.html", render: d => comparisonsPage(M, d, cssV) },
     { file: "qudrat-methods.html", render: d => methodsPage(M, d, cssV) },
   ];
@@ -2278,7 +2645,7 @@ async function main() {
     process.exit(stale.length || staleImg.length || stalePdf || staleCsv ? 1 : 0);
   }
   if (staleImg.length || stalePdf) { console.error(`share images or the PDF out of date or missing: ${[...staleImg, ...(stalePdf ? ["laws.pdf"] : [])].join(", ")}\nrun: node tools/build_lesson_pages.js --images`); process.exit(1); }
-  fs.mkdirSync(path.join(ROOT, "qudrat"), { recursive: true });
+  fs.mkdirSync(path.join(ROOT, "qudrat", "rules"), { recursive: true });
   for (const p of stale) fs.writeFileSync(path.join(ROOT, p.file), p.html);
   if (staleCsv) fs.writeFileSync(csvFile, csv);
   const t = M.totals;

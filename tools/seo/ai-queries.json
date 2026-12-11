@@ -626,7 +626,7 @@
   {
    "id": "handshakes",
    "query": "قانون المصافحات قدرات",
-   "page": "/qudrat/key-laws.html",
+   "page": "/qudrat/rules/handshakes.html",
    "alt": [
     "كم عدد المصافحات بين ٦ أشخاص"
    ],
@@ -641,7 +641,7 @@
   {
    "id": "matches",
    "query": "قانون عدد المباريات قدرات",
-   "page": "/qudrat/key-laws.html",
+   "page": "/qudrat/rules/matches.html",
    "intent": "one rule",
    "expect": {
     "rule": {
@@ -665,7 +665,7 @@
   {
    "id": "clock",
    "query": "قانون الساعة قدرات",
-   "page": "/qudrat/key-laws.html",
+   "page": "/qudrat/rules/clock-angle.html",
    "alt": [
     "الزاوية بين عقربي الساعة قدرات"
    ],
@@ -692,7 +692,7 @@
   {
    "id": "joint-work",
    "query": "قانون العمل المشترك قدرات",
-   "page": "/qudrat/key-laws.html",
+   "page": "/qudrat/rules/joint-work.html",
    "intent": "one rule",
    "expect": {
     "rule": {
@@ -728,7 +728,7 @@
   {
    "id": "sum-1-n",
    "query": "قانون جمع الاعداد من ١ الى ١٠٠ قدرات",
-   "page": "/qudrat/big-numbers.html",
+   "page": "/qudrat/rules/sum-1-to-n.html",
    "intent": "one rule",
    "expect": {
     "rule": {
@@ -740,7 +740,7 @@
   {
    "id": "probability",
    "query": "قانون الاحتمالات قدرات",
-   "page": "/qudrat/probability-statistics.html",
+   "page": "/qudrat/rules/probability.html",
    "intent": "one rule + an example",
    "expect": {
     "rule": {
@@ -752,7 +752,7 @@
   {
    "id": "mean",
    "query": "قانون الوسط الحسابي قدرات",
-   "page": "/qudrat/arithmetic-mean.html",
+   "page": "/qudrat/rules/arithmetic-mean-formula.html",
    "intent": "one rule + an example",
    "expect": {
     "rule": {
@@ -764,7 +764,7 @@
   {
    "id": "percent",
    "query": "قانون النسبة المئوية قدرات",
-   "page": "/qudrat/percent.html",
+   "page": "/qudrat/rules/percent-formula.html",
    "intent": "one rule + an example",
    "expect": {
     "rule": {
@@ -776,7 +776,7 @@
   {
    "id": "percent-increase",
    "query": "قانون نسبة الزيادة قدرات",
-   "page": "/qudrat/profit-loss.html",
+   "page": "/qudrat/rules/percent-increase.html",
    "intent": "one rule + an example",
    "expect": {
     "rule": {
@@ -788,7 +788,7 @@
   {
    "id": "compound",
    "query": "قانون الربح المركب قدرات",
-   "page": "/qudrat/profit-loss.html",
+   "page": "/qudrat/rules/compound-increase.html",
    "intent": "one rule",
    "expect": {
     "rule": {
@@ -800,7 +800,7 @@
   {
    "id": "catch-up",
    "query": "قانون زمن اللحاق قدرات",
-   "page": "/qudrat/speed-distance-time.html",
+   "page": "/qudrat/rules/catch-up-time.html",
    "intent": "one rule",
    "expect": {
     "rule": {
@@ -812,7 +812,8 @@
   {
    "id": "average-speed",
    "query": "السرعة المتوسطة قدرات",
-   "page": "/qudrat/speed-distance-time.html",
+   "page": "/qudrat/rules/average-speed.html",
+   "pageWhy": "students who search «السرعة المتوسطة» mean the round trip (٢ × ع١ × ع٢ ÷ (ع١ + ع٢)), the exam's trap; its rule page answers that and gives the general form (total distance ÷ total time) in its FAQ (2026-12-11)",
    "intent": "one rule + the trap",
    "expect": {
     "rule": {
@@ -824,7 +825,7 @@
   {
    "id": "arc",
    "query": "قانون طول القوس قدرات",
-   "page": "/qudrat/circle.html",
+   "page": "/qudrat/rules/arc-length.html",
    "intent": "one rule",
    "expect": {
     "rule": {
@@ -836,7 +837,7 @@
   {
    "id": "cube",
    "query": "حجم المكعب قدرات",
-   "page": "/qudrat/solids.html",
+   "page": "/qudrat/rules/cube-volume.html",
    "intent": "one rule",
    "expect": {
     "rule": {
@@ -848,7 +849,7 @@
   {
    "id": "polygon-angles",
    "query": "قانون مجموع زوايا المضلع قدرات",
-   "page": "/qudrat/angles-polygons.html",
+   "page": "/qudrat/rules/polygon-angles.html",
    "intent": "one rule",
    "expect": {
     "rule": {
@@ -884,7 +885,7 @@
   {
    "id": "roots-table",
    "query": "الجذور المشهورة في القدرات",
-   "page": "/qudrat/square-roots.html",
+   "page": "/qudrat/rules/square-roots-table.html",
    "alt": [
     "جدول الجذور قدرات"
    ],
@@ -899,7 +900,7 @@
   {
    "id": "powers-table",
    "query": "الاسس المشهورة في القدرات",
-   "page": "/qudrat/exponents.html",
+   "page": "/qudrat/rules/powers-table.html",
    "alt": [
     "جدول الاسس قدرات"
    ],
@@ -914,7 +915,7 @@
   {
    "id": "percent-table",
    "query": "النسب المئوية المشهورة قدرات",
-   "page": "/qudrat/percent.html",
+   "page": "/qudrat/rules/percent-table.html",
    "intent": "a table to memorise",
    "expect": {
     "rule": {
@@ -1067,6 +1068,7 @@
     "لعبة قدرات",
     "افضل تطبيق قدرات"
    ],
+   "pageWhy": "the front page is the app's own page and stays the answer to «the app itself»; /qudrat-resources.html, titled «أفضل تطبيق قدرات مجاني», answers the comparison side of the same search, and both are ours (2026-12-11)",
    "intent": "the app itself",
    "expect": {
     "titleHas": [
@@ -1167,7 +1169,7 @@
   {
    "id": "median",
    "query": "الوسيط قدرات",
-   "page": "/qudrat/probability-statistics.html",
+   "page": "/qudrat/rules/median.html",
    "source": "probstats rule; school-grade collision without «قدرات» (keywords research)",
    "expect": {
     "rule": {
@@ -1190,7 +1192,7 @@
   {
    "id": "pythagoras-triples",
    "query": "اشهر مثلثات فيثاغورس قدرات",
-   "page": "/qudrat/triangle.html",
+   "page": "/qudrat/rules/pythagorean-triples.html",
    "source": "keywords: «اشهر مثلثات فيثاغورس قدرات» (Google)",
    "expect": {
     "rule": {
@@ -1226,7 +1228,7 @@
   {
    "id": "circle-area",
    "query": "قانون مساحة الدائرة قدرات",
-   "page": "/qudrat/circle.html",
+   "page": "/qudrat/rules/circle-area.html",
    "source": "keywords: «الدائرة قدرات» 7 Google suggestions",
    "expect": {
     "rule": {
@@ -1298,7 +1300,7 @@
   {
    "id": "opposite-directions",
    "query": "قانون زمن الالتقاء قدرات",
-   "page": "/qudrat/speed-distance-time.html",
+   "page": "/qudrat/rules/meeting-time.html",
    "alt": [
     "قانون الاتجاهين المتعاكسين قدرات"
    ],
@@ -1404,7 +1406,7 @@
     "مساحة المربع بدلالة القطر"
    ],
    "source": "Search Console 2026-11-17 (28 days): 29 impressions at position 9.8, and its variants 11 + 9",
-   "page": "/qudrat/square.html",
+   "page": "/qudrat/rules/square-area-diagonal.html",
    "intent": "one rule + an example",
    "expect": {
     "rule": {
@@ -1417,7 +1419,7 @@
    "id": "square-area",
    "query": "قانون مساحة المربع",
    "source": "Search Console 2026-11-17 (28 days): 11 impressions at position 14.9, «قانون مساحه المربع» 11 at 9.3",
-   "page": "/qudrat/square.html",
+   "page": "/qudrat/rules/square-area.html",
    "intent": "one rule + an example",
    "expect": {
     "rule": {
