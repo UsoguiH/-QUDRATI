@@ -208,6 +208,22 @@
    },
    "searchConsole": "front page indexed (old version, re-requested); /qudrat/laws.html, /qudrat/circle.html, /qudrat/top-laws.html and /qudrat-resources.html unknown to Google at the new address; square «Discovered, not indexed»; exponents, equations-squares and the hub «Google chose a different canonical» (the move from qudrati.xyz); speed-distance-time indexed. Indexing requested for all ten",
    "liveAudit": "0 errors, 2 warnings (ETEC's pages unreadable by script), 39 indexable pages"
+  },
+  {
+   "date": "2026-12-11",
+   "what": "about eight hours after the rule pages went live (main c618910), read by hand in Search Console and Bing Webmaster Tools at 12:30 Riyadh time",
+   "googleImpressionsPerDay": {
+    "value": "95 to 131 a day on 2026-12-05 to 12-09 (99, 110, 95, 101, 131), 5 on 12-02 and 25 on 12-04",
+    "how": "Search Console, Performance, the domain property learnqudrati.com, days view (data ends 12-09, so none of it is from the front page or the rule pages yet). The 2026-11-17 figure was about 10 a day",
+    "last28days": "579 impressions, 3 clicks, average position 8.8, 51 queries; the top ones «قدراتي» 42 (position 6.6), «قانون مساحة المستطيل» 30 (8.1), «قانون الربح» 29 (5.4)"
+   },
+   "indexedPages": {
+    "google": "URL Inspection, page by page: the front page (Google's crawled copy is home.html, the hero and all, crawled 12-11 00:49 UTC), /qudrat/laws.html, /qudrat/top-laws.html, /qudrat-resources.html, square and circle are on Google; of the 50 new pages 38 are already on Google with no indexing request (the rules index, the tables page and 36 rule pages, crawled the morning of 12-11). Not yet: pythagoras, gcd, average-speed (unknown to Google), difference-of-squares, square-of-sum, meeting-time, square-roots-table, compound-increase, inverse-proportion, radius, rectangle-diagonal, cube-volume. The Pages report still says 14 indexed and 14 «Google chose a different canonical»: it lags by days",
+    "googleRequestQuota": "still exhausted at 09:30 UTC on 12-11 (a request for pythagoras was refused)",
+    "bing": "0 in Site Explorer. IndexNow received 122 URLs on 12-11; the sitemap had been read at 39 URLs and was resubmitted; the 50 new pages were sent through URL Submission (50 of the day's 100)",
+    "brave": "0: search.brave.com «site:learnqudrati.com» says too few matches. Brave has no submit button; it finds a site through links from pages it already has, which is why the owner's posts and any outside mention matter for Claude"
+   },
+   "liveAudit": "0 errors, 2 warnings (ETEC's pages unreadable by script), 89 sitemap URLs, 89 indexable pages"
   }
  ]
 }
