@@ -1620,6 +1620,7 @@ function topLawsPage(M, dates, cssV) {
     { "@type": "Dataset", "@id": url + "#data", name: "قوانين القدرات كمي وعدد أسئلة قدراتي التي تستعملها",
       description: `لكل قانون من قوانين القسم الكمي في قدراتي: عدد الأسئلة من ${nQs(U.total)} التي يستعمل حلّها القانون، وعدد الأسئلة التي تختبره أساساً، وعدد الأسئلة من دروس غير درسه. عدٌّ لأسئلة قدراتي الأصلية، لا لأسئلة اختبار القدرات الرسمي.`,
       url, inLanguage: "ar", isAccessibleForFree: true, dateModified: dates.modified,
+      license: SITE + "/terms.html#content", /* Google's Dataset report asks for one (2026-12-11): the terms' «المحتوى والملكية» says how the content may be used */
       creator: { "@id": SITE + "/#org" }, publisher: { "@id": SITE + "/#org" },
       variableMeasured: ["عدد الأسئلة التي يستعمل حلّها القانون", "عدد الأسئلة التي تختبر القانون أساساً", "عدد الأسئلة من دروس غير درس القانون"],
       distribution: { "@type": "DataDownload", encodingFormat: "text/csv", contentUrl: SITE + TOP_CSV } },
