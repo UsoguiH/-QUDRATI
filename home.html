@@ -458,8 +458,8 @@ caption{caption-side:top;text-align:start;font-weight:700;color:var(--ink);paddi
    … better UI with arrow»; its c-button, mirrored as the cards' buttons are): a slab with the label and a white disc
    holding a chevron; under the pointer the slab swells on the bouncing curve, the disc shrinks away, another grows at
    the far end and the label slides over. Drawn exactly as the cards' buttons are («make it exactly like this button»),
-   in MindMarket's green */
-.qh{--mm-bounce:cubic-bezier(.17,.67,.3,1.33);position:fixed;z-index:120;top:0;left:0;right:0;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px clamp(14px,2.2vw,32px);pointer-events:none}
+   in the hero button's green */
+.qh{--mm-bounce:cubic-bezier(.17,.67,.3,1.33);--qg:var(--g);position:fixed;z-index:120;top:0;left:0;right:0;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px clamp(14px,2.2vw,32px);pointer-events:none}
 .qh>*{pointer-events:auto;animation:qhDrop .95s var(--spring) backwards}
 .qh>.qh-cta{animation-delay:.12s}
 @keyframes qhDrop{from{transform:translateY(-160%)}}
@@ -468,7 +468,10 @@ caption{caption-side:top;text-align:start;font-weight:700;color:var(--ink);paddi
 .qh-logo img{display:block;width:38px;height:38px;border-radius:11px}
 .qh-logo svg{display:block;height:30px;width:auto}
 .qh-logo:focus-visible,.qh-cta:focus-visible{outline:3px solid var(--blue);outline-offset:4px}
-.qh-cta.mmb{--u:clamp(16px,calc(15.6528px + .1087vw),17px);--cc:#8ed462;white-space:nowrap;-webkit-tap-highlight-color:transparent}
+/* in the hero button's colours (the user: «make it like color of this button»): the app's green, a white label, the
+   chevron green in its white disc */
+.qh-cta .mmb-i{color:var(--qg)}
+.qh-cta.mmb{--u:clamp(16px,calc(15.6528px + .1087vw),17px);--cc:var(--qg);color:#fff;white-space:nowrap;-webkit-tap-highlight-color:transparent}
 @media (max-width:600px){
   .qh{padding:10px 12px}
   .qh-space{height:72px}
