@@ -52,3 +52,7 @@ assets/mascot/edits/
 
 # the front page's hero video is part of the site
 !assets/landing/*.mp4
+
+# Thmanyah's fonts (the welcome page's, 2026-12-15): their licence forbids uploading or hosting the files where
+# anyone can download them, and this repository is public, so they stay on the machine until the owner decides
+assets/landing/fonts/
