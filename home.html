@@ -208,14 +208,14 @@ h2{font-size:48px;line-height:1.3;font-weight:700;color:var(--g);margin:0 0 24px
    button: a coral slab, its label, a white disc with a chevron; on hover the slab swells, the disc shrinks away and
    another grows at the far end while the label slides over. Our font, with Arabic line heights */
 .ribbon .copy{--u:clamp(16px,calc(15.6528px + .1087vw),17px);--cc:#ff705d;--mm-ink:#2c2e2a;--mm-bounce:cubic-bezier(.17,.67,.3,1.33);--mm-io:cubic-bezier(.455,.03,.515,.955);width:473px;position:relative;z-index:3}
-/* (the user, 2026-12-15): the coloured tile is a circle, another colour on each card (MindMarket's own green, blue,
-   yellow and pink: «not all of them red … make them circles»), left peeking from behind the card's corner on the
-   phone's side, and the button takes its colour. They come in as before («return the previous one exactly»): the
-   circle springs up from nothing on the bouncing curve in .6s and the white card .2s after it */
-.mmc{position:relative;--cd:calc(var(--u) * 8.75)}
+/* (the user, 2026-12-15): the tiles are MindMarket's exactly, as they first were (its c-tile-animated: the coloured
+   tile 1px inside the white one, both springing up from nothing on the bouncing curve in .6s, the white .2s later,
+   leaving the colour as a hairline edge; circles were tried and turned down: «i want them like before when they were
+   red and do the animation exactly like mindmarket»), but each card in its own colour, red, yellow, green and blue
+   («dont make them all red»), its button too */
+.mmc{position:relative}
 .mmc-bg{position:absolute;inset:0;border-radius:10px;transform:scale(0);transition:transform .6s var(--mm-bounce)}
-.mmc-bg.-c{inset:auto;top:calc(var(--cd) * -.4);left:calc(var(--cd) * -.4);width:var(--cd);height:var(--cd);border-radius:50%;background:var(--cc)}
-.row.flip .mmc-bg.-c{left:auto;right:calc(var(--cd) * -.4)}
+.mmc-bg.-c{inset:1px;background:var(--cc)}
 .mmc-bg.-w{background:#fff;transition-delay:.2s}
 .mmc.is-inview .mmc-bg{transform:scale(1)}
 .mmc-in{position:relative;z-index:1;display:flex;flex-direction:column;align-items:flex-start;gap:calc(var(--u) * 1.5625);padding:calc(var(--u) * 1.5625) calc(var(--u) * 1.25);text-align:start}
@@ -452,9 +452,6 @@ caption{caption-side:top;text-align:start;font-weight:700;color:var(--ink);paddi
   .ab-stats{grid-template-columns:repeat(2,minmax(0,1fr));margin-bottom:32px}.ab-stats b{font-size:34px}
   .ab-feats{gap:10px 8px}.ab-feats li{font-size:15.5px;gap:10px;padding-inline:6px 16px}.ab-feats .ic{width:40px;height:40px}.ab-feats .ic img{width:23px;height:23px}
   .ab-deco{display:none}
-  /* on a phone the card stands alone in the column: its circle rises from the middle of its top edge instead */
-  .mmc,.row.flip .mmc{--cd:96px}
-  .mmc-bg.-c,.row.flip .mmc-bg.-c{left:50%;right:auto;top:calc(var(--cd) * -.55);margin-left:calc(var(--cd) * -.5)}
 }
 @media (max-width:420px){.btn{width:100%}.phone3d{width:360px}.pic{height:500px}.pic .fh2{width:150px}}
 
@@ -774,7 +771,7 @@ h1,h2,.big,.mmc-t,.ab-t{font-family:var(--serif);font-weight:900}
     </div>
     <div class="col">
       <div class="row">
-        <div class="copy" data-par style="--cc:#8ed462">
+        <div class="copy" data-par style="--cc:#ff705d">
           <div class="mmc" data-mm>
             <div class="mmc-bg -c"></div><div class="mmc-bg -w"></div>
             <div class="mmc-in">
@@ -792,7 +789,7 @@ h1,h2,.big,.mmc-t,.ab-t{font-family:var(--serif);font-weight:900}
       </div>
 
       <div class="row flip">
-        <div class="copy" data-par style="--cc:#2ba0ff">
+        <div class="copy" data-par style="--cc:#f5e211">
           <div class="mmc" data-mm>
             <div class="mmc-bg -c"></div><div class="mmc-bg -w"></div>
             <div class="mmc-in">
@@ -810,7 +807,7 @@ h1,h2,.big,.mmc-t,.ab-t{font-family:var(--serif);font-weight:900}
       </div>
 
       <div class="row">
-        <div class="copy" data-par style="--cc:#f9d314">
+        <div class="copy" data-par style="--cc:#8ed462">
           <div class="mmc" data-mm>
             <div class="mmc-bg -c"></div><div class="mmc-bg -w"></div>
             <div class="mmc-in">
@@ -828,7 +825,7 @@ h1,h2,.big,.mmc-t,.ab-t{font-family:var(--serif);font-weight:900}
       </div>
 
       <div class="row flip">
-        <div class="copy" data-par style="--cc:#ebc1ff">
+        <div class="copy" data-par style="--cc:#2ba0ff">
           <div class="mmc" data-mm>
             <div class="mmc-bg -c"></div><div class="mmc-bg -w"></div>
             <div class="mmc-in">
