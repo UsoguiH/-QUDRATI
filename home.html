@@ -4,15 +4,15 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#58CC02">
-<title>قدراتي Qudrati — لعبة مجانية للتدريب على القسم الكمي في اختبار القدرات</title>
+<title>تعرّف على قدراتي Qudrati — تدرّب على القسم الكمي في القدرات وأنت تلعب</title>
 <meta name="description" content="قدراتي لعبة مجانية للتدريب على القسم الكمي في اختبار القدرات: ٢٥٥ سؤالاً أصلياً بحلولها في ٢٦ درساً، و٤٠٣ قوانين، واختبار محاكي بمؤقّت، بدون تسجيل.">
-<link rel="canonical" href="https://learnqudrati.com/">
+<link rel="canonical" href="https://learnqudrati.com/welcome">
 <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="قدراتي Qudrati">
 <meta property="og:title" content="قدراتي Qudrati — تدرّب على القسم الكمي لاختبار القدرات وأنت تلعب">
 <meta property="og:description" content="٢٥٥ سؤالاً أصلياً بحلولها بأسلوب اختبار القدرات، دروس قصيرة، اختبار محاكي بمؤقّت، قلوب ونقاط وسلسلة أيام — مجاناً وبدون تسجيل.">
-<meta property="og:url" content="https://learnqudrati.com/">
+<meta property="og:url" content="https://learnqudrati.com/welcome">
 <meta property="og:image" content="https://learnqudrati.com/assets/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -30,8 +30,6 @@
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/app-icon/favicon-32.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/assets/app-icon/apple-touch-icon.png">
 <link rel="manifest" href="/manifest.webmanifest">
-<!-- a student who has already played goes straight to the app; ?home keeps this page -->
-<script>try{var q=JSON.parse(localStorage.getItem("qudratState")||"null");var n=function(o){return Object.keys(o||{}).length};if(q&&(q.user||q.level||q.placeAsked||q.totalXp>0||n(q.lessons)||n(q.learn))&&!/[?&]home(=|&|$)/.test(location.search))location.replace("/app"+location.hash)}catch(e){}</script>
 <style>
 /* The front page, laid out as Duolingo's own landing page is (ar.duolingo.com, measured with
    Playwright on 2026-12-10: a 988px column, a 32px hero title over two 330 × 50 buttons, the
@@ -339,10 +337,10 @@ caption{caption-side:top;text-align:start;font-weight:800;color:var(--ink);paddi
   },
   {
    "@type": "WebPage",
-   "@id": "https://learnqudrati.com/#webpage",
-   "url": "https://learnqudrati.com/",
-   "name": "قدراتي Qudrati — لعبة مجانية للتدريب على القسم الكمي في اختبار القدرات",
-   "description": "قدراتي (learnqudrati.com) لعبة مجانية في المتصفح للتدريب على القسم الكمي في اختبار القدرات العامة: ٢٥٥ سؤالاً أصلياً بحلولها في ٢٦ درساً، منها ٣٥ سؤالاً للمقارنة، واختبار محاكي بمؤقّت. بدون تسجيل.",
+   "@id": "https://learnqudrati.com/welcome#webpage",
+   "url": "https://learnqudrati.com/welcome",
+   "name": "تعرّف على قدراتي Qudrati — تدرّب على القسم الكمي في القدرات وأنت تلعب",
+   "description": "قدراتي لعبة مجانية للتدريب على القسم الكمي في اختبار القدرات: ٢٥٥ سؤالاً أصلياً بحلولها في ٢٦ درساً، و٤٠٣ قوانين، واختبار محاكي بمؤقّت، بدون تسجيل.",
    "inLanguage": "ar",
    "isPartOf": {
     "@id": "https://learnqudrati.com/#website"
@@ -359,7 +357,7 @@ caption{caption-side:top;text-align:start;font-weight:800;color:var(--ink);paddi
     "width": 1200,
     "height": 630
    },
-   "dateModified": "2026-12-11"
+   "dateModified": "2026-12-15"
   },
   {
    "@type": "WebApplication",
@@ -427,8 +425,8 @@ caption{caption-side:top;text-align:start;font-weight:800;color:var(--ink);paddi
 {
  "@context": "https://schema.org",
  "@type": "FAQPage",
- "@id": "https://learnqudrati.com/#faq",
- "url": "https://learnqudrati.com/",
+ "@id": "https://learnqudrati.com/welcome#faq",
+ "url": "https://learnqudrati.com/welcome",
  "inLanguage": "ar",
  "mainEntity": [
   {
@@ -513,7 +511,7 @@ caption{caption-side:top;text-align:start;font-weight:800;color:var(--ink);paddi
 <div class="sticky" id="sticky" aria-hidden="true">
   <div class="col">
     <a class="logo" href="/" tabindex="-1" aria-label="قدراتي"><img src="/assets/app-icon/icon-192.webp" width="36" height="36" alt=""></a>
-    <a class="btn small" href="/app" tabindex="-1">ابدأ الآن</a>
+    <a class="btn small" href="/" tabindex="-1">ابدأ الآن</a>
   </div>
 </div>
 
@@ -522,7 +520,7 @@ caption{caption-side:top;text-align:start;font-weight:800;color:var(--ink);paddi
     <div class="col">
       <div class="hero-art" aria-hidden="true">
         <svg class="nd-defs" width="0" height="0" aria-hidden="true"><clipPath id="ndGold"><path d="M35.50 0.00 L27.75 0.00 Q17.75 0.00 12.53 8.53 L5.22 20.47 Q0.00 29.00 5.22 37.53 L12.53 49.47 Q17.75 58.00 27.75 58.00 L43.25 58.00 Q53.25 58.00 58.47 49.47 L65.78 37.53 Q71.00 29.00 65.78 20.47 L58.47 8.53 Q53.25 0.00 43.25 0.00 Z"/></clipPath></svg><span class="pn pn-gold f2" style="left:3%;top:5%;--r:-6deg;--node-c:#FFC800;--node-s:#E6A000;--node-h:#FFE700"><span class="node node-done"><svg class="node-sh nd-gold" viewBox="0 0 71 58" aria-hidden="true"><path class="nd-lip" d="M35.50 0.00 L27.75 0.00 Q17.75 0.00 12.53 8.53 L5.22 20.47 Q0.00 29.00 5.22 37.53 L12.53 49.47 Q17.75 58.00 27.75 58.00 L43.25 58.00 Q53.25 58.00 58.47 49.47 L65.78 37.53 Q71.00 29.00 65.78 20.47 L58.47 8.53 Q53.25 0.00 43.25 0.00 Z"/><path class="nd-face" d="M35.50 0.00 L27.75 0.00 Q17.75 0.00 12.53 8.53 L5.22 20.47 Q0.00 29.00 5.22 37.53 L12.53 49.47 Q17.75 58.00 27.75 58.00 L43.25 58.00 Q53.25 58.00 58.47 49.47 L65.78 37.53 Q71.00 29.00 65.78 20.47 L58.47 8.53 Q53.25 0.00 43.25 0.00 Z"/><g class="nd-hi" clip-path="url(#ndGold)"><path d="M-6.76 64.35 L37.24 -11.85 L46.76 -6.35 L2.76 69.85 Z"/><path d="M22.40 65.60 L66.40 -10.60 L71.60 -7.60 L27.60 68.60 Z"/></g></svg><svg class="node-ic" viewBox="0 0 40 40" aria-hidden="true"><path class="f" d="M18.27 6.05c1.06-2.36 4.4-2.36 5.47 0l2.22 4.91c.44.99 1.39 1.66 2.47 1.75l5.33.47c2.66.24 3.71 3.57 1.66 5.29l-3.8 3.18a3.2 3.2 0 0 0-1 2.99l1.15 4.85c.6 2.55-2.12 4.59-4.4 3.3l-4.89-2.76a3.2 3.2 0 0 0-2.95 0l-4.89 2.76c-2.28 1.29-5-.75-4.4-3.3l1.15-4.85a3.2 3.2 0 0 0-1-2.99l-3.8-3.18c-2.05-1.72-1-5.05 1.66-5.29l5.33-.47a3.2 3.2 0 0 0 2.47-1.75z"/></svg><i class="nd-shine"></i></span><span class="node-stars"><svg class="ns on" viewBox="5 4 30 30"><path class="f" d="M18.27 6.05c1.06-2.36 4.4-2.36 5.47 0l2.22 4.91c.44.99 1.39 1.66 2.47 1.75l5.33.47c2.66.24 3.71 3.57 1.66 5.29l-3.8 3.18a3.2 3.2 0 0 0-1 2.99l1.15 4.85c.6 2.55-2.12 4.59-4.4 3.3l-4.89-2.76a3.2 3.2 0 0 0-2.95 0l-4.89 2.76c-2.28 1.29-5-.75-4.4-3.3l1.15-4.85a3.2 3.2 0 0 0-1-2.99l-3.8-3.18c-2.05-1.72-1-5.05 1.66-5.29l5.33-.47a3.2 3.2 0 0 0 2.47-1.75z"/></svg><svg class="ns on" viewBox="5 4 30 30"><path class="f" d="M18.27 6.05c1.06-2.36 4.4-2.36 5.47 0l2.22 4.91c.44.99 1.39 1.66 2.47 1.75l5.33.47c2.66.24 3.71 3.57 1.66 5.29l-3.8 3.18a3.2 3.2 0 0 0-1 2.99l1.15 4.85c.6 2.55-2.12 4.59-4.4 3.3l-4.89-2.76a3.2 3.2 0 0 0-2.95 0l-4.89 2.76c-2.28 1.29-5-.75-4.4-3.3l1.15-4.85a3.2 3.2 0 0 0-1-2.99l-3.8-3.18c-2.05-1.72-1-5.05 1.66-5.29l5.33-.47a3.2 3.2 0 0 0 2.47-1.75z"/></svg><svg class="ns on" viewBox="5 4 30 30"><path class="f" d="M18.27 6.05c1.06-2.36 4.4-2.36 5.47 0l2.22 4.91c.44.99 1.39 1.66 2.47 1.75l5.33.47c2.66.24 3.71 3.57 1.66 5.29l-3.8 3.18a3.2 3.2 0 0 0-1 2.99l1.15 4.85c.6 2.55-2.12 4.59-4.4 3.3l-4.89-2.76a3.2 3.2 0 0 0-2.95 0l-4.89 2.76c-2.28 1.29-5-.75-4.4-3.3l1.15-4.85a3.2 3.2 0 0 0-1-2.99l-3.8-3.18c-2.05-1.72-1-5.05 1.66-5.29l5.33-.47a3.2 3.2 0 0 0 2.47-1.75z"/></svg></span></span>
-        <a class="pn pn-cur" href="/app" tabindex="-1" aria-label="ابدأ أول درس"><span class="node-col bob"><span class="node" style="--node-c:#58CC02;--node-s:#58A700;--node-h:#71DC1A"><svg class="node-sh" viewBox="0 0 71 58" aria-hidden="true"><path class="nd-lip" d="M35.50 0.00 L27.75 0.00 Q17.75 0.00 12.53 8.53 L5.22 20.47 Q0.00 29.00 5.22 37.53 L12.53 49.47 Q17.75 58.00 27.75 58.00 L43.25 58.00 Q53.25 58.00 58.47 49.47 L65.78 37.53 Q71.00 29.00 65.78 20.47 L58.47 8.53 Q53.25 0.00 43.25 0.00 Z"/><path class="nd-face" d="M35.50 0.00 L27.75 0.00 Q17.75 0.00 12.53 8.53 L5.22 20.47 Q0.00 29.00 5.22 37.53 L12.53 49.47 Q17.75 58.00 27.75 58.00 L43.25 58.00 Q53.25 58.00 58.47 49.47 L65.78 37.53 Q71.00 29.00 65.78 20.47 L58.47 8.53 Q53.25 0.00 43.25 0.00 Z"/><path class="nd-hi" d="M35.50 4.00 L30.25 4.00 Q22.25 4.00 17.83 10.67 L13.42 17.33 Q9.00 24.00 13.42 30.67 L17.83 37.33 Q22.25 44.00 30.25 44.00 L40.75 44.00 Q48.75 44.00 53.17 37.33 L57.58 30.67 Q62.00 24.00 57.58 17.33 L53.17 10.67 Q48.75 4.00 40.75 4.00 Z"/></svg><svg class="node-ic" viewBox="0 0 40 40" aria-hidden="true"><path class="s" d="M12 6v12M6 12h12M24 12h11M24 27l10 10M34 27l-10 10M6 32h12"/><circle class="f" cx="12" cy="26.5" r="2.4"/><circle class="f" cx="12" cy="37.5" r="2.4"/></svg></span></span></a>
+        <a class="pn pn-cur" href="/" tabindex="-1" aria-label="ابدأ أول درس"><span class="node-col bob"><span class="node" style="--node-c:#58CC02;--node-s:#58A700;--node-h:#71DC1A"><svg class="node-sh" viewBox="0 0 71 58" aria-hidden="true"><path class="nd-lip" d="M35.50 0.00 L27.75 0.00 Q17.75 0.00 12.53 8.53 L5.22 20.47 Q0.00 29.00 5.22 37.53 L12.53 49.47 Q17.75 58.00 27.75 58.00 L43.25 58.00 Q53.25 58.00 58.47 49.47 L65.78 37.53 Q71.00 29.00 65.78 20.47 L58.47 8.53 Q53.25 0.00 43.25 0.00 Z"/><path class="nd-face" d="M35.50 0.00 L27.75 0.00 Q17.75 0.00 12.53 8.53 L5.22 20.47 Q0.00 29.00 5.22 37.53 L12.53 49.47 Q17.75 58.00 27.75 58.00 L43.25 58.00 Q53.25 58.00 58.47 49.47 L65.78 37.53 Q71.00 29.00 65.78 20.47 L58.47 8.53 Q53.25 0.00 43.25 0.00 Z"/><path class="nd-hi" d="M35.50 4.00 L30.25 4.00 Q22.25 4.00 17.83 10.67 L13.42 17.33 Q9.00 24.00 13.42 30.67 L17.83 37.33 Q22.25 44.00 30.25 44.00 L40.75 44.00 Q48.75 44.00 53.17 37.33 L57.58 30.67 Q62.00 24.00 57.58 17.33 L53.17 10.67 Q48.75 4.00 40.75 4.00 Z"/></svg><svg class="node-ic" viewBox="0 0 40 40" aria-hidden="true"><path class="s" d="M12 6v12M6 12h12M24 12h11M24 27l10 10M34 27l-10 10M6 32h12"/><circle class="f" cx="12" cy="26.5" r="2.4"/><circle class="f" cx="12" cy="37.5" r="2.4"/></svg></span></span></a>
         <img width="68" height="88" class="art gem" style="left:-2%;bottom:16%;width:17%" src="/assets/icons/gem.svg" alt="">
         <span class="flame" id="heroFlame"><img src="/assets/icons/streak.svg" width="150" height="180" alt=""><canvas></canvas></span>
         <img width="168" height="160" class="art tw" style="left:44%;top:-2%;width:13%" src="/assets/icons/star-gold.svg" alt="">
@@ -531,7 +529,7 @@ caption{caption-side:top;text-align:start;font-weight:800;color:var(--ink);paddi
       </div>
       <div class="hero-text">
         <h1>قدراتي: تدرّب على القسم الكمي في اختبار القدرات وأنت تلعب!</h1>
-        <a class="btn" href="/app">ابدأ الآن</a>
+        <a class="btn" href="/">ابدأ الآن</a>
         <a class="btn ghost" href="/qudrat/">تصفّح الدروس والقوانين</a>
       </div>
     </div>
@@ -620,7 +618,7 @@ caption{caption-side:top;text-align:start;font-weight:800;color:var(--ink);paddi
     <div class="col">
       <h2 class="big">تدرّب في أي وقت، حتى بدون إنترنت</h2>
       <p>يعمل في متصفح جوالك بدون تحميل ولا تسجيل. أضفه إلى الشاشة الرئيسية فيعمل مثل التطبيق، ويُحفظ تقدّمك في جهازك.</p>
-      <a class="btn store" href="/app"><img src="/assets/app-icon/icon-192.webp" width="32" height="32" alt="" style="border-radius:8px">افتح قدراتي في المتصفح</a>
+      <a class="btn store" href="/"><img src="/assets/app-icon/icon-192.webp" width="32" height="32" alt="" style="border-radius:8px">افتح قدراتي في المتصفح</a>
       <img width="92" height="80" class="chip f1" aria-hidden="true" style="left:6%;top:22%;width:64px;height:64px" src="/assets/icons/heart.svg" alt="">
       <img width="68" height="88" class="chip f2" aria-hidden="true" style="right:7%;top:18%;width:60px;height:60px" src="/assets/icons/gem.svg" alt="">
       <img width="168" height="160" class="chip f3" aria-hidden="true" style="left:14%;bottom:12%;width:54px;height:54px" src="/assets/icons/star-gold.svg" alt="">
@@ -694,7 +692,7 @@ caption{caption-side:top;text-align:start;font-weight:800;color:var(--ink);paddi
   <section class="end">
     <div class="col">
       <h2 class="big">تدرّب على القسم الكمي مع قدراتي</h2>
-      <a class="btn" href="/app">ابدأ الآن</a>
+      <a class="btn" href="/">ابدأ الآن</a>
     </div>
     <div class="wave" aria-hidden="true">
       <img width="68" height="88" class="chip f1" style="left:14%;top:6%;width:58px;height:58px" src="/assets/icons/gem.svg" alt="">
@@ -714,6 +712,7 @@ caption{caption-side:top;text-align:start;font-weight:800;color:var(--ink);paddi
 <h2>صفحات قدراتي</h2>
 <h3>أدلّة القسم الكمي في اختبار القدرات</h3>
 <ul class="about-list">
+<li><a href="/welcome">تعرّف على قدراتي Qudrati — تدرّب على القسم الكمي في القدرات وأنت تلعب</a></li>
 <li><a href="/qudrat-kami.html">القسم الكمي في اختبار القدرات: المحتوى والنسبة وعدد الأسئلة</a></li>
 <li><a href="/qudrat-score.html">حساب درجة القدرات: كيف تُحسب وماذا تعني درجتك</a></li>
 <li><a href="/qudrat/">دروس القسم الكمي في القدرات: ٢٦ درساً و٤٠٣ قوانين</a></li>
@@ -839,18 +838,6 @@ caption{caption-side:top;text-align:start;font-weight:800;color:var(--ink);paddi
   var ul = document.getElementById("strip");
   document.querySelectorAll(".arrow").forEach(function (b) {
     b.addEventListener("click", function () { ul.scrollBy({ left: Number(b.dataset.dir) * ul.clientWidth * .7, behavior: "smooth" }); });
-  });
-  /* «ابدأ» registers the worker first (the app at /app does not register it itself), waits for the
-     registration at most 0.8 s, then goes */
-  document.querySelectorAll('a[href$="/app"]').forEach(function (a) {
-    a.addEventListener("click", function (e) {
-      var sw = navigator.serviceWorker;
-      if (!sw || sw.controller || location.protocol !== "https:" || e.ctrlKey || e.metaKey || e.shiftKey) return;
-      e.preventDefault();
-      var to = a.href, done = false, go = function () { if (!done) { done = true; location.href = to; } };
-      try { sw.register("/sw.js").then(go, go); } catch (x) { go(); }
-      setTimeout(go, 800);
-    });
   });
 })();
 </script>

@@ -130,14 +130,21 @@
       "src": "^/home\\.html$",
       "status": 308,
       "headers": {
+        "Location": "/welcome"
+      }
+    },
+    {
+      "src": "^/app/?$",
+      "status": 308,
+      "headers": {
         "Location": "/"
       }
     },
     {
-      "src": "^/app/$",
+      "src": "^/welcome/$",
       "status": 308,
       "headers": {
-        "Location": "/app"
+        "Location": "/welcome"
       }
     },
     {
@@ -263,19 +270,15 @@
       "continue": true
     },
     {
-      "src": "^/(app|index\\.html)$",
+      "src": "^/index\\.html$",
       "headers": {
         "X-Robots-Tag": "noindex"
       },
       "continue": true
     },
     {
-      "src": "^/$",
+      "src": "^/welcome$",
       "dest": "/home.html"
-    },
-    {
-      "src": "^/app$",
-      "dest": "/index.html"
     }
   ]
 }

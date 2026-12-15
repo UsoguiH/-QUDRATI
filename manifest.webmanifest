@@ -5,7 +5,7 @@
   "description": "لعبة مجانية للتدريب على القسم الكمي في اختبار القدرات العامة: أسئلة أصلية بحلولها، دروس قصيرة واختبار محاكي، بدون تسجيل",
   "lang": "ar",
   "dir": "rtl",
-  "start_url": "/app",
+  "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "background_color": "#FFFFFF",

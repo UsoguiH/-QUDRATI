@@ -981,6 +981,7 @@ ${json}
 /* the site's public pages, in the footer of every generated page */
 const SITE_LINKS = [
   ["/", "قدراتي — العب وتدرّب على القسم الكمي"],
+  ["/welcome", "تعرّف على قدراتي"],
   ["/qudrat/", "دروس القسم الكمي في القدرات"],
   ["/qudrat/laws.html", "قوانين القدرات كمي"],
   ["/qudrat/top-laws.html", "أهم قوانين القدرات كمي: الأكثر تكراراً"],
@@ -1007,23 +1008,20 @@ ${SITE_LINKS.filter(([h]) => h !== self).map(([h, t]) => `    <li><a href="${h}"
 </footer>`;
 }
 
-/* the app at /app does not register its worker yet (app.js registers it only on "/" or index.html),
-   so the call to play registers it before it goes */
-const SW_GO = "<script>/* the app at /app does not register the worker itself: «ابدأ» registers it, then goes */document.querySelectorAll('a[href$=\"/app\"]').forEach(function(a){a.addEventListener(\"click\",function(e){var sw=navigator.serviceWorker;if(!sw||sw.controller||location.protocol!==\"https:\"||e.ctrlKey||e.metaKey||e.shiftKey)return;e.preventDefault();var to=a.href,done=0,go=function(){if(!done){done=1;location.href=to}};try{sw.register(\"/sw.js\").then(go,go)}catch(x){go()}setTimeout(go,800)})})</script>";
+/* the call to play opens "/", the game itself (2026-12-15; the front page is at /welcome) */
 function cta(h, p) {
   return `
 <section class="cta" aria-labelledby="cta-h">
   <img src="/assets/app-icon/icon-192.webp" width="72" height="72" alt="">
   <h2 id="cta-h">${h}</h2>
   <p>${p}</p>
-  <a class="btn" href="${SITE}/app">ابدأ التدريب مجاناً</a>
-</section>
-${SW_GO}`;
+  <a class="btn" href="${SITE}/">ابدأ التدريب مجاناً</a>
+</section>`;
 }
 /* the call to play, early on the page, in the flow (no bar, no overlay) */
 const ctaIn = line => `<aside class="cta-in" aria-label="تدرّب في قدراتي">
   <p>${line}</p>
-  <a class="btn" href="${SITE}/app">ابدأ التدريب مجاناً</a>
+  <a class="btn" href="${SITE}/">ابدأ التدريب مجاناً</a>
 </aside>`;
 /* back up to the page's index, at the end of each unit on the long pages */
 const upLink = t => `    <p class="up"><a href="#toc">↑ ${t}</a></p>`;
@@ -2544,8 +2542,8 @@ function auditLinks(pages) {
       target = target.replace(SITE, "");
       const html = byPath.get(target);
       if (html == null) {
-        /* vercel.json serves "/" from home.html and "/app" from index.html */
-        const onDisk = target === "/" ? "home.html" : target === "/app" ? "index.html" : target.endsWith("/") ? target + "index.html" : target;
+        /* vercel.json serves "/" from index.html (the game) and "/welcome" from home.html (the front page) */
+        const onDisk = target === "/welcome" ? "home.html" : target.endsWith("/") ? target + "index.html" : target;
         /* the counts' CSV is written by this same build, after the pages are checked */
         if (target !== TOP_CSV && !fs.existsSync(path.join(ROOT, onDisk))) throw new Error(`${p.file}: link to ${target}, which is not on disk`);
         if (frag && /\.html$/.test(target) && !fs.readFileSync(path.join(ROOT, target), "utf8").includes(`id="${frag}"`)) throw new Error(`${p.file}: link to ${target}#${frag}, which has no such id`);

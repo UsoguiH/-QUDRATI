@@ -50,6 +50,8 @@ const { execFileSync } = require("child_process");
 
 const ROOT = path.join(__dirname, "..");
 const SITE = "https://learnqudrati.com/";
+/* home.html, the front page, is served at /welcome; "/" is index.html, the game (vercel.json, 2026-12-15) */
+const WELCOME = "welcome";
 const ORDER = ["skills", "numbers", "ratios", "geometry"];
 const ARGS = process.argv.slice(2);
 
@@ -109,7 +111,7 @@ const SKIP_DIRS = new Set([".git", ".claude", ".vercel", "node_modules", "tools"
 /* the dev harnesses: noindex already, listed again so a lost meta tag never lists one */
 const DEV_PAGES = /^(preview|mobile|chest-animation|chest-animation-tiers|chest-animation-clashroyale|mascot-lab|mascot-edits|mascot-prompts|exam-date-picker|quiz-two-bolts|_tmp_spark|404)\.html$/;
 /* the order the guide pages are listed in; any other guide follows, by its URL */
-const ROOT_ORDER = ["index.html", "qudrat-kami.html", "qudrat-score.html", "qudrat/index.html", "qudrat/laws.html", "qudrat/top-laws.html", "qudrat-methods.html", "qudrat/comparisons.html", "qudrat-mock-test.html", "qudrat-resources.html", "about.html", "privacy.html"];
+const ROOT_ORDER = ["index.html", "home.html", "qudrat-kami.html", "qudrat-score.html", "qudrat/index.html", "qudrat/laws.html", "qudrat/top-laws.html", "qudrat-methods.html", "qudrat/comparisons.html", "qudrat-mock-test.html", "qudrat-resources.html", "about.html", "privacy.html"];
 
 const AR = "٠١٢٣٤٥٦٧٨٩";
 const toAr = n => String(n).replace(/[0-9]/g, d => AR[d]);
@@ -212,7 +214,7 @@ function readPage(file) {
   if (/noindex/i.test(robots)) return null;
   const canon = (html.match(/<link\s+rel="canonical"\s+href="([^"]+)"/i) || [])[1];
   if (!canon) return null;
-  const own = rel === "index.html" ? [SITE] : [SITE + rel, ...(rel.endsWith("/index.html") ? [SITE + rel.slice(0, -10)] : [])];
+  const own = rel === "index.html" ? [SITE] : rel === "home.html" ? [SITE + WELCOME] : [SITE + rel, ...(rel.endsWith("/index.html") ? [SITE + rel.slice(0, -10)] : [])];
   if (!own.includes(canon)) return null;
   const nodes = jsonldNodes(html);
   const mine = nodes.filter(n => [n.url, n["@id"], typeof n.mainEntityOfPage === "string" ? n.mainEntityOfPage : (n.mainEntityOfPage || {})["@id"]].some(u => u && String(u).split("#")[0] === canon));
@@ -254,7 +256,7 @@ function groups() {
   return out.filter(g => g.pages.length);
 }
 const GROUPS = groups();
-const href = p => "/" + (p.rel === "index.html" ? "" : p.rel.replace(/(^|\/)index\.html$/, "$1"));
+const href = p => "/" + (p.rel === "index.html" ? "" : p.rel === "home.html" ? WELCOME : p.rel.replace(/(^|\/)index\.html$/, "$1"));
 
 /* ---------------- plain text, for llms-full.txt ---------------- */
 /* Markdown, so an answer engine keeps what the page says and where it says it
@@ -366,8 +368,7 @@ function plain(html, base) {
 }
 function bodyText(p) {
   let h = p.html;
-  if (p === home && !/<div class="landing/.test(h)) { const m = h.match(/<main\b[\s\S]*<\/main>/i); h = m ? m[0] : ""; }   // home.html: its hero, sections and text, no footer
-  else if (p === home) { const m = h.match(/<div class="landing(?: [^"]*)?">([\s\S]*)<\/section>/); h = m ? m[1] : ""; }
+  if (p === home) { const m = h.match(/<div class="landing(?: [^"]*)?">([\s\S]*)<\/section>/); h = m ? m[1] : ""; }
   else { const m = h.match(/<main\b[\s\S]*<\/main>/i) || h.match(/<body\b[\s\S]*<\/body>/i); h = m ? m[0] : h; }
   return plain(h, p.url);
 }
@@ -438,28 +439,35 @@ idx = homeDated(idxNow, idx);
 home.html = idx;
 home.modified = home.lastmod = (idx.match(HOME_DATE_RE) || [])[2] || home.lastmod;
 
-/* home.html is the front page served at "/" (vercel.json routes "/" to it; index.html, the app, is
-   served at /app with a noindex). It is what Google and the answer engines read for the site, so
-   it carries the home's JSON-LD (copied from index.html's head, with its own dateModified), the
-   same two generated blocks as the pre-render, and a FAQPage built from its own visible questions.
-   When it exists, it is the home record the sitemap, llms-full.txt and the checks use. */
+/* home.html is the front page, served at /welcome (vercel.json; since 2026-12-15 "/" is index.html,
+   the game itself — the owner: «learnqudrati.com make it our game immediately not the landing page»).
+   It carries the site's JSON-LD (copied from index.html's head, with the WebPage node made its own:
+   its URL, title, description and dateModified), the same two generated blocks as the pre-render,
+   and a FAQPage built from its own visible questions. */
+const welcome = pages.find(p => p.rel === "home.html");
+const WELCOME_DATE_RE = /("@id": "https:\/\/learnqudrati\.com\/welcome#webpage"[\s\S]*?"dateModified": ")(\d{4}-\d{2}-\d{2})(")/;
 let front = null;
-if (fs.existsSync(path.join(ROOT, "home.html"))) {
+if (welcome) {
   const frontNow = rd("home.html");
   front = between(frontNow, "<!-- seo-facts:start -->", "<!-- seo-facts:end -->", factsHtml, "home.html");
   front = between(front, "<!-- seo-pages:start -->", "<!-- seo-pages:end -->", pagesHtml, "home.html");
-  const ld = (idx.match(/<script type="application\/ld\+json">[\s\S]*?<\/script>/) || [""])[0];
-  if (!ld) throw new Error("index.html: no JSON-LD in its head to copy into home.html");
+  const ldm = idx.match(/<script type="application\/ld\+json">\n?([\s\S]*?)<\/script>/);
+  if (!ldm) throw new Error("index.html: no JSON-LD in its head to copy into home.html");
+  const graph = JSON.parse(ldm[1]);
+  const wp = (graph["@graph"] || []).find(n => n["@type"] === "WebPage");
+  if (!wp) throw new Error("index.html: no WebPage node in its JSON-LD to copy into home.html");
+  Object.assign(wp, { "@id": welcome.url + "#webpage", url: welcome.url, name: welcome.title, description: welcome.desc });
+  const ld = "<script type=\"application/ld+json\">\n" + JSON.stringify(graph, null, 1) + "\n</script>";
   const qa = [...front.matchAll(/<details[^>]*>\s*<summary[^>]*>([\s\S]*?)<\/summary>\s*<p>([\s\S]*?)<\/p>\s*<\/details>/g)]
     .map(m => ({ "@type": "Question", name: unesc(m[1].replace(/<[^>]+>/g, "").trim()),
       acceptedAnswer: { "@type": "Answer", text: unesc(m[2].replace(/<[^>]+>/g, "").replace(/\s+/g, " ").trim()) } }));
   const faq = qa.length ? "\n<script type=\"application/ld+json\">\n" +
-    JSON.stringify({ "@context": "https://schema.org", "@type": "FAQPage", "@id": SITE + "#faq", url: SITE, inLanguage: "ar", mainEntity: qa }, null, 1) +
+    JSON.stringify({ "@context": "https://schema.org", "@type": "FAQPage", "@id": welcome.url + "#faq", url: welcome.url, inLanguage: "ar", mainEntity: qa }, null, 1) +
     "\n</script>" : "";
   front = between(front, "<!-- home-ld:start -->", "<!-- home-ld:end -->", ld + faq, "home.html");
   /* its date: kept while nothing on the page changes, today when something does */
   const undated = t => t.replace(/"dateModified": "[^"]*"/g, "").replace(/\r\n/g, "\n");
-  const was = (frontNow.match(HOME_DATE_RE) || [])[2];
+  const was = (frontNow.match(WELCOME_DATE_RE) || [])[2];
   const today = new Date().toISOString().slice(0, 10);
   let due = !was || undated(frontNow) !== undated(front);
   if (!due) {
@@ -468,9 +476,10 @@ if (fs.existsSync(path.join(ROOT, "home.html"))) {
     due = !committed || (undated(committed) !== undated(front) && was <= committedDay);   // a page not yet committed is new today
   }
   const date = due ? today : was;
-  front = front.replace(HOME_DATE_RE, (all, x, d, y) => x + date + y);
-  home.html = front;
-  home.modified = home.lastmod = date;
+  front = front.replace(WELCOME_DATE_RE, (all, x, d, y) => x + date + y);
+  if (!WELCOME_DATE_RE.test(front)) throw new Error("home.html: its WebPage node has no dateModified");
+  welcome.html = front;
+  welcome.modified = welcome.lastmod = date;
 }
 
 const factsMd = [

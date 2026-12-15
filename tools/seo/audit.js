@@ -1552,8 +1552,8 @@ function vercelHas(rule, req) {
   };
   return (rule.has || []).every(test) && !(rule.missing || []).some(test);
 }
-/* vercel.json in the legacy «routes» form (2026-12-10: "/" is served from home.html and "/app"
-   from index.html, which only routes can do over files that exist): each route's src is a
+/* vercel.json in the legacy «routes» form (2026-12-10; since 2026-12-15 "/" is index.html, the game,
+   "/welcome" is served from home.html and "/app" redirects to "/"): each route's src is a
    regex; a status with a Location ends it as a redirect, headers with continue add and go on,
    a dest ends it as a rewrite */
 function vercelRoutesSim(vj, reqPath, req) {
@@ -2954,8 +2954,8 @@ function dataHash() {
     if (pg.brBytes > 60 * 1024 || pg.bytes > 400 * 1024) add("warn", "html-heavy", w, `HTML is ${kb(pg.bytes)}, ${kb(pg.brBytes)} brotli (budget: 60 KB on the wire, 400 KB raw)`);
     else if (pg.bytes > 100 * 1024) add("info", "html-heavy", w, `HTML is ${kb(pg.bytes)} raw but ${kb(pg.brBytes)} brotli on the wire (budget 60 KB); fine unless parse time shows in Lighthouse`);
     const heavyBlock = [];
-    for (const b of blocking) { if (!b) continue; const u = new URL(b, pg.finalUrl).href; if (!isSite(u)) { heavyBlock.push(b + " (other origin)"); continue; } const r = await sizeOf(toBase(u)); if (r.raw == null) { heavyBlock.push(shortUrl(u) + " (size unknown)"); continue; } const n = r.raw; if (n > 20 * 1024) heavyBlock.push(shortUrl(u) + " " + kbBoth(r)); if (n > 100 * 1024) add((w === BASE + "/" || w === BASE + "/app") ? "info" : "warn", "css-heavy", w, `render-blocking ${shortUrl(u.split("?")[0])} is ${kbBoth(r)} and blocks the first paint (Lighthouse 2026-10-31 on the live content pages with the app stylesheet: mobile 87, FCP 3.0 s)`); }
-    if (heavyBlock.length) add((w === BASE + "/" || w === BASE + "/app") ? "info" : "warn", "render-blocking", w, `${heavyBlock.length} render-blocking resource(s) in <head> that are cross-origin or over 20 KB`, heavyBlock.join(", "));
+    for (const b of blocking) { if (!b) continue; const u = new URL(b, pg.finalUrl).href; if (!isSite(u)) { heavyBlock.push(b + " (other origin)"); continue; } const r = await sizeOf(toBase(u)); if (r.raw == null) { heavyBlock.push(shortUrl(u) + " (size unknown)"); continue; } const n = r.raw; if (n > 20 * 1024) heavyBlock.push(shortUrl(u) + " " + kbBoth(r)); if (n > 100 * 1024) add(w === BASE + "/" ? "info" : "warn", "css-heavy", w, `render-blocking ${shortUrl(u.split("?")[0])} is ${kbBoth(r)} and blocks the first paint (Lighthouse 2026-10-31 on the live content pages with the app stylesheet: mobile 87, FCP 3.0 s)`); }
+    if (heavyBlock.length) add(w === BASE + "/" ? "info" : "warn", "render-blocking", w, `${heavyBlock.length} render-blocking resource(s) in <head> that are cross-origin or over 20 KB`, heavyBlock.join(", "));
     // anchors
     for (const l of pg.links) {
       if (!l.text.trim() && !l.aria.trim() && !l.img.trim()) add("warn", "anchor-empty", w, "link with no text", l.href);
@@ -3199,7 +3199,8 @@ function dataHash() {
       if (!pg.visibleDate && nodes.some(n => typesOf(n).some(t => /Article|BlogPosting/.test(t)))) add("info", "date-visible", s.loc, "Article with no visible <time> «آخر تحديث» (answer engines prefer a dated page)");
     }
     if (localRun) {
-      const rel = decodeURIComponent(new URL(s.loc).pathname).replace(/^\//, "") || (fs.existsSync(path.join(ROOT, "home.html")) ? "home.html" : "index.html");
+      let rel = decodeURIComponent(new URL(s.loc).pathname).replace(/^\//, "") || "index.html";
+      if (rel === "welcome") rel = "home.html";   // vercel.json serves the front page at /welcome; "/" is index.html, the game
       const file = path.join(ROOT, rel.endsWith("/") ? rel + "index.html" : rel);
       if (!fs.existsSync(file)) { add("error", "sitemap-file", s.loc, "no file on disk for this sitemap URL", rel); continue; }
       const dirty = gitDirty(file); const cd = dirty ? fs.statSync(file).mtime.toISOString().slice(0, 10) : gitDate(file);
