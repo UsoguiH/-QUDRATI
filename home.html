@@ -45,6 +45,7 @@
 @font-face{font-family:'Thmanyah Sans';font-style:normal;font-weight:500;font-display:swap;src:url(/assets/landing/fonts/thmanyahsans-Medium.woff2?v=5ab57b7c) format('woff2')}
 @font-face{font-family:'Thmanyah Sans';font-style:normal;font-weight:700;font-display:swap;src:url(/assets/landing/fonts/thmanyahsans-Bold.woff2?v=d12cccd3) format('woff2')}
 @font-face{font-family:'Thmanyah Sans';font-style:normal;font-weight:900;font-display:swap;src:url(/assets/landing/fonts/thmanyahsans-Black.woff2?v=6cece573) format('woff2')}
+@font-face{font-family:'Qudrati Baloo';font-style:normal;font-weight:500 800;font-display:swap;src:url(/qudrat/assets/baloo-bhaijaan-2.woff2?v=4725b14b) format('woff2')}
 @font-face{font-family:'Thmanyah Serif Display';font-style:normal;font-weight:900;font-display:swap;src:url(/assets/landing/fonts/thmanyahserifdisplay-Black.woff2?v=9e7fb2a4) format('woff2')}
 :root{--g:#58CC02;--g-lip:#58A700;--g-ink:#3F7F00;--g-pale:#D7FFB8;--g-link:#A5ED6E;--blue:#1CB0F6;--navy:#042C60;--ink:#4B4B4B;--ink2:#3C3C3C;--mut:#777;--line:#E5E5E5;--gold:#FFC800;--gold-lip:#E6A700;--purple:#CE82FF;--orange:#FF9600;--col:988px;--beige:#f5f1e4;--sans:'Thmanyah Sans',system-ui,'Segoe UI',Tahoma,sans-serif;--serif:'Thmanyah Serif Display','Thmanyah Sans',serif;
   --spring:linear(0,0.007,0.03 2.1%,0.122 4.6%,0.243 6.9%,0.645 13.7%,0.85 18.1%,0.926,0.987,1.032 24.7%,1.064 27.1%,1.077 28.7%,1.085,1.088 32.3%,1.086 34.3%,1.074 37.8%,1.033 45.8%,1.015 50%,1.002 54.7%,0.994 59.6%,0.992 66.4%,0.999 85%,1.001)}
@@ -81,7 +82,7 @@ img{max-width:100%;height:auto}
 .hero-art{position:relative;width:424px;aspect-ratio:1;flex:none}
 .hero-text{width:480px;display:flex;flex-direction:column;align-items:center;text-align:center}
 h1{font-size:32px;line-height:1.45;font-weight:700;color:var(--ink);margin:0 0 40px;text-wrap:balance}
-.hero-text .btn+.btn{margin-top:12px}
+.hero-text .btn{width:360px;height:56px;font-size:18px}
 
 /* our art: فهيم among the things a lesson pays, floating */
 .art{position:absolute;display:block}
@@ -207,18 +208,16 @@ h2{font-size:48px;line-height:1.3;font-weight:700;color:var(--g);margin:0 0 24px
    button: a coral slab, its label, a white disc with a chevron; on hover the slab swells, the disc shrinks away and
    another grows at the far end while the label slides over. Our font, with Arabic line heights */
 .ribbon .copy{--u:clamp(16px,calc(15.6528px + .1087vw),17px);--cc:#ff705d;--mm-ink:#2c2e2a;--mm-bounce:cubic-bezier(.17,.67,.3,1.33);--mm-io:cubic-bezier(.455,.03,.515,.955);width:473px;position:relative;z-index:3}
-/* (the user, 2026-12-15: «make the cards not all of them red color and make them not squres make them circles»): the
-   coloured tile is a circle, another colour on each card (MindMarket's own green, blue, yellow and pink), springing up
-   first on the same bouncing curve and then left peeking from behind the card's corner on the phone's side; the white
-   card opens out of it as a growing circle, and the button takes the circle's colour */
-.mmc{position:relative;--cd:calc(var(--u) * 8.75);--ox:calc(var(--cd) * .1);--oy:calc(var(--cd) * .1)}
-.row.flip .mmc{--ox:calc(100% - var(--cd) * .1)}
-.mmc-bg{position:absolute;inset:0;border-radius:10px}
-.mmc-bg.-c{inset:auto;top:calc(var(--cd) * -.4);left:calc(var(--cd) * -.4);width:var(--cd);height:var(--cd);border-radius:50%;background:var(--cc);transform:scale(0);transition:transform .6s var(--mm-bounce)}
+/* (the user, 2026-12-15): the coloured tile is a circle, another colour on each card (MindMarket's own green, blue,
+   yellow and pink: «not all of them red … make them circles»), left peeking from behind the card's corner on the
+   phone's side, and the button takes its colour. They come in as before («return the previous one exactly»): the
+   circle springs up from nothing on the bouncing curve in .6s and the white card .2s after it */
+.mmc{position:relative;--cd:calc(var(--u) * 8.75)}
+.mmc-bg{position:absolute;inset:0;border-radius:10px;transform:scale(0);transition:transform .6s var(--mm-bounce)}
+.mmc-bg.-c{inset:auto;top:calc(var(--cd) * -.4);left:calc(var(--cd) * -.4);width:var(--cd);height:var(--cd);border-radius:50%;background:var(--cc)}
 .row.flip .mmc-bg.-c{left:auto;right:calc(var(--cd) * -.4)}
-.mmc-bg.-w{background:#fff;box-shadow:0 1px 0 rgba(60,48,20,.04),0 18px 40px rgba(60,48,20,.07);clip-path:circle(0 at var(--ox) var(--oy));transition:clip-path .85s cubic-bezier(.7,0,.25,1) .18s}
-.mmc.is-inview .mmc-bg.-c{transform:scale(1)}
-.mmc.is-inview .mmc-bg.-w{clip-path:circle(150% at var(--ox) var(--oy))}
+.mmc-bg.-w{background:#fff;transition-delay:.2s}
+.mmc.is-inview .mmc-bg{transform:scale(1)}
 .mmc-in{position:relative;z-index:1;display:flex;flex-direction:column;align-items:flex-start;gap:calc(var(--u) * 1.5625);padding:calc(var(--u) * 1.5625) calc(var(--u) * 1.25);text-align:start}
 @media (min-width:1400px){.mmc-in{padding:calc(var(--u) * 3.125)}}
 @media (min-width:1000px) and (max-width:1199.98px){.ribbon .copy{--u:15px}}
@@ -229,8 +228,7 @@ h2{font-size:48px;line-height:1.3;font-weight:700;color:var(--g);margin:0 0 24px
 .mmc-x{transition-delay:.45s}
 .mmjs .mmc:not(.is-inview) :is(.mmc-t,.mmc-d,.mmc-x){opacity:0}
 .mmjs .mmc:not(.is-inview) :is(.mmc-d,.mmc-x){transform:translateY(-10px)}
-html:not(.mmjs) .mmc-bg.-c{transform:scale(1)}
-html:not(.mmjs) .mmc-bg.-w{clip-path:none}
+html:not(.mmjs) .mmc-bg{transform:scale(1)}
 .mmb{--h:calc(var(--u) * 3.75);--p:calc(var(--u) * .625);--g:calc(var(--u) * .5);--iw:calc(var(--u) * 2.5);position:relative;z-index:1;display:inline-flex;align-items:center;gap:var(--g);min-height:var(--h);padding:var(--p);border:1px solid transparent;border-radius:10px;color:#000;font-size:clamp(var(--u),calc(var(--u) * .9783 + .1087vw),calc(var(--u) * 1.0625));font-weight:600;text-decoration:none;cursor:pointer}
 .mmb::before{content:"";position:absolute;inset:0;border-radius:10px;background:var(--cc);transition:transform .4s var(--mm-bounce)}
 .mmb-l{position:relative;z-index:3;display:inline-block;padding:0 var(--p);transition:transform .4s var(--mm-bounce)}
@@ -277,15 +275,14 @@ html:not(.mmjs) .mmc-bg.-w{clip-path:none}
 .ab-head.in .ab-t .w:nth-child(2){transition-delay:.09s}
 .ab-head.in .ab-t .w:nth-child(3){transition-delay:.18s}
 .ab-head.in .ab-lead{opacity:1;translate:0 0;transition:opacity .6s ease .35s,translate .9s var(--spring) .35s}
-.ab-stats{list-style:none;margin:0 auto 76px;padding:0;display:flex;justify-content:center;align-items:flex-start;gap:30px}
-.ab-stats li{--z:min(214px,calc((100vw - 130px) / 4));position:relative;flex:none;width:var(--z);height:var(--z);border-radius:50%;background:var(--c);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#141414;animation:abBob 6s ease-in-out infinite;animation-delay:var(--b,0s);transition:scale .45s var(--spring)}
-.ab-stats li:nth-child(even){margin-top:56px}
-.ab-stats b{font-family:var(--serif);font-weight:900;font-size:calc(var(--z) * .33);line-height:1}
-.ab-stats li > span:last-child{font-size:16px;line-height:1.35;font-weight:700;margin-top:12px;max-width:150px}
-.ab-ic{position:absolute;top:-8px;right:4px;width:64px;height:64px;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 8px 20px rgba(60,48,20,.1);transition:rotate .6s var(--spring)}
-.ab-ic img{width:34px;height:34px;object-fit:contain}
+/* the four numbers are as they were before the round of circles (the user: «make it like before and make numbers like
+   before exactly font»): white cards on a grey rim with a deeper lip, the icon, the number in Baloo Bhaijaan 2 */
+.ab-stats{list-style:none;margin:0 auto 40px;padding:0;max-width:880px;display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.ab-stats li{display:flex;flex-direction:column;align-items:center;text-align:center;padding:20px 10px 18px;background:#fff;border:2px solid var(--line);border-bottom-width:4px;border-radius:20px}
+.ab-stats img{width:36px;height:36px;object-fit:contain;margin-bottom:6px}
+.ab-stats b{font-family:'Qudrati Baloo',var(--sans);font-size:40px;line-height:1.15;font-weight:800;color:var(--navy)}
+.ab-stats span{font-size:15px;line-height:1.4;color:var(--mut);font-weight:700}
 @keyframes abBob{0%,100%{translate:0 0}50%{translate:0 -12px}}
-@media (hover:hover){.ab-stats li:hover{scale:1.05}.ab-stats li:hover .ab-ic{rotate:-20deg}}
 .ab-feats{list-style:none;margin:0 auto;padding:0;max-width:1000px;display:flex;flex-wrap:wrap;justify-content:center;gap:14px 12px}
 .ab-feats li{display:inline-flex;align-items:center;gap:12px;padding-block:8px;padding-inline:8px 24px;border-radius:999px;background:#fff;font-size:18px;line-height:1.3;font-weight:700;color:#141414;box-shadow:0 1px 0 rgba(60,48,20,.04),0 10px 26px rgba(60,48,20,.07);transition:translate .4s var(--spring),box-shadow .4s}
 .ab-feats .ic{flex:none;width:48px;height:48px;border-radius:50%;background:var(--c);display:grid;place-items:center;transition:rotate .55s var(--spring),scale .55s var(--spring)}
@@ -452,53 +449,41 @@ caption{caption-side:top;text-align:start;font-weight:700;color:var(--ink);paddi
 @media (max-width:860px){
   .ribbon .copy{width:100%;max-width:440px}.ribbon .row{gap:0}.phone3d{width:440px}
   .about{padding:76px 0 52px}.ab-head{margin-bottom:44px}.ab-t{font-size:48px}.ab-lead{font-size:18px}
-  .ab-stats{flex-wrap:wrap;gap:18px 14px;margin-bottom:52px}
-  .ab-stats li{--z:min(168px,calc((100vw - 54px) / 2))}.ab-stats li:nth-child(even){margin-top:30px}
-  .ab-stats b{font-size:calc(var(--z) * .3)}.ab-stats li > span:last-child{font-size:13.5px;max-width:76%;margin-top:8px}
-  .ab-ic{width:48px;height:48px;top:-6px;right:0}.ab-ic img{width:26px;height:26px}
+  .ab-stats{grid-template-columns:repeat(2,minmax(0,1fr));margin-bottom:32px}.ab-stats b{font-size:34px}
   .ab-feats{gap:10px 8px}.ab-feats li{font-size:15.5px;gap:10px;padding-inline:6px 16px}.ab-feats .ic{width:40px;height:40px}.ab-feats .ic img{width:23px;height:23px}
   .ab-deco{display:none}
   /* on a phone the card stands alone in the column: its circle rises from the middle of its top edge instead */
-  .mmc,.row.flip .mmc{--cd:96px;--ox:50%;--oy:calc(var(--cd) * -.05)}
+  .mmc,.row.flip .mmc{--cd:96px}
   .mmc-bg.-c,.row.flip .mmc-bg.-c{left:50%;right:auto;top:calc(var(--cd) * -.55);margin-left:calc(var(--cd) * -.5)}
 }
 @media (max-width:420px){.btn{width:100%}.phone3d{width:360px}.pic{height:500px}.pic .fh2{width:150px}}
 
-/* the header (the user, 2026-12-15: «remove the menu and make button of start not like this make it better and more
-   appearing»): no menu; the logo on a white tile and a big green «ابدأ الآن» pill on its lip, both floating over the
-   page and dropping in as it loads. A light crosses the pill every few seconds and its arrow nudges forward; under the
-   pointer it rises on its lip and the arrow runs out and back in; pressed, it sinks onto the lip */
-.qh{position:fixed;z-index:120;top:0;left:0;right:0;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px clamp(14px,2.2vw,32px);pointer-events:none}
+/* the header (the user, 2026-12-15): no menu («remove the menu»), the logo on a white tile and «ابدأ الآن», both floating
+   over the page and dropping in as it loads. The button is MindMarket's own arrow button («take it from mindmarket.com
+   … better UI with arrow»; its c-button, mirrored as the cards' buttons are): a slab with the label and a white disc
+   holding a chevron; under the pointer the slab swells on the bouncing curve, the disc shrinks away, another grows at
+   the far end and the label slides over. In the app's green */
+.qh{--qg:var(--g);--qg-dk:var(--g-lip);position:fixed;z-index:120;top:0;left:0;right:0;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px clamp(14px,2.2vw,32px);pointer-events:none}
 .qh>*{pointer-events:auto;animation:qhDrop .95s var(--spring) backwards}
 .qh>.qh-cta{animation-delay:.12s}
 @keyframes qhDrop{from{transform:translateY(-160%)}}
-.qh-space{height:90px}
-.qh-logo{display:inline-flex;align-items:center;gap:10px;height:58px;padding-inline:12px 18px;border-radius:16px;background:#fff;text-decoration:none;box-shadow:0 1px 0 rgba(60,48,20,.04),0 10px 30px rgba(60,48,20,.08)}
+.qh-space{height:92px}
+.qh-logo{display:inline-flex;align-items:center;gap:10px;height:60px;padding-inline:12px 18px;border-radius:16px;background:#fff;text-decoration:none;box-shadow:0 1px 0 rgba(60,48,20,.04),0 10px 30px rgba(60,48,20,.08)}
 .qh-logo img{display:block;width:38px;height:38px;border-radius:11px}
 .qh-logo svg{display:block;height:30px;width:auto}
 .qh-logo:focus-visible,.qh-cta:focus-visible{outline:3px solid var(--blue);outline-offset:4px}
-.qh-cta{position:relative;display:inline-flex;align-items:center;gap:14px;height:58px;padding-inline:26px 9px;border-radius:999px;background:var(--g);color:#fff;font-size:19px;font-weight:700;line-height:1;text-decoration:none;white-space:nowrap;box-shadow:0 5px 0 #46A302,0 16px 32px rgba(70,163,2,.32);overflow:hidden;isolation:isolate;transition:transform .3s var(--spring),box-shadow .3s var(--spring);-webkit-tap-highlight-color:transparent}
-.qh-cta::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(105deg,transparent 28%,rgba(255,255,255,.5) 50%,transparent 72%);transform:translateX(130%);animation:ctaShine 3.6s ease-in-out 1.4s infinite}
-@keyframes ctaShine{0%{transform:translateX(130%)}38%,100%{transform:translateX(-130%)}}
-.qh-cta-l{position:relative}
-.qh-cta-i{position:relative;flex:none;width:42px;height:42px;border-radius:50%;background:#fff;color:var(--g-lip);display:grid;place-items:center;overflow:hidden}
-.qh-cta-i svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.8;stroke-linecap:round;stroke-linejoin:round;animation:ctaNudge 3.6s ease-in-out 1.4s infinite}
-@keyframes ctaNudge{0%,34%,100%{translate:0 0}8%,22%{translate:-5px 0}15%{translate:0 0}}
-@keyframes ctaGo{0%{translate:0 0}42%{translate:-30px 0}43%{translate:30px 0}100%{translate:0 0}}
-@media (hover:hover){
-  .qh-cta:hover{transform:translateY(-2px);box-shadow:0 7px 0 #46A302,0 20px 38px rgba(70,163,2,.4)}
-  .qh-cta:hover .qh-cta-i svg{animation:ctaGo .55s var(--spring)}
-}
-.qh-cta:active{transform:translateY(5px);box-shadow:0 0 0 #46A302,0 6px 14px rgba(70,163,2,.28);transition-duration:.08s}
+.qh-cta.mmb{--u:16px;--cc:var(--qg);color:#fff;font-size:18px;font-weight:700;line-height:1;white-space:nowrap;-webkit-tap-highlight-color:transparent}
+.qh-cta.mmb::before{box-shadow:0 10px 26px rgba(70,163,2,.28)}
+.qh-cta .mmb-i{color:var(--qg-dk)}
+.qh-cta .mmb-i svg{width:calc(var(--u) * 1.9);stroke-width:2.3px;stroke-linecap:round;stroke-linejoin:round}
+.qh-cta.mmb:active::before{transform:scale(.96);transition-duration:.12s}
 @media (max-width:600px){
   .qh{padding:10px 12px}
   .qh-space{height:72px}
   .qh-logo{height:48px;padding-inline:8px 12px;border-radius:14px;gap:8px}
   .qh-logo img{width:32px;height:32px;border-radius:9px}
   .qh-logo svg{height:24px}
-  .qh-cta{height:48px;gap:10px;padding-inline:18px 7px;font-size:16px;box-shadow:0 4px 0 #46A302,0 12px 24px rgba(70,163,2,.3)}
-  .qh-cta-i{width:34px;height:34px}
-  .qh-cta-i svg{width:19px;height:19px}
+  .qh-cta.mmb{--u:13px;font-size:16px}
 }
 
 /* MindMarket's characters (its Rive.js «c-rive» with data-reveal): every picture below the hero waits unseen until any
@@ -737,7 +722,7 @@ h1,h2,.big,.mmc-t,.ab-t{font-family:var(--serif);font-weight:900}
 <body>
 <header class="qh" id="qh">
   <a class="qh-logo" href="/welcome" aria-label="قدراتي — الصفحة الرئيسية"><img src="/assets/app-icon/icon-192.webp" width="36" height="36" alt=""><svg class="mark" viewBox="1014 1343 3974 1476" aria-hidden="true"><path class="l" fill-rule="evenodd" d="M3563 2361L4007 2361L4096 2287L4166 2361L4847 2361L4988 2213L4988 1835L4847 1687L4573 1687L4396 1865L4396 2146L4458 2213L4166 2213L4166 1865L3978 1687L3682 1687L3682 1835L3918 1835L4007 1917L4007 2213L3563 2213Z M4625 1835L4847 1835L4847 2213L4662 2213L4544 2102L4544 1917Z M3415 1687L3271 1687L3271 2361L3167 2531L3045 2531L3045 2664L3234 2664L3363 2531L3415 2475Z M2664 1687L2520 1687L2520 2213L2209 2213L2209 1687L1854 1687L1706 1835L1706 2361L1166 2361L1166 2046L1228 1980L1314 1980L1314 1835L1166 1835L1014 1980L1014 2361L1166 2531L1706 2531L1854 2361L1854 1835L2065 1835L2065 2361L2520 2361L2664 2213Z M2879 1343L2879 2361L3023 2361L3023 1343Z"/><path class="d1" d="M4742 1413h152v152h-152Z M4503 1413h152v152h-152Z"/><path class="d2" d="M2597 1413h152v152h-152Z M2366 1413h152v152h-152Z"/><path class="d3" d="M1545 2673h152v152h-152Z M1310 2673h152v152h-152Z"/></svg></a>
-  <a class="qh-cta" href="/"><span class="qh-cta-l">ابدأ الآن</span><span class="qh-cta-i" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M19 12H5"/><path d="m11 18-6-6 6-6"/></svg></span></a>
+  <a class="qh-cta mmb" href="/"><span class="mmb-i -h" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="m8 14 4-4-4-4"/></svg></span><span class="mmb-l">ابدأ الآن</span><span class="mmb-i -d" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="m8 14 4-4-4-4"/></svg></span></a>
 </header>
 <div class="qh-space" aria-hidden="true"></div>
 
@@ -756,7 +741,6 @@ h1,h2,.big,.mmc-t,.ab-t{font-family:var(--serif);font-weight:900}
       <div class="hero-text">
         <h1>قدراتي: تدرّب على القسم الكمي في اختبار القدرات وأنت تلعب!</h1>
         <a class="btn" href="/">ابدأ الآن</a>
-        <a class="btn ghost" href="/qudrat/">تصفّح الدروس والقوانين</a>
       </div>
     </div>
   </section>
@@ -786,7 +770,7 @@ h1,h2,.big,.mmc-t,.ab-t{font-family:var(--serif);font-weight:900}
 
   <section class="feat ribbon" id="ribbon">
     <div class="rib" aria-hidden="true">
-      <svg viewBox="0 0 1378 2760" fill="none" preserveAspectRatio="xMidYMin meet"><path d="M-340 96C-120 96 105.669 100 199.669 601.503C293.669 1103.01 1277.17 691.502 1277.17 1399.5C1277.17 2107.5 -155.332 1968 140.168 1438.5C435.669 909.002 1180 2180 1660 1980" stroke="#FF5F0A" stroke-width="200" stroke-linecap="round"/></svg>
+      <svg viewBox="0 0 1378 2760" fill="none" preserveAspectRatio="xMidYMin meet"><path d="M276.804 243.199C208.706 317.463 167.568 430.24 199.669 601.503C293.669 1103.01 1277.17 691.502 1277.17 1399.5C1277.17 2107.5 -155.332 1968 140.168 1438.5C435.669 909.002 1442.66 2093.5 713.168 2659.5" stroke="#FF5F0A" stroke-width="200" stroke-linecap="round"/></svg>
     </div>
     <div class="col">
       <div class="row">
@@ -904,10 +888,10 @@ h1,h2,.big,.mmc-t,.ab-t{font-family:var(--serif);font-weight:900}
         <p class="ab-lead">لعبة مجانية تتدرّب فيها على القسم الكمي في اختبار القدرات، درساً بعد درس، بأسلوب دولينجو.</p>
       </div>
       <ul class="ab-stats">
-        <li data-rv="0" style="--c:#8ed462;--b:0s"><span class="ab-ic"><img src="/assets/icons/star-gold.svg" width="40" height="40" alt="" loading="lazy"></span><b data-n="255">٢٥٥</b> <span>سؤالاً أصلياً بحلولها</span></li>
-        <li data-rv="120" style="--c:#f9d314;--b:-1.5s"><span class="ab-ic"><img src="/assets/icons/book.svg" width="40" height="40" alt="" loading="lazy"></span><b data-n="26">٢٦</b> <span>درساً في أربع وحدات</span></li>
-        <li data-rv="240" style="--c:#2ba0ff;--b:-3s"><span class="ab-ic"><img src="/assets/icons/guide.svg" width="40" height="40" alt="" loading="lazy"></span><b data-n="403">٤٠٣</b> <span>قواعد مختصرة</span></li>
-        <li data-rv="360" style="--c:#ebc1ff;--b:-4.5s"><span class="ab-ic"><img src="/assets/icons/lightning.svg" width="40" height="40" alt="" loading="lazy"></span><b data-n="35">٣٥</b> <span>سؤال مقارنة</span></li>
+        <li data-rv="0"><img src="/assets/icons/star-gold.svg" width="40" height="40" alt="" loading="lazy"><b data-n="255">٢٥٥</b> <span>سؤالاً أصلياً بحلولها</span></li>
+        <li data-rv="120"><img src="/assets/icons/book.svg" width="40" height="40" alt="" loading="lazy"><b data-n="26">٢٦</b> <span>درساً في أربع وحدات</span></li>
+        <li data-rv="240"><img src="/assets/icons/guide.svg" width="40" height="40" alt="" loading="lazy"><b data-n="403">٤٠٣</b> <span>قواعد مختصرة</span></li>
+        <li data-rv="360"><img src="/assets/icons/lightning.svg" width="40" height="40" alt="" loading="lazy"><b data-n="35">٣٥</b> <span>سؤال مقارنة</span></li>
       </ul>
       <ul class="ab-feats">
         <li style="--c:#fdf3b0"><span class="ic"><img src="/assets/icons/lightning.svg" width="32" height="32" alt="" loading="lazy"></span>دروس قصيرة بثلاث دقائق</li>

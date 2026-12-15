@@ -307,7 +307,6 @@ Qudrati (learnqudrati.com) is a free, independent, Duolingo-style browser game f
 # قدراتي: تدرّب على القسم الكمي في اختبار القدرات وأنت تلعب!
 
 [ابدأ الآن](https://learnqudrati.com/)
-[تصفّح الدروس والقوانين](https://learnqudrati.com/qudrat/)
 
 ‹
 
