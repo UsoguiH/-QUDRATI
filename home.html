@@ -24,8 +24,9 @@
 <meta name="twitter:description" content="٢٥٥ سؤالاً أصلياً بحلولها بأسلوب اختبار القدرات، دروس قصيرة، اختبار محاكي بمؤقّت، قلوب ونقاط وسلسلة أيام — مجاناً وبدون تسجيل.">
 <meta name="twitter:image" content="https://learnqudrati.com/assets/og.png">
 <meta name="twitter:image:alt" content="قدراتي — تدرّب على القسم الكمي وأنت تلعب">
-<link rel="preload" href="/assets/landing/fonts/thmanyahsans-Regular.woff2?v=cefb485f" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/assets/landing/fonts/thmanyahsans-Bold.woff2?v=d12cccd3" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/landing/type.css?v=be7f16f4" as="style">
+<link rel="stylesheet" href="/assets/landing/type.css?v=be7f16f4" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="/assets/landing/type.css?v=be7f16f4"></noscript>
 <link rel="preload" href="/assets/landing/hero-boy.webp" as="image" fetchpriority="high">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" type="image/png" sizes="96x96" href="/assets/app-icon/favicon-96.png">
@@ -39,11 +40,9 @@
    closing call, a green footer) in our own words, mascot, wordmark and screenshots. */
 /* Thmanyah (the user, 2026-12-15: «remove the currect font and use … Thmanyah-Font-Family.zip even for numbers»):
    Thmanyah Sans for everything, set as Mimar's site sets it (its swashes on in the titles and the buttons; «make the
-   font from this»), the four big numbers aside. The files are not in the repository: their licence forbids hosting them where anyone can download them */
-@font-face{font-family:'Thmanyah Sans';font-style:normal;font-weight:400;font-display:swap;src:url(/assets/landing/fonts/thmanyahsans-Regular.woff2?v=cefb485f) format('woff2')}
-@font-face{font-family:'Thmanyah Sans';font-style:normal;font-weight:500;font-display:swap;src:url(/assets/landing/fonts/thmanyahsans-Medium.woff2?v=5ab57b7c) format('woff2')}
-@font-face{font-family:'Thmanyah Sans';font-style:normal;font-weight:700;font-display:swap;src:url(/assets/landing/fonts/thmanyahsans-Bold.woff2?v=d12cccd3) format('woff2')}
-@font-face{font-family:'Thmanyah Sans';font-style:normal;font-weight:900;font-display:swap;src:url(/assets/landing/fonts/thmanyahsans-Black.woff2?v=6cece573) format('woff2')}
+   font from this»), the four big numbers aside. It comes packaged in
+   /assets/landing/type.css (tools/landing/type_css.js), loaded without holding up the first paint; the font files
+   themselves stay off git */
 @font-face{font-family:'Qudrati Baloo';font-style:normal;font-weight:500 800;font-display:swap;src:url(/qudrat/assets/baloo-bhaijaan-2.woff2?v=4725b14b) format('woff2')}
 :root{--g:#58CC02;--g-lip:#58A700;--g-ink:#3F7F00;--g-pale:#D7FFB8;--g-link:#A5ED6E;--blue:#1CB0F6;--navy:#042C60;--ink:#4B4B4B;--ink2:#3C3C3C;--mut:#777;--line:#E5E5E5;--gold:#FFC800;--gold-lip:#E6A700;--purple:#CE82FF;--orange:#FF9600;--col:988px;--beige:#f5f1e4;--sans:'Thmanyah Sans',system-ui,'Segoe UI',Tahoma,sans-serif;
   --spring:linear(0,0.007,0.03 2.1%,0.122 4.6%,0.243 6.9%,0.645 13.7%,0.85 18.1%,0.926,0.987,1.032 24.7%,1.064 27.1%,1.077 28.7%,1.085,1.088 32.3%,1.086 34.3%,1.074 37.8%,1.033 45.8%,1.015 50%,1.002 54.7%,0.994 59.6%,0.992 66.4%,0.999 85%,1.001)}
