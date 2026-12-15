@@ -26,7 +26,6 @@
 <meta name="twitter:image:alt" content="قدراتي — تدرّب على القسم الكمي وأنت تلعب">
 <link rel="preload" href="/assets/landing/fonts/thmanyahsans-Regular.woff2?v=cefb485f" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/landing/fonts/thmanyahsans-Bold.woff2?v=d12cccd3" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/assets/landing/fonts/thmanyahserifdisplay-Black.woff2?v=9e7fb2a4" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/landing/hero-boy.webp" as="image" fetchpriority="high">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" type="image/png" sizes="96x96" href="/assets/app-icon/favicon-96.png">
@@ -39,15 +38,14 @@
    course strip, sections of a 48px green title, 17/24px grey text and a 530px picture, a 64px
    closing call, a green footer) in our own words, mascot, wordmark and screenshots. */
 /* Thmanyah (the user, 2026-12-15: «remove the currect font and use … Thmanyah-Font-Family.zip even for numbers»):
-   Thmanyah Sans for the text and every number, Thmanyah Serif Display for the titles, as the نسبي site sets them.
-   The files are not in the repository: their licence forbids hosting them where anyone can download them */
+   Thmanyah Sans for everything, set as Mimar's site sets it (its swashes on in the titles and the buttons; «make the
+   font from this»), the four big numbers aside. The files are not in the repository: their licence forbids hosting them where anyone can download them */
 @font-face{font-family:'Thmanyah Sans';font-style:normal;font-weight:400;font-display:swap;src:url(/assets/landing/fonts/thmanyahsans-Regular.woff2?v=cefb485f) format('woff2')}
 @font-face{font-family:'Thmanyah Sans';font-style:normal;font-weight:500;font-display:swap;src:url(/assets/landing/fonts/thmanyahsans-Medium.woff2?v=5ab57b7c) format('woff2')}
 @font-face{font-family:'Thmanyah Sans';font-style:normal;font-weight:700;font-display:swap;src:url(/assets/landing/fonts/thmanyahsans-Bold.woff2?v=d12cccd3) format('woff2')}
 @font-face{font-family:'Thmanyah Sans';font-style:normal;font-weight:900;font-display:swap;src:url(/assets/landing/fonts/thmanyahsans-Black.woff2?v=6cece573) format('woff2')}
 @font-face{font-family:'Qudrati Baloo';font-style:normal;font-weight:500 800;font-display:swap;src:url(/qudrat/assets/baloo-bhaijaan-2.woff2?v=4725b14b) format('woff2')}
-@font-face{font-family:'Thmanyah Serif Display';font-style:normal;font-weight:900;font-display:swap;src:url(/assets/landing/fonts/thmanyahserifdisplay-Black.woff2?v=9e7fb2a4) format('woff2')}
-:root{--g:#58CC02;--g-lip:#58A700;--g-ink:#3F7F00;--g-pale:#D7FFB8;--g-link:#A5ED6E;--blue:#1CB0F6;--navy:#042C60;--ink:#4B4B4B;--ink2:#3C3C3C;--mut:#777;--line:#E5E5E5;--gold:#FFC800;--gold-lip:#E6A700;--purple:#CE82FF;--orange:#FF9600;--col:988px;--beige:#f5f1e4;--sans:'Thmanyah Sans',system-ui,'Segoe UI',Tahoma,sans-serif;--serif:'Thmanyah Serif Display','Thmanyah Sans',serif;
+:root{--g:#58CC02;--g-lip:#58A700;--g-ink:#3F7F00;--g-pale:#D7FFB8;--g-link:#A5ED6E;--blue:#1CB0F6;--navy:#042C60;--ink:#4B4B4B;--ink2:#3C3C3C;--mut:#777;--line:#E5E5E5;--gold:#FFC800;--gold-lip:#E6A700;--purple:#CE82FF;--orange:#FF9600;--col:988px;--beige:#f5f1e4;--sans:'Thmanyah Sans',system-ui,'Segoe UI',Tahoma,sans-serif;
   --spring:linear(0,0.007,0.03 2.1%,0.122 4.6%,0.243 6.9%,0.645 13.7%,0.85 18.1%,0.926,0.987,1.032 24.7%,1.064 27.1%,1.077 28.7%,1.085,1.088 32.3%,1.086 34.3%,1.074 37.8%,1.033 45.8%,1.015 50%,1.002 54.7%,0.994 59.6%,0.992 66.4%,0.999 85%,1.001)}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
@@ -198,7 +196,7 @@ h2{font-size:48px;line-height:1.3;font-weight:700;color:var(--g);margin:0 0 24px
    original's GSAP ScrollTrigger scrub, written out below) */
 .ribbon{position:relative;overflow:hidden;isolation:isolate}
 .rib{position:absolute;top:25svh;left:50%;z-index:-1;width:90%;height:100%;transform:translateX(-50%);pointer-events:none}
-.rib svg{display:block;width:100%;height:auto}
+.rib svg{display:block;width:100%;height:auto;overflow:visible}
 @media (max-width:1000px){.rib{top:15svh;width:275%}}
 
 /* the text cards: MindMarket's «c-tile-animated» (mindmarket.com, the «No more chaos.» card), right to left. When
@@ -323,7 +321,7 @@ caption{caption-side:top;text-align:start;font-weight:700;color:var(--ink);paddi
 .faqs{--nr:clamp(7px,min(calc(100vw / 144),calc(100vh / 90)),14px);--npad:calc(var(--nr) * 5.6);position:relative;z-index:2;background:#ffeee6;padding:calc(var(--nr) * 9) 0 calc(var(--nr) * 10);color:#141414;font-size:max(calc(var(--nr) * 1.9),16px);line-height:1.6}
 .faqs .col{width:100%}
 .faq-head{text-align:center;display:grid;justify-items:center;gap:calc(var(--nr) * 1.6);padding:0 var(--npad)}
-.faq-head h2{font-family:var(--serif);font-weight:900;font-size:calc(var(--nr) * 6);line-height:1.2;letter-spacing:0;color:#141414;margin:0}
+.faq-head h2{font-weight:700;font-size:calc(var(--nr) * 6);line-height:1.2;letter-spacing:0;color:#141414;margin:0}
 .faq-lead{margin:0;font-size:max(calc(var(--nr) * 2.2),17px);line-height:1.6;max-width:calc(var(--nr) * 60);opacity:.72}
 .chat{position:relative;z-index:1;width:min(calc(var(--nr) * 80),calc(100% - var(--npad) * 2));margin:calc(var(--nr) * 5) auto 0;border-radius:calc(var(--nr) * 3);overflow:hidden;background:#fff;border:1px solid rgba(20,20,20,.12);box-shadow:0 calc(var(--nr) * 3) calc(var(--nr) * 6) rgba(20,20,20,.08)}
 .chat-top{display:flex;align-items:center;gap:calc(var(--nr) * 1.4);padding:calc(var(--nr) * 1.6) calc(var(--nr) * 2.2);border-bottom:1px solid rgba(20,20,20,.12)}
@@ -459,8 +457,9 @@ caption{caption-side:top;text-align:start;font-weight:700;color:var(--ink);paddi
    over the page and dropping in as it loads. The button is MindMarket's own arrow button («take it from mindmarket.com
    … better UI with arrow»; its c-button, mirrored as the cards' buttons are): a slab with the label and a white disc
    holding a chevron; under the pointer the slab swells on the bouncing curve, the disc shrinks away, another grows at
-   the far end and the label slides over. In the app's green */
-.qh{--qg:var(--g);--qg-dk:var(--g-lip);position:fixed;z-index:120;top:0;left:0;right:0;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px clamp(14px,2.2vw,32px);pointer-events:none}
+   the far end and the label slides over. Drawn exactly as the cards' buttons are («make it exactly like this button»),
+   in MindMarket's green */
+.qh{--mm-bounce:cubic-bezier(.17,.67,.3,1.33);position:fixed;z-index:120;top:0;left:0;right:0;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px clamp(14px,2.2vw,32px);pointer-events:none}
 .qh>*{pointer-events:auto;animation:qhDrop .95s var(--spring) backwards}
 .qh>.qh-cta{animation-delay:.12s}
 @keyframes qhDrop{from{transform:translateY(-160%)}}
@@ -469,18 +468,14 @@ caption{caption-side:top;text-align:start;font-weight:700;color:var(--ink);paddi
 .qh-logo img{display:block;width:38px;height:38px;border-radius:11px}
 .qh-logo svg{display:block;height:30px;width:auto}
 .qh-logo:focus-visible,.qh-cta:focus-visible{outline:3px solid var(--blue);outline-offset:4px}
-.qh-cta.mmb{--u:16px;--cc:var(--qg);color:#fff;font-size:18px;font-weight:700;line-height:1;white-space:nowrap;-webkit-tap-highlight-color:transparent}
-.qh-cta.mmb::before{box-shadow:0 10px 26px rgba(70,163,2,.28)}
-.qh-cta .mmb-i{color:var(--qg-dk)}
-.qh-cta .mmb-i svg{width:calc(var(--u) * 1.9);stroke-width:2.3px;stroke-linecap:round;stroke-linejoin:round}
-.qh-cta.mmb:active::before{transform:scale(.96);transition-duration:.12s}
+.qh-cta.mmb{--u:clamp(16px,calc(15.6528px + .1087vw),17px);--cc:#8ed462;white-space:nowrap;-webkit-tap-highlight-color:transparent}
 @media (max-width:600px){
   .qh{padding:10px 12px}
   .qh-space{height:72px}
   .qh-logo{height:48px;padding-inline:8px 12px;border-radius:14px;gap:8px}
   .qh-logo img{width:32px;height:32px;border-radius:9px}
   .qh-logo svg{height:24px}
-  .qh-cta.mmb{--u:13px;font-size:16px}
+  .qh-cta.mmb{--u:13.5px;font-size:15px}
 }
 
 /* MindMarket's characters (its Rive.js «c-rive» with data-reveal): every picture below the hero waits unseen until any
@@ -492,9 +487,14 @@ caption{caption-side:top;text-align:start;font-weight:700;color:var(--ink);paddi
 /* the wheel's smooth scrolling moves the page itself, frame by frame */
 html.ss{scroll-behavior:auto}
 
-/* the titles in Thmanyah Serif Display */
-h1,h2,.big,.mmc-t,.ab-t{font-family:var(--serif);font-weight:900}
-.foot h2{font-family:var(--sans);font-weight:700}
+/* the type is Mimar's (mimar-gamma.vercel.app, read with Playwright; the user: «make the font from this»): Thmanyah
+   Sans everywhere, its swashes ("swsh") on in the titles and the buttons, the main title 900, the others 700, the
+   buttons 500, the text 400 */
+h1,h2,h3,.big,.mmc-t,.ab-t,.btn,.mmb,.ab-more summary{font-feature-settings:"calt","liga","swsh"}
+h1{font-weight:900}
+h2,h3,.big,.mmc-t,.ab-t{font-weight:700}
+.btn,.mmb,.ab-more summary{font-weight:500}
+.foot h2{font-weight:700}
 </style>
 <!-- home-ld:start -->
 <script type="application/ld+json">
@@ -767,7 +767,7 @@ h1,h2,.big,.mmc-t,.ab-t{font-family:var(--serif);font-weight:900}
 
   <section class="feat ribbon" id="ribbon">
     <div class="rib" aria-hidden="true">
-      <svg viewBox="0 0 1378 2760" fill="none" preserveAspectRatio="xMidYMin meet"><path d="M276.804 243.199C208.706 317.463 167.568 430.24 199.669 601.503C293.669 1103.01 1277.17 691.502 1277.17 1399.5C1277.17 2107.5 -155.332 1968 140.168 1438.5C435.669 909.002 1442.66 2093.5 713.168 2659.5" stroke="#FF5F0A" stroke-width="200" stroke-linecap="round"/></svg>
+      <svg viewBox="0 0 1378 2760" fill="none" preserveAspectRatio="xMidYMin meet"><path d="M727 -96C560 -96 105.669 100 199.669 601.503C293.669 1103.01 1277.17 691.502 1277.17 1399.5C1277.17 2107.5 -155.332 1968 140.168 1438.5C435.669 909.002 1442.66 2093.5 713.168 2659.5" stroke="#FF5F0A" stroke-width="200" stroke-linecap="round"/></svg>
     </div>
     <div class="col">
       <div class="row">
@@ -1198,19 +1198,46 @@ function nodeFlip(ic) {
   addEventListener("resize", soon);
   frame();
 })();
-/* the ribbon: dash offset = its length × (1 − progress), progress running from the section's top at the screen's
-   top to its foot at the screen's foot, linear (the original's ease: "none", scrub: true) */
+/* the ribbon is drawn as MindMarket's line is (measured on mindmarket.com: its tip stays at about 60% of the screen's
+   height the whole way down, a sweep across drawn quicker so the tip keeps up; the user: «make him move exactly like my
+   speed exactly like mindmarket.com ones»). Its tip is held on the line 60% down the screen: going down, it is drawn
+   exactly as far as that line has reached. Where it runs across or loops back up, each point is drawn halfway between
+   when a lagging tip and a leading one would reach it (each moving along the ribbon at no more than 1 / .12 of the
+   scroll), so a loop is drawn as the line passes its middle and the tip never leaves the screen. Before the line
+   reaches it, the start shows as a round dot. On a phone the first card fills the width and there is no room above it,
+   so there the ribbon begins hidden behind that card instead of peeking out from under it */
 (function () {
-  var sec = document.getElementById("ribbon"), path = sec && sec.querySelector(".rib path");
-  if (!path || !path.getTotalLength) return;
-  var len = path.getTotalLength(), ticking = false;
-  path.style.strokeDasharray = len;
-  path.style.strokeDashoffset = len;
+  var sec = document.getElementById("ribbon"), svg = sec && sec.querySelector(".rib svg"), path = svg && svg.querySelector("path");
+  if (!path || !path.getTotalLength || !svg.getScreenCTM) return;
+  var LINE = .6, PACE = .12, D = path.getAttribute("d"), mq = matchMedia("(max-width:1000px)"), len, N, STEP, T, ticking = false;
+  function build() {
+    /* on a short, wide window there is less room over the first card than the round start needs: it comes down just
+       far enough to stay whole under the strip */
+    var cy = 60;
+    if (!mq.matches) { var m = svg.getScreenCTM(), room = m && m.d ? (svg.getBoundingClientRect().top - sec.getBoundingClientRect().top) / m.d : 999; cy = Math.round(Math.max(-96, 104 - room)); }
+    path.setAttribute("d", D.replace("M727 -96C560 -96", "M727 " + cy + "C560 " + cy));
+    len = path.getTotalLength(); N = Math.ceil(len / 6); STEP = len / N; T = [];
+    var Y = [], i, a, b;
+    for (i = 0; i <= N; i++) Y.push(path.getPointAtLength(i * STEP).y);
+    for (i = 0, a = 0; i <= N; i++) { a = i ? Math.max(Y[i], a + PACE * STEP) : Y[i]; T.push(a); }
+    for (i = N, b = 0; i >= 0; i--) { b = i < N ? Math.min(Y[i], b - PACE * STEP) : Y[i]; T[i] = (T[i] + b) / 2; }
+    path.style.strokeDasharray = len;
+  }
+  build();
+  var rt = 0;
+  addEventListener("resize", function () { clearTimeout(rt); rt = setTimeout(function () { build(); soon(); }, 150); });
+  function drawn(Y) {
+    if (Y <= T[0]) return 0;
+    if (Y >= T[N]) return len;
+    var lo = 0, hi = N;
+    while (hi - lo > 1) { var mid = (lo + hi) >> 1; if (T[mid] <= Y) lo = mid; else hi = mid; }
+    return (lo + (Y - T[lo]) / (T[hi] - T[lo])) * STEP;
+  }
   function draw() {
     ticking = false;
-    var r = sec.getBoundingClientRect(), span = r.height - innerHeight;
-    var p = span > 0 ? Math.min(1, Math.max(0, -r.top / span)) : (r.top < 0 ? 1 : 0);
-    path.style.strokeDashoffset = (len * (1 - p)).toFixed(1);
+    var m = svg.getScreenCTM();
+    if (!m || !m.d) return;
+    path.style.strokeDashoffset = (len - drawn((innerHeight * LINE - m.f) / m.d)).toFixed(1);
   }
   function soon() { if (!ticking) { ticking = true; requestAnimationFrame(draw); } }
   addEventListener("scroll", soon, { passive: true });
