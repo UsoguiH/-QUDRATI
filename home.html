@@ -63,17 +63,10 @@ img{max-width:100%;height:auto}
 .btn:focus-visible{outline:3px solid var(--blue);outline-offset:4px}
 
 /* the top: the wordmark, and once the hero has gone a white bar with «ابدأ» */
-.top{height:70px;display:flex;align-items:center}
-.top .col{display:flex;align-items:center;justify-content:space-between}
 .logo{display:inline-flex;align-items:center;gap:10px;text-decoration:none}
 .logo img{border-radius:10px}
 .logo svg{height:34px;width:auto;display:block}
 .mark .l{fill:#111}.mark .d1{fill:#58CC02}.mark .d2{fill:#FFC800}.mark .d3{fill:#1CB0F6}
-.top-link{font-size:15px;font-weight:800;color:#AFAFAF;text-decoration:none;display:inline-flex;align-items:center;min-height:44px;gap:6px}
-.top-link:hover{color:var(--mut)}
-.sticky{position:fixed;inset:0 0 auto;height:72px;background:#fff;border-bottom:2px solid var(--line);z-index:20;display:flex;align-items:center;transform:translateY(-110%);transition:transform .25s ease}
-.sticky.on{transform:none}
-.sticky .col{display:flex;align-items:center;justify-content:space-between}
 
 /* the hero */
 .hero{min-height:calc(100svh - 70px - 78px);display:flex;align-items:center;padding:24px 0 40px}
@@ -95,7 +88,7 @@ h1{font-size:32px;line-height:1.45;font-weight:800;color:var(--ink);margin:0 0 4
    «make these have life … make them have motion»; their own PC has Windows animations off and
    saw a still page): slow, small, nothing flashing. Only the page's own scrolling and the bar's
    slide follow the setting */
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.sticky{transition:none}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 
 /* each piece of the hero its own life, on top of its float */
 .hero-art .tw{transform-origin:50% 50%;animation:float 4.8s ease-in-out -2.4s infinite,twinkle 2.8s ease-in-out infinite}
@@ -361,7 +354,6 @@ caption{caption-side:top;text-align:start;font-weight:800;color:var(--ink);paddi
 
 @media (max-width:1060px){.pic{width:440px;margin-inline:-20px}.copy{width:420px}h2{font-size:42px}}
 @media (max-width:860px){
-  .top .col{justify-content:center}.top-link{display:none}
   .hero{min-height:0;padding:10px 0 48px}
   .hero .col{flex-direction:column;gap:22px}
   .hero-art{width:273px;--s:.644}
@@ -397,6 +389,229 @@ caption{caption-side:top;text-align:start;font-weight:800;color:var(--ink);paddi
   .chat{border-radius:22px}.chat-body{padding:18px 12px 24px}.bubble{font-size:16px;padding:10px 16px 12px;max-width:min(520px,86%)}
 }
 @media (max-width:420px){.btn{width:100%}.phone3d{width:360px}.pic{height:500px}.pic .fh2{width:150px}}
+
+/* the header: MetaMask's (metamask.com, measured frame by frame on 2026-12-15), right to left. At rest it is not a
+   bar but three things floating over the page (the logo, a black «ابدأ الآن» pill, a black round menu button) that
+   drop in from above as the page loads and never hide. On a computer the button turns into an X while the bar grows
+   into a panel over a lilac tint, with tabs of cards; on a phone a full-screen sheet fades in, each item opening its
+   cards. Every size is r × N, r being MetaMask's rem (10px under 768px, 1.199vw to 1024px, .694vw to 1439px, 10px
+   from 1440px); every horizontal move is mirrored */
+:root{--qm:1;--qr:10px;--qpad:calc(var(--qr) * 1.6);--qhd-d:calc(var(--qr) * 9.8);--qhd-m:calc(var(--qr) * 8.3);--qhd:var(--qhd-m);
+  --qk:#0a0a0a;--qoff:#f5f5f5;--qlight:#e9edf6;--qpeach:#ffc0a5;--qorange:#ff5c16;--qchip:#e9e4e0;--qtint:#eac2ff;
+  --qspring:linear(0,0.007,0.03 2.1%,0.122 4.6%,0.243 6.9%,0.645 13.7%,0.85 18.1%,0.926,0.987,1.032 24.7%,1.064 27.1%,1.077 28.7%,1.085,1.088 32.3%,1.086 34.3%,1.074 37.8%,1.033 45.8%,1.015 50%,1.002 54.7%,0.994 59.6%,0.992 66.4%,0.999 85%,1.001);
+  --qspring-d:calc(var(--qm) * .95s);--qsine:cubic-bezier(.39,.575,.565,1);--qio:cubic-bezier(.58,.01,.03,.99);--qpop:cubic-bezier(.4,1.35,.5,.97);--qexpo:cubic-bezier(.19,1,.22,1)}
+@supports not (animation-timing-function:linear(0,1)){:root{--qspring:cubic-bezier(.4,1.35,.5,.97);--qspring-d:calc(var(--qm) * .5s)}}
+:root[data-qh-safe]{--qspring:cubic-bezier(.4,1.35,.5,.97);--qspring-d:calc(var(--qm) * .5s)}
+@media (min-width:768px){:root{--qr:1.1990407674vw;--qhd:var(--qhd-d)}}
+@media (min-width:1025px){:root{--qr:.6944444444vw;--qpad:calc(var(--qr) * 2.4)}}
+@media (min-width:1440px){:root{--qr:10px}}
+html.qh-lock{overflow:hidden}
+.qh-space{height:calc(var(--qr) * 6.7)}
+@media (min-width:768px){.qh-space{height:calc(var(--qr) * 7.4)}}
+.qh{pointer-events:none;position:fixed;z-index:100;top:0;left:0;width:100%;color:var(--qk);--qbg-nav:var(--qoff);--qborder:var(--qlight);transform:translate3d(0,calc(var(--qr) * -.1),0)}
+:where(.qh) button{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;cursor:pointer}
+:where(.qh) ul{list-style:none;margin:0;padding:0}
+:where(.qh) a{color:inherit;text-decoration:none}
+:where(.qh) p{margin:0}
+@media (max-width:1024px){.qh{z-index:120}}
+.qh-main{position:relative;z-index:10}
+.qh.build .qh-main{transform:translate3d(0,-100%,0);animation:qhBuild calc(var(--qm) * 1.235s) cubic-bezier(.58,.02,.03,.98) calc(var(--qm) * .634s) forwards}
+@keyframes qhBuild{from{transform:translate3d(0,-100%,0)}to{transform:translateZ(0)}}
+.qh-nav{position:relative;z-index:2}
+@media (min-width:768px){.qh-nav{padding-top:calc(var(--qr) * 1.6)}}
+@media (min-width:1025px){.qh-nav{padding-top:calc(var(--qr) * 2.4)}}
+.qh-bg{display:none}
+@media (min-width:1025px){
+  .qh-bg{display:block;position:absolute;top:0;left:0;width:100%;height:calc(100vh + var(--qr) * .1);opacity:0;background-color:transparent;
+    transition:opacity calc(var(--qm) * .15s) var(--qsine) calc(var(--qm) * .2s),background-color calc(var(--qm) * .15s) var(--qspring)}
+  .qh.is-open .qh-bg{pointer-events:auto;opacity:1;background-color:var(--qtint)}
+}
+.qh-wrap{position:relative;width:calc(100% - var(--qpad) * 2);margin:0 auto}
+@media (min-width:1025px){.qh-wrap{max-width:1440px}}
+.qh.is-open .qh-wrap,.qh.mob-open .qh-wrap{pointer-events:auto}
+
+/* the logo: our icon and the drawn «قدراتي» */
+.qh-logo{position:relative;z-index:1;display:flex;flex:0 0 auto}
+.qh-logo a{display:flex;align-items:center;gap:calc(var(--qr) * .9);pointer-events:auto}
+.qh-logo img{width:calc(var(--qr) * 3.4);height:calc(var(--qr) * 3.4);border-radius:calc(var(--qr) * .9);display:block}
+.qh-logo svg{height:calc(var(--qr) * 2.6);width:auto;display:block}
+@media (min-width:1025px){.qh-logo img{width:calc(var(--qr) * 3.8);height:calc(var(--qr) * 3.8)}.qh-logo svg{height:calc(var(--qr) * 3)}}
+
+/* the floating layer you see at rest */
+.qh-sec{position:absolute;z-index:21;display:flex;align-items:center;width:100%;height:calc(var(--qhd-m) - var(--qr) * 1.6)}
+@media (min-width:768px){.qh-sec{top:calc(var(--qr) * -2);height:calc(var(--qhd-d) - var(--qr) * 2.4)}}
+.qh-sec .qh-logo{pointer-events:auto;opacity:0;transition:transform calc(var(--qm) * .75s) var(--qspring) calc(var(--qm) * .385s),opacity calc(var(--qm) * .75s) var(--qspring) 0s}
+.qh.ready .qh-sec .qh-logo{opacity:1}
+.qh.nav-active .qh-sec .qh-logo{transform:translate(calc(var(--qr) * -2),calc(var(--qr) * 2));opacity:0!important;transition-delay:0s;transition-duration:calc(var(--qm) * 1s)}
+.qh.nav-closing .qh-sec .qh-logo{transform:translate(0);transition-delay:0s;transition-duration:calc(var(--qm) * 1s)}
+.qh.nav-active .qh-sec,.qh.nav-active .qh-sec .qh-logo{pointer-events:none}
+.qh-btns{z-index:1;display:inline-flex;align-items:center;margin-inline-start:auto;flex:0 0 auto}
+.qh-dl{margin-inline-start:calc(var(--qr) * .2);padding-inline-end:calc(var(--qr) * .8);pointer-events:auto;
+  transition:transform calc(var(--qm) * .75s) var(--qspring) calc(var(--qm) * .221s),opacity calc(var(--qm) * .75s) var(--qsine) calc(var(--qm) * .221s)}
+@media (min-width:1025px){.qh-dl{padding-inline-end:0}}
+.qh.nav-active .qh-sec .qh-dl{transform:translateY(calc(-100% - var(--qr) * 2.4));transition-delay:0s;transition-duration:calc(var(--qm) * .5s)}
+.qh.mob-open .qh-sec .qh-dl{display:none}
+.qh-ham-w{display:flex;pointer-events:auto;transition:transform calc(var(--qm) * .75s) var(--qspring) calc(var(--qm) * .139s),opacity calc(var(--qm) * .75s) var(--qsine) calc(var(--qm) * .139s)}
+.qh.nav-active .qh-ham-w{transition-delay:0s}
+@media (min-width:1025px){.qh-ham-w{margin-inline-start:calc(var(--qr) * 1.8)}}
+
+/* the round menu button */
+.qh .qh-ham{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;width:calc(var(--qr) * 3.5);height:calc(var(--qr) * 3.5);border-radius:50%;color:#fff;background-color:var(--qk)}
+@media (min-width:1025px){
+  .qh .qh-ham{width:calc(var(--qr) * 4.3);height:calc(var(--qr) * 4.3);transition:transform calc(var(--qm) * 1s) var(--qspring),color calc(var(--qm) * .15s) var(--qsine),background-color calc(var(--qm) * .15s) var(--qsine)}
+  .qh-ham:not(.is-x):hover .qh-ham-in{gap:calc(var(--qr) * .6)}
+}
+.qh .qh-ham.is-x,.qh.is-open .qh-ham{color:var(--qk);background-color:var(--qlight)}
+.qh.nav-active .qh-ham{transform:translate(calc(var(--qr) * 2),calc(var(--qr) * 2))}
+.qh-ham:focus-visible{outline:2px solid var(--qk);outline-offset:2px}
+.qh-ham-in{position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:calc(var(--qr) * .3);width:calc(var(--qr) * 1.7);height:calc(var(--qr) * 1.7);transition:gap calc(var(--qm) * .25s) var(--qsine)}
+.qh-ham-in span{display:block;width:calc(var(--qr) * 1.65);height:calc(var(--qr) * .155);border-radius:calc(var(--qr) * 1.5);background-color:currentColor}
+@media (min-width:1025px){
+  .qh-ham-in{gap:4px;width:calc(var(--qr) * 2.3);height:calc(var(--qr) * 2.3)}
+  .qh-ham-in span{width:calc(var(--qr) * 2.3);height:2px;transition:transform calc(var(--qm) * 1s) var(--qio)}
+  .qh-ham.is-x .qh-ham-in{gap:0}
+}
+.qh-ham.is-x .qh-ham-in span{position:absolute}
+.qh-ham.is-x .qh-ham-in span:first-child{transform:rotate(45deg)}
+.qh-ham.is-x .qh-ham-in span:nth-child(2){transform:rotate(-45deg)}
+@media (max-width:1024px){.qh-ham.is-x .qh-ham-in span{transition-duration:0s}}
+.qh-ham.fully-open .qh-ham-in span{transition-duration:0s}
+@media (min-width:1025px){
+  .qh-ham.fully-open:not(.closing):hover .qh-ham-in span{transition:transform calc(var(--qm) * .5s) var(--qio)}
+  .qh-ham.fully-open:not(.closing):hover .qh-ham-in span:first-child{transform:rotate(135deg);transition-delay:calc(var(--qm) * .1s)}
+  .qh-ham.fully-open:not(.closing):hover .qh-ham-in span:nth-child(2){transform:rotate(45deg)}
+}
+
+/* the pill, its label rolling up on hover while a copy rises from below */
+.qh-btn{--c:var(--qk);--c-h:var(--qk);--t:#fff;--t-h:var(--qbg-nav);--bg-d:calc(var(--qm) * .55s);position:relative;display:flex;flex-shrink:0;border-radius:100px;background:var(--c);pointer-events:auto;
+  -webkit-mask-image:radial-gradient(white,black);mask-image:radial-gradient(white,black);transition:background-color calc(var(--qm) * .15s) var(--qsine),color calc(var(--qm) * .15s) var(--qsine)}
+.qh-btn::before,.qh-btn::after{pointer-events:none;content:"";position:absolute;border-radius:100px}
+.qh-btn::before{z-index:1;inset:0;transform:scale(0);opacity:0;background:var(--c-h);box-shadow:inset 0 0 0 1px var(--c-h)}
+.qh-btn::after{z-index:3;inset:0}
+.qh-btn:hover::before{transform:scale(1.03);opacity:1;transition:transform var(--bg-d) var(--qpop),opacity calc(var(--bg-d) * .5) var(--qpop)}
+.qh-btn:focus-visible::after{outline:1px solid var(--c);outline-offset:2px}
+.qh-btn-h{position:relative;overflow:hidden;display:flex;gap:calc(var(--qr) * .8);align-items:center;justify-content:center;width:100%;height:calc(var(--qr) * 4.2);padding:calc(var(--qr) * 1.6) calc(var(--qr) * 2.4) calc(var(--qr) * 1.5);border-radius:100px;font-size:calc(var(--qr) * 1.5);line-height:1.5}
+.qh-btn-main,.qh-btn-hover{display:flex;gap:calc(var(--qr) * .8);align-items:center;justify-content:center;width:100%;z-index:2}
+.qh-btn-main{transition:transform var(--qspring-d) var(--qspring)}
+.qh-btn-hover{position:absolute;left:0;padding:inherit;transform:translateY(100%);opacity:0;transition:transform var(--qspring-d) var(--qspring),opacity calc(var(--qspring-d) * .5) var(--qspring)}
+.qh-btn-l{position:relative;font-weight:700;line-height:1;text-align:center;white-space:nowrap;color:var(--t)}
+.qh-btn-hover .qh-btn-l{color:var(--t-h)}
+.qh-btn:hover .qh-btn-main{transform:translateY(-210%)}
+.qh-btn:hover .qh-btn-hover{transform:translateY(0);opacity:1;transition:transform var(--qspring-d) var(--qspring),opacity calc(var(--qspring-d) * .5) var(--qspring) calc(var(--qm) * .75s * .15)}
+
+/* the full bar and its panel, hidden at rest */
+.qh-holder{pointer-events:none;position:relative;z-index:10;display:flex;align-items:center;height:calc(var(--qhd-m) - var(--qr) * 1.6);padding:0 calc(var(--qr) * 2);border-radius:calc(var(--qr) * 1.6);opacity:0;
+  transition:transform calc(var(--qm) * .35s) var(--qspring),opacity calc(var(--qm) * .35s) var(--qio)}
+@media (min-width:768px){.qh-holder{height:calc(var(--qhd-d) - var(--qr) * 2.4)}}
+.qh.nav-active .qh-holder,.qh.mob-open .qh-holder{pointer-events:auto;opacity:1;transition-delay:calc(var(--qm) * .125s);transition-duration:calc(var(--qm) * .15s)}
+.qh.mob-open .qh-holder{padding:0}
+.qh-holder>.qh-logo,.qh-holder>nav,.qh-holder>.qh-btns{display:none}
+@media (min-width:1025px){
+  .qh-holder>.qh-logo{display:flex}
+  .qh-holder>nav{display:block}
+  .qh-holder>.qh-btns{display:inline-flex;transition:transform calc(var(--qm) * 1s) var(--qspring)}
+  .qh.nav-active .qh-holder>.qh-btns,.qh.nav-closing .qh-holder>.qh-btns{transform:translateX(calc(var(--qr) * 6.1))}
+  .qh-holder::after{pointer-events:none;content:"";position:absolute;z-index:-1;top:0;left:0;width:100%;height:calc(100vh - var(--qr) * 2.4 - var(--qr) * 1.8);max-height:calc(var(--qr) * 95.2);
+    border-radius:calc(var(--qr) * 1.6);background-color:var(--qbg-nav);opacity:0;transition:opacity calc(var(--qm) * .25s) var(--qsine),background-color calc(var(--qm) * .15s) var(--qsine)}
+  .qh.is-open.nav-active .qh-holder::after{opacity:1}
+}
+.qh-items{display:inline-flex;gap:calc(var(--qr) * .4);align-items:flex-start;margin-inline-start:calc(var(--qr) * 4.8)}
+.qh-item{display:flex}
+.qh .qh-tab{position:relative;display:flex;align-items:center;max-height:calc(var(--qr) * 4.5);padding:calc(var(--qr) * .9) calc(var(--qr) * 2) calc(var(--qr) * 1.1);border-radius:calc(var(--qr) * .4);
+  font-size:calc(var(--qr) * 1.6);font-weight:700;line-height:1.5;color:currentColor;transition:color calc(var(--qm) * .229s) ease-out,background-color calc(var(--qm) * .229s) ease-out}
+.qh .qh-tab:hover,.qh .qh-tab.active{color:var(--qk);background-color:var(--qpeach)}
+.qh .qh-back{display:none;pointer-events:auto;align-items:center;justify-content:center;width:calc(var(--qr) * 3.5);height:calc(var(--qr) * 3.5);margin-inline-end:calc(var(--qr) * .8);border-radius:50%;color:var(--qk);background-color:var(--qlight)}
+.qh-back svg{width:calc(var(--qr) * 1.2);height:calc(var(--qr) * 1.3);transform:scaleX(-1)}
+.qh.mob-sub .qh-sec .qh-back{display:inline-flex}
+
+/* the desktop panels: cards over the links */
+.qh-dd{display:none}
+@media (min-width:1025px){
+  .qh-dd{display:block;pointer-events:none;position:absolute;z-index:1;left:0;top:calc(var(--qhd-d) - var(--qr) * 2.4);width:100%;height:calc(100vh - var(--qhd-d) - var(--qr) * 2.4);
+    max-height:calc(var(--qr) * 85 - var(--qhd-d) + var(--qr) * 2.4);overflow:auto;scrollbar-width:none;color:var(--qk);visibility:hidden;opacity:0;transition:all calc(var(--qm) * .2s) var(--qsine) calc(var(--qm) * 1s)}
+  .qh-dd::-webkit-scrollbar{display:none}
+  .qh-dd.opened:not(.init){transition:opacity 0s var(--qsine) 0s}
+  .qh-dd.show{pointer-events:all;visibility:visible;opacity:1;transition:opacity calc(var(--qm) * .15s) var(--qsine) 0s}
+}
+.qh-dd-grid{display:flex;flex-direction:column;gap:clamp(calc(var(--qr) * 1.3),100vh - var(--qhd-d) - var(--qr) * 2.4 - var(--qr) * 70,calc(var(--qr) * 6.3));height:100%;min-height:calc(var(--qr) * 64);
+  padding:calc(var(--qr) * .9) calc(var(--qr) * 4.1) calc(var(--qr) * 4);transform:translateY(calc(var(--qr) * -1.5));opacity:0;transition:opacity calc(var(--qm) * .15s) var(--qsine),transform calc(var(--qm) * .15s) var(--qspring)}
+.qh-dd.show .qh-dd-grid{transform:translateY(0);opacity:1;transition:opacity calc(var(--qm) * .5s) var(--qsine) calc(var(--qm) * .15s),transform calc(var(--qm) * .5s) var(--qspring) calc(var(--qm) * .15s)}
+.qh-dd.opened:not(.init) .qh-dd-grid{transform:translateY(0);transition:none}
+.qh-cards{display:grid;grid-auto-flow:dense;grid-template-columns:repeat(3,minmax(0,1fr));gap:calc(var(--qr) * 1.9) calc(var(--qr) * 1.8);align-content:start;width:100%}
+.qh-cards>li{aspect-ratio:423.5/236.775}
+.qh-cards>li.wide{grid-column:span 2;aspect-ratio:865/237}
+.qh-card{position:relative;display:block;overflow:hidden;width:100%;height:100%;border:1px solid var(--qlight);border-radius:calc(var(--qr) * 1.1);color:var(--qk);background-color:#fff;box-shadow:0 0 calc(var(--qr) * 1.4) 0 rgba(21,21,21,.1);isolation:isolate}
+.qh-card-c{position:relative;z-index:3;display:flex;justify-content:space-between;height:100%;padding:calc(var(--qr) * 1.7)}
+.qh-card-l{display:flex;flex-direction:column;gap:calc(var(--qr) * 1);width:62%;max-width:calc(var(--qr) * 32)}
+.qh-card strong{font-size:calc(var(--qr) * 3.4);font-weight:800;line-height:1.15}
+.qh-card.wide strong{font-size:calc(var(--qr) * 4.4)}
+.qh-card.wide .qh-card-l{width:56%;max-width:none}
+.qh-card-p{display:block;width:calc(var(--qr) * 17);max-width:100%;font-size:calc(var(--qr) * 1.5);font-weight:500;line-height:1.45}
+.qh-card.wide .qh-card-p{width:auto}
+.qh-shape{position:absolute;z-index:-2;left:0;bottom:0;width:calc(var(--qr) * 39.3);height:calc(var(--qr) * 18.8);transform:scaleX(-1)}
+.qh-card.wide .qh-shape{bottom:calc(var(--qr) * -2.6);height:calc(var(--qr) * 21.3)}
+.qh-shape svg{display:block;width:100%;height:100%}
+.qh-art{position:absolute;z-index:-1;left:calc(var(--qr) * 2.2);bottom:calc(var(--qr) * -2);width:calc(var(--qr) * 22.7);height:66%;overflow:hidden;padding:calc(var(--qr) * .8) calc(var(--qr) * .8) 0;
+  border-radius:calc(var(--qr) * 2.2) calc(var(--qr) * 2.2) 0 0;background:var(--qk);transform:translateY(calc(var(--qr) * .6));transition:transform calc(var(--qm) * .75s) var(--qexpo)}
+.qh-card.wide .qh-art{left:calc(var(--qr) * 2.5);width:calc(var(--qr) * 32.3);height:88%}
+.qh-art img{display:block;width:100%;height:100%;object-fit:cover;border-radius:calc(var(--qr) * 1.5) calc(var(--qr) * 1.5) 0 0;background:#fff}
+.qh-card:hover .qh-art{transform:translateY(0)}
+.qh-cols{position:relative;display:grid;grid-template-columns:repeat(12,1fr);column-gap:calc(var(--qr) * 2.4);width:100%;padding-bottom:calc(var(--qr) * 2.4)}
+.qh-cols>div:first-child{grid-column:1/span 4}
+.qh-cols>div:last-child{display:grid;grid-column:5/span 8;grid-template-columns:repeat(2,1fr);column-gap:calc(var(--qr) * 2.4)}
+.qh-cols .qh-h3{margin-bottom:calc(var(--qr) * .8);font-size:calc(var(--qr) * 2.2);font-weight:800;line-height:1.2}
+.qh-cols .qh-h3.social{margin-bottom:calc(var(--qr) * 1.6)}
+.qh-cols .two{display:block;column-count:2;column-gap:calc(var(--qr) * 2.4)}
+.qh-cols li{break-inside:avoid;line-height:calc(var(--qr) * 2.9)}
+.qh-cols li a{display:inline-block;font-size:calc(var(--qr) * 1.6);font-weight:500;line-height:1.4}
+.qh-cols li a:hover,.qh-cols li a:focus{color:var(--qorange)}
+.qh-socials{display:flex;gap:calc(var(--qr) * 1.4)}
+.qh-socials a{display:flex;width:calc(var(--qr) * 2.2);height:calc(var(--qr) * 2.2)}
+.qh-socials svg{width:100%;height:100%}
+
+/* the phone and tablet sheet */
+.qh-mob{display:none}
+@media (max-width:1024px){
+  .qh-mob{display:block;pointer-events:auto;position:fixed;inset:0;height:calc(100dvh + var(--qr));color:var(--qk);background-color:var(--qbg-nav)}
+  .qh:not(.mob-open) .qh-mob{pointer-events:none}
+}
+.qh-mob-h{position:relative;height:calc(100% - var(--qr) * 7.5);margin-top:calc(var(--qr) * 7.5);padding-bottom:calc(var(--qr) * 1.6)}
+@media (min-width:768px){.qh-mob-h{padding-bottom:0}}
+.qh-mob-c{display:flex;height:100%;width:calc(100% - var(--qpad) * 2);margin:0 auto}
+.qh-mob-main{display:flex;flex-direction:column;justify-content:space-between;width:100%;height:100%}
+.qh-mob-menu{overflow-y:auto;padding-inline-end:calc(var(--qr) * .8);padding-bottom:calc(var(--qr) * 1.6);font-weight:800}
+.qh-mob-item{position:relative;padding:calc(var(--qr) * 1) 0;font-size:calc(var(--qr) * 3.2);line-height:1.2}
+.qh .qh-mob-item>button,.qh .qh-mob-item>a{display:flex;align-items:center;justify-content:space-between;width:100%;font-size:inherit;line-height:inherit;font-weight:inherit;text-align:start}
+.qh .qh-mob-item>a{display:inline}
+.qh-mob-item svg{width:calc(var(--qr) * .9);height:calc(var(--qr) * 1.6)}
+.qh-mob-btns{position:relative;margin-top:auto;padding-top:calc(var(--qr) * 2.5)}
+.qh-mob-btns::before,.qh-sub-bottom::before{content:"";position:absolute;top:0;left:0;right:0;height:1px;background:var(--qborder)}
+.qh-mob .qh-h3{margin-bottom:calc(var(--qr) * .6);font-size:calc(var(--qr) * 1.6);font-weight:800;line-height:1.4}
+.qh-mob-links{margin-bottom:calc(var(--qr) * 2);line-height:1.2}
+.qh-mob-links a{font-size:calc(var(--qr) * 1.6);font-weight:500;line-height:1.6}
+.qh-mob-follow{margin-bottom:calc(var(--qr) * 7.4)}
+.qh-mob .qh-socials{gap:calc(var(--qr) * 1.6)}
+.qh-mob-foot{position:relative;z-index:2;width:100%;margin-top:calc(var(--qr) * -4.2)}
+@media (min-width:768px){.qh-mob-foot{margin-top:calc(var(--qr) * 3.2)}}
+.qh-mob-foot .qh-btn,.qh-sub-bottom .qh-btn{width:100%}
+.qh-sub{pointer-events:all;position:absolute;z-index:1;top:0;left:0;overflow:auto;display:none;width:100%;height:100%;padding:0 var(--qpad) calc(var(--qr) * 1.6);background-color:var(--qbg-nav);flex-direction:column}
+.qh-sub.active{display:flex}
+.qh-sub-cards{display:flex;flex-wrap:wrap;gap:calc(var(--qr) * .6);margin-bottom:calc(var(--qr) * 1.6)}
+.qh-sub-card{position:relative;overflow:hidden;isolation:isolate;width:calc(50% - var(--qr) * .3);height:calc(var(--qr) * 10);border-radius:calc(var(--qr) * .8);background:#fff}
+.qh-sub-card.wide{width:100%}
+.qh .qh-sub-card a{display:block;height:100%;padding:calc(var(--qr) * 1.1) calc(var(--qr) * 1.2);font-size:calc(var(--qr) * 2.2);font-weight:800;line-height:1.2}
+.qh-sub-card a>span:first-child{position:relative;z-index:3;display:block;max-width:60%}
+.qh-sub-card.wide a>span:first-child{font-size:calc(var(--qr) * 2.8);max-width:50%}
+.qh-sub-card .qh-shape{width:75%;height:70%}
+.qh-sub-card .qh-art{left:calc(var(--qr) * .8);bottom:calc(var(--qr) * -1.5);width:44%;height:66%;padding:calc(var(--qr) * .4) calc(var(--qr) * .4) 0;border-radius:calc(var(--qr) * 1);transform:none}
+.qh-sub-card .qh-art img{border-radius:calc(var(--qr) * .7) calc(var(--qr) * .7) 0 0}
+.qh-sub-card.wide .qh-art{width:42%;height:90%}
+.qh-sub-bottom{position:relative;margin-top:auto;padding-top:calc(var(--qr) * 2.5)}
+.qh-chips{display:flex;gap:calc(var(--qr) * .8);overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;width:calc(100% + var(--qpad) * 2);margin:0 0 calc(var(--qr) * 2.4);margin-inline-start:calc(var(--qpad) * -1);padding:0 0 calc(var(--qr) * 1);padding-inline-end:var(--qpad)}
+.qh-chips::-webkit-scrollbar{display:none}
+.qh-chips li{display:flex;flex:0 0 auto;align-items:center;padding:calc(var(--qr) * .8) calc(var(--qr) * 1);border-radius:calc(var(--qr) * .8);background:var(--qchip)}
+.qh-chips li:first-child{margin-inline-start:var(--qpad)}
+.qh-chips a{font-size:calc(var(--qr) * 1.6);line-height:1.4;white-space:nowrap}
 </style>
 <!-- home-ld:start -->
 <script type="application/ld+json">
@@ -619,21 +834,49 @@ caption{caption-side:top;text-align:start;font-weight:800;color:var(--ink);paddi
 <!-- home-ld:end -->
 </head>
 <body>
-<header class="top">
-  <div class="col">
-    <a class="logo" href="/" aria-label="قدراتي — الصفحة الرئيسية">
-      <img src="/assets/app-icon/icon-192.webp" width="40" height="40" alt="">
-      <svg class="mark" viewBox="1014 1343 3974 1476" role="img" aria-label="قدراتي"><path class="l" fill-rule="evenodd" d="M3563 2361L4007 2361L4096 2287L4166 2361L4847 2361L4988 2213L4988 1835L4847 1687L4573 1687L4396 1865L4396 2146L4458 2213L4166 2213L4166 1865L3978 1687L3682 1687L3682 1835L3918 1835L4007 1917L4007 2213L3563 2213Z M4625 1835L4847 1835L4847 2213L4662 2213L4544 2102L4544 1917Z M3415 1687L3271 1687L3271 2361L3167 2531L3045 2531L3045 2664L3234 2664L3363 2531L3415 2475Z M2664 1687L2520 1687L2520 2213L2209 2213L2209 1687L1854 1687L1706 1835L1706 2361L1166 2361L1166 2046L1228 1980L1314 1980L1314 1835L1166 1835L1014 1980L1014 2361L1166 2531L1706 2531L1854 2361L1854 1835L2065 1835L2065 2361L2520 2361L2664 2213Z M2879 1343L2879 2361L3023 2361L3023 1343Z"/><path class="d1" d="M4742 1413h152v152h-152Z M4503 1413h152v152h-152Z"/><path class="d2" d="M2597 1413h152v152h-152Z M2366 1413h152v152h-152Z"/><path class="d3" d="M1545 2673h152v152h-152Z M1310 2673h152v152h-152Z"/></svg>
-    </a>
-    <a class="top-link" href="/qudrat/">تصفّح الدروس والقوانين</a>
-  </div>
+<header class="qh build" id="qh">
+  <div class="qh-main"><div class="qh-nav">
+    <div class="qh-bg"></div>
+    <div class="qh-wrap">
+      <div class="qh-sec">
+        <div class="qh-logo"><a href="/welcome" aria-label="قدراتي — الصفحة الرئيسية"><img src="/assets/app-icon/icon-192.webp" width="36" height="36" alt=""><svg class="mark" viewBox="1014 1343 3974 1476" aria-hidden="true"><path class="l" fill-rule="evenodd" d="M3563 2361L4007 2361L4096 2287L4166 2361L4847 2361L4988 2213L4988 1835L4847 1687L4573 1687L4396 1865L4396 2146L4458 2213L4166 2213L4166 1865L3978 1687L3682 1687L3682 1835L3918 1835L4007 1917L4007 2213L3563 2213Z M4625 1835L4847 1835L4847 2213L4662 2213L4544 2102L4544 1917Z M3415 1687L3271 1687L3271 2361L3167 2531L3045 2531L3045 2664L3234 2664L3363 2531L3415 2475Z M2664 1687L2520 1687L2520 2213L2209 2213L2209 1687L1854 1687L1706 1835L1706 2361L1166 2361L1166 2046L1228 1980L1314 1980L1314 1835L1166 1835L1014 1980L1014 2361L1166 2531L1706 2531L1854 2361L1854 1835L2065 1835L2065 2361L2520 2361L2664 2213Z M2879 1343L2879 2361L3023 2361L3023 1343Z"/><path class="d1" d="M4742 1413h152v152h-152Z M4503 1413h152v152h-152Z"/><path class="d2" d="M2597 1413h152v152h-152Z M2366 1413h152v152h-152Z"/><path class="d3" d="M1545 2673h152v152h-152Z M1310 2673h152v152h-152Z"/></svg></a></div>
+        <div class="qh-btns">
+          <div class="qh-dl"><a class="qh-btn" href="/"><span class="qh-btn-h"><span class="qh-btn-main"><span class="qh-btn-l">ابدأ الآن</span></span><span class="qh-btn-hover" aria-hidden="true"><span class="qh-btn-l">ابدأ الآن</span></span></span></a></div>
+          <button class="qh-back" type="button" aria-label="رجوع"><svg viewBox="0 0 15 16" fill="currentColor" aria-hidden="true"><path d="M14.78 7H3.47l7-7H7.9L0 7.9l7.47 7.48h2.57L3.47 8.81h11.31z"/></svg></button>
+          <div class="qh-ham-w"><button class="qh-ham" type="button" aria-label="القائمة" aria-expanded="false" aria-controls="qh-menu"><span class="qh-ham-in"><span></span><span></span></span></button></div>
+        </div>
+      </div>
+      <div class="qh-holder" id="qh-menu" inert>
+        <div class="qh-logo"><a href="/welcome" aria-label="قدراتي — الصفحة الرئيسية"><img src="/assets/app-icon/icon-192.webp" width="36" height="36" alt=""><svg class="mark" viewBox="1014 1343 3974 1476" aria-hidden="true"><path class="l" fill-rule="evenodd" d="M3563 2361L4007 2361L4096 2287L4166 2361L4847 2361L4988 2213L4988 1835L4847 1687L4573 1687L4396 1865L4396 2146L4458 2213L4166 2213L4166 1865L3978 1687L3682 1687L3682 1835L3918 1835L4007 1917L4007 2213L3563 2213Z M4625 1835L4847 1835L4847 2213L4662 2213L4544 2102L4544 1917Z M3415 1687L3271 1687L3271 2361L3167 2531L3045 2531L3045 2664L3234 2664L3363 2531L3415 2475Z M2664 1687L2520 1687L2520 2213L2209 2213L2209 1687L1854 1687L1706 1835L1706 2361L1166 2361L1166 2046L1228 1980L1314 1980L1314 1835L1166 1835L1014 1980L1014 2361L1166 2531L1706 2531L1854 2361L1854 1835L2065 1835L2065 2361L2520 2361L2664 2213Z M2879 1343L2879 2361L3023 2361L3023 1343Z"/><path class="d1" d="M4742 1413h152v152h-152Z M4503 1413h152v152h-152Z"/><path class="d2" d="M2597 1413h152v152h-152Z M2366 1413h152v152h-152Z"/><path class="d3" d="M1545 2673h152v152h-152Z M1310 2673h152v152h-152Z"/></svg></a></div>
+        <nav aria-label="القائمة"><ul class="qh-items">
+          <li class="qh-item"><button class="qh-tab" type="button" data-dd="train" aria-expanded="false">تدرّب</button><div class="qh-dd" id="qh-dd-train"><div class="qh-dd-grid"><ul class="qh-cards"><li class="wide"><a class="qh-card wide" href="/"><span class="qh-card-c"><span class="qh-card-l"><strong>ابدأ التدريب</strong><span class="qh-card-p">درس قصير بثلاث دقائق، يفتح في المتصفح بلا تسجيل</span></span></span><span class="qh-shape"><svg viewBox="0 0 393 213" preserveAspectRatio="xMaxYMax slice" aria-hidden="true"><defs><linearGradient id="qg1" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#58CC02"/><stop offset="1" stop-color="#FFC800"/></linearGradient></defs><path d="M226 0H393V213H0V160Z" fill="url(#qg1)"/></svg></span><span class="qh-art"><img data-src="/assets/landing/lessons.webp" alt="" width="480" height="1039" style="object-position:50% 42%"></span></a></li><li><a class="qh-card" href="/qudrat/"><span class="qh-card-c"><span class="qh-card-l"><strong>الدروس</strong><span class="qh-card-p">٢٦ درساً من القسم الكمي</span></span></span><span class="qh-shape"><svg viewBox="0 0 393 213" preserveAspectRatio="xMaxYMax slice" aria-hidden="true"><defs><linearGradient id="qg2" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#1CB0F6"/><stop offset="1" stop-color="#CE82FF"/></linearGradient></defs><path d="M226 0H393V213H0V160Z" fill="url(#qg2)"/></svg></span><span class="qh-art"><img data-src="/assets/landing/tricks.webp" alt="" width="480" height="1039" style="object-position:50% 0"></span></a></li><li><a class="qh-card" href="/qudrat-methods.html"><span class="qh-card-c"><span class="qh-card-l"><strong>أسئلة محلولة</strong><span class="qh-card-p">طريقة الحل لكل سؤال</span></span></span><span class="qh-shape"><svg viewBox="0 0 393 213" preserveAspectRatio="xMaxYMax slice" aria-hidden="true"><defs><linearGradient id="qg3" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#FF9600"/><stop offset="1" stop-color="#FF4B4B"/></linearGradient></defs><path d="M226 0H393V213H0V160Z" fill="url(#qg3)"/></svg></span><span class="qh-art"><img data-src="/assets/landing/mock.webp" alt="" width="480" height="1039" style="object-position:50% 30%"></span></a></li><li><a class="qh-card" href="/qudrat/comparisons.html"><span class="qh-card-c"><span class="qh-card-l"><strong>المقارنة</strong><span class="qh-card-p">أسئلة المقارنة بين قيمتين</span></span></span><span class="qh-shape"><svg viewBox="0 0 393 213" preserveAspectRatio="xMaxYMax slice" aria-hidden="true"><defs><linearGradient id="qg4" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#CE82FF"/><stop offset="1" stop-color="#1CB0F6"/></linearGradient></defs><path d="M226 0H393V213H0V160Z" fill="url(#qg4)"/></svg></span><span class="qh-art"><img data-src="/assets/landing/tricks.webp" alt="" width="480" height="1039" style="object-position:50% 40%"></span></a></li><li><a class="qh-card" href="/qudrat-mock-test.html"><span class="qh-card-c"><span class="qh-card-l"><strong>الاختبار التجريبي</strong><span class="qh-card-p">قسمان كمّيان بالوقت</span></span></span><span class="qh-shape"><svg viewBox="0 0 393 213" preserveAspectRatio="xMaxYMax slice" aria-hidden="true"><defs><linearGradient id="qg5" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#FFC800"/><stop offset="1" stop-color="#FF9600"/></linearGradient></defs><path d="M226 0H393V213H0V160Z" fill="url(#qg5)"/></svg></span><span class="qh-art"><img data-src="/assets/landing/mock.webp" alt="" width="480" height="1039" style="object-position:50% 0"></span></a></li></ul><div class="qh-cols"><div><p class="qh-h3">اكتشف أكثر</p><ul class="two"><li><a href="/qudrat/">الدروس</a></li><li><a href="/qudrat/laws.html">قوانين القدرات كمي</a></li><li><a href="/qudrat/top-laws.html">أهم القوانين</a></li><li><a href="/qudrat/rules/">شرح القوانين</a></li><li><a href="/qudrat/tables.html">جداول الحفظ</a></li><li><a href="/qudrat-methods.html">أسئلة محلولة</a></li><li><a href="/qudrat/comparisons.html">المقارنة</a></li><li><a href="/qudrat-score.html">حساب الدرجة</a></li><li><a href="/qudrat-resources.html">أفضل المصادر</a></li></ul></div><div><div><p class="qh-h3">عن قدراتي</p><ul><li><a href="/about.html">عن قدراتي</a></li><li><a href="/about.html#method">كيف نكتب الأسئلة</a></li><li><a href="/privacy.html">الخصوصية</a></li><li><a href="/terms.html">شروط الاستخدام</a></li><li><a href="https://github.com/UsoguiH/-QUDRATI/issues" rel="noopener">أبلغ عن خطأ</a></li></ul></div><div><p class="qh-h3 social">تابعنا</p><div class="qh-socials"><a href="https://github.com/UsoguiH/-QUDRATI" rel="noopener" aria-label="قدراتي على GitHub"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0a8 8 0 00-2.53 15.59c.4.07.55-.17.55-.38v-1.33c-2.23.48-2.7-1.08-2.7-1.08-.36-.92-.89-1.17-.89-1.17-.73-.5.05-.49.05-.49.8.06 1.23.83 1.23.83.72 1.22 1.87.87 2.33.67.07-.52.28-.87.5-1.07-1.78-.2-3.65-.89-3.65-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 014 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.28.82 2.15 0 3.07-1.87 3.75-3.66 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 008 0z"/></svg></a></div></div></div></div></div></div></li>
+          <li class="qh-item"><button class="qh-tab" type="button" data-dd="laws" aria-expanded="false">القوانين</button><div class="qh-dd" id="qh-dd-laws"><div class="qh-dd-grid"><ul class="qh-cards"><li class="wide"><a class="qh-card wide" href="/qudrat/laws.html"><span class="qh-card-c"><span class="qh-card-l"><strong>قوانين القدرات كمي</strong><span class="qh-card-p">٤٠٣ قوانين مرتّبة في ٢٦ درساً، كل قانون بصيغته</span></span></span><span class="qh-shape"><svg viewBox="0 0 393 213" preserveAspectRatio="xMaxYMax slice" aria-hidden="true"><defs><linearGradient id="qg6" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#1CB0F6"/><stop offset="1" stop-color="#58CC02"/></linearGradient></defs><path d="M226 0H393V213H0V160Z" fill="url(#qg6)"/></svg></span><span class="qh-art"><img data-src="/assets/landing/tricks.webp" alt="" width="480" height="1039" style="object-position:50% 0"></span></a></li><li><a class="qh-card" href="/qudrat/top-laws.html"><span class="qh-card-c"><span class="qh-card-l"><strong>أهم القوانين</strong><span class="qh-card-p">الأكثر تكراراً في الأسئلة</span></span></span><span class="qh-shape"><svg viewBox="0 0 393 213" preserveAspectRatio="xMaxYMax slice" aria-hidden="true"><defs><linearGradient id="qg7" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#FF9600"/><stop offset="1" stop-color="#FFC800"/></linearGradient></defs><path d="M226 0H393V213H0V160Z" fill="url(#qg7)"/></svg></span><span class="qh-art"><img data-src="/assets/landing/lessons.webp" alt="" width="480" height="1039" style="object-position:50% 30%"></span></a></li><li class="wide"><a class="qh-card wide" href="/qudrat/rules/"><span class="qh-card-c"><span class="qh-card-l"><strong>شرح القوانين</strong><span class="qh-card-p">كل قانون بخطواته ومثال محلول</span></span></span><span class="qh-shape"><svg viewBox="0 0 393 213" preserveAspectRatio="xMaxYMax slice" aria-hidden="true"><defs><linearGradient id="qg8" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#CE82FF"/><stop offset="1" stop-color="#FF4B4B"/></linearGradient></defs><path d="M226 0H393V213H0V160Z" fill="url(#qg8)"/></svg></span><span class="qh-art"><img data-src="/assets/landing/tricks.webp" alt="" width="480" height="1039" style="object-position:50% 45%"></span></a></li><li><a class="qh-card" href="/qudrat/laws.pdf" download><span class="qh-card-c"><span class="qh-card-l"><strong>ملف PDF</strong><span class="qh-card-p">القوانين كلها في ملف واحد</span></span></span><span class="qh-shape"><svg viewBox="0 0 393 213" preserveAspectRatio="xMaxYMax slice" aria-hidden="true"><defs><linearGradient id="qg9" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#58CC02"/><stop offset="1" stop-color="#1CB0F6"/></linearGradient></defs><path d="M226 0H393V213H0V160Z" fill="url(#qg9)"/></svg></span><span class="qh-art"><img data-src="/assets/landing/lessons.webp" alt="" width="480" height="1039" style="object-position:50% 60%"></span></a></li></ul><div class="qh-cols"><div><p class="qh-h3">اكتشف أكثر</p><ul class="two"><li><a href="/qudrat/">الدروس</a></li><li><a href="/qudrat/laws.html">قوانين القدرات كمي</a></li><li><a href="/qudrat/top-laws.html">أهم القوانين</a></li><li><a href="/qudrat/rules/">شرح القوانين</a></li><li><a href="/qudrat/tables.html">جداول الحفظ</a></li><li><a href="/qudrat-methods.html">أسئلة محلولة</a></li><li><a href="/qudrat/comparisons.html">المقارنة</a></li><li><a href="/qudrat-score.html">حساب الدرجة</a></li><li><a href="/qudrat-resources.html">أفضل المصادر</a></li></ul></div><div><div><p class="qh-h3">عن قدراتي</p><ul><li><a href="/about.html">عن قدراتي</a></li><li><a href="/about.html#method">كيف نكتب الأسئلة</a></li><li><a href="/privacy.html">الخصوصية</a></li><li><a href="/terms.html">شروط الاستخدام</a></li><li><a href="https://github.com/UsoguiH/-QUDRATI/issues" rel="noopener">أبلغ عن خطأ</a></li></ul></div><div><p class="qh-h3 social">تابعنا</p><div class="qh-socials"><a href="https://github.com/UsoguiH/-QUDRATI" rel="noopener" aria-label="قدراتي على GitHub"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0a8 8 0 00-2.53 15.59c.4.07.55-.17.55-.38v-1.33c-2.23.48-2.7-1.08-2.7-1.08-.36-.92-.89-1.17-.89-1.17-.73-.5.05-.49.05-.49.8.06 1.23.83 1.23.83.72 1.22 1.87.87 2.33.67.07-.52.28-.87.5-1.07-1.78-.2-3.65-.89-3.65-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 014 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.28.82 2.15 0 3.07-1.87 3.75-3.66 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 008 0z"/></svg></a></div></div></div></div></div></div></li>
+          <li class="qh-item"><button class="qh-tab" type="button" data-dd="guide" aria-expanded="false">الدليل</button><div class="qh-dd" id="qh-dd-guide"><div class="qh-dd-grid"><ul class="qh-cards"><li class="wide"><a class="qh-card wide" href="/qudrat-kami.html"><span class="qh-card-c"><span class="qh-card-l"><strong>دليل القسم الكمي</strong><span class="qh-card-p">ما يغطيه الاختبار، وتوزيع أسئلته، وخطة تدريب</span></span></span><span class="qh-shape"><svg viewBox="0 0 393 213" preserveAspectRatio="xMaxYMax slice" aria-hidden="true"><defs><linearGradient id="qg10" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#FFC800"/><stop offset="1" stop-color="#58CC02"/></linearGradient></defs><path d="M226 0H393V213H0V160Z" fill="url(#qg10)"/></svg></span><span class="qh-art"><img data-src="/assets/landing/league.webp" alt="" width="480" height="1039" style="object-position:50% 0"></span></a></li><li><a class="qh-card" href="/qudrat-score.html"><span class="qh-card-c"><span class="qh-card-l"><strong>حساب الدرجة</strong><span class="qh-card-p">كيف تُحسب درجة القدرات</span></span></span><span class="qh-shape"><svg viewBox="0 0 393 213" preserveAspectRatio="xMaxYMax slice" aria-hidden="true"><defs><linearGradient id="qg11" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#1CB0F6"/><stop offset="1" stop-color="#CE82FF"/></linearGradient></defs><path d="M226 0H393V213H0V160Z" fill="url(#qg11)"/></svg></span><span class="qh-art"><img data-src="/assets/landing/league.webp" alt="" width="480" height="1039" style="object-position:50% 40%"></span></a></li><li class="wide"><a class="qh-card wide" href="/qudrat-resources.html"><span class="qh-card-c"><span class="qh-card-l"><strong>أفضل المصادر</strong><span class="qh-card-p">مقارنة صريحة بين مصادر التدريب</span></span></span><span class="qh-shape"><svg viewBox="0 0 393 213" preserveAspectRatio="xMaxYMax slice" aria-hidden="true"><defs><linearGradient id="qg12" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#FF4B4B"/><stop offset="1" stop-color="#FF9600"/></linearGradient></defs><path d="M226 0H393V213H0V160Z" fill="url(#qg12)"/></svg></span><span class="qh-art"><img data-src="/assets/landing/mock.webp" alt="" width="480" height="1039" style="object-position:50% 20%"></span></a></li><li><a class="qh-card" href="/qudrat/tables.html"><span class="qh-card-c"><span class="qh-card-l"><strong>جداول الحفظ</strong><span class="qh-card-p">المربعات والجذور والنسب</span></span></span><span class="qh-shape"><svg viewBox="0 0 393 213" preserveAspectRatio="xMaxYMax slice" aria-hidden="true"><defs><linearGradient id="qg13" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#CE82FF"/><stop offset="1" stop-color="#58CC02"/></linearGradient></defs><path d="M226 0H393V213H0V160Z" fill="url(#qg13)"/></svg></span><span class="qh-art"><img data-src="/assets/landing/lessons.webp" alt="" width="480" height="1039" style="object-position:50% 42%"></span></a></li></ul><div class="qh-cols"><div><p class="qh-h3">اكتشف أكثر</p><ul class="two"><li><a href="/qudrat/">الدروس</a></li><li><a href="/qudrat/laws.html">قوانين القدرات كمي</a></li><li><a href="/qudrat/top-laws.html">أهم القوانين</a></li><li><a href="/qudrat/rules/">شرح القوانين</a></li><li><a href="/qudrat/tables.html">جداول الحفظ</a></li><li><a href="/qudrat-methods.html">أسئلة محلولة</a></li><li><a href="/qudrat/comparisons.html">المقارنة</a></li><li><a href="/qudrat-score.html">حساب الدرجة</a></li><li><a href="/qudrat-resources.html">أفضل المصادر</a></li></ul></div><div><div><p class="qh-h3">عن قدراتي</p><ul><li><a href="/about.html">عن قدراتي</a></li><li><a href="/about.html#method">كيف نكتب الأسئلة</a></li><li><a href="/privacy.html">الخصوصية</a></li><li><a href="/terms.html">شروط الاستخدام</a></li><li><a href="https://github.com/UsoguiH/-QUDRATI/issues" rel="noopener">أبلغ عن خطأ</a></li></ul></div><div><p class="qh-h3 social">تابعنا</p><div class="qh-socials"><a href="https://github.com/UsoguiH/-QUDRATI" rel="noopener" aria-label="قدراتي على GitHub"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0a8 8 0 00-2.53 15.59c.4.07.55-.17.55-.38v-1.33c-2.23.48-2.7-1.08-2.7-1.08-.36-.92-.89-1.17-.89-1.17-.73-.5.05-.49.05-.49.8.06 1.23.83 1.23.83.72 1.22 1.87.87 2.33.67.07-.52.28-.87.5-1.07-1.78-.2-3.65-.89-3.65-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 014 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.28.82 2.15 0 3.07-1.87 3.75-3.66 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 008 0z"/></svg></a></div></div></div></div></div></div></li>
+          <li class="qh-item"><a class="qh-tab" href="/about.html">عن قدراتي</a></li>
+        </ul></nav>
+        <div class="qh-btns"><div class="qh-dl"><a class="qh-btn" href="/"><span class="qh-btn-h"><span class="qh-btn-main"><span class="qh-btn-l">ابدأ الآن</span></span><span class="qh-btn-hover" aria-hidden="true"><span class="qh-btn-l">ابدأ الآن</span></span></span></a></div></div>
+        <div class="qh-mob"><div class="qh-mob-h"><div class="qh-mob-c"><div class="qh-mob-main">
+          <ul class="qh-mob-menu">
+            <li class="qh-mob-item"><button type="button" data-sub="train"><span>تدرّب</span><svg viewBox="0 0 9 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M8 1L1 8l7 7"/></svg></button></li>
+            <li class="qh-mob-item"><button type="button" data-sub="laws"><span>القوانين</span><svg viewBox="0 0 9 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M8 1L1 8l7 7"/></svg></button></li>
+            <li class="qh-mob-item"><button type="button" data-sub="guide"><span>الدليل</span><svg viewBox="0 0 9 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M8 1L1 8l7 7"/></svg></button></li>
+            <li class="qh-mob-item"><a href="/about.html"><span>عن قدراتي</span></a></li>
+          </ul>
+          <div class="qh-mob-btns">
+            <nav aria-label="عن قدراتي"><p class="qh-h3">عن قدراتي</p><ul class="qh-mob-links"><li><a href="/about.html">عن قدراتي</a></li><li><a href="/about.html#method">كيف نكتب الأسئلة</a></li><li><a href="/privacy.html">الخصوصية</a></li><li><a href="/terms.html">شروط الاستخدام</a></li><li><a href="https://github.com/UsoguiH/-QUDRATI/issues" rel="noopener">أبلغ عن خطأ</a></li></ul></nav>
+            <nav class="qh-mob-follow" aria-label="تابعنا"><p class="qh-h3">تابعنا</p><div class="qh-socials"><a href="https://github.com/UsoguiH/-QUDRATI" rel="noopener" aria-label="قدراتي على GitHub"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0a8 8 0 00-2.53 15.59c.4.07.55-.17.55-.38v-1.33c-2.23.48-2.7-1.08-2.7-1.08-.36-.92-.89-1.17-.89-1.17-.73-.5.05-.49.05-.49.8.06 1.23.83 1.23.83.72 1.22 1.87.87 2.33.67.07-.52.28-.87.5-1.07-1.78-.2-3.65-.89-3.65-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 014 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.28.82 2.15 0 3.07-1.87 3.75-3.66 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 008 0z"/></svg></a></div></nav>
+            <div class="qh-mob-foot"><a class="qh-btn" href="/"><span class="qh-btn-h"><span class="qh-btn-main"><span class="qh-btn-l">ابدأ الآن</span></span><span class="qh-btn-hover" aria-hidden="true"><span class="qh-btn-l">ابدأ الآن</span></span></span></a></div>
+          </div>
+        </div></div>
+        <div class="qh-sub" data-sub-panel="train"><ul class="qh-sub-cards"><li class="qh-sub-card wide"><a href="/"><span>ابدأ التدريب</span><span class="qh-shape"><svg viewBox="0 0 393 213" preserveAspectRatio="xMaxYMax slice" aria-hidden="true"><defs><linearGradient id="qg14" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#58CC02"/><stop offset="1" stop-color="#FFC800"/></linearGradient></defs><path d="M226 0H393V213H0V160Z" fill="url(#qg14)"/></svg></span><span class="qh-art"><img data-src="/assets/landing/lessons.webp" alt="" width="480" height="1039" style="object-position:50% 42%"></span></a></li><li class="qh-sub-card"><a href="/qudrat/"><span>الدروس</span><span class="qh-shape"><svg viewBox="0 0 393 213" preserveAspectRatio="xMaxYMax slice" aria-hidden="true"><defs><linearGradient id="qg15" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#1CB0F6"/><stop offset="1" stop-color="#CE82FF"/></linearGradient></defs><path d="M226 0H393V213H0V160Z" fill="url(#qg15)"/></svg></span><span class="qh-art"><img data-src="/assets/landing/tricks.webp" alt="" width="480" height="1039" style="object-position:50% 0"></span></a></li><li class="qh-sub-card"><a href="/qudrat-methods.html"><span>أسئلة محلولة</span><span class="qh-shape"><svg viewBox="0 0 393 213" preserveAspectRatio="xMaxYMax slice" aria-hidden="true"><defs><linearGradient id="qg16" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#FF9600"/><stop offset="1" stop-color="#FF4B4B"/></linearGradient></defs><path d="M226 0H393V213H0V160Z" fill="url(#qg16)"/></svg></span><span class="qh-art"><img data-src="/assets/landing/mock.webp" alt="" width="480" height="1039" style="object-position:50% 30%"></span></a></li><li class="qh-sub-card"><a href="/qudrat/comparisons.html"><span>المقارنة</span><span class="qh-shape"><svg viewBox="0 0 393 213" preserveAspectRatio="xMaxYMax slice" aria-hidden="true"><defs><linearGradient id="qg17" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#CE82FF"/><stop offset="1" stop-color="#1CB0F6"/></linearGradient></defs><path d="M226 0H393V213H0V160Z" fill="url(#qg17)"/></svg></span><span class="qh-art"><img data-src="/assets/landing/tricks.webp" alt="" width="480" height="1039" style="object-position:50% 40%"></span></a></li><li class="qh-sub-card"><a href="/qudrat-mock-test.html"><span>الاختبار التجريبي</span><span class="qh-shape"><svg viewBox="0 0 393 213" preserveAspectRatio="xMaxYMax slice" aria-hidden="true"><defs><linearGradient id="qg18" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#FFC800"/><stop offset="1" stop-color="#FF9600"/></linearGradient></defs><path d="M226 0H393V213H0V160Z" fill="url(#qg18)"/></svg></span><span class="qh-art"><img data-src="/assets/landing/mock.webp" alt="" width="480" height="1039" style="object-position:50% 0"></span></a></li></ul><div class="qh-sub-bottom"><p class="qh-h3">اكتشف أكثر</p><ul class="qh-chips"><li><a href="/qudrat/">الدروس</a></li><li><a href="/qudrat/laws.html">قوانين القدرات كمي</a></li><li><a href="/qudrat/top-laws.html">أهم القوانين</a></li><li><a href="/qudrat/rules/">شرح القوانين</a></li><li><a href="/qudrat/tables.html">جداول الحفظ</a></li><li><a href="/qudrat-methods.html">أسئلة محلولة</a></li><li><a href="/qudrat/comparisons.html">المقارنة</a></li><li><a href="/qudrat-score.html">حساب الدرجة</a></li><li><a href="/qudrat-resources.html">أفضل المصادر</a></li></ul><a class="qh-btn" href="/"><span class="qh-btn-h"><span class="qh-btn-main"><span class="qh-btn-l">ابدأ الآن</span></span><span class="qh-btn-hover" aria-hidden="true"><span class="qh-btn-l">ابدأ الآن</span></span></span></a></div></div>
+        <div class="qh-sub" data-sub-panel="laws"><ul class="qh-sub-cards"><li class="qh-sub-card wide"><a href="/qudrat/laws.html"><span>قوانين القدرات كمي</span><span class="qh-shape"><svg viewBox="0 0 393 213" preserveAspectRatio="xMaxYMax slice" aria-hidden="true"><defs><linearGradient id="qg19" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#1CB0F6"/><stop offset="1" stop-color="#58CC02"/></linearGradient></defs><path d="M226 0H393V213H0V160Z" fill="url(#qg19)"/></svg></span><span class="qh-art"><img data-src="/assets/landing/tricks.webp" alt="" width="480" height="1039" style="object-position:50% 0"></span></a></li><li class="qh-sub-card"><a href="/qudrat/top-laws.html"><span>أهم القوانين</span><span class="qh-shape"><svg viewBox="0 0 393 213" preserveAspectRatio="xMaxYMax slice" aria-hidden="true"><defs><linearGradient id="qg20" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#FF9600"/><stop offset="1" stop-color="#FFC800"/></linearGradient></defs><path d="M226 0H393V213H0V160Z" fill="url(#qg20)"/></svg></span><span class="qh-art"><img data-src="/assets/landing/lessons.webp" alt="" width="480" height="1039" style="object-position:50% 30%"></span></a></li><li class="qh-sub-card"><a href="/qudrat/rules/"><span>شرح القوانين</span><span class="qh-shape"><svg viewBox="0 0 393 213" preserveAspectRatio="xMaxYMax slice" aria-hidden="true"><defs><linearGradient id="qg21" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#CE82FF"/><stop offset="1" stop-color="#FF4B4B"/></linearGradient></defs><path d="M226 0H393V213H0V160Z" fill="url(#qg21)"/></svg></span><span class="qh-art"><img data-src="/assets/landing/tricks.webp" alt="" width="480" height="1039" style="object-position:50% 45%"></span></a></li><li class="qh-sub-card"><a href="/qudrat/laws.pdf" download><span>ملف PDF</span><span class="qh-shape"><svg viewBox="0 0 393 213" preserveAspectRatio="xMaxYMax slice" aria-hidden="true"><defs><linearGradient id="qg22" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#58CC02"/><stop offset="1" stop-color="#1CB0F6"/></linearGradient></defs><path d="M226 0H393V213H0V160Z" fill="url(#qg22)"/></svg></span><span class="qh-art"><img data-src="/assets/landing/lessons.webp" alt="" width="480" height="1039" style="object-position:50% 60%"></span></a></li></ul><div class="qh-sub-bottom"><p class="qh-h3">اكتشف أكثر</p><ul class="qh-chips"><li><a href="/qudrat/">الدروس</a></li><li><a href="/qudrat/laws.html">قوانين القدرات كمي</a></li><li><a href="/qudrat/top-laws.html">أهم القوانين</a></li><li><a href="/qudrat/rules/">شرح القوانين</a></li><li><a href="/qudrat/tables.html">جداول الحفظ</a></li><li><a href="/qudrat-methods.html">أسئلة محلولة</a></li><li><a href="/qudrat/comparisons.html">المقارنة</a></li><li><a href="/qudrat-score.html">حساب الدرجة</a></li><li><a href="/qudrat-resources.html">أفضل المصادر</a></li></ul><a class="qh-btn" href="/"><span class="qh-btn-h"><span class="qh-btn-main"><span class="qh-btn-l">ابدأ الآن</span></span><span class="qh-btn-hover" aria-hidden="true"><span class="qh-btn-l">ابدأ الآن</span></span></span></a></div></div>
+        <div class="qh-sub" data-sub-panel="guide"><ul class="qh-sub-cards"><li class="qh-sub-card wide"><a href="/qudrat-kami.html"><span>دليل القسم الكمي</span><span class="qh-shape"><svg viewBox="0 0 393 213" preserveAspectRatio="xMaxYMax slice" aria-hidden="true"><defs><linearGradient id="qg23" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#FFC800"/><stop offset="1" stop-color="#58CC02"/></linearGradient></defs><path d="M226 0H393V213H0V160Z" fill="url(#qg23)"/></svg></span><span class="qh-art"><img data-src="/assets/landing/league.webp" alt="" width="480" height="1039" style="object-position:50% 0"></span></a></li><li class="qh-sub-card"><a href="/qudrat-score.html"><span>حساب الدرجة</span><span class="qh-shape"><svg viewBox="0 0 393 213" preserveAspectRatio="xMaxYMax slice" aria-hidden="true"><defs><linearGradient id="qg24" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#1CB0F6"/><stop offset="1" stop-color="#CE82FF"/></linearGradient></defs><path d="M226 0H393V213H0V160Z" fill="url(#qg24)"/></svg></span><span class="qh-art"><img data-src="/assets/landing/league.webp" alt="" width="480" height="1039" style="object-position:50% 40%"></span></a></li><li class="qh-sub-card"><a href="/qudrat-resources.html"><span>أفضل المصادر</span><span class="qh-shape"><svg viewBox="0 0 393 213" preserveAspectRatio="xMaxYMax slice" aria-hidden="true"><defs><linearGradient id="qg25" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#FF4B4B"/><stop offset="1" stop-color="#FF9600"/></linearGradient></defs><path d="M226 0H393V213H0V160Z" fill="url(#qg25)"/></svg></span><span class="qh-art"><img data-src="/assets/landing/mock.webp" alt="" width="480" height="1039" style="object-position:50% 20%"></span></a></li><li class="qh-sub-card"><a href="/qudrat/tables.html"><span>جداول الحفظ</span><span class="qh-shape"><svg viewBox="0 0 393 213" preserveAspectRatio="xMaxYMax slice" aria-hidden="true"><defs><linearGradient id="qg26" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#CE82FF"/><stop offset="1" stop-color="#58CC02"/></linearGradient></defs><path d="M226 0H393V213H0V160Z" fill="url(#qg26)"/></svg></span><span class="qh-art"><img data-src="/assets/landing/lessons.webp" alt="" width="480" height="1039" style="object-position:50% 42%"></span></a></li></ul><div class="qh-sub-bottom"><p class="qh-h3">اكتشف أكثر</p><ul class="qh-chips"><li><a href="/qudrat/">الدروس</a></li><li><a href="/qudrat/laws.html">قوانين القدرات كمي</a></li><li><a href="/qudrat/top-laws.html">أهم القوانين</a></li><li><a href="/qudrat/rules/">شرح القوانين</a></li><li><a href="/qudrat/tables.html">جداول الحفظ</a></li><li><a href="/qudrat-methods.html">أسئلة محلولة</a></li><li><a href="/qudrat/comparisons.html">المقارنة</a></li><li><a href="/qudrat-score.html">حساب الدرجة</a></li><li><a href="/qudrat-resources.html">أفضل المصادر</a></li></ul><a class="qh-btn" href="/"><span class="qh-btn-h"><span class="qh-btn-main"><span class="qh-btn-l">ابدأ الآن</span></span><span class="qh-btn-hover" aria-hidden="true"><span class="qh-btn-l">ابدأ الآن</span></span></span></a></div></div>
+        </div></div>
+      </div>
+    </div>
+  </div></div>
 </header>
-<div class="sticky" id="sticky" aria-hidden="true">
-  <div class="col">
-    <a class="logo" href="/" tabindex="-1" aria-label="قدراتي"><img src="/assets/app-icon/icon-192.webp" width="36" height="36" alt=""></a>
-    <a class="btn small" href="/" tabindex="-1">ابدأ الآن</a>
-  </div>
-</div>
+<div class="qh-space" aria-hidden="true"></div>
 
 <main id="main">
   <section class="hero">
@@ -1019,13 +1262,6 @@ caption{caption-side:top;text-align:start;font-weight:800;color:var(--ink);paddi
 </footer>
 <script>
 (function () {
-  /* the white bar with «ابدأ» comes down once the hero's buttons have gone, as Duolingo's does */
-  var bar = document.getElementById("sticky"), cta = document.querySelector(".hero-text .btn");
-  if (bar && cta && "IntersectionObserver" in window) new IntersectionObserver(function (e) {
-    var on = !e[0].isIntersecting && e[0].boundingClientRect.top < 0;
-    bar.classList.toggle("on", on); bar.setAttribute("aria-hidden", on ? "false" : "true");
-    bar.querySelectorAll("a").forEach(function (a) { a.tabIndex = on ? 0 : -1; });
-  }).observe(cta);
   /* the topics strip's arrows */
   var ul = document.getElementById("strip");
   document.querySelectorAll(".arrow").forEach(function (b) {
@@ -1086,6 +1322,71 @@ function nodeFlip(ic) {
   v.addEventListener("ended", function () { v.currentTime = Math.max(0, v.duration - LOOP); var p = v.play(); if (p && p.catch) p.catch(function () { }); });
   var p = v.play();
   if (p && p.catch) p.catch(function () { v.addEventListener("loadeddata", function () { v.currentTime = 305 / 30; }, { once: true }); if (v.readyState >= 2) v.currentTime = 305 / 30; });
+})();
+/* the header (MetaMask's replica script, right to left): the round button opens and closes; on a computer the bar
+   grows into the panel and the first tab opens with it, a tab switches, the open tab again closes, and so do the X,
+   Escape and the tint; on a phone the sheet fades in and each item opens its cards with a back button. The cards'
+   pictures load the first time the menu opens */
+(function () {
+  var html = document.documentElement, hdr = document.getElementById("qh");
+  if (!hdr) return;
+  var ua = navigator.userAgent;
+  if ((/Safari/.test(ua) && !/Chrome|Chromium|Android/.test(ua)) || /iPhone|iPad|iPod/.test(ua)) html.setAttribute("data-qh-safe", "");
+  var holder = document.getElementById("qh-menu"), ham = hdr.querySelector(".qh-ham"), bg = hdr.querySelector(".qh-bg");
+  var desk = matchMedia("(min-width:1025px)"), T = 1000, open = false, timer = 0, current = null, loaded = false;
+  var tabs = [].slice.call(hdr.querySelectorAll(".qh-tab[data-dd]"));
+  requestAnimationFrame(function () { hdr.classList.add("ready"); });
+  function pictures() {
+    if (loaded) return; loaded = true;
+    hdr.querySelectorAll("img[data-src]").forEach(function (im) { im.src = im.getAttribute("data-src"); im.removeAttribute("data-src"); });
+  }
+  function show(name, init) {
+    tabs.forEach(function (t) { var on = t.getAttribute("data-dd") === name; t.classList.toggle("active", on); t.setAttribute("aria-expanded", on); });
+    hdr.querySelectorAll(".qh-dd").forEach(function (d) {
+      var on = d.id === "qh-dd-" + name;
+      d.classList.add("opened"); d.classList.toggle("show", on); d.classList.toggle("init", on && !!init);
+    });
+    current = name;
+  }
+  function closeSub() { hdr.classList.remove("mob-sub"); hdr.querySelectorAll(".qh-sub").forEach(function (x) { x.classList.remove("active"); }); }
+  function setOpen(v) {
+    clearTimeout(timer);
+    open = v;
+    ham.setAttribute("aria-expanded", v);
+    ham.setAttribute("aria-label", v ? "أغلق القائمة" : "القائمة");
+    holder.inert = !v;
+    html.classList.toggle("qh-lock", v);
+    if (v) pictures();
+    if (desk.matches) {
+      if (v) {
+        hdr.classList.remove("nav-closing"); ham.classList.remove("closing", "fully-open");
+        hdr.classList.add("is-open", "nav-active"); ham.classList.add("is-x");
+        show(tabs[0].getAttribute("data-dd"), true);
+        timer = setTimeout(function () { ham.classList.add("fully-open"); }, T);
+      } else {
+        hdr.classList.remove("is-open", "nav-active"); hdr.classList.add("nav-closing");
+        ham.classList.remove("is-x"); ham.classList.add("closing");
+        tabs.forEach(function (t) { t.classList.remove("active"); t.setAttribute("aria-expanded", false); });
+        hdr.querySelectorAll(".qh-dd").forEach(function (d) { d.classList.remove("show", "init", "opened"); });
+        current = null;
+        timer = setTimeout(function () { hdr.classList.remove("nav-closing"); ham.classList.remove("closing", "fully-open"); }, T);
+      }
+    } else {
+      hdr.classList.toggle("mob-open", v); ham.classList.toggle("is-x", v);
+      if (!v) closeSub();
+    }
+  }
+  ham.addEventListener("click", function () { setOpen(!open); });
+  bg.addEventListener("click", function () { if (open) setOpen(false); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && open) { setOpen(false); ham.focus(); } });
+  tabs.forEach(function (t) { t.addEventListener("click", function () { if (current === t.getAttribute("data-dd")) setOpen(false); else show(t.getAttribute("data-dd"), false); }); });
+  desk.addEventListener("change", function () { if (open) { setOpen(false); hdr.classList.remove("nav-closing"); ham.classList.remove("closing", "fully-open"); } });
+  hdr.querySelectorAll("[data-sub]").forEach(function (b) {
+    b.addEventListener("click", function () { hdr.querySelector('[data-sub-panel="' + b.getAttribute("data-sub") + '"]').classList.add("active"); hdr.classList.add("mob-sub"); });
+  });
+  hdr.querySelector(".qh-back").addEventListener("click", closeSub);
+  /* a link inside the menu to a place on this page closes it first */
+  holder.addEventListener("click", function (e) { var a = e.target.closest && e.target.closest('a[href^="#"]'); if (a && open) setOpen(false); });
 })();
 /* MindMarket's cards, as its Locomotive Scroll drives them: a card gets is-inview once its top passes 80% of the
    screen (never taken off); on a computer (no touch, 1000px and up) its column drifts by

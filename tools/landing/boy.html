@@ -1,0 +1,47 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow"><title>rec</title>
+<style>html,body{margin:0;background:transparent}canvas{display:block}</style>
+<script src="https://cdn.jsdelivr.net/npm/@rive-app/canvas@2/rive.js"></script>
+</head><body>
+<canvas id="c" width="1000" height="1000"></canvas>
+<script>
+/* Frame-exact render of one artboard + state machine: advance a fixed step, draw, read the canvas. No free-plan splash:
+   that is drawn by the high-level player, not by the file. */
+const cv = document.getElementById("c");
+let R, file, ab, sm, renderer, W, H, ART = "Splash";
+window.setup = async (art, w, h) => {
+  ART = art || ART; W = w; H = h; cv.width = W; cv.height = H;
+  R = await rive.RuntimeLoader.awaitInstance();
+  const bytes = new Uint8Array(await (await fetch("mascot-rig.riv")).arrayBuffer());
+  file = await R.load(bytes);
+  const names = []; for (let i = 0; i < file.artboardCount(); i++) names.push(file.artboardByIndex(i).name);
+  ab = file.artboardByName(ART);
+  const sms = []; for (let i = 0; i < ab.stateMachineCount(); i++) sms.push(ab.stateMachineByIndex(i).name);
+  const anims = []; for (let i = 0; i < ab.animationCount(); i++) { const a = ab.animationByIndex(i); anims.push({ name: a.name, dur: a.duration, fps: a.fps, loop: a.loopValue }); }
+  sm = new R.StateMachineInstance(ab.stateMachineByName(ART) || ab.stateMachineByIndex(0), ab);
+  renderer = R.makeRenderer(cv);
+  return { artboards: names, stateMachines: sms, anims, bounds: ab.bounds, w: ab.width, h: ab.height };
+};
+const draw = () => {
+  renderer.clear();
+  renderer.save();
+  renderer.align(R.Fit.contain, R.Alignment.center, { minX: 0, minY: 0, maxX: W, maxY: H }, ab.bounds);
+  ab.draw(renderer);
+  renderer.restore();
+  renderer.flush();
+};
+let changes = [];
+window.step = (dt, n) => {        // advance n steps of dt seconds, return the last frame as a PNG data URL
+  for (let i = 0; i < n; i++) {
+    sm.advance(dt);
+    for (let k = 0; k < sm.stateChangedCount(); k++) changes.push(sm.stateChangedNameByIndex(k));
+    ab.advance(dt);
+  }
+  draw();
+  if (R.resolveAnimationFrame) R.resolveAnimationFrame();
+  return cv.toDataURL("image/png");
+};
+window.changes = () => { const c = changes; changes = []; return c; };
+</script>
+</body></html>
