@@ -49,3 +49,6 @@ assets/mascot/edits/
 /MASCOTS.PNG
 /5 Style Mascots.png
 /5 STYLE MASCOTS 2.png
+
+# the front page's hero video is part of the site
+!assets/landing/*.mp4

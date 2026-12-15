@@ -356,6 +356,7 @@ function plain(html, base) {
   s = mdLinks(s, base)
     .replace(/<table\b[\s\S]*?<\/table>/gi, mdTable)
     .replace(/<summary\b[^>]*>([\s\S]*?)<\/summary>/gi, (m, q) => `\n\n**${oneLine(q)}**\n\n`)
+    .replace(/<dt\b[^>]*>([\s\S]*?)<\/dt>/gi, (m, q) => `\n\n**${oneLine(q)}**\n\n`)
     .replace(/<\/span>/gi, " ")
     .replace(/<h([1-6])[^>]*>/gi, (m, n) => "\n\n" + "#".repeat(+n) + " ")
     .replace(/<\/h[1-6]>/gi, "\n\n")
@@ -458,7 +459,8 @@ if (welcome) {
   if (!wp) throw new Error("index.html: no WebPage node in its JSON-LD to copy into home.html");
   Object.assign(wp, { "@id": welcome.url + "#webpage", url: welcome.url, name: welcome.title, description: welcome.desc });
   const ld = "<script type=\"application/ld+json\">\n" + JSON.stringify(graph, null, 1) + "\n</script>";
-  const qa = [...front.matchAll(/<details[^>]*>\s*<summary[^>]*>([\s\S]*?)<\/summary>\s*<p>([\s\S]*?)<\/p>\s*<\/details>/g)]
+  /* its questions are a chat (2026-12-15): each a <dt> bubble, its answer the <dd> after it */
+  const qa = [...front.matchAll(/<dt\b[^>]*>[\s\S]*?<p>([\s\S]*?)<\/p>[\s\S]*?<\/dt>\s*<dd\b[^>]*>[\s\S]*?<p>([\s\S]*?)<\/p>[\s\S]*?<\/dd>/g)]
     .map(m => ({ "@type": "Question", name: unesc(m[1].replace(/<[^>]+>/g, "").trim()),
       acceptedAnswer: { "@type": "Answer", text: unesc(m[2].replace(/<[^>]+>/g, "").replace(/\s+/g, " ").trim()) } }));
   const faq = qa.length ? "\n<script type=\"application/ld+json\">\n" +

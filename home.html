@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#58CC02">
+<script>document.documentElement.classList.add("mmjs")</script>
 <title>تعرّف على قدراتي Qudrati — تدرّب على القسم الكمي في القدرات وأنت تلعب</title>
 <meta name="description" content="قدراتي لعبة مجانية للتدريب على القسم الكمي في اختبار القدرات: ٢٥٥ سؤالاً أصلياً بحلولها في ٢٦ درساً، و٤٠٣ قوانين، واختبار محاكي بمؤقّت، بدون تسجيل.">
 <link rel="canonical" href="https://learnqudrati.com/welcome">
@@ -24,7 +25,7 @@
 <meta name="twitter:image" content="https://learnqudrati.com/assets/og.png">
 <meta name="twitter:image:alt" content="قدراتي — تدرّب على القسم الكمي وأنت تلعب">
 <link rel="preload" href="/qudrat/assets/baloo-bhaijaan-2.woff2?v=4725b14b" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/assets/mascot/qaddour-celebrate.png" as="image" fetchpriority="high">
+<link rel="preload" href="/assets/landing/hero-boy.webp" as="image" fetchpriority="high">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" type="image/png" sizes="96x96" href="/assets/app-icon/favicon-96.png">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/app-icon/favicon-32.png">
@@ -84,7 +85,6 @@ h1{font-size:32px;line-height:1.45;font-weight:800;color:var(--ink);margin:0 0 4
 
 /* our art: فهيم among the things a lesson pays, floating */
 .art{position:absolute;display:block}
-.fh{left:12%;top:16%;width:76%}
 .f1{animation:float 4.5s ease-in-out infinite}
 .f2{animation:float 5.2s ease-in-out -1.2s infinite}
 .f3{animation:float 4.8s ease-in-out -2.4s infinite}
@@ -105,8 +105,11 @@ h1{font-size:32px;line-height:1.45;font-weight:800;color:var(--ink);margin:0 0 4
 @keyframes glint{0%,78%,100%{filter:brightness(1)}86%{filter:brightness(1.28)}}
 .hero-art .shield{transform-origin:50% 0;animation:float 5.2s ease-in-out -1.2s infinite,swing 3.8s ease-in-out infinite}
 @keyframes swing{0%,100%{rotate:-7deg}50%{rotate:7deg}}
-.hero-art .fh{transform-origin:50% 80%;animation:float 4.5s ease-in-out infinite,cheer 3s ease-in-out infinite}
-@keyframes cheer{0%,100%{rotate:-2deg}50%{rotate:2deg}}
+/* the owner's boy, his «Splash» scene (the 99% درجة badge counting up, then its idle shine) as a video,
+   not Rive: the Rive player shows its free-plan splash for seconds first (the user, 2026-12-15: «make it
+   as video or mp4 because rive take splash screen 3 seconds»). Drawn frame by frame from
+   mascot-rig.riv's Splash artboard on white, so «multiply» lets the floating pieces show through it */
+.hero-art .boy{left:8%;top:1%;width:84%;height:auto;aspect-ratio:816/976;mix-blend-mode:multiply;background:#fff;animation:float 4.5s ease-in-out infinite}
 
 /* the app's path nodes (css/style.css, copied): the finished lesson in gold with its shine and
    three stars, and the current one bobbing, with no ring (the user, 2026-12-11: «without levels»);
@@ -184,8 +187,56 @@ h2{font-size:48px;line-height:1.3;font-weight:800;color:var(--g);margin:0 0 24px
 .copy p{font-size:17px;line-height:24px;color:var(--mut);margin:0 0 24px;font-weight:500}
 .copy p a{color:var(--blue);font-weight:800;text-decoration:none}
 .pic{position:relative;width:530px;aspect-ratio:1;flex:none;margin-inline:-40px}
-.phone{position:absolute;left:50%;top:50%;width:236px;aspect-ratio:480/1039;transform:translate(-50%,-50%) rotate(var(--r,-4deg));background:#fff;border:3px solid var(--line);border-bottom-width:9px;border-radius:34px;padding:7px;box-shadow:0 18px 40px rgba(0,0,0,.06)}
-.phone img{display:block;width:100%;height:100%;object-fit:cover;object-position:top;border-radius:26px}
+/* the phones: the نسبي site's 3D iPhone (iphone.glb, «Apple iPhone 15 Pro Max» by polyman, CC BY 4.0), lit and posed
+   as that site poses it (its rest pose x -.42, y ∓.3, z ∓.44), each with its screenshot on the screen, drawn once
+   by three.js to a transparent picture; the even rows lean the other way */
+.phone3d{position:absolute;left:50%;top:50%;width:480px;height:auto;transform:translate(-50%,-50%);pointer-events:none}
+
+/* the orange ribbon behind the four rows (component 33 of the user's Drive folder): one stroke the page draws in as
+   it scrolls through the section, from its top at the screen's top to its foot at the screen's foot (the
+   original's GSAP ScrollTrigger scrub, written out below) */
+.ribbon{position:relative;overflow:hidden;isolation:isolate;background:#fff}
+.rib{position:absolute;top:25svh;left:50%;z-index:-1;width:90%;height:100%;transform:translateX(-50%);pointer-events:none}
+.rib svg{display:block;width:100%;height:auto}
+@media (max-width:1000px){.rib{top:15svh;width:275%}}
+
+/* the text cards: MindMarket's «c-tile-animated» (mindmarket.com, the «No more chaos.» card), right to left. When
+   its top passes 80% of the screen, a coral tile and then a white one (.2s later) spring up from nothing on a
+   bouncing curve (.6s), leaving the coral as a hairline edge; the title fades in (.3s), the text and the button
+   drop 10px into place (.35s, .45s). On a computer the card column drifts against the scroll (speed .1). The
+   button: a coral slab, its label, a white disc with a chevron; on hover the slab swells, the disc shrinks away and
+   another grows at the far end while the label slides over. Our font, with Arabic line heights */
+.ribbon .copy{--u:clamp(16px,calc(15.6528px + .1087vw),17px);--mm-red:#ff705d;--mm-ink:#2c2e2a;--mm-bounce:cubic-bezier(.17,.67,.3,1.33);--mm-io:cubic-bezier(.455,.03,.515,.955);width:473px;position:relative;z-index:3}
+.mmc{position:relative}
+.mmc-bg{position:absolute;inset:0;border-radius:10px;transform:scale(0);transition:transform .6s var(--mm-bounce)}
+.mmc-bg.-c{inset:1px;background:var(--mm-red)}
+.mmc-bg.-w{background:#fff;transition-delay:.2s}
+.mmc.is-inview .mmc-bg{transform:scale(1)}
+.mmc-in{position:relative;z-index:1;display:flex;flex-direction:column;align-items:flex-start;gap:calc(var(--u) * 1.5625);padding:calc(var(--u) * 1.5625) calc(var(--u) * 1.25);text-align:start}
+@media (min-width:1400px){.mmc-in{padding:calc(var(--u) * 3.125)}}
+@media (min-width:1000px) and (max-width:1199.98px){.ribbon .copy{--u:15px}}
+.mmc-t,.mmc-d,.mmc-x{transition-property:transform,opacity;transition-duration:.4s;transition-timing-function:var(--mm-io)}
+.mmc-t{margin:0;font-size:clamp(calc(var(--u) * 2.125),calc(var(--u) * 1.7772 + 1.7391vw),calc(var(--u) * 3.125));line-height:1.35;font-weight:600;color:var(--mm-ink);letter-spacing:0;transition-delay:.3s}
+@media (min-width:1000px) and (max-width:1599.98px){.mmc-t{font-size:clamp(calc(var(--u) * 1.625),calc(var(--u) * 1.3641 + 1.3043vw),calc(var(--u) * 2.375))}}
+.mmc-d{margin:0;font-size:clamp(calc(var(--u) * 1.1563),calc(var(--u) * 1.1454 + .0543vw),calc(var(--u) * 1.1875));line-height:1.7;font-weight:500;color:var(--mm-ink);text-wrap:balance;transition-delay:.35s}
+.mmc-x{transition-delay:.45s}
+.mmjs .mmc:not(.is-inview) .mmc-bg{transform:scale(0)}
+.mmjs .mmc:not(.is-inview) :is(.mmc-t,.mmc-d,.mmc-x){opacity:0}
+.mmjs .mmc:not(.is-inview) :is(.mmc-d,.mmc-x){transform:translateY(-10px)}
+html:not(.mmjs) .mmc-bg{transform:scale(1)}
+.mmb{--h:calc(var(--u) * 3.75);--p:calc(var(--u) * .625);--g:calc(var(--u) * .5);--iw:calc(var(--u) * 2.5);position:relative;z-index:1;display:inline-flex;align-items:center;gap:var(--g);min-height:var(--h);padding:var(--p);border:1px solid transparent;border-radius:10px;color:#000;font-size:clamp(var(--u),calc(var(--u) * .9783 + .1087vw),calc(var(--u) * 1.0625));font-weight:600;text-decoration:none;cursor:pointer}
+.mmb::before{content:"";position:absolute;inset:0;border-radius:10px;background:var(--mm-red);transition:transform .4s var(--mm-bounce)}
+.mmb-l{position:relative;z-index:3;display:inline-block;padding:0 var(--p);transition:transform .4s var(--mm-bounce)}
+.mmb-i{position:relative;z-index:1;display:inline-flex;align-items:center;justify-content:center;width:var(--iw);height:var(--iw);border-radius:50%;background:#fff;pointer-events:none;transition:transform .4s var(--mm-bounce)}
+.mmb-i svg{display:block;width:calc(var(--u) * 1.25);height:auto;fill:none;stroke:currentColor;stroke-width:1.5px;transform:scaleX(-1)}
+.mmb-i.-h{position:absolute;z-index:2;top:50%;right:var(--p);transform:translateY(-50%) scale(0)}
+@media (hover:hover){
+  .mmb:hover::before{transform:scale(1.05)}
+  .mmb:hover .mmb-l{transform:translate3d(calc(-1 * (var(--iw) + var(--g))),0,0)}
+  .mmb:hover .mmb-i.-d{transform:scale(0)}
+  .mmb:hover .mmb-i.-h{transform:translateY(-50%) scale(1)}
+}
+.mmb:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
 .pic .fh2{position:absolute;width:190px;bottom:20px}
 .row:not(.flip) .pic .fh2{right:0}
 .row.flip .pic .fh2{left:0}
@@ -200,14 +251,32 @@ h2{font-size:48px;line-height:1.3;font-weight:800;color:var(--g);margin:0 0 24px
 /* the pages: Duolingo's «english test» block */
 .pages .copy .btn{display:flex;margin-top:12px}
 
-/* reading part: what Qudrati is, its numbers, the questions */
-.about{padding:40px 0 20px}
-.about .inner{max-width:720px;margin:0 auto}
-.about h2{font-size:36px;text-align:center}
-.about h2:not(:first-child){margin-top:48px}
-.about p,.about li{font-size:17px;line-height:1.8;color:var(--mut)}
-.about strong{color:var(--ink)}
-.about a{color:var(--blue);font-weight:700}
+/* «ما هو قدراتي؟» (the user, 2026-12-15: «keep it for AI when they want to research … but for users its very bad
+   and very long»): people see one line, four numbers and eight things; every word of the long text stays in the
+   page under «كل التفاصيل», which crawlers and answer engines read in the HTML */
+.about{padding:72px 0 40px}
+.ab-head{text-align:center;max-width:640px;margin:0 auto 32px}
+.ab-head h2{font-size:40px;margin:0 0 10px}
+.ab-lead{font-size:18px;line-height:1.7;color:var(--mut);margin:0}
+.ab-stats{list-style:none;margin:0 auto 20px;padding:0;max-width:880px;display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.ab-stats li{display:flex;flex-direction:column;align-items:center;text-align:center;padding:20px 10px 18px;border:2px solid var(--line);border-bottom-width:4px;border-radius:20px}
+.ab-stats img{width:36px;height:36px;object-fit:contain;margin-bottom:6px}
+.ab-stats b{font-size:40px;line-height:1.15;font-weight:800;color:var(--navy)}
+.ab-stats span{font-size:15px;line-height:1.4;color:var(--mut);font-weight:700}
+.ab-feats{list-style:none;margin:0 auto;padding:0;max-width:880px;display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.ab-feats li{display:flex;align-items:center;gap:10px;padding:12px 14px;border-radius:16px;background:#F7F7F7;font-size:15px;line-height:1.35;font-weight:800;color:var(--ink)}
+.ab-feats .ic{flex:none;width:40px;height:40px;border-radius:12px;background:#fff;display:grid;place-items:center}
+.ab-feats .ic img{width:26px;height:26px;object-fit:contain}
+.ab-more{max-width:720px;margin:22px auto 0;border-radius:16px}
+.ab-more summary{cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:center;gap:10px;min-height:48px;font-size:16px;font-weight:800;color:var(--blue)}
+.ab-more summary::-webkit-details-marker{display:none}
+.ab-more summary::after{content:"";width:8px;height:8px;border:solid currentColor;border-width:0 3px 3px 0;transform:rotate(45deg);margin-top:-4px;transition:transform .2s}
+.ab-more[open] summary::after{transform:rotate(-135deg);margin-top:4px}
+.ab-body{padding:8px 4px 0}
+.ab-body h2{font-size:22px;margin:24px 0 6px;text-align:start}
+.ab-body h3{font-size:20px;margin:24px 0 6px}
+.ab-body p,.ab-body li{font-size:16px;line-height:1.8;color:var(--mut)}
+.ab-body a{color:var(--blue);font-weight:700}
 .box{background:#FFF8DB;border:2px solid var(--gold);border-radius:16px;padding:14px 16px;margin:16px 0}
 .box p{margin:0;color:var(--ink)}
 .about-list{padding-inline-start:22px}
@@ -220,13 +289,53 @@ th{background:#F7F7F7;color:var(--ink);font-weight:800}
 td{color:var(--ink)}
 td+td,th+th{text-align:center;white-space:nowrap}
 caption{caption-side:top;text-align:start;font-weight:800;color:var(--ink);padding:0 4px 8px}
-.faq{display:flex;flex-direction:column;gap:12px;margin-top:8px}
-.faq details{border:2px solid var(--line);border-bottom-width:4px;border-radius:16px;padding:0 18px}
-.faq summary{cursor:pointer;list-style:none;font-weight:800;color:var(--ink);font-size:17px;min-height:58px;display:flex;align-items:center;justify-content:space-between;gap:12px}
-.faq summary::-webkit-details-marker{display:none}
-.faq summary::after{content:"";width:10px;height:10px;border:solid #AFAFAF;border-width:0 3px 3px 0;transform:rotate(45deg);flex:none;margin-top:-4px;transition:transform .2s}
-.faq details[open] summary::after{transform:rotate(-135deg);margin-top:4px}
-.faq details p{margin:0 0 16px}
+
+/* the questions as a chat, from the نسبي site's FAQ (Codegrid #70's mechanics, right to left): each bubble pops
+   out of a typing circle in its corner, then opens to the whole message and its words rise in; four are asked,
+   the rest wait as quick replies a tap asks */
+.faqs{padding:40px 0 72px}
+.chat{max-width:760px;margin:0 auto;border-radius:28px;overflow:hidden;background:#fff;border:2px solid var(--line);box-shadow:0 24px 48px rgba(20,20,20,.06)}
+.chat-top{display:flex;align-items:center;gap:12px;padding:14px 20px;border-bottom:2px solid var(--line)}
+.chat-av{width:48px;height:48px;border-radius:14px}
+.chat-who{display:grid;line-height:1.35}
+.chat-who b{font-size:18px;color:var(--ink)}
+.chat-who small{font-size:14px;color:var(--mut);display:inline-flex;align-items:center;gap:6px;font-weight:700}
+.chat-who small i{width:8px;height:8px;border-radius:50%;background:var(--g)}
+.chat-body{display:flex;flex-direction:column;gap:10px;padding:24px 22px 30px;background:#F7F7F7}
+.chat-day{align-self:center;margin:0 0 6px;font-size:14px;color:var(--mut);font-weight:700}
+.chat-day span{display:inline-block;padding:4px 13px;border-radius:99px;background:rgba(20,20,20,.06)}
+.chat-list{margin:0;display:flex;flex-direction:column}
+.chat-list>.msg{margin:0}
+.chat-list>.msg+.msg{margin-top:10px}
+.chat-list>.msg[hidden]{margin-top:0}
+.msg{display:flex}
+.msg.q{justify-content:flex-end}
+.msg.a{justify-content:flex-start}
+.bubble{position:relative;max-width:520px;padding:12px 20px 14px;border-radius:28px;font-size:17px;line-height:1.65;overflow:hidden;color:var(--ink)}
+.bubble p{margin:0}
+.msg.q .bubble{background:#D7FFB8;border-start-end-radius:8px;font-weight:800}
+.msg.a .bubble{background:#fff;border-start-start-radius:8px;box-shadow:0 0 0 1px rgba(20,20,20,.07),0 4px 12px rgba(20,20,20,.05)}
+.bubble a{color:var(--blue);font-weight:700}
+.typing{position:absolute;bottom:0;width:56px;height:56px;max-height:100%;display:flex;align-items:center;justify-content:center;gap:5px;opacity:0;pointer-events:none}
+.msg.q .typing{left:0}
+.msg.a .typing{right:0}
+.typing i{width:8px;height:8px;border-radius:50%;background:currentColor;opacity:.45}
+.bubble.is-typing .typing i{animation:typing 1.2s infinite ease-in-out}
+.typing i:nth-child(2){animation-delay:.15s}
+.typing i:nth-child(3){animation-delay:.3s}
+@keyframes typing{0%,60%,100%{transform:none;opacity:.45}30%{transform:translateY(-5px);opacity:.9}}
+.chat-more{display:grid;gap:10px;margin-top:14px}
+.chat-more[hidden]{display:none}
+.chat-more-t{display:flex;align-items:center;gap:10px;margin:0;font-size:14px;font-weight:800;color:var(--mut)}
+.chat-more-t::after{content:"";flex:1;height:1px;background:rgba(20,20,20,.12)}
+.qrs{display:grid;gap:8px}
+.qr{display:flex;align-items:center;gap:12px;width:100%;min-height:52px;padding:8px 16px 8px 8px;border:0;border-radius:18px;background:#fff;box-shadow:0 0 0 1px rgba(20,20,20,.08),0 4px 14px rgba(20,20,20,.06);font:inherit;font-size:16px;font-weight:800;color:var(--ink);text-align:start;cursor:pointer;transition:transform .2s,background .2s}
+.qr span{flex:1;min-width:0}
+.qr i{flex:none;display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:#D7FFB8;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.qr i svg{width:50%;height:50%}
+.qr:active{transform:scale(.98)}
+@media (hover:hover){.qr:hover{background:#FBFFF6}.qr:hover i{transform:translateX(-4px)}}
+.qr[hidden]{display:none}
 
 /* the closing call over the green */
 .end{padding:90px 0 0;text-align:center;position:relative}
@@ -246,6 +355,8 @@ caption{caption-side:top;text-align:start;font-weight:800;color:var(--ink);paddi
 .foot a:hover{color:var(--g-pale)}
 .foot .legal{border-top:2px solid rgba(255,255,255,.25);margin-top:16px;padding-top:18px;font-size:14px;line-height:1.7}
 .foot .legal p{margin:0 0 10px}
+.foot .credit{font-size:12px;opacity:.8}
+.foot .credit a{font-size:12px;font-weight:700}
 .foot .en{font-family:'Segoe UI',Tahoma,sans-serif;text-align:left;direction:ltr}
 
 @media (max-width:1060px){.pic{width:440px;margin-inline:-20px}.copy{width:420px}h2{font-size:42px}}
@@ -276,7 +387,16 @@ caption{caption-side:top;text-align:start;font-weight:800;color:var(--ink);paddi
   .wave .fh3{width:180px;bottom:120px}
   .foot{text-align:start}
 }
-@media (max-width:420px){.btn{width:100%}.phone{width:210px}.pic{height:500px}.pic .fh2{width:150px}}
+@media (max-width:1060px){.ribbon .copy{width:420px}}
+@media (max-width:860px){
+  .ribbon .copy{width:100%;max-width:440px}.ribbon .row{gap:0}.phone3d{width:440px}
+  .about{padding:48px 0 24px}.ab-head h2{font-size:32px}.ab-lead{font-size:17px}
+  .ab-stats,.ab-feats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .ab-stats b{font-size:34px}
+  .faqs{padding:24px 0 56px}
+  .chat{border-radius:22px}.chat-body{padding:18px 12px 24px}.bubble{font-size:16px;padding:10px 16px 12px;max-width:min(520px,86%)}
+}
+@media (max-width:420px){.btn{width:100%}.phone3d{width:360px}.pic{height:500px}.pic .fh2{width:150px}}
 </style>
 <!-- home-ld:start -->
 <script type="application/ld+json">
@@ -525,7 +645,7 @@ caption{caption-side:top;text-align:start;font-weight:800;color:var(--ink);paddi
         <span class="flame" id="heroFlame"><img src="/assets/icons/streak.svg" width="150" height="180" alt=""><canvas></canvas></span>
         <img width="168" height="160" class="art tw" style="left:44%;top:-2%;width:13%" src="/assets/icons/star-gold.svg" alt="">
         <img width="768" height="880" class="art shield" style="right:14%;bottom:0;width:17%" src="/assets/icons/ranks/rank-gold.png" alt="">
-        <img class="art fh" src="/assets/mascot/qaddour-celebrate.png" width="512" height="512" alt="" fetchpriority="high">
+        <video class="art boy" id="heroBoy" src="/assets/landing/hero-boy.mp4" poster="/assets/landing/hero-boy.webp" width="816" height="976" muted playsinline autoplay preload="auto" disablepictureinpicture disableremoteplayback tabindex="-1"></video>
       </div>
       <div class="hero-text">
         <h1>قدراتي: تدرّب على القسم الكمي في اختبار القدرات وأنت تلعب!</h1>
@@ -558,41 +678,59 @@ caption{caption-side:top;text-align:start;font-weight:800;color:var(--ink);paddi
     </div>
   </nav>
 
-  <section class="feat">
+  <section class="feat ribbon" id="ribbon">
+    <div class="rib" aria-hidden="true">
+      <svg viewBox="0 0 1378 2760" fill="none" preserveAspectRatio="xMidYMin meet"><path d="M639.668 100C639.668 100 105.669 100 199.669 601.503C293.669 1103.01 1277.17 691.502 1277.17 1399.5C1277.17 2107.5 -155.332 1968 140.168 1438.5C435.669 909.002 1442.66 2093.5 713.168 2659.5" stroke="#FF5F0A" stroke-width="200" stroke-linecap="round"/></svg>
+    </div>
     <div class="col">
       <div class="row">
-        <div class="copy">
-          <h2>دروس قصيرة. حيل سريعة.</h2>
-          <p>كل درس يبدأ بسؤال تجرّبه، ثم الحيلة التي تختصره، ثم أسئلة بنمط الاختبار. وكل سؤال معه طريقة الحل خطوة بخطوة، وأخطاؤك ترجع لك حتى تتقنها.</p>
-          <a class="btn ghost" href="/qudrat/">تصفّح الدروس</a>
+        <div class="copy" data-par>
+          <div class="mmc" data-mm>
+            <div class="mmc-bg -c"></div><div class="mmc-bg -w"></div>
+            <div class="mmc-in">
+            <h2 class="mmc-t">دروس قصيرة. حيل سريعة.</h2>
+            <p class="mmc-d">كل درس يبدأ بسؤال تجرّبه، ثم الحيلة التي تختصره، ثم أسئلة بنمط الاختبار. وكل سؤال معه طريقة الحل خطوة بخطوة، وأخطاؤك ترجع لك حتى تتقنها.</p>
+            <div class="mmc-x"><a class="mmb" href="/qudrat/"><span class="mmb-i -h" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="m8 14 4-4-4-4"/></svg></span><span class="mmb-l">تصفّح الدروس</span><span class="mmb-i -d" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="m8 14 4-4-4-4"/></svg></span></a></div>
+            </div>
+          </div>
         </div>
         <div class="pic" aria-hidden="true">
-          <div class="phone" style="--r:-4deg"><img src="/assets/landing/lessons.webp" width="480" height="1039" alt="درس قصير في قدراتي: سؤال من القسم الكمي وحيلته" loading="lazy" decoding="async"></div>
+          <img class="phone3d" src="/assets/landing/phone-lessons.webp" width="760" height="952" alt="درس قصير في قدراتي: سؤال من القسم الكمي وحيلته" loading="lazy" decoding="async">
           <img class="fh2 f1" src="/assets/mascot/qaddour-point.png" width="512" height="512" alt="" loading="lazy">
           <img width="168" height="160" class="chip f3" style="left:8%;top:12%" src="/assets/icons/star-gold.svg" alt="">
         </div>
       </div>
 
       <div class="row flip">
-        <div class="copy">
-          <h2>٤٠٣ قوانين تختصر الوقت</h2>
-          <p>قوانين القسم الكمي مرتّبة في ٢٦ درساً، كل قانون بصيغته ومتى تستخدمه، وحيل مثل «أ٪ من ب = ب٪ من أ» تحلّ بها السؤال قبل أن تبدأ الحساب.</p>
-          <a class="btn ghost" href="/qudrat/laws.html">قوانين القدرات كمي</a>
+        <div class="copy" data-par>
+          <div class="mmc" data-mm>
+            <div class="mmc-bg -c"></div><div class="mmc-bg -w"></div>
+            <div class="mmc-in">
+            <h2 class="mmc-t">٤٠٣ قوانين تختصر الوقت</h2>
+            <p class="mmc-d">قوانين القسم الكمي مرتّبة في ٢٦ درساً، كل قانون بصيغته ومتى تستخدمه، وحيل مثل «أ٪ من ب = ب٪ من أ» تحلّ بها السؤال قبل أن تبدأ الحساب.</p>
+            <div class="mmc-x"><a class="mmb" href="/qudrat/laws.html"><span class="mmb-i -h" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="m8 14 4-4-4-4"/></svg></span><span class="mmb-l">قوانين القدرات كمي</span><span class="mmb-i -d" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="m8 14 4-4-4-4"/></svg></span></a></div>
+            </div>
+          </div>
         </div>
         <div class="pic" aria-hidden="true">
-          <div class="phone" style="--r:4deg"><img src="/assets/landing/tricks.webp" width="480" height="1039" alt="قانون من قوانين القسم الكمي في قدراتي" loading="lazy" decoding="async"></div>
+          <img class="phone3d" src="/assets/landing/phone-tricks.webp" width="760" height="952" alt="قانون من قوانين القسم الكمي في قدراتي" loading="lazy" decoding="async">
           <img class="fh2 f2" src="/assets/mascot/qaddour-teach.png" width="512" height="512" alt="" loading="lazy">
           <img width="76" height="96" class="chip f4" style="right:10%;top:10%" src="/assets/icons/lightning.svg" alt="">
         </div>
       </div>
 
       <div class="row">
-        <div class="copy">
-          <h2>يخلّيك تكمّل كل يوم</h2>
-          <p>هدف يومي تختاره، وسلسلة أيام، وصندوق مكافأة، ودوري أسبوعي بمنافسين افتراضيين، فيصير التدريب عادة يومية بدل ليلة قبل الاختبار.</p>
+        <div class="copy" data-par>
+          <div class="mmc" data-mm>
+            <div class="mmc-bg -c"></div><div class="mmc-bg -w"></div>
+            <div class="mmc-in">
+            <h2 class="mmc-t">يخلّيك تكمّل كل يوم</h2>
+            <p class="mmc-d">هدف يومي تختاره، وسلسلة أيام، وصندوق مكافأة، ودوري أسبوعي بمنافسين افتراضيين، فيصير التدريب عادة يومية بدل ليلة قبل الاختبار.</p>
+            </div>
+          </div>
         </div>
         <div class="pic" aria-hidden="true">
-          <div class="phone" style="--r:-3deg"><img src="/assets/landing/league.webp" width="480" height="1039" alt="الدوري الأسبوعي وسلسلة الأيام في قدراتي" loading="lazy" decoding="async"></div>
+          <img class="phone3d" src="/assets/landing/phone-league.webp" width="760" height="952" alt="الدوري الأسبوعي وسلسلة الأيام في قدراتي" loading="lazy" decoding="async">
           <img class="fh2 f3" src="/assets/mascot/qaddour-cheer.png" width="512" height="512" alt="" loading="lazy">
           <img width="150" height="180" class="chip f1" style="left:10%;top:16%" src="/assets/icons/streak.svg" alt="">
           <img width="68" height="88" class="chip f2" style="left:18%;bottom:14%" src="/assets/icons/gem.svg" alt="">
@@ -600,13 +738,18 @@ caption{caption-side:top;text-align:start;font-weight:800;color:var(--ink);paddi
       </div>
 
       <div class="row flip">
-        <div class="copy">
-          <h2>اختبار محاكي بالوقت</h2>
-          <p>قسمان كمّيان، ٢٥ دقيقة لكل قسم، بتنقّل حر بين الأسئلة ووضع علامات عليها. واختبار قصير يحدّد من أي درس تبدأ، فلا تضيّع وقتك فيما تعرفه.</p>
-          <a class="btn ghost" href="/qudrat-mock-test.html">عن الاختبار التجريبي</a>
+        <div class="copy" data-par>
+          <div class="mmc" data-mm>
+            <div class="mmc-bg -c"></div><div class="mmc-bg -w"></div>
+            <div class="mmc-in">
+            <h2 class="mmc-t">اختبار محاكي بالوقت</h2>
+            <p class="mmc-d">قسمان كمّيان، ٢٥ دقيقة لكل قسم، بتنقّل حر بين الأسئلة ووضع علامات عليها. واختبار قصير يحدّد من أي درس تبدأ، فلا تضيّع وقتك فيما تعرفه.</p>
+            <div class="mmc-x"><a class="mmb" href="/qudrat-mock-test.html"><span class="mmb-i -h" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="m8 14 4-4-4-4"/></svg></span><span class="mmb-l">عن الاختبار التجريبي</span><span class="mmb-i -d" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="m8 14 4-4-4-4"/></svg></span></a></div>
+            </div>
+          </div>
         </div>
         <div class="pic" aria-hidden="true">
-          <div class="phone" style="--r:4deg"><img src="/assets/landing/mock.webp" width="480" height="1039" alt="الاختبار المحاكي في قدراتي: قسم كمي بمؤقّت" loading="lazy" decoding="async"></div>
+          <img class="phone3d" src="/assets/landing/phone-mock.webp" width="760" height="952" alt="الاختبار المحاكي في قدراتي: قسم كمي بمؤقّت" loading="lazy" decoding="async">
           <img class="fh2 f1" src="/assets/mascot/qaddour-strong.png" width="512" height="512" alt="" loading="lazy">
           <img width="88" height="88" class="chip f3" style="right:12%;top:14%" src="/assets/icons/timer.svg" alt="">
         </div>
@@ -648,10 +791,32 @@ caption{caption-side:top;text-align:start;font-weight:800;color:var(--ink);paddi
   </section>
 
   <section class="about" id="about">
-    <div class="col"><div class="inner">
-      <h2>ما هو قدراتي؟</h2>
-      <p>قدراتي (Qudrati) لعبة تعليمية مجانية في المتصفح للتدريب على القسم الكمي في اختبار القدرات العامة الذي يقدّمه المركز الوطني للقياس (قياس) في هيئة تقويم التعليم والتدريب. تتدرّب فيها بأسلوب دولينجو: دروس قصيرة، وأسئلة أصلية بنمط الاختبار، وقلوب ونقاط وسلسلة أيام.</p>
-      <div class="box"><p>قدراتي (learnqudrati.com) لعبة مستقلة للتدريب على القسم الكمي في اختبار القدرات العامة لطلاب الثانوية، وليست <a href="https://etec.gov.sa/ar/centers/qiyas/p/p-739fe0f2-0bfc-43a1-839f-0873eb6302ac" rel="noopener">«اختبارات قدراتي»</a> التي تقدّمها هيئة تقويم التعليم والتدريب لطلاب الصفوف من الثالث الابتدائي إلى الأول الثانوي، ولا تتبع الهيئة.</p></div>
+    <div class="col">
+      <div class="ab-head">
+        <h2>ما هو قدراتي؟</h2>
+        <p class="ab-lead">لعبة مجانية تتدرّب فيها على القسم الكمي في اختبار القدرات، درساً بعد درس، بأسلوب دولينجو.</p>
+      </div>
+      <ul class="ab-stats">
+        <li><img src="/assets/icons/star-gold.svg" width="40" height="40" alt="" loading="lazy"><b>٢٥٥</b> <span>سؤالاً أصلياً بحلولها</span></li>
+        <li><img src="/assets/icons/book.svg" width="40" height="40" alt="" loading="lazy"><b>٢٦</b> <span>درساً في أربع وحدات</span></li>
+        <li><img src="/assets/icons/guide.svg" width="40" height="40" alt="" loading="lazy"><b>٤٠٣</b> <span>قواعد مختصرة</span></li>
+        <li><img src="/assets/icons/lightning.svg" width="40" height="40" alt="" loading="lazy"><b>٣٥</b> <span>سؤال مقارنة</span></li>
+      </ul>
+      <ul class="ab-feats">
+        <li><span class="ic"><img src="/assets/icons/lightning.svg" width="32" height="32" alt="" loading="lazy"></span>دروس قصيرة بثلاث دقائق</li>
+        <li><span class="ic"><img src="/assets/icons/check.svg" width="32" height="32" alt="" loading="lazy"></span>أسئلة بنمط الاختبار</li>
+        <li><span class="ic"><img src="/assets/icons/guide.svg" width="32" height="32" alt="" loading="lazy"></span>الحل خطوة بخطوة</li>
+        <li><span class="ic"><img src="/assets/icons/timer.svg" width="32" height="32" alt="" loading="lazy"></span>اختبار محاكي بالوقت</li>
+        <li><span class="ic"><img src="/assets/icons/streak.svg" width="32" height="32" alt="" loading="lazy"></span>سلسلة أيام ودوري أسبوعي</li>
+        <li><span class="ic"><img src="/assets/icons/nav-chest.svg" width="32" height="32" alt="" loading="lazy"></span>هدف يومي وصندوق مكافأة</li>
+        <li><span class="ic"><img src="/assets/icons/heart.svg" width="32" height="32" alt="" loading="lazy"></span>مجاني وبدون تسجيل</li>
+        <li><span class="ic"><img src="/assets/icons/nav-home.svg" width="32" height="32" alt="" loading="lazy"></span>يعمل بدون إنترنت</li>
+      </ul>
+      <details class="ab-more">
+        <summary>كل التفاصيل عن قدراتي</summary>
+        <div class="ab-body">
+          <p>قدراتي (Qudrati) لعبة تعليمية مجانية في المتصفح للتدريب على القسم الكمي في اختبار القدرات العامة الذي يقدّمه المركز الوطني للقياس (قياس) في هيئة تقويم التعليم والتدريب. تتدرّب فيها بأسلوب دولينجو: دروس قصيرة، وأسئلة أصلية بنمط الاختبار، وقلوب ونقاط وسلسلة أيام.</p>
+          <div class="box"><p>قدراتي (learnqudrati.com) لعبة مستقلة للتدريب على القسم الكمي في اختبار القدرات العامة لطلاب الثانوية، وليست <a href="https://etec.gov.sa/ar/centers/qiyas/p/p-739fe0f2-0bfc-43a1-839f-0873eb6302ac" rel="noopener">«اختبارات قدراتي»</a> التي تقدّمها هيئة تقويم التعليم والتدريب لطلاب الصفوف من الثالث الابتدائي إلى الأول الثانوي، ولا تتبع الهيئة.</p></div>
 <!-- seo-facts:start -->
 <h2>قدراتي بالأرقام</h2>
 <p>٢٥٥ سؤالاً أصلياً بحلولها في ٢٦ درساً ضمن أربع وحدات، منها ٣٥ سؤالاً من نوع المقارنة بين قيمتين، و٤٠٣ قواعد مختصرة تجمع قوانين الدروس.</p>
@@ -663,30 +828,56 @@ caption{caption-side:top;text-align:start;font-weight:800;color:var(--ink);paddi
 <tr><td>الهندسة</td><td>٩</td><td>٨٩</td></tr>
 </tbody></table></div>
 <!-- seo-facts:end -->
-      <h3>ماذا ستجد في قدراتي؟</h3>
-      <ul class="about-list">
-        <li>أربع وحدات من القسم الكمي: مهارات وقوانين هامة في القدرات، أساسيات القدرات، النسب والنسبة المئوية، والهندسة — تُفتح دروسها بالتتابع.</li>
-        <li>دروس قصيرة بنحو ثلاث دقائق في أول خمسة دروس من الوحدة الأولى، وبطاقات تشرح القواعد قبل الأسئلة التي تحتاجها في بقية الدروس.</li>
-        <li>أسئلة اختيار من متعدد وأسئلة مقارنة بين قيمتين بخياراتها الأربعة الثابتة.</li>
-        <li>طريقة الحل خطوة بخطوة لكل سؤال، وأخطاؤك تعود لك في آخر الدرس ثم في المراجعة حتى تتقنها.</li>
-        <li>اختبار محاكي من قسمين، ٢٥ دقيقة لكل قسم، مع تنقّل حر بين الأسئلة ووضع علامات عليها، وتكمله من حيث توقّفت إن انقطع.</li>
-        <li>مؤقّت ٦٠ ثانية لكل سؤال في تدريب الأسئلة، وقلوب ونقاط ونجوم وسلسلة أيام، ودوري أسبوعي بمنافسين افتراضيين.</li>
-        <li>هدف يومي تختاره (٥ أو ١٠ أو ٢٠ سؤالاً) بصندوق مكافأة.</li>
-        <li>يعمل في المتصفح بدون تسجيل ولا تحميل، ويُحفظ تقدّمك في جهازك، ويعمل بدون إنترنت بعد أول زيارة.</li>
-      </ul>
+          <h3>ماذا ستجد في قدراتي؟</h3>
+          <ul class="about-list">
+            <li>أربع وحدات من القسم الكمي: مهارات وقوانين هامة في القدرات، أساسيات القدرات، النسب والنسبة المئوية، والهندسة — تُفتح دروسها بالتتابع.</li>
+            <li>دروس قصيرة بنحو ثلاث دقائق في أول خمسة دروس من الوحدة الأولى، وبطاقات تشرح القواعد قبل الأسئلة التي تحتاجها في بقية الدروس.</li>
+            <li>أسئلة اختيار من متعدد وأسئلة مقارنة بين قيمتين بخياراتها الأربعة الثابتة.</li>
+            <li>طريقة الحل خطوة بخطوة لكل سؤال، وأخطاؤك تعود لك في آخر الدرس ثم في المراجعة حتى تتقنها.</li>
+            <li>اختبار محاكي من قسمين، ٢٥ دقيقة لكل قسم، مع تنقّل حر بين الأسئلة ووضع علامات عليها، وتكمله من حيث توقّفت إن انقطع.</li>
+            <li>مؤقّت ٦٠ ثانية لكل سؤال في تدريب الأسئلة، وقلوب ونقاط ونجوم وسلسلة أيام، ودوري أسبوعي بمنافسين افتراضيين.</li>
+            <li>هدف يومي تختاره (٥ أو ١٠ أو ٢٠ سؤالاً) بصندوق مكافأة.</li>
+            <li>يعمل في المتصفح بدون تسجيل ولا تحميل، ويُحفظ تقدّمك في جهازك، ويعمل بدون إنترنت بعد أول زيارة.</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+  </section>
 
-      <h2 id="faq">أسئلة شائعة</h2>
-      <div class="faq">
-        <details><summary>هل قدراتي مجاني؟</summary><p>نعم. قدراتي مجاني بالكامل، بلا اشتراك ولا تسجيل.</p></details>
-        <details><summary>هل أحتاج إلى حساب لأبدأ؟</summary><p>لا. تبدأ فوراً، ويُحفظ تقدّمك في جهازك نفسه، وبعد أول درس تختار أن تحفظه باسمك أو تبقى ضيفاً. ولا يرسل قدراتي تقدّمك إلى أي خادم.</p></details>
-        <details><summary>هل الأسئلة من اختبارات قياس الحقيقية؟</summary><p>لا. كل الأسئلة أصلية أُلِّفت بأسلوب الاختبار الرسمي ومستوياته ولا تمثّل أسئلة الاختبار الفعلية. وقدراتي مبادرة مستقلة غير تابعة لهيئة تقويم التعليم والتدريب (قياس) وغير معتمدة منها.</p></details>
-        <details><summary>هل قدراتي هو «اختبارات قدراتي» التي تقدّمها هيئة تقويم التعليم والتدريب؟</summary><p>لا. <a href="https://etec.gov.sa/ar/centers/qiyas/p/p-739fe0f2-0bfc-43a1-839f-0873eb6302ac" rel="noopener">«اختبارات قدراتي»</a> سلسلة اختبارات رسمية من الهيئة لطلاب الصفوف من الثالث الابتدائي إلى الأول الثانوي. أما قدراتي (learnqudrati.com) فلعبة مستقلة للتدريب على القسم الكمي في اختبار القدرات العامة الذي يتقدّم له طلاب الثانوية، ولا علاقة لها بتلك الاختبارات.</p></details>
-        <details><summary>ما الذي يغطيه قدراتي من القسم الكمي؟</summary><p>أربع وحدات: مهارات وقوانين هامة في القدرات، أساسيات القدرات، النسب والنسبة المئوية، والهندسة، وكل سؤال معه طريقة الحل خطوة بخطوة. ولا يشمل بعدُ كل مجالات القسم الكمي؛ فتفسير البيانات الممثلة بالرسوم والجداول، وهو من مجالات الاختبار <a href="https://etec.gov.sa/ar/centers/qiyas/p/p-7d1870ff-a881-4e9a-9f9d-8f2a2c4df032" rel="noopener">بحسب هيئة تقويم التعليم والتدريب</a>، ليس له درس بعد.</p></details>
-        <details><summary>كيف يحاكي قدراتي الاختبار الحقيقي؟</summary><p>مؤقّت ٦٠ ثانية لكل سؤال في تدريب الأسئلة، وأسئلة اختيار من متعدد ومقارنة بين قيمتين، واختبار محاكي من قسمين كمّيين بمؤقّت ٢٥ دقيقة لكل قسم مع تنقّل حر ووضع علامات على الأسئلة. وهو تدريب على القسم الكمي وحده، لا نسخة من الاختبار الرسمي كاملاً، ولا يتنبأ بدرجتك.</p></details>
-        <details><summary>هل يناسب قدراتي طلاب المسار النظري (الأدبي)؟</summary><p>نعم. الجزء الكمي في اختبار التخصص النظري أصغر منه في العلمي (٢٥٪ من الاختبار مقابل ٤٥٪) وليس فيه جبر، <a href="https://etec.gov.sa/ar/centers/qiyas/p/p-7d1870ff-a881-4e9a-9f9d-8f2a2c4df032" rel="noopener">بحسب هيئة تقويم التعليم والتدريب</a>. وفي قدراتي تختار مسارك من الإعدادات، فيصير الاختبار المحاكي ١٥ سؤالاً في القسم بدل ٢٤، ويتغيّر اختبار تحديد المستوى. أما أسئلة الدروس فهي نفسها للمسارين.</p></details>
-        <details><summary>هل يوجد تطبيق للجوال؟</summary><p>أضف الموقع إلى الشاشة الرئيسية من متصفح جوالك فيعمل مثل التطبيق، وبدون إنترنت بعد أول زيارة. ويوجد ملف تطبيق أندرويد (APK)، لكنه نسخة أقدم من الموقع: بلا نسخة احتياطية، ولا زر بلاغ عن سؤال، ولا اختبار تجريبي، ولا اسم. والموقع هو الأحدث دائماً.</p></details>
+  <section class="faqs" id="faq" aria-labelledby="faq-h">
+    <div class="col">
+      <div class="ab-head">
+        <h2 id="faq-h">أسئلة شائعة</h2>
+        <p class="ab-lead">أكثر ما يسأل عنه الطلاب، بكل وضوح.</p>
       </div>
-    </div></div>
+      <div class="chat">
+        <div class="chat-top">
+          <img class="chat-av" src="/assets/app-icon/icon-192.webp" width="52" height="52" alt="" loading="lazy">
+          <span class="chat-who"><b>فريق قدراتي</b> <small><i></i>إجابات أسئلتك</small></span>
+        </div>
+        <div class="chat-body">
+          <p class="chat-day"><span>اليوم</span></p>
+          <dl class="chat-list">
+          <dt class="msg q"><div class="bubble"><span class="typing" aria-hidden="true"><i></i><i></i><i></i></span><p>هل قدراتي مجاني؟</p></div></dt>
+          <dd class="msg a"><div class="bubble"><span class="typing" aria-hidden="true"><i></i><i></i><i></i></span><p>نعم. قدراتي مجاني بالكامل، بلا اشتراك ولا تسجيل.</p></div></dd>
+          <dt class="msg q"><div class="bubble"><span class="typing" aria-hidden="true"><i></i><i></i><i></i></span><p>هل أحتاج إلى حساب لأبدأ؟</p></div></dt>
+          <dd class="msg a"><div class="bubble"><span class="typing" aria-hidden="true"><i></i><i></i><i></i></span><p>لا. تبدأ فوراً، ويُحفظ تقدّمك في جهازك نفسه، وبعد أول درس تختار أن تحفظه باسمك أو تبقى ضيفاً. ولا يرسل قدراتي تقدّمك إلى أي خادم.</p></div></dd>
+          <dt class="msg q"><div class="bubble"><span class="typing" aria-hidden="true"><i></i><i></i><i></i></span><p>هل الأسئلة من اختبارات قياس الحقيقية؟</p></div></dt>
+          <dd class="msg a"><div class="bubble"><span class="typing" aria-hidden="true"><i></i><i></i><i></i></span><p>لا. كل الأسئلة أصلية أُلِّفت بأسلوب الاختبار الرسمي ومستوياته ولا تمثّل أسئلة الاختبار الفعلية. وقدراتي مبادرة مستقلة غير تابعة لهيئة تقويم التعليم والتدريب (قياس) وغير معتمدة منها.</p></div></dd>
+          <dt class="msg q"><div class="bubble"><span class="typing" aria-hidden="true"><i></i><i></i><i></i></span><p>هل قدراتي هو «اختبارات قدراتي» التي تقدّمها هيئة تقويم التعليم والتدريب؟</p></div></dt>
+          <dd class="msg a"><div class="bubble"><span class="typing" aria-hidden="true"><i></i><i></i><i></i></span><p>لا. <a href="https://etec.gov.sa/ar/centers/qiyas/p/p-739fe0f2-0bfc-43a1-839f-0873eb6302ac" rel="noopener">«اختبارات قدراتي»</a> سلسلة اختبارات رسمية من الهيئة لطلاب الصفوف من الثالث الابتدائي إلى الأول الثانوي. أما قدراتي (learnqudrati.com) فلعبة مستقلة للتدريب على القسم الكمي في اختبار القدرات العامة الذي يتقدّم له طلاب الثانوية، ولا علاقة لها بتلك الاختبارات.</p></div></dd>
+          <dt class="msg q"><div class="bubble"><span class="typing" aria-hidden="true"><i></i><i></i><i></i></span><p>ما الذي يغطيه قدراتي من القسم الكمي؟</p></div></dt>
+          <dd class="msg a"><div class="bubble"><span class="typing" aria-hidden="true"><i></i><i></i><i></i></span><p>أربع وحدات: مهارات وقوانين هامة في القدرات، أساسيات القدرات، النسب والنسبة المئوية، والهندسة، وكل سؤال معه طريقة الحل خطوة بخطوة. ولا يشمل بعدُ كل مجالات القسم الكمي؛ فتفسير البيانات الممثلة بالرسوم والجداول، وهو من مجالات الاختبار <a href="https://etec.gov.sa/ar/centers/qiyas/p/p-7d1870ff-a881-4e9a-9f9d-8f2a2c4df032" rel="noopener">بحسب هيئة تقويم التعليم والتدريب</a>، ليس له درس بعد.</p></div></dd>
+          <dt class="msg q"><div class="bubble"><span class="typing" aria-hidden="true"><i></i><i></i><i></i></span><p>كيف يحاكي قدراتي الاختبار الحقيقي؟</p></div></dt>
+          <dd class="msg a"><div class="bubble"><span class="typing" aria-hidden="true"><i></i><i></i><i></i></span><p>مؤقّت ٦٠ ثانية لكل سؤال في تدريب الأسئلة، وأسئلة اختيار من متعدد ومقارنة بين قيمتين، واختبار محاكي من قسمين كمّيين بمؤقّت ٢٥ دقيقة لكل قسم مع تنقّل حر ووضع علامات على الأسئلة. وهو تدريب على القسم الكمي وحده، لا نسخة من الاختبار الرسمي كاملاً، ولا يتنبأ بدرجتك.</p></div></dd>
+          <dt class="msg q"><div class="bubble"><span class="typing" aria-hidden="true"><i></i><i></i><i></i></span><p>هل يناسب قدراتي طلاب المسار النظري (الأدبي)؟</p></div></dt>
+          <dd class="msg a"><div class="bubble"><span class="typing" aria-hidden="true"><i></i><i></i><i></i></span><p>نعم. الجزء الكمي في اختبار التخصص النظري أصغر منه في العلمي (٢٥٪ من الاختبار مقابل ٤٥٪) وليس فيه جبر، <a href="https://etec.gov.sa/ar/centers/qiyas/p/p-7d1870ff-a881-4e9a-9f9d-8f2a2c4df032" rel="noopener">بحسب هيئة تقويم التعليم والتدريب</a>. وفي قدراتي تختار مسارك من الإعدادات، فيصير الاختبار المحاكي ١٥ سؤالاً في القسم بدل ٢٤، ويتغيّر اختبار تحديد المستوى. أما أسئلة الدروس فهي نفسها للمسارين.</p></div></dd>
+          <dt class="msg q"><div class="bubble"><span class="typing" aria-hidden="true"><i></i><i></i><i></i></span><p>هل يوجد تطبيق للجوال؟</p></div></dt>
+          <dd class="msg a"><div class="bubble"><span class="typing" aria-hidden="true"><i></i><i></i><i></i></span><p>أضف الموقع إلى الشاشة الرئيسية من متصفح جوالك فيعمل مثل التطبيق، وبدون إنترنت بعد أول زيارة. ويوجد ملف تطبيق أندرويد (APK)، لكنه نسخة أقدم من الموقع: بلا نسخة احتياطية، ولا زر بلاغ عن سؤال، ولا اختبار تجريبي، ولا اسم. والموقع هو الأحدث دائماً.</p></div></dd>
+          </dl>
+        </div>
+      </div>
+    </div>
   </section>
 
   <section class="end">
@@ -821,6 +1012,7 @@ caption{caption-side:top;text-align:start;font-weight:800;color:var(--ink);paddi
     </div>
     <div class="legal">
       <p>قدراتي مشروع من شركة «تحقق»، مستقل ومفتوح المصدر، غير تابع لهيئة تقويم التعليم والتدريب ولا معتمد منها. أسئلته أصلية ولا تمثّل أسئلة الاختبار الفعلية. <a href="/llms.txt">فهرس الموقع النصي</a></p>
+      <p class="credit">نموذج الجوال ثلاثي الأبعاد: «<a href="https://sketchfab.com/3d-models/apple-iphone-15-pro-max-black-df17520841214c1792fb8a44c6783ee7" rel="noopener" dir="ltr" lang="en">Apple iPhone 15 Pro Max Black</a>» من <a href="https://sketchfab.com/Polyman_3D" rel="noopener" dir="ltr" lang="en">polyman</a>، برخصة <a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener" dir="ltr" lang="en">CC BY 4.0</a> (بلون مختلف وشاشات من قدراتي). <span lang="en" dir="ltr">Apple</span> و <span lang="en" dir="ltr">iPhone</span> علامتان تجاريتان لشركة <span lang="en" dir="ltr">Apple Inc.</span></p>
       <p class="en" lang="en" dir="ltr">Qudrati (learnqudrati.com) is a free, independent, Duolingo-style browser game for practising the quantitative section of Saudi Arabia's General Aptitude Test (GAT / Qudurat), run by ETEC's National Center for Assessment (Qiyas): original questions with worked solutions, short lessons, a timed two-section mock exam, hearts, points and a daily streak. No sign-up; progress stays on your device. It is not ETEC's «Qudrati» test series for grades 3 to 10, and it is not affiliated with ETEC.</p>
     </div>
   </div>
@@ -885,6 +1077,180 @@ function nodeFlip(ic) {
     opacity: on, transform: `translateY(${(2 * STAR_UNIT).toFixed(2)}px) rotate(${starTurn(t, r).toFixed(1)}deg) scale(${ss})` })),
     { duration: STAR_MS }).onfinish = () => sh.remove();
 }
+/* the boy's video: the count-up plays once, then only its idle loop, which repeats exactly every
+   115 frames (3.833 s at 30 fps), so the end jumps back by that much with no seam. Where autoplay is
+   refused (an iPhone in low-power mode) it rests on the 99% frame instead of the 1% one */
+(function () {
+  var v = document.getElementById("heroBoy"), LOOP = 115 / 30;
+  if (!v) return;
+  v.addEventListener("ended", function () { v.currentTime = Math.max(0, v.duration - LOOP); var p = v.play(); if (p && p.catch) p.catch(function () { }); });
+  var p = v.play();
+  if (p && p.catch) p.catch(function () { v.addEventListener("loadeddata", function () { v.currentTime = 305 / 30; }, { once: true }); if (v.readyState >= 2) v.currentTime = 305 / 30; });
+})();
+/* MindMarket's cards, as its Locomotive Scroll drives them: a card gets is-inview once its top passes 80% of the
+   screen (never taken off); on a computer (no touch, 1000px and up) its column drifts by
+   translateY = (2p − 1) × −screen × .1, p running from its top at the screen's foot to its foot at the screen's top */
+(function () {
+  var cards = [].slice.call(document.querySelectorAll("[data-mm]")), cols = [].slice.call(document.querySelectorAll("[data-par]"));
+  if (!cards.length) return;
+  var touch = "ontouchstart" in window || navigator.maxTouchPoints > 0, wide = matchMedia("(min-width:1000px)"), ticking = false;
+  function frame() {
+    ticking = false;
+    var H = innerHeight;
+    cards = cards.filter(function (c) {
+      if (c.getBoundingClientRect().top - (c._ty || 0) <= H * .8) { c.classList.add("is-inview"); return false; }
+      return true;
+    });
+    cols.forEach(function (el) {
+      if (touch || !wide.matches) { if (el._ty) { el.style.transform = ""; el._ty = 0; } return; }
+      var r = el.getBoundingClientRect(), top = r.top - (el._ty || 0);
+      var p = (H - top) / (H + r.height);
+      p = p < 0 ? 0 : p > 1 ? 1 : p;
+      el._ty = (p * 2 - 1) * H * .1 * -1;
+      el.style.transform = "translate3d(0," + el._ty.toFixed(1) + "px,0)";
+      var mm = el.querySelector("[data-mm]"); if (mm) mm._ty = el._ty;
+    });
+  }
+  function soon() { if (!ticking) { ticking = true; requestAnimationFrame(frame); } }
+  addEventListener("scroll", soon, { passive: true });
+  addEventListener("resize", soon);
+  frame();
+})();
+/* the ribbon: dash offset = its length × (1 − progress), progress running from the section's top at the screen's
+   top to its foot at the screen's foot, linear (the original's ease: "none", scrub: true) */
+(function () {
+  var sec = document.getElementById("ribbon"), path = sec && sec.querySelector(".rib path");
+  if (!path || !path.getTotalLength) return;
+  var len = path.getTotalLength(), ticking = false;
+  path.style.strokeDasharray = len;
+  path.style.strokeDashoffset = len;
+  function draw() {
+    ticking = false;
+    var r = sec.getBoundingClientRect(), span = r.height - innerHeight;
+    var p = span > 0 ? Math.min(1, Math.max(0, -r.top / span)) : (r.top < 0 ? 1 : 0);
+    path.style.strokeDashoffset = (len * (1 - p)).toFixed(1);
+  }
+  function soon() { if (!ticking) { ticking = true; requestAnimationFrame(draw); } }
+  addEventListener("scroll", soon, { passive: true });
+  addEventListener("resize", soon);
+  draw();
+})();
+/* the questions as the نسبي site's chat (its sections.js Faq, with GSAP's eases written out): each bubble pops out
+   of a typing circle in its bottom corner (scale, back.out(2), .35s), the circle's dots fade, and a clip opens
+   sideways, then up, to the whole message (power3.inOut, .45s each), its words rising in last. An answer "types" a
+   moment first. It plays once, as the bubble's foot passes 96% and then 86% of the screen. The first four
+   questions are in the chat; the others wait under it as quick replies, hidden="until-found" so the page's own
+   find still reaches them (and so do Google and the audit, which open them) */
+(function () {
+  var list = document.querySelector(".chat-list");
+  if (!list || !window.requestAnimationFrame) return;
+  var SHOWN = 4, D = 56, RAD = 28, TAIL = 8;
+  var ease = {
+    back: function (p) { var s = 2; p -= 1; return p * p * ((s + 1) * p + s) + 1; },
+    io3: function (p) { return p < .5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2; },
+    o2: function (p) { return 1 - (1 - p) * (1 - p); },
+    lin: function (p) { return p; }
+  };
+  /* a tiny timeline: [start s, duration s, ease, fn(eased)] */
+  function run(steps) {
+    var t0 = performance.now(), end = 0;
+    steps.forEach(function (x) { end = Math.max(end, x[0] + x[1]); });
+    (function frame(now) {
+      var t = (now - t0) / 1000;
+      steps.forEach(function (x) {
+        if (x.done || t < x[0]) return;
+        var p = x[1] ? Math.min(1, (t - x[0]) / x[1]) : 1;
+        x[3](ease[x[2]](p));
+        if (p >= 1) x.done = true;
+      });
+      if (t < end) requestAnimationFrame(frame);
+    })(t0);
+  }
+  var f = function (n) { return n.toFixed(1); };
+  function build(m) {
+    var b = m.querySelector(".bubble"), dots = b.querySelector(".typing"), ps = [].slice.call(b.querySelectorAll("p"));
+    var q = m.classList.contains("q"), w = b.offsetWidth, h = b.offsetHeight;
+    var c = { t: Math.max(0, h - D), s: Math.max(0, w - D), tail: RAD };
+    function clip() {
+      var r = q ? f(c.tail) + "px " + RAD + "px " + RAD + "px " + RAD + "px" : RAD + "px " + f(c.tail) + "px " + RAD + "px " + RAD + "px";
+      b.style.clipPath = q ? "inset(" + f(c.t) + "px " + f(c.s) + "px 0px 0px round " + r + ")" : "inset(" + f(c.t) + "px 0px 0px " + f(c.s) + "px round " + r + ")";
+    }
+    clip();
+    b.style.transformOrigin = q ? "left bottom" : "right bottom";
+    b.style.transform = "scale(0)";
+    dots.style.opacity = 1;
+    ps.forEach(function (p) { p.style.opacity = 0; p.style.transform = "translateY(6px)"; });
+    var s0 = c.s, t0 = c.t;
+    return {
+      enter: function () {
+        b.classList.add("is-typing");
+        run([[0, .35, "back", function (e) { b.style.transform = "scale(" + e.toFixed(4) + ")"; }]]);
+      },
+      ex: function () {
+        var a = q ? 0 : .35, steps = [
+          [a, .12, "lin", function (e) { dots.style.opacity = 1 - e; if (e >= 1) b.classList.remove("is-typing"); }],
+          [a, .45, "io3", function (e) { c.s = s0 * (1 - e); clip(); }],
+          [a + .2, .45, "io3", function (e) { c.t = t0 * (1 - e); c.tail = RAD + (TAIL - RAD) * e; clip(); if (e >= 1) { b.style.clipPath = ""; b.style.transform = ""; } }]
+        ];
+        ps.forEach(function (p, i) { steps.push([a + .53 + i * .05, .35, "o2", function (e) { p.style.opacity = e; p.style.transform = e >= 1 ? "" : "translateY(" + f(6 * (1 - e)) + "px)"; }]); });
+        run(steps);
+      }
+    };
+  }
+  var msgs = [].slice.call(list.children), pairs = [], waiting = [];
+  for (var i = 0; i + 1 < msgs.length; i += 2) pairs.push({ q: msgs[i], a: msgs[i + 1] });
+  var more = document.createElement("div");
+  more.className = "chat-more";
+  more.innerHTML = '<p class="chat-more-t">اسأل أيضاً</p><div class="qrs"></div>';
+  list.after(more);
+  var qrs = more.querySelector(".qrs");
+  function unfold(pr) { pr.q.removeAttribute("hidden"); pr.a.removeAttribute("hidden"); pr.asked = true; if (pr.chip) pr.chip.hidden = true; more.hidden = !pairs.some(function (x) { return x.chip && !x.chip.hidden; }); }
+  function ask(pr) {
+    var first = pairs.filter(function (x) { return x.chip && !x.asked && x !== pr; })[0];
+    if (first) list.insertBefore(pr.q, first.q); else list.appendChild(pr.q);
+    pr.q.after(pr.a);
+    unfold(pr);
+    var rq = build(pr.q), ra = build(pr.a);
+    rq.enter(); setTimeout(rq.ex, 300); setTimeout(ra.enter, 750); setTimeout(ra.ex, 1050);
+    var ab = pr.a.querySelector(".bubble"), next = first && first.chip;
+    ab.setAttribute("tabindex", "-1");
+    (next || ab).focus({ preventScroll: true });
+    var bottom = pr.a.getBoundingClientRect().bottom + (next ? more.offsetHeight : 0);
+    if (bottom > innerHeight - 24) window.scrollBy({ top: bottom - innerHeight + 32, behavior: "smooth" });
+  }
+  pairs.forEach(function (pr, k) {
+    if (k < SHOWN) return;
+    pr.q.setAttribute("hidden", "until-found");
+    pr.a.setAttribute("hidden", "until-found");
+    var btn = document.createElement("button");
+    btn.type = "button"; btn.className = "qr";
+    btn.innerHTML = '<span></span><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="m11 18-6-6 6-6"/></svg></i>';
+    btn.firstChild.textContent = pr.q.textContent.trim();
+    btn.addEventListener("click", function () { ask(pr); });
+    pr.chip = btn; qrs.appendChild(btn);
+    /* found by the page's find: open the pair where it stands, no animation */
+    [pr.q, pr.a].forEach(function (el) { el.addEventListener("beforematch", function () { unfold(pr); }); });
+  });
+  more.hidden = pairs.length <= SHOWN;
+  pairs.forEach(function (pr, k) {
+    if (k >= SHOWN) return;
+    [pr.q, pr.a].forEach(function (m) { var r = build(m); waiting.push({ m: m, r: r, entered: false }); });
+  });
+  function check() {
+    var H = innerHeight;
+    waiting = waiting.filter(function (x) {
+      var y = x.m.getBoundingClientRect().bottom;
+      if (!x.entered && y <= H * .96) { x.entered = true; x.r.enter(); }
+      if (x.entered && y <= H * .86) { var r = x.r; setTimeout(r.ex, 0); return false; }
+      return true;
+    });
+    if (!waiting.length) removeEventListener("scroll", onScroll);
+  }
+  var ticking = false;
+  function onScroll() { if (!ticking) { ticking = true; requestAnimationFrame(function () { ticking = false; check(); }); } }
+  addEventListener("scroll", onScroll, { passive: true });
+  check();
+})();
 window.addEventListener("load", function () {
   /* the flame plays once — the coal, the burst, the flame — and stops on its settled frame
      (frame 141, the file's own STILL for the burst), never replaying; then it breathes («lit»).
