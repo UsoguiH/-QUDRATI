@@ -3,7 +3,9 @@
 # dots to ours»), traced into one SVG. The letters are potrace curves (the `potrace` package, potracer); the six
 # diamonds are fitted exactly, one size for all, each pair touching at its tips. Everything is scaled so the alef is
 # 674 units tall, as the loading mark's letters are, so the loading screen's qsHop (its translateY(-400px) and the
-# rest) hops the diamonds as far, for the word, as it hops the squares. Prints the markup that goes in home.html's h1.
+# rest) hops the diamonds as far, for the word, as it hops the squares. Prints the markup that goes in home.html's h1,
+# and writes tools/splash/qudrati-mark-diamond.svg, the drawing tools/splash_word.py ships to the loading screen (and so
+# to the game's welcome title) as the look markdiamond (2026-12-16: «make this one our logo for everything»).
 #   python tools/landing/hero_logo.py
 import os, re, numpy as np, potrace
 from PIL import Image
@@ -56,5 +58,14 @@ for k in 'gob':
         X, Y, w, h = (cx - X0) * S, (my - Y0) * S, hw * S, hh * S
         out.append((k, 'M%d %dL%d %dL%d %dL%d %dZ' % (round(X), round(Y - h), round(X + w), round(Y), round(X), round(Y + h), round(X - w), round(Y))))
 vb = '0 0 %d %d' % (round((1482 - X0) * S), round((694 - Y0) * S))
+SPLASH = os.path.join(HERE, '..', 'splash', 'qudrati-mark-diamond.svg')
+INK = {'g': '#7AC029', 'o': '#FEBB22', 'b': '#13A1E1'}
+with open(SPLASH, 'w', encoding='utf-8', newline='\n') as f:
+    f.write('<svg xmlns="http://www.w3.org/2000/svg" viewBox="%s">\n' % vb)
+    f.write("<!-- «قدراتي» — the owner's logo (2026-12-16), traced from tools/landing/hero-logo.png by tools/landing/hero_logo.py: the letters, then the six diamonds right to left (ق ت ي) -->\n")
+    f.write('<path data-part="body" fill="#3A3A38" fill-rule="evenodd" d="%s"/>\n' % ' '.join(segs))
+    for k, d in out:
+        f.write('<path data-part="dot" fill="%s" d="%s"/>\n' % (INK[k], d))
+    f.write('</svg>\n')
 print('<svg class="hmark" viewBox="%s" aria-hidden="true"><path class="l" fill-rule="evenodd" d="%s"/>%s</svg>' % (
     vb, ' '.join(segs), ''.join('<g class="qd %s" style="--q:%d"><path d="%s"/></g>' % (k, i, d) for i, (k, d) in enumerate(out))))

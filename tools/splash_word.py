@@ -70,6 +70,9 @@ LOOKS = {
     "dotjewel":   ("qudrati-mark.svg", None),
     "dotshift":   ("qudrati-mark.svg", None),
     "dotmint":    ("qudrati-mark.svg", None),
+    # 2026-12-16, the owner's own logo with six diamonds («make this one our logo for everything»), traced from their
+    # picture by tools/landing/hero_logo.py; shipped
+    "markdiamond": ("qudrati-mark-diamond.svg", None),
 }
 
 
@@ -79,8 +82,14 @@ def from_svg(path):
     body = re.search(r'data-part="body"[^>]*\sd="([^"]+)"', text).group(1)
     dots = []
     for d in re.findall(r'data-part="dot"[^>]*\sd="([^"]+)"', text):
-        x, y, w = (float(v) for v in re.match(r"M(-?[\d.]+) (-?[\d.]+)h(-?[\d.]+)", d).groups())
-        dots.append({"cx": x + w / 2, "cy": y + w / 2, "d": d, "b": (x, y, x + w, y + w)})
+        sq = re.match(r"M(-?[\d.]+) (-?[\d.]+)h(-?[\d.]+)", d)
+        if sq:                                # a square dot: its corner and its side
+            x, y, w = (float(v) for v in sq.groups())
+            b = (x, y, x + w, y + w)
+        else:                                 # any other shape in absolute points (the owner's diamonds): its box
+            n = [float(v) for v in re.findall(r"-?[\d.]+", d)]
+            b = (min(n[0::2]), min(n[1::2]), max(n[0::2]), max(n[1::2]))
+        dots.append({"cx": (b[0] + b[2]) / 2, "cy": (b[1] + b[3]) / 2, "d": d, "b": b})
     vb = [float(v) for v in re.search(r'viewBox="([^"]+)"', text).group(1).split()]
     return body, dots, (vb[0], vb[1], vb[0] + vb[2], vb[1] + vb[3])
 
