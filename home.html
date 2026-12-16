@@ -112,6 +112,29 @@ h1{font-size:32px;line-height:1.45;font-weight:700;color:var(--ink);margin:0 0 4
 }
 .pn-gold .node{--d:.5s}.pn-cur .node{--d:.66s}
 .mmjs .hero [data-rv]:not(.rv-on){opacity:0}
+/* the hero's sky (the user, 2026-12-16, with a picture of a soft mesh gradient, pink on one side, orange and yellow on
+   the other, cream between: «make our landing page hero section gradint like this … and has gradint effect moving,
+   but make gradint effect lesser than the image»): five soft pools of colour over the beige, paler than the picture,
+   each drifting on its own slow loop (transform only, so it stays on the GPU); it runs up under the header and fades
+   back into the beige before the course strip. No stacking context anywhere on the way: the boy's video multiplies
+   its white away onto whatever is behind it, and in an isolated hero (z-index:-1 under isolation) it found nothing
+   there and showed its white box; so the sky is a plain positioned layer and the column one after it */
+.hero{position:relative}
+.hero .col{position:relative}
+.sky{position:absolute;left:0;right:0;top:calc(-1 * var(--qsp,92px));bottom:0;overflow:hidden;pointer-events:none}
+.sky::after{content:"";position:absolute;left:0;right:0;bottom:0;height:28%;background:linear-gradient(rgba(245,241,228,0),var(--beige))}
+.sk{position:absolute;display:block;border-radius:50%;will-change:transform;animation:var(--a) ease-in-out infinite}
+.sk1{--a:sk1 19s;left:-22%;top:6%;width:62vmax;height:62vmax;background:radial-gradient(closest-side,rgba(240,140,184,.52),rgba(240,140,184,0))}
+.sk2{--a:sk2 23s;right:-16%;top:-30%;width:58vmax;height:58vmax;background:radial-gradient(closest-side,rgba(250,140,70,.46),rgba(250,140,70,0))}
+.sk3{--a:sk3 27s;right:-4%;bottom:-26%;width:64vmax;height:64vmax;background:radial-gradient(closest-side,rgba(255,206,64,.58),rgba(255,206,64,0))}
+.sk4{--a:sk4 21s;left:26%;top:-8%;width:52vmax;height:52vmax;background:radial-gradient(closest-side,rgba(255,252,245,.8),rgba(255,252,245,0))}
+.sk5{--a:sk5 25s;left:8%;bottom:-30%;width:46vmax;height:46vmax;background:radial-gradient(closest-side,rgba(252,176,130,.4),rgba(252,176,130,0))}
+@keyframes sk1{0%,100%{transform:none}35%{transform:translate(10%,-7%) scale(1.1)}70%{transform:translate(-3%,8%) scale(.94)}}
+@keyframes sk2{0%,100%{transform:none}40%{transform:translate(-9%,10%) scale(1.12)}75%{transform:translate(4%,4%) scale(.95)}}
+@keyframes sk3{0%,100%{transform:none}30%{transform:translate(-8%,-6%) scale(1.06)}65%{transform:translate(6%,-10%) scale(1.14)}}
+@keyframes sk4{0%,100%{transform:none}45%{transform:translate(-12%,8%) scale(1.08)}}
+@keyframes sk5{0%,100%{transform:none}50%{transform:translate(14%,-8%) scale(1.1)}}
+.sky.off .sk{animation-play-state:paused}
 
 /* our art: فهيم among the things a lesson pays, floating */
 .art{position:absolute;display:block}
@@ -503,6 +526,7 @@ caption{caption-side:top;text-align:start;font-weight:700;color:var(--ink);paddi
 @media (max-width:600px){
   .qh{padding:10px 12px}
   .qh-space{height:72px}
+  .hero{--qsp:72px}
   .qh-logo{height:48px;padding-inline:8px 12px;border-radius:14px;gap:8px}
   .qh-logo img{width:32px;height:32px;border-radius:9px}
   .qh-logo svg{height:24px}
@@ -757,6 +781,7 @@ h2,h3,.big,.mmc-t,.ab-t{font-weight:700}
 
 <main id="main">
   <section class="hero">
+    <div class="sky" aria-hidden="true"><i class="sk sk1"></i><i class="sk sk2"></i><i class="sk sk3"></i><i class="sk sk4"></i><i class="sk sk5"></i></div>
     <div class="col">
       <div class="hero-art" aria-hidden="true">
         <svg class="nd-defs" width="0" height="0" aria-hidden="true"><clipPath id="ndGold"><path d="M35.50 0.00 L27.75 0.00 Q17.75 0.00 12.53 8.53 L5.22 20.47 Q0.00 29.00 5.22 37.53 L12.53 49.47 Q17.75 58.00 27.75 58.00 L43.25 58.00 Q53.25 58.00 58.47 49.47 L65.78 37.53 Q71.00 29.00 65.78 20.47 L58.47 8.53 Q53.25 0.00 43.25 0.00 Z"/></clipPath></svg><span class="pn pn-gold f2" style="left:3%;top:5%;--r:-6deg;--node-c:#FFC800;--node-s:#E6A000;--node-h:#FFE700"><span class="node node-done"><svg class="node-sh nd-gold" viewBox="0 0 71 58" aria-hidden="true"><path class="nd-lip" d="M35.50 0.00 L27.75 0.00 Q17.75 0.00 12.53 8.53 L5.22 20.47 Q0.00 29.00 5.22 37.53 L12.53 49.47 Q17.75 58.00 27.75 58.00 L43.25 58.00 Q53.25 58.00 58.47 49.47 L65.78 37.53 Q71.00 29.00 65.78 20.47 L58.47 8.53 Q53.25 0.00 43.25 0.00 Z"/><path class="nd-face" d="M35.50 0.00 L27.75 0.00 Q17.75 0.00 12.53 8.53 L5.22 20.47 Q0.00 29.00 5.22 37.53 L12.53 49.47 Q17.75 58.00 27.75 58.00 L43.25 58.00 Q53.25 58.00 58.47 49.47 L65.78 37.53 Q71.00 29.00 65.78 20.47 L58.47 8.53 Q53.25 0.00 43.25 0.00 Z"/><g class="nd-hi" clip-path="url(#ndGold)"><path d="M-6.76 64.35 L37.24 -11.85 L46.76 -6.35 L2.76 69.85 Z"/><path d="M22.40 65.60 L66.40 -10.60 L71.60 -7.60 L27.60 68.60 Z"/></g></svg><svg class="node-ic" viewBox="0 0 40 40" aria-hidden="true"><path class="f" d="M18.27 6.05c1.06-2.36 4.4-2.36 5.47 0l2.22 4.91c.44.99 1.39 1.66 2.47 1.75l5.33.47c2.66.24 3.71 3.57 1.66 5.29l-3.8 3.18a3.2 3.2 0 0 0-1 2.99l1.15 4.85c.6 2.55-2.12 4.59-4.4 3.3l-4.89-2.76a3.2 3.2 0 0 0-2.95 0l-4.89 2.76c-2.28 1.29-5-.75-4.4-3.3l1.15-4.85a3.2 3.2 0 0 0-1-2.99l-3.8-3.18c-2.05-1.72-1-5.05 1.66-5.29l5.33-.47a3.2 3.2 0 0 0 2.47-1.75z"/></svg><i class="nd-shine"></i></span><span class="node-stars"><svg class="ns on" viewBox="5 4 30 30"><path class="f" d="M18.27 6.05c1.06-2.36 4.4-2.36 5.47 0l2.22 4.91c.44.99 1.39 1.66 2.47 1.75l5.33.47c2.66.24 3.71 3.57 1.66 5.29l-3.8 3.18a3.2 3.2 0 0 0-1 2.99l1.15 4.85c.6 2.55-2.12 4.59-4.4 3.3l-4.89-2.76a3.2 3.2 0 0 0-2.95 0l-4.89 2.76c-2.28 1.29-5-.75-4.4-3.3l1.15-4.85a3.2 3.2 0 0 0-1-2.99l-3.8-3.18c-2.05-1.72-1-5.05 1.66-5.29l5.33-.47a3.2 3.2 0 0 0 2.47-1.75z"/></svg><svg class="ns on" viewBox="5 4 30 30"><path class="f" d="M18.27 6.05c1.06-2.36 4.4-2.36 5.47 0l2.22 4.91c.44.99 1.39 1.66 2.47 1.75l5.33.47c2.66.24 3.71 3.57 1.66 5.29l-3.8 3.18a3.2 3.2 0 0 0-1 2.99l1.15 4.85c.6 2.55-2.12 4.59-4.4 3.3l-4.89-2.76a3.2 3.2 0 0 0-2.95 0l-4.89 2.76c-2.28 1.29-5-.75-4.4-3.3l1.15-4.85a3.2 3.2 0 0 0-1-2.99l-3.8-3.18c-2.05-1.72-1-5.05 1.66-5.29l5.33-.47a3.2 3.2 0 0 0 2.47-1.75z"/></svg><svg class="ns on" viewBox="5 4 30 30"><path class="f" d="M18.27 6.05c1.06-2.36 4.4-2.36 5.47 0l2.22 4.91c.44.99 1.39 1.66 2.47 1.75l5.33.47c2.66.24 3.71 3.57 1.66 5.29l-3.8 3.18a3.2 3.2 0 0 0-1 2.99l1.15 4.85c.6 2.55-2.12 4.59-4.4 3.3l-4.89-2.76a3.2 3.2 0 0 0-2.95 0l-4.89 2.76c-2.28 1.29-5-.75-4.4-3.3l1.15-4.85a3.2 3.2 0 0 0-1-2.99l-3.8-3.18c-2.05-1.72-1-5.05 1.66-5.29l5.33-.47a3.2 3.2 0 0 0 2.47-1.75z"/></svg></span></span>
@@ -1315,6 +1340,12 @@ function nodeFlip(ic) {
     history.pushState(null, "", h);
     go(el.getBoundingClientRect().top + scrollY - 96);
   });
+})();
+/* the hero's sky stops drifting while it is off the screen */
+(function () {
+  var sky = document.querySelector(".sky");
+  if (!sky || !("IntersectionObserver" in window)) return;
+  new IntersectionObserver(function (es) { sky.classList.toggle("off", !es[0].isIntersecting); }).observe(sky);
 })();
 /* MindMarket's characters, from its Rive.js («c-rive», data-reveal): a picture springs up as soon as any of it is on
    the screen, once: after .15s, scale .75 → 1 and 100px → 0 over 1.75s on GSAP's elastic.out(1, .3), its opacity
