@@ -1,0 +1,116 @@
+<!-- loader:start — version 1, «قدراتي يكتب نفسه»: the game's loading screen, taken further. The name writes itself
+     in the order a hand writes it (قد، ر، ا، تي; each piece revealed under a pen stroke traced along its middle,
+     tools/landing/loaders/strokes.json), its diamonds drop in as their letters are written (the blue pair comes up
+     from under the ي) and land with a squash, they hop in the game's wave (qsHop) while the page is still loading,
+     and then the name flies by its own box into the title's «قدراتي» while the beige gives way to the hero -->
+<style>
+html.ld{overflow:hidden;scrollbar-gutter:stable}
+html.ld .hero *,html.ld .qh>*{animation-play-state:paused!important}
+#ld{position:fixed;inset:0;z-index:1000;will-change:transform;contain:strict}
+#ld .ld-bg{position:absolute;inset:0;background:#f5f1e4}
+#ld .ld-mk{position:fixed;left:0;top:0;width:300px;height:auto;display:block;overflow:visible}
+#ld .ld-mk .l{fill:#3A3A38}
+#ld .ld-mk .g{fill:#7AC029}#ld .ld-mk .o{fill:#FEBB22}#ld .ld-mk .b{fill:#13A1E1}
+#ld .ld-mk .qd{transform-box:fill-box;transform-origin:50% 100%;opacity:0}
+#ld .ld-mk .qd.b{transform-origin:50% 0}
+#ld .ld-mk.hop .qd{animation:qsHop 1.2s calc(var(--q) * 50ms) infinite}
+#ld .wm path{fill:none;stroke:#fff;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1 1;stroke-dashoffset:1;visibility:hidden}
+</style>
+<div id="ld" aria-hidden="true"><div class="ld-bg"></div><svg class="ld-mk" viewBox="0 0 2839 1162"><defs>{{MASKS}}</defs><path class="l" mask="url(#ldw-qd)" fill-rule="evenodd" d="{{QD}}"/><path class="l" mask="url(#ldw-r)" d="{{R}}"/><path class="l" mask="url(#ldw-a)" d="{{A}}"/><path class="l" mask="url(#ldw-ty)" d="{{TY}}"/>{{DOTS}}</svg></div>
+<script>
+(function () {
+  var H = document.documentElement, ld = document.getElementById("ld"), mk = ld.querySelector(".ld-mk"), bg = ld.querySelector(".ld-bg");
+  var T0 = performance.now(), done = false;
+  function warm() { var w = window.qdWarm || []; window.qdWarm = null; w.forEach(function (f) { try { f(); } catch (e) { } }); }
+  function release() { warm(); if (!H.classList.contains("ld")) return; H.classList.remove("ld"); var q = window.qdHold || []; window.qdHold = null; q.forEach(function (f) { try { f(); } catch (e) { } }); }
+  function finish() { if (done) return; done = true; release(); if (ld.parentNode) ld.parentNode.removeChild(ld); }
+  var safety = setTimeout(finish, 9000);
+  function tw(d, dl, ez, fn) { return new Promise(function (res) { var s = null; requestAnimationFrame(function f(t) { if (s === null) s = t + dl; var p = (t - s) / d; if (p < 0) { requestAnimationFrame(f); return; } if (p > 1) p = 1; fn(ez(p)); if (p < 1) requestAnimationFrame(f); else res(); }); }); }
+  function quad(t) { return t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2; }
+  function ready(cap) {
+    return new Promise(function (res) {
+      var ok = false; function go() { if (!ok) { ok = true; res(); } }
+      setTimeout(go, cap);
+      function f() {
+        if (window.qdWarm || !window.qdType) { setTimeout(f, 50); return; }   /* the page's font stylesheet is put in with the WebGL (warm) */
+        var F = document.fonts; if (!F || !F.load) return go();
+        Promise.all([F.load("700 32px 'Thmanyah Sans'", "قدراتي"), F.load("400 17px 'Thmanyah Sans'", "قدراتي")]).then(function () { return F.ready; }).then(function () { requestAnimationFrame(function () { requestAnimationFrame(go); }); }, go);
+      }
+      if (document.readyState === "complete") f(); else addEventListener("load", f);
+    });
+  }
+  /* everything starts on the first frame the screen shows, so no part of it is lost to the page still opening */
+  function start() {
+  try {
+    var box;
+    function place() { var w = Math.min(innerWidth * .72, 330), h = w * 1162 / 2839; box = { l: (innerWidth - w) / 2, t: (innerHeight - h) / 2 - innerHeight * .03, w: w }; mk.style.left = box.l + "px"; mk.style.top = box.t + "px"; mk.style.width = box.w + "px"; }
+    place(); addEventListener("resize", place);
+
+    /* the pen: each piece's strokes are uncovered one after another, at one speed along their length */
+    function write(k, d, dl) {
+      var ps = [].slice.call(ld.querySelectorAll("#ldw-" + k + " path")), ls = ps.map(function (p) { return p.getTotalLength(); }), tot = ls.reduce(function (a, b) { return a + b; }, 0);
+      return tw(d, dl, quad, function (P) { var x = P * tot; ps.forEach(function (p, i) { var c = Math.max(0, Math.min(1, x / ls[i])); x -= ls[i]; if (c > 0) p.style.visibility = "visible"; p.style.strokeDashoffset = 1 - c; }); });
+    }
+    /* a diamond drops from above (or comes up from under), lands in a squash, bounces once and settles */
+    function land(el, from, dl) {
+      var up = from > 0, a = el.animate([
+        { transform: "translateY(" + from + "px) scale(.8,1.22)", opacity: 0, easing: up ? "cubic-bezier(.15,.6,.35,1)" : "cubic-bezier(.5,0,1,.55)" },
+        { opacity: 1, offset: .18 },
+        { transform: "translateY(0) scale(.86,1.16)", offset: .56, easing: "cubic-bezier(.2,.8,.4,1)" },
+        { transform: "scale(1.32,.7)", offset: .68, easing: "cubic-bezier(.3,.7,.4,1)" },
+        { transform: "translateY(" + (up ? 110 : -140) + "px) scale(.94,1.07)", offset: .84, easing: "cubic-bezier(.5,0,.8,.5)" },
+        { transform: "none", opacity: 1 }
+      ], { duration: 780, delay: dl, fill: "both" });
+      return a.finished.then(function () { el.style.opacity = 1; a.cancel(); });
+    }
+    var dots = [].slice.call(mk.querySelectorAll(".qd"));
+    write("qd", 560, 120); write("r", 210, 640); write("a", 170, 820); write("ty", 520, 950).then(function () { setTimeout(warm, 30); });
+    var fall = Promise.all([land(dots[0], -1500, 470), land(dots[1], -1500, 550), land(dots[2], -1500, 960), land(dots[3], -1500, 1030), land(dots[4], 1500, 1170), land(dots[5], 1500, 1240)]);
+
+    var settled = false, isReady = false, hopT = null, gone = false;
+    fall.then(function () { settled = true; if (!isReady) { mk.classList.add("hop"); hopT = performance.now(); } go(); });
+    ready(6500).then(function () { isReady = true; go(); });
+    function go() {
+      if (!settled || !isReady || gone) return;
+      gone = true;
+      if (hopT === null) return handoff();
+      var ph = (performance.now() - hopT) % 1200, wait = ph < 930 ? 930 - ph : 0;   /* the wave's last diamond lands 922ms into it */
+      setTimeout(function () { mk.classList.remove("hop"); handoff(); }, wait);
+    }
+    function fade() {
+      release(); ld.style.pointerEvents = "none";
+      ld.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 420, easing: "ease", fill: "forwards" }).finished.then(finish);
+    }
+    /* the hand-off: the name flies by its own box (never a scaling transform) to where the title's mark stands */
+    function handoff() {
+      removeEventListener("resize", place);
+      var w0 = document.querySelector(".hero h1 .w"), hm = w0 && w0.querySelector(".hmark");
+      if (!hm) return fade();
+      var c = w0.querySelector(".ldc"), qs = [].slice.call(hm.querySelectorAll(".qd"));
+      w0.style.animation = "none"; w0.style.visibility = "hidden";
+      var r = hm.getBoundingClientRect();
+      if (r.bottom < 0 || r.top > innerHeight || r.width < 4) { w0.style.visibility = ""; return fade(); }
+      if (c) c.style.opacity = 0;
+      qs.forEach(function (q) { q.style.animation = "none"; });
+      warm(); ld.style.pointerEvents = "none";
+      var a = mk.animate([{ left: box.l + "px", top: box.t + "px", width: box.w + "px" }, { left: r.left + "px", top: r.top + "px", width: r.width + "px" }], { duration: 820, easing: "cubic-bezier(.65,0,.25,1)", fill: "forwards" });
+      bg.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 620, delay: 160, easing: "cubic-bezier(.4,0,.2,1)", fill: "forwards" });
+      setTimeout(release, 500);   /* the hero starts coming in for the flight's last, slow stretch (starting it costs little; the WebGL was set up earlier) */
+      a.finished.then(function () {
+        w0.style.visibility = "";
+        qs.forEach(function (q) { q.style.animation = ""; });
+        if (c) c.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 240, easing: "ease-out" }).finished.then(function () { c.style.opacity = ""; });
+        if (c) c.style.opacity = 1;
+        clearTimeout(safety); finish();   /* the hero comes in now, around the name, so nothing it starts can shake the flight */
+      });
+    }
+  } catch (e) { finish(); }
+  }
+  var kicked = false; function kick() { if (!kicked) { kicked = true; start(); } }
+  /* it starts once the page has been read: the page's first layout would otherwise stall its first second on a slow phone */
+  function begin() { requestAnimationFrame(function () { requestAnimationFrame(kick); }); }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", begin); else begin();
+  setTimeout(kick, 2500);
+})();
+</script>
+<!-- loader:end -->
