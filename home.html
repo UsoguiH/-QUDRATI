@@ -34,8 +34,7 @@
 <link rel="apple-touch-icon" sizes="180x180" href="/assets/app-icon/apple-touch-icon.png">
 <link rel="manifest" href="/manifest.webmanifest">
 <style>
-/* The front page, laid out as Duolingo's own landing page is (ar.duolingo.com, measured with
-   Playwright on 2026-12-10: a 988px column, a 32px hero title over two 330 × 50 buttons, the
+/* The front page (laid out on 2026-12-10: a 988px column, a 32px hero title over two 330 × 50 buttons, the
    course strip, sections of a 48px green title, 17/24px grey text and a 530px picture, a 64px
    closing call, a green footer) in our own words, mascot, wordmark and screenshots. */
 /* Thmanyah (the user, 2026-12-15: «remove the currect font and use … Thmanyah-Font-Family.zip even for numbers»):
@@ -54,7 +53,7 @@ a{color:inherit}
 img{max-width:100%;height:auto}
 .col{width:min(var(--col),100% - 40px);margin:0 auto}
 
-/* the button: a face on its lip, as Duolingo's (12px radius, a 4px lip that the press takes away) */
+/* the button: a face on its lip (12px radius, a 4px lip that the press takes away) */
 .btn{position:relative;display:inline-flex;align-items:center;justify-content:center;width:330px;max-width:100%;height:50px;padding:0 16px 4px;border:0;border-radius:12px;font:inherit;font-size:16px;font-weight:700;text-decoration:none;cursor:pointer;color:#fff;background:none;isolation:isolate;-webkit-tap-highlight-color:transparent}
 .btn::before{content:"";position:absolute;inset:0 0 4px;border-radius:12px;background:var(--g);box-shadow:0 4px 0 var(--g-lip);z-index:-1;transition:transform .08s,box-shadow .08s}
 .btn:hover::before{filter:brightness(1.05)}
@@ -80,6 +79,34 @@ img{max-width:100%;height:auto}
 .hero-text{width:480px;display:flex;flex-direction:column;align-items:center;text-align:center}
 h1{font-size:32px;line-height:1.45;font-weight:700;color:var(--ink);margin:0 0 40px;text-wrap:balance}
 .hero-text .btn{width:360px;height:56px;font-size:18px}
+/* the hero comes in as the sections under it do (the user, 2026-12-16: «add apperence animation like bottom components»,
+   «make some words have different colors so people focus on this important words»): the title's words rise one
+   after another as «ما هو قدراتي؟» does, «القسم الكمي» in blue and «وأنت تلعب!» in green, each at 3:1 on the page or
+   more (the gold stroke under it went the same day: «remove this bottom line»); «قدراتي» is the logo itself (the user:
+   «make it like this … do the loading dots jumping exactly our logo exactly»): the loading screen's paths (index.html's
+   splash-word, in the header's frame), its dots hopping on the loading screen's own qsHop, copied unchanged; the pictures and the button spring up on the pictures'
+   own reveal (data-rv, the script below), the path's nodes after them */
+.hero h1 .w{display:inline-block;animation:hrWo .35s ease backwards,hrWm 1.1s var(--spring) backwards;animation-delay:calc(.12s + var(--i) * .07s)}
+@keyframes hrWo{from{opacity:0}}
+@keyframes hrWm{from{translate:0 .6em;rotate:-7deg}}
+.hl-b{color:#1487C8}
+.hl-g{display:inline-block;white-space:nowrap;color:#3F9E00}
+.sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.hmark{display:inline-block;height:1.04em;width:auto;vertical-align:-.32em;overflow:visible;margin-inline-end:.04em}
+.hmark .l{fill:#111}.hmark .g{fill:#58CC02}.hmark .o{fill:#FFC800}.hmark .b{fill:#1CB0F6}
+.hmark .qd{transform-box:fill-box;transform-origin:50% 100%;animation:qsHop 1.2s calc(.45s + var(--q) * 50ms) infinite}
+@keyframes qsHop {
+  0%   { transform: none; animation-timing-function: ease-in-out; }
+  7%   { transform: scale(1.18, .82); animation-timing-function: cubic-bezier(.2, .8, .4, 1); }
+  23%  { transform: translateY(-370px) scale(.9, 1.12); animation-timing-function: ease-out; }
+  30%  { transform: translateY(-400px); animation-timing-function: cubic-bezier(.6, 0, .9, .6); }
+  40%  { transform: translateY(-10px) scale(.93, 1.09); animation-timing-function: ease-out; }
+  45%  { transform: scale(1.22, .78); animation-timing-function: ease-out; }
+  51%  { transform: translateY(-34px) scale(.97, 1.04); animation-timing-function: ease-in-out; }
+  56%, 100% { transform: none; }
+}
+.pn-gold .node{--d:.5s}.pn-cur .node{--d:.66s}
+.mmjs .hero [data-rv]:not(.rv-on){opacity:0}
 
 /* our art: فهيم among the things a lesson pays, floating */
 .art{position:absolute;display:block}
@@ -96,7 +123,7 @@ h1{font-size:32px;line-height:1.45;font-weight:700;color:var(--ink);margin:0 0 4
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 
 /* each piece of the hero its own life, on top of its float */
-.hero-art .tw{transform-origin:50% 50%;animation:float 4.8s ease-in-out -2.4s infinite,twinkle 2.8s ease-in-out infinite}
+.hero-art .tw{transform-origin:50% 50%;animation:float 4.8s ease-in-out -2.4s infinite,twinkle 2.8s ease-in-out infinite,hrWo .5s ease .45s backwards}
 @keyframes twinkle{0%,100%{rotate:-10deg;scale:1}50%{rotate:12deg;scale:1.16}}
 .hero-art .gem{transform-origin:50% 90%;animation:float 5.6s ease-in-out -3.1s infinite,rock 3.6s ease-in-out infinite,glint 4.2s ease-in-out 1s infinite}
 @keyframes rock{0%,100%{rotate:-12deg}50%{rotate:5deg}}
@@ -164,7 +191,7 @@ h1{font-size:32px;line-height:1.45;font-weight:700;color:var(--ink);margin:0 0 4
 .flame{transform-origin:50% 72%}
 .flame.lit{animation:breathe 1.7s ease-in-out infinite}
 @keyframes breathe{0%,100%{scale:1 1}50%{scale:.96 1.06}}
-/* the topics strip, where Duolingo lists its courses */
+/* the topics strip */
 .strip{border-top:2px solid #e0dbce;border-bottom:2px solid #e0dbce;height:78px;display:flex;align-items:center}
 .strip .col{display:flex;align-items:center;gap:8px}
 .strip ul{list-style:none;margin:0;padding:0;display:flex;gap:26px;overflow-x:auto;scrollbar-width:none;scroll-behavior:smooth;flex:1;mask-image:linear-gradient(to left,#000 92%,transparent)}
@@ -250,7 +277,7 @@ html:not(.mmjs) .mmc-bg{transform:scale(1)}
 .any p{font-size:17px;line-height:24px;color:var(--mut);max-width:520px;margin:0 auto 28px}
 .any .chip{opacity:.95}
 
-/* the pages: Duolingo's «english test» block */
+/* the pages block */
 .pages .copy .btn{display:flex;margin-top:12px}
 .feat.pages{overflow-x:clip}
 
@@ -274,11 +301,13 @@ html:not(.mmjs) .mmc-bg{transform:scale(1)}
 .ab-head.in .ab-lead{opacity:1;translate:0 0;transition:opacity .6s ease .35s,translate .9s var(--spring) .35s}
 /* the four numbers are as they were before the round of circles (the user: «make it like before and make numbers like
    before exactly font»): white cards on a grey rim with a deeper lip, the icon, the number in Baloo Bhaijaan 2 */
-.ab-stats{list-style:none;margin:0 auto 40px;padding:0;max-width:880px;display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+/* three cards since 2026-12-16 (the user: «make these 1000+ and remove other card»): ١٠٠٠+ counts the bank's 255 questions
+   with the short lessons' exercises, 81 of which draw new numbers on every play, so its line says «سؤال وتمرين» */
+.ab-stats{list-style:none;margin:0 auto 40px;padding:0;max-width:700px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
 .ab-stats li{display:flex;flex-direction:column;align-items:center;text-align:center;padding:20px 10px 18px;background:#fff;border:2px solid var(--line);border-bottom-width:4px;border-radius:20px}
 .ab-stats img{width:36px;height:36px;object-fit:contain;margin-bottom:6px}
 .ab-stats b{font-family:'Qudrati Baloo',var(--sans);font-size:40px;line-height:1.15;font-weight:800;color:var(--navy)}
-.ab-stats span{font-size:15px;line-height:1.4;color:var(--mut);font-weight:700}
+.ab-stats li>span{font-size:15px;line-height:1.4;color:var(--mut);font-weight:700}
 @keyframes abBob{0%,100%{translate:0 0}50%{translate:0 -12px}}
 .ab-feats{list-style:none;margin:0 auto;padding:0;max-width:1000px;display:flex;flex-wrap:wrap;justify-content:center;gap:14px 12px}
 .ab-feats li{display:inline-flex;align-items:center;gap:12px;padding-block:8px;padding-inline:8px 24px;border-radius:999px;background:#fff;font-size:18px;line-height:1.3;font-weight:700;color:#141414;box-shadow:0 1px 0 rgba(60,48,20,.04),0 10px 26px rgba(60,48,20,.07);transition:translate .4s var(--spring),box-shadow .4s}
@@ -329,9 +358,6 @@ caption{caption-side:top;text-align:start;font-weight:700;color:var(--ink);paddi
 .chat-who b{font-size:calc(var(--nr) * 1.9);font-weight:700}
 .chat-who small{font-size:max(calc(var(--nr) * 1.4),13px);opacity:.65;display:inline-flex;align-items:center;gap:calc(var(--nr) * .6)}
 .chat-who small i{width:calc(var(--nr) * .8);height:calc(var(--nr) * .8);border-radius:50%;background:#00a652}
-.chat-gh{flex:none;width:max(calc(var(--nr) * 4.8),44px);height:max(calc(var(--nr) * 4.8),44px);border-radius:50%;display:grid;place-items:center;background:#fff;color:#141414;box-shadow:0 0 0 1px rgba(20,20,20,.1),0 calc(var(--nr) * .4) calc(var(--nr) * 1.2) rgba(20,20,20,.08);transition:transform .4s cubic-bezier(.22,1,.36,1)}
-.chat-gh:hover{transform:scale(1.08)}
-.chat-gh svg{width:calc(var(--nr) * 2.6);height:calc(var(--nr) * 2.6)}
 .chat-body{display:flex;flex-direction:column;gap:calc(var(--nr) * 1);padding:calc(var(--nr) * 2.8) calc(var(--nr) * 2.6) calc(var(--nr) * 3.6);background:#f7f3ea}
 .chat-day{align-self:center;font-size:max(calc(var(--nr) * 1.3),14px);opacity:.7;margin:0 0 calc(var(--nr) * .6)}
 .chat-day span{display:inline-block;padding:calc(var(--nr) * .4) calc(var(--nr) * 1.3);border-radius:99px;background:rgba(20,20,20,.06)}
@@ -380,7 +406,7 @@ caption{caption-side:top;text-align:start;font-weight:700;color:var(--ink);paddi
 .qr:active i{transform:translateX(calc(var(--nr) * -.4))}
 @media (hover:hover){.qr:hover{background:#fbfff3}.qr:hover i{transform:translateX(calc(var(--nr) * -.4))}}
 .qr[hidden]{display:none}
-.qr:focus-visible,.chat-gh:focus-visible{outline:3px solid #e0501d;outline-offset:3px}
+.qr:focus-visible{outline:3px solid #e0501d;outline-offset:3px}
 @media (max-width:834px),(max-aspect-ratio:4/5){
   .faqs{--nr:min(calc(100vw / 39),calc(100vh / 78),14px);--npad:calc(var(--nr) * 2);padding:calc(var(--nr) * 7) 0 calc(var(--nr) * 8)}
   .faq-head h2{font-size:calc(var(--nr) * 3.6)}
@@ -433,10 +459,8 @@ caption{caption-side:top;text-align:start;font-weight:700;color:var(--ink);paddi
   /* the floating icons go to the section's corners, clear of the title and the button */
   .any{padding:88px 0 92px}
   .any .col > .chip{width:44px!important;height:44px!important}
-  .any .col > .chip:nth-of-type(1){left:6%!important;top:24px!important}
-  .any .col > .chip:nth-of-type(2){right:6%!important;top:24px!important}
-  .any .col > .chip:nth-of-type(3){left:10%!important;bottom:22px!important}
-  .any .col > .chip:nth-of-type(4){right:10%!important;bottom:22px!important}
+  .any .col > .chip:nth-of-type(1){left:10%!important;bottom:22px!important}
+  .any .col > .chip:nth-of-type(2){right:10%!important;bottom:22px!important}
   .end{padding-top:56px}
   .wave{height:330px}
   .wave .fh3{width:180px;bottom:120px}
@@ -446,8 +470,8 @@ caption{caption-side:top;text-align:start;font-weight:700;color:var(--ink);paddi
 @media (max-width:860px){
   .ribbon .copy{width:100%;max-width:440px}.ribbon .row{gap:0}.phone3d{width:440px}
   .about{padding:76px 0 52px}.ab-head{margin-bottom:44px}.ab-t{font-size:48px}.ab-lead{font-size:18px}
-  .ab-stats{grid-template-columns:repeat(2,minmax(0,1fr));margin-bottom:32px}.ab-stats b{font-size:34px}
-  .ab-feats{gap:10px 8px}.ab-feats li{font-size:15.5px;gap:10px;padding-inline:6px 16px}.ab-feats .ic{width:40px;height:40px}.ab-feats .ic img{width:23px;height:23px}
+  .ab-stats{gap:10px;margin-bottom:32px}.ab-stats li{padding:16px 6px 14px}.ab-stats b{font-size:30px}.ab-stats li>span{font-size:13.5px}
+  .ab-feats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 8px;max-width:520px}.ab-feats li{font-size:14.5px;gap:8px;padding-block:6px;padding-inline:6px 10px;border-radius:22px}.ab-feats .ic{width:36px;height:36px}.ab-feats .ic img{width:21px;height:21px}
   .ab-deco{display:none}
 }
 @media (max-width:420px){.btn{width:100%}.phone3d{width:360px}.pic{height:500px}.pic .fh2{width:150px}}
@@ -495,7 +519,8 @@ html.ss{scroll-behavior:auto}
 h1,h2,h3,.big,.mmc-t,.ab-t,.btn,.mmb,.ab-more summary{font-feature-settings:"calt","liga","swsh"}
 h1{font-weight:900}
 h2,h3,.big,.mmc-t,.ab-t{font-weight:700}
-.btn,.mmb,.ab-more summary{font-weight:500}
+/* a step heavier (the user, 2026-12-16, on the header's «ابدأ الآن»: «the font size thin make it little bit thick») */
+.btn,.mmb,.ab-more summary{font-weight:700}
 .foot h2{font-weight:700}
 </style>
 <!-- home-ld:start -->
@@ -577,7 +602,7 @@ h2,h3,.big,.mmc-t,.ab-t{font-weight:700}
     "width": 1200,
     "height": 630
    },
-   "dateModified": "2026-12-15"
+   "dateModified": "2026-12-16"
   },
   {
    "@type": "WebApplication",
@@ -731,15 +756,15 @@ h2,h3,.big,.mmc-t,.ab-t{font-weight:700}
       <div class="hero-art" aria-hidden="true">
         <svg class="nd-defs" width="0" height="0" aria-hidden="true"><clipPath id="ndGold"><path d="M35.50 0.00 L27.75 0.00 Q17.75 0.00 12.53 8.53 L5.22 20.47 Q0.00 29.00 5.22 37.53 L12.53 49.47 Q17.75 58.00 27.75 58.00 L43.25 58.00 Q53.25 58.00 58.47 49.47 L65.78 37.53 Q71.00 29.00 65.78 20.47 L58.47 8.53 Q53.25 0.00 43.25 0.00 Z"/></clipPath></svg><span class="pn pn-gold f2" style="left:3%;top:5%;--r:-6deg;--node-c:#FFC800;--node-s:#E6A000;--node-h:#FFE700"><span class="node node-done"><svg class="node-sh nd-gold" viewBox="0 0 71 58" aria-hidden="true"><path class="nd-lip" d="M35.50 0.00 L27.75 0.00 Q17.75 0.00 12.53 8.53 L5.22 20.47 Q0.00 29.00 5.22 37.53 L12.53 49.47 Q17.75 58.00 27.75 58.00 L43.25 58.00 Q53.25 58.00 58.47 49.47 L65.78 37.53 Q71.00 29.00 65.78 20.47 L58.47 8.53 Q53.25 0.00 43.25 0.00 Z"/><path class="nd-face" d="M35.50 0.00 L27.75 0.00 Q17.75 0.00 12.53 8.53 L5.22 20.47 Q0.00 29.00 5.22 37.53 L12.53 49.47 Q17.75 58.00 27.75 58.00 L43.25 58.00 Q53.25 58.00 58.47 49.47 L65.78 37.53 Q71.00 29.00 65.78 20.47 L58.47 8.53 Q53.25 0.00 43.25 0.00 Z"/><g class="nd-hi" clip-path="url(#ndGold)"><path d="M-6.76 64.35 L37.24 -11.85 L46.76 -6.35 L2.76 69.85 Z"/><path d="M22.40 65.60 L66.40 -10.60 L71.60 -7.60 L27.60 68.60 Z"/></g></svg><svg class="node-ic" viewBox="0 0 40 40" aria-hidden="true"><path class="f" d="M18.27 6.05c1.06-2.36 4.4-2.36 5.47 0l2.22 4.91c.44.99 1.39 1.66 2.47 1.75l5.33.47c2.66.24 3.71 3.57 1.66 5.29l-3.8 3.18a3.2 3.2 0 0 0-1 2.99l1.15 4.85c.6 2.55-2.12 4.59-4.4 3.3l-4.89-2.76a3.2 3.2 0 0 0-2.95 0l-4.89 2.76c-2.28 1.29-5-.75-4.4-3.3l1.15-4.85a3.2 3.2 0 0 0-1-2.99l-3.8-3.18c-2.05-1.72-1-5.05 1.66-5.29l5.33-.47a3.2 3.2 0 0 0 2.47-1.75z"/></svg><i class="nd-shine"></i></span><span class="node-stars"><svg class="ns on" viewBox="5 4 30 30"><path class="f" d="M18.27 6.05c1.06-2.36 4.4-2.36 5.47 0l2.22 4.91c.44.99 1.39 1.66 2.47 1.75l5.33.47c2.66.24 3.71 3.57 1.66 5.29l-3.8 3.18a3.2 3.2 0 0 0-1 2.99l1.15 4.85c.6 2.55-2.12 4.59-4.4 3.3l-4.89-2.76a3.2 3.2 0 0 0-2.95 0l-4.89 2.76c-2.28 1.29-5-.75-4.4-3.3l1.15-4.85a3.2 3.2 0 0 0-1-2.99l-3.8-3.18c-2.05-1.72-1-5.05 1.66-5.29l5.33-.47a3.2 3.2 0 0 0 2.47-1.75z"/></svg><svg class="ns on" viewBox="5 4 30 30"><path class="f" d="M18.27 6.05c1.06-2.36 4.4-2.36 5.47 0l2.22 4.91c.44.99 1.39 1.66 2.47 1.75l5.33.47c2.66.24 3.71 3.57 1.66 5.29l-3.8 3.18a3.2 3.2 0 0 0-1 2.99l1.15 4.85c.6 2.55-2.12 4.59-4.4 3.3l-4.89-2.76a3.2 3.2 0 0 0-2.95 0l-4.89 2.76c-2.28 1.29-5-.75-4.4-3.3l1.15-4.85a3.2 3.2 0 0 0-1-2.99l-3.8-3.18c-2.05-1.72-1-5.05 1.66-5.29l5.33-.47a3.2 3.2 0 0 0 2.47-1.75z"/></svg><svg class="ns on" viewBox="5 4 30 30"><path class="f" d="M18.27 6.05c1.06-2.36 4.4-2.36 5.47 0l2.22 4.91c.44.99 1.39 1.66 2.47 1.75l5.33.47c2.66.24 3.71 3.57 1.66 5.29l-3.8 3.18a3.2 3.2 0 0 0-1 2.99l1.15 4.85c.6 2.55-2.12 4.59-4.4 3.3l-4.89-2.76a3.2 3.2 0 0 0-2.95 0l-4.89 2.76c-2.28 1.29-5-.75-4.4-3.3l1.15-4.85a3.2 3.2 0 0 0-1-2.99l-3.8-3.18c-2.05-1.72-1-5.05 1.66-5.29l5.33-.47a3.2 3.2 0 0 0 2.47-1.75z"/></svg></span></span>
         <a class="pn pn-cur" href="/" tabindex="-1" aria-label="ابدأ أول درس"><span class="node-col bob"><span class="node" style="--node-c:#58CC02;--node-s:#58A700;--node-h:#71DC1A"><svg class="node-sh" viewBox="0 0 71 58" aria-hidden="true"><path class="nd-lip" d="M35.50 0.00 L27.75 0.00 Q17.75 0.00 12.53 8.53 L5.22 20.47 Q0.00 29.00 5.22 37.53 L12.53 49.47 Q17.75 58.00 27.75 58.00 L43.25 58.00 Q53.25 58.00 58.47 49.47 L65.78 37.53 Q71.00 29.00 65.78 20.47 L58.47 8.53 Q53.25 0.00 43.25 0.00 Z"/><path class="nd-face" d="M35.50 0.00 L27.75 0.00 Q17.75 0.00 12.53 8.53 L5.22 20.47 Q0.00 29.00 5.22 37.53 L12.53 49.47 Q17.75 58.00 27.75 58.00 L43.25 58.00 Q53.25 58.00 58.47 49.47 L65.78 37.53 Q71.00 29.00 65.78 20.47 L58.47 8.53 Q53.25 0.00 43.25 0.00 Z"/><path class="nd-hi" d="M35.50 4.00 L30.25 4.00 Q22.25 4.00 17.83 10.67 L13.42 17.33 Q9.00 24.00 13.42 30.67 L17.83 37.33 Q22.25 44.00 30.25 44.00 L40.75 44.00 Q48.75 44.00 53.17 37.33 L57.58 30.67 Q62.00 24.00 57.58 17.33 L53.17 10.67 Q48.75 4.00 40.75 4.00 Z"/></svg><svg class="node-ic" viewBox="0 0 40 40" aria-hidden="true"><path class="s" d="M12 6v12M6 12h12M24 12h11M24 27l10 10M34 27l-10 10M6 32h12"/><circle class="f" cx="12" cy="26.5" r="2.4"/><circle class="f" cx="12" cy="37.5" r="2.4"/></svg></span></span></a>
-        <img width="68" height="88" class="art gem" style="left:-2%;bottom:16%;width:17%" src="/assets/icons/gem.svg" alt="">
-        <span class="flame" id="heroFlame"><img src="/assets/icons/streak.svg" width="150" height="180" alt=""><canvas></canvas></span>
+        <img width="68" height="88" data-rv="240" class="art gem" style="left:-2%;bottom:16%;width:17%" src="/assets/icons/gem.svg" alt="">
+        <span class="flame" id="heroFlame" data-rv="360"><img src="/assets/icons/streak.svg" width="150" height="180" alt=""><canvas></canvas></span>
         <img width="168" height="160" class="art tw" style="left:44%;top:-2%;width:13%" src="/assets/icons/star-gold.svg" alt="">
-        <img width="768" height="880" class="art shield" style="right:14%;bottom:0;width:17%" src="/assets/icons/ranks/rank-gold.png" alt="">
-        <video class="art boy" id="heroBoy" src="/assets/landing/hero-boy.mp4" poster="/assets/landing/hero-boy.webp" width="816" height="976" muted playsinline autoplay preload="auto" disablepictureinpicture disableremoteplayback tabindex="-1"></video>
+        <img width="768" height="880" data-rv="300" class="art shield" style="right:14%;bottom:0;width:17%" src="/assets/icons/ranks/rank-gold.png" alt="">
+        <video class="art boy" id="heroBoy" data-rv="0" src="/assets/landing/hero-boy.mp4" poster="/assets/landing/hero-boy.webp" width="816" height="976" muted playsinline autoplay preload="auto" disablepictureinpicture disableremoteplayback tabindex="-1"></video>
       </div>
       <div class="hero-text">
-        <h1>قدراتي: تدرّب على القسم الكمي في اختبار القدرات وأنت تلعب!</h1>
-        <a class="btn" href="/">ابدأ الآن</a>
+        <h1><span class="w" style="--i:0"><span class="sr">قدراتي</span><svg class="hmark" viewBox="1014 1343 3974 1476" aria-hidden="true"><path class="l" fill-rule="evenodd" d="M3563 2361L4007 2361L4096 2287L4166 2361L4847 2361L4988 2213L4988 1835L4847 1687L4573 1687L4396 1865L4396 2146L4458 2213L4166 2213L4166 1865L3978 1687L3682 1687L3682 1835L3918 1835L4007 1917L4007 2213L3563 2213Z M4625 1835L4847 1835L4847 2213L4662 2213L4544 2102L4544 1917Z M3415 1687L3271 1687L3271 2361L3167 2531L3045 2531L3045 2664L3234 2664L3363 2531L3415 2475Z M2664 1687L2520 1687L2520 2213L2209 2213L2209 1687L1854 1687L1706 1835L1706 2361L1166 2361L1166 2046L1228 1980L1314 1980L1314 1835L1166 1835L1014 1980L1014 2361L1166 2531L1706 2531L1854 2361L1854 1835L2065 1835L2065 2361L2520 2361L2664 2213Z M2879 1343L2879 2361L3023 2361L3023 1343Z"/><g class="qd g" style="--q:0"><path d="M4742 1413h152v152h-152Z"/></g><g class="qd g" style="--q:1"><path d="M4503 1413h152v152h-152Z"/></g><g class="qd o" style="--q:2"><path d="M2597 1413h152v152h-152Z"/></g><g class="qd o" style="--q:3"><path d="M2366 1413h152v152h-152Z"/></g><g class="qd b" style="--q:4"><path d="M1545 2673h152v152h-152Z"/></g><g class="qd b" style="--q:5"><path d="M1310 2673h152v152h-152Z"/></g></svg>:</span> <span class="w" style="--i:1">تدرّب</span> <span class="w" style="--i:2">على</span> <span class="hl hl-b"><span class="w" style="--i:3">القسم</span> <span class="w" style="--i:4">الكمي</span></span> <span class="w" style="--i:5">في</span> <span class="w" style="--i:6">اختبار</span> <span class="w" style="--i:7">القدرات</span> <span class="hl hl-g"><span class="w" style="--i:8">وأنت</span> <span class="w" style="--i:9">تلعب!</span></span></h1>
+        <a class="btn" href="/" data-rv="760">ابدأ الآن</a>
       </div>
     </div>
   </section>
@@ -786,7 +811,6 @@ h2,h3,.big,.mmc-t,.ab-t{font-weight:700}
         <div class="pic" aria-hidden="true">
           <img class="phone3d" data-rv="0" src="/assets/landing/phone-lessons.webp" width="760" height="952" alt="درس قصير في قدراتي: سؤال من القسم الكمي وحيلته" loading="lazy" decoding="async">
           <img data-rv="160" class="fh2 f1" src="/assets/mascot/qaddour-point.png" width="512" height="512" alt="" loading="lazy">
-          <img width="168" height="160" data-rv="320" class="chip f3" style="left:8%;top:12%" src="/assets/icons/star-gold.svg" alt="">
         </div>
       </div>
 
@@ -840,7 +864,6 @@ h2,h3,.big,.mmc-t,.ab-t{font-weight:700}
         <div class="pic" aria-hidden="true">
           <img class="phone3d" data-rv="0" src="/assets/landing/phone-mock.webp" width="760" height="952" alt="الاختبار المحاكي في قدراتي: قسم كمي بمؤقّت" loading="lazy" decoding="async">
           <img data-rv="160" class="fh2 f1" src="/assets/mascot/qaddour-strong.png" width="512" height="512" alt="" loading="lazy">
-          <img width="88" height="88" data-rv="320" class="chip f3" style="right:12%;top:14%" src="/assets/icons/timer.svg" alt="">
         </div>
       </div>
     </div>
@@ -851,8 +874,6 @@ h2,h3,.big,.mmc-t,.ab-t{font-weight:700}
       <h2 class="big">تدرّب في أي وقت، حتى بدون إنترنت</h2>
       <p>يعمل في متصفح جوالك بدون تحميل ولا تسجيل. أضفه إلى الشاشة الرئيسية فيعمل مثل التطبيق، ويُحفظ تقدّمك في جهازك.</p>
       <a class="btn store" href="/"><img src="/assets/app-icon/icon-192.webp" width="32" height="32" alt="" style="border-radius:8px">افتح قدراتي في المتصفح</a>
-      <img width="92" height="80" data-rv="0" class="chip f1" aria-hidden="true" style="left:6%;top:22%;width:64px;height:64px" src="/assets/icons/heart.svg" alt="">
-      <img width="68" height="88" data-rv="120" class="chip f2" aria-hidden="true" style="right:7%;top:18%;width:60px;height:60px" src="/assets/icons/gem.svg" alt="">
       <img width="168" height="160" data-rv="240" class="chip f3" aria-hidden="true" style="left:14%;bottom:12%;width:54px;height:54px" src="/assets/icons/star-gold.svg" alt="">
       <img width="150" height="180" data-rv="360" class="chip f4" aria-hidden="true" style="right:15%;bottom:10%;width:58px;height:58px" src="/assets/icons/streak.svg" alt="">
     </div>
@@ -884,13 +905,12 @@ h2,h3,.big,.mmc-t,.ab-t{font-weight:700}
     <div class="col">
       <div class="ab-head">
         <h2 class="ab-t"><span class="w">ما</span> <span class="w">هو</span> <span class="w">قدراتي؟</span></h2>
-        <p class="ab-lead">لعبة مجانية تتدرّب فيها على القسم الكمي في اختبار القدرات، درساً بعد درس، بأسلوب دولينجو.</p>
+        <p class="ab-lead">لعبة مجانية تتدرّب فيها على القسم الكمي في اختبار القدرات، درساً بعد درس.</p>
       </div>
       <ul class="ab-stats">
-        <li data-rv="0"><img src="/assets/icons/star-gold.svg" width="40" height="40" alt="" loading="lazy"><b data-n="255">٢٥٥</b> <span>سؤالاً أصلياً بحلولها</span></li>
+        <li data-rv="0"><img src="/assets/icons/star-gold.svg" width="40" height="40" alt="" loading="lazy"><b><span data-n="1000">١٠٠٠</span>+</b> <span>سؤال وتمرين</span></li>
         <li data-rv="120"><img src="/assets/icons/book.svg" width="40" height="40" alt="" loading="lazy"><b data-n="26">٢٦</b> <span>درساً في أربع وحدات</span></li>
         <li data-rv="240"><img src="/assets/icons/guide.svg" width="40" height="40" alt="" loading="lazy"><b data-n="403">٤٠٣</b> <span>قواعد مختصرة</span></li>
-        <li data-rv="360"><img src="/assets/icons/lightning.svg" width="40" height="40" alt="" loading="lazy"><b data-n="35">٣٥</b> <span>سؤال مقارنة</span></li>
       </ul>
       <ul class="ab-feats">
         <li style="--c:#fdf3b0"><span class="ic"><img src="/assets/icons/lightning.svg" width="32" height="32" alt="" loading="lazy"></span>دروس قصيرة بثلاث دقائق</li>
@@ -905,7 +925,7 @@ h2,h3,.big,.mmc-t,.ab-t{font-weight:700}
       <details class="ab-more">
         <summary>كل التفاصيل عن قدراتي</summary>
         <div class="ab-body">
-          <p>قدراتي (Qudrati) لعبة تعليمية مجانية في المتصفح للتدريب على القسم الكمي في اختبار القدرات العامة الذي يقدّمه المركز الوطني للقياس (قياس) في هيئة تقويم التعليم والتدريب. تتدرّب فيها بأسلوب دولينجو: دروس قصيرة، وأسئلة أصلية بنمط الاختبار، وقلوب ونقاط وسلسلة أيام.</p>
+          <p>قدراتي (Qudrati) لعبة تعليمية مجانية في المتصفح للتدريب على القسم الكمي في اختبار القدرات العامة الذي يقدّمه المركز الوطني للقياس (قياس) في هيئة تقويم التعليم والتدريب. تتدرّب فيها بدروس قصيرة، وأسئلة أصلية بنمط الاختبار، وقلوب ونقاط وسلسلة أيام.</p>
           <div class="box"><p>قدراتي (learnqudrati.com) لعبة مستقلة للتدريب على القسم الكمي في اختبار القدرات العامة لطلاب الثانوية، وليست <a href="https://etec.gov.sa/ar/centers/qiyas/p/p-739fe0f2-0bfc-43a1-839f-0873eb6302ac" rel="noopener">«اختبارات قدراتي»</a> التي تقدّمها هيئة تقويم التعليم والتدريب لطلاب الصفوف من الثالث الابتدائي إلى الأول الثانوي، ولا تتبع الهيئة.</p></div>
 <!-- seo-facts:start -->
 <h2>قدراتي بالأرقام</h2>
@@ -944,8 +964,7 @@ h2,h3,.big,.mmc-t,.ab-t{font-weight:700}
         <div class="chat-top">
           <img class="chat-av" src="/assets/app-icon/icon-192.webp" width="52" height="52" alt="" loading="lazy">
           <span class="chat-who"><b>فريق قدراتي</b> <small><i></i>إجابات أسئلتك</small></span>
-          <a class="chat-gh" href="https://github.com/UsoguiH/-QUDRATI/issues" rel="noopener" aria-label="اسألنا على GitHub"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0a8 8 0 00-2.53 15.59c.4.07.55-.17.55-.38v-1.33c-2.23.48-2.7-1.08-2.7-1.08-.36-.92-.89-1.17-.89-1.17-.73-.5.05-.49.05-.49.8.06 1.23.83 1.23.83.72 1.22 1.87.87 2.33.67.07-.52.28-.87.5-1.07-1.78-.2-3.65-.89-3.65-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 014 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.28.82 2.15 0 3.07-1.87 3.75-3.66 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 008 0z"/></svg></a>
-        </div>
+                  </div>
         <div class="chat-body">
           <p class="chat-day"><span>اليوم</span></p>
           <dl class="chat-list">
@@ -1104,7 +1123,7 @@ h2,h3,.big,.mmc-t,.ab-t{font-weight:700}
     <div class="legal">
       <p>قدراتي مشروع من شركة «تحقق»، مستقل ومفتوح المصدر، غير تابع لهيئة تقويم التعليم والتدريب ولا معتمد منها. أسئلته أصلية ولا تمثّل أسئلة الاختبار الفعلية. <a href="/llms.txt">فهرس الموقع النصي</a></p>
       <p class="credit">نموذج الجوال ثلاثي الأبعاد: «<a href="https://sketchfab.com/3d-models/apple-iphone-15-pro-max-black-df17520841214c1792fb8a44c6783ee7" rel="noopener" dir="ltr" lang="en">Apple iPhone 15 Pro Max Black</a>» من <a href="https://sketchfab.com/Polyman_3D" rel="noopener" dir="ltr" lang="en">polyman</a>، برخصة <a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener" dir="ltr" lang="en">CC BY 4.0</a> (بلون مختلف وشاشات من قدراتي). <span lang="en" dir="ltr">Apple</span> و <span lang="en" dir="ltr">iPhone</span> علامتان تجاريتان لشركة <span lang="en" dir="ltr">Apple Inc.</span></p>
-      <p class="en" lang="en" dir="ltr">Qudrati (learnqudrati.com) is a free, independent, Duolingo-style browser game for practising the quantitative section of Saudi Arabia's General Aptitude Test (GAT / Qudurat), run by ETEC's National Center for Assessment (Qiyas): original questions with worked solutions, short lessons, a timed two-section mock exam, hearts, points and a daily streak. No sign-up; progress stays on your device. It is not ETEC's «Qudrati» test series for grades 3 to 10, and it is not affiliated with ETEC.</p>
+      <p class="en" lang="en" dir="ltr">Qudrati (learnqudrati.com) is a free, independent browser game for practising the quantitative section of Saudi Arabia's General Aptitude Test (GAT / Qudurat), run by ETEC's National Center for Assessment (Qiyas): original questions with worked solutions, short lessons, a timed two-section mock exam, hearts, points and a daily streak. No sign-up; progress stays on your device. It is not ETEC's «Qudrati» test series for grades 3 to 10, and it is not affiliated with ETEC.</p>
     </div>
   </div>
 </footer>
@@ -1207,7 +1226,8 @@ function nodeFlip(ic) {
    when a lagging tip and a leading one would reach it (each moving along the ribbon at no more than 1 / .12 of the
    scroll), so a loop is drawn as the line passes its middle and the tip never leaves the screen. Before the line
    reaches it, the start shows as a round dot. On a phone the first card fills the width and there is no room above it,
-   so there the ribbon begins hidden behind that card instead of peeking out from under it */
+   so there the ribbon begins at that card's middle, behind it, and nothing of it shows until it starts drawing out
+   from under the card (2026-12-16: the dot showed under the strip before the card had come in) */
 (function () {
   var sec = document.getElementById("ribbon"), svg = sec && sec.querySelector(".rib svg"), path = svg && svg.querySelector("path");
   if (!path || !path.getTotalLength || !svg.getScreenCTM) return;
@@ -1215,8 +1235,9 @@ function nodeFlip(ic) {
   function build() {
     /* on a short, wide window there is less room over the first card than the round start needs: it comes down just
        far enough to stay whole under the strip */
-    var cy = 60;
-    if (!mq.matches) { var m = svg.getScreenCTM(), room = m && m.d ? (svg.getBoundingClientRect().top - sec.getBoundingClientRect().top) / m.d : 999; cy = Math.round(Math.max(-96, 104 - room)); }
+    var cy = 60, card = sec.querySelector(".mmc");
+    if (mq.matches && card) { var q = svg.getScreenCTM(), r = card.getBoundingClientRect(); if (q && q.d) cy = Math.round((r.top + r.height / 2 - q.f) / q.d); }
+    else if (!mq.matches) { var m = svg.getScreenCTM(), room = m && m.d ? (svg.getBoundingClientRect().top - sec.getBoundingClientRect().top) / m.d : 999; cy = Math.round(Math.max(-96, 104 - room)); }
     path.setAttribute("d", D.replace("M727 -96C560 -96", "M727 " + cy + "C560 " + cy));
     len = path.getTotalLength(); N = Math.ceil(len / 6); STEP = len / N; T = [];
     var Y = [], i, a, b;
@@ -1239,7 +1260,9 @@ function nodeFlip(ic) {
     ticking = false;
     var m = svg.getScreenCTM();
     if (!m || !m.d) return;
-    path.style.strokeDashoffset = (len - drawn((innerHeight * LINE - m.f) / m.d)).toFixed(1);
+    var d = drawn((innerHeight * LINE - m.f) / m.d);
+    path.style.strokeDashoffset = (len - d).toFixed(1);
+    path.style.visibility = mq.matches && d < 1 ? "hidden" : "";
   }
   function soon() { if (!ticking) { ticking = true; requestAnimationFrame(draw); } }
   addEventListener("scroll", soon, { passive: true });
@@ -1294,7 +1317,7 @@ function nodeFlip(ic) {
    its Rive file. The about section's numbers count up from ٠ as their circles rise */
 (function () {
   var els = [].slice.call(document.querySelectorAll("[data-rv]"));
-  if (!els.length || !document.body.animate || !("IntersectionObserver" in window)) return;
+  if (!els.length || !document.body.animate || !("IntersectionObserver" in window)) { els.forEach(function (el) { el.classList.add("rv-on"); }); return; }
   var pts = [];
   for (var i = 0; i <= 120; i++) { var t = i / 120; pts.push((t === 1 ? 1 : Math.pow(2, -10 * t) * Math.sin((t - .075) * 2 * Math.PI / .3) + 1).toFixed(4)); }
   var EL = window.CSS && CSS.supports && CSS.supports("animation-timing-function", "linear(0, 1)") ? "linear(" + pts.join(",") + ")" : "cubic-bezier(.34,1.56,.64,1)";
@@ -1311,6 +1334,7 @@ function nodeFlip(ic) {
   function play(el) {
     var d = 150 + (+el.getAttribute("data-rv") || 0), b = el.querySelector("[data-n]");
     el.classList.remove("rv-wait");
+    el.classList.add("rv-on");
     el.animate([{ scale: .75 }, { scale: 1 }], { duration: 1750, delay: d, easing: EL, fill: "backwards" });
     el.animate([{ translate: "0 100px" }, { translate: "0 0" }], { duration: 1750, delay: d, easing: EL, fill: "backwards", composite: "add" });
     el.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 150, delay: d, easing: "cubic-bezier(.25,.46,.45,.94)", fill: "backwards" });
