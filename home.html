@@ -112,19 +112,17 @@ h1{font-size:32px;line-height:1.45;font-weight:700;color:var(--ink);margin:0 0 4
 }
 .pn-gold .node{--d:.5s}.pn-cur .node{--d:.66s}
 .mmjs .hero [data-rv]:not(.rv-on){opacity:0}
-/* the hero's sky (the user, 2026-12-16, with a picture of a mesh gradient, pink on one side, orange and yellow on the
-   other, cream between: «make our landing page hero section gradint like this … and has gradint effect moving, but
-   make gradint effect lesser than the image»; then, of five drifting discs that also tinted the boy: «we want better
-   gradint but its doesnt effect the component in hero section»): one WebGL field (the script below), pools of colour
-   on a plane folded by noise, so the colours flow like silk instead of sliding as discs, paler than the picture;
-   drawn at a quarter of the screen's pixels (it is all blur), at most 30 times a second, paused off the screen; it
-   runs up under the header and fades into the beige before the course strip. Without WebGL the same colours stand
-   still in CSS. The pictures stand on it untouched: the boy's video carries its own transparency (below) */
+/* the hero's ground, landonorris.com's (the user, 2026-12-16: «show me landdrios.com version but make the lines lesser
+   and users doesnt focus on them»; first read there with Playwright the same day): off-white #FCFCFA with thin contour
+   lines, as on a map, and pale patches between two of them, drifting slowly; drawn by our own canvas (the script
+   below), with half the lines landonorris has and half their strength, fading out behind the title and the
+   pictures, a slow drift and only a slight gathering round the pointer, so the eye stays on the hero. It runs up
+   under the header and fades into the beige before the course strip. The pictures stand on it untouched (the boy
+   carries his own transparency) */
 .hero{position:relative}
 .hero .col{position:relative}
-.sky{position:absolute;left:0;right:0;top:calc(-1 * var(--qsp,92px));bottom:0;overflow:hidden;pointer-events:none;background:radial-gradient(45% 60% at 0% 58%,rgba(242,158,196,.5),rgba(242,158,196,0)),radial-gradient(40% 50% at 100% 0%,rgba(247,143,82,.45),rgba(247,143,82,0)),radial-gradient(50% 55% at 88% 82%,rgba(252,204,77,.5),rgba(252,204,77,0)),#FBF5EC}
-.sky canvas{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity .8s ease}
-.sky.on canvas{opacity:1}
+.sky{position:absolute;left:0;right:0;top:calc(-1 * var(--qsp,92px));bottom:0;overflow:hidden;pointer-events:none;background:#FCFCFA}
+.sky canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 .sky::after{content:"";position:absolute;left:0;right:0;bottom:0;height:28%;background:linear-gradient(rgba(245,241,228,0),var(--beige))}
 
 /* our art: فهيم among the things a lesson pays, floating */
@@ -1371,62 +1369,119 @@ function nodeFlip(ic) {
     go(el.getBoundingClientRect().top + scrollY - 96);
   });
 })();
-/* the hero's sky: colour pools on a plane folded by two layers of value noise, drawn at a quarter of the pixels,
-   at most 30 times a second, while the hero is on the screen and the tab in front */
+/* the hero's ground: a 3D simplex noise (Gustavson's, public domain) sampled on a grid, its contours traced by marching
+   squares and the patches drawn from the same grid at low resolution and smoothed up; every other line landonorris.com
+   draws, at about half its ink, the middle faded out, drawing at most 30 times a second while the hero is on the
+   screen and the tab in front */
 (function () {
-  var sky = document.querySelector(".sky"), cv = sky && sky.querySelector("canvas"), gl = null;
-  if (!cv) return;
-  try { gl = cv.getContext("webgl", { alpha: false, antialias: false, depth: false, stencil: false }); } catch (e) { }
-  if (!gl) return;
-  var FS = [
-    "precision mediump float;uniform vec2 R;uniform float T;",
-    "float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}",
-    "float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1.,0.)),f.x),mix(h(i+vec2(0.,1.)),h(i+vec2(1.,1.)),f.x),f.y);}",
-    "float fb(vec2 p){float s=0.,a=.5;for(int i=0;i<4;i++){s+=a*n(p);p=p*2.03+vec2(1.7,9.2);a*=.5;}return s;}",
-    "float g(vec2 p,vec2 c,float r){vec2 d=p-c;return exp(-dot(d,d)/(r*r));}",
-    "void main(){",
-    " vec2 uv=gl_FragCoord.xy/R;uv.y=1.-uv.y;",
-    " vec2 s=R/max(R.x,R.y),p=uv*s;float t=T*.045;",
-    " vec2 w=vec2(fb(p*2.1+vec2(t,-t*.6)),fb(p*2.1+vec2(5.2-t*.7,1.3+t*.5)));",
-    " vec2 q=p+(w-.5)*.46;",
-    " vec3 c=vec3(.988,.965,.93);",
-    " c=mix(c,vec3(.95,.6,.76),.58*g(q,vec2(-.04,.56)*s+.05*vec2(sin(t*1.3),cos(t)),.38));",
-    " c=mix(c,vec3(.97,.55,.3),.5*g(q,vec2(1.04,.0)*s+.06*vec2(cos(t*.9),sin(t*1.1)),.36));",
-    " c=mix(c,vec3(.99,.79,.28),.58*g(q,vec2(.88,.82)*s+.06*vec2(sin(t*.8),cos(t*1.2)),.42));",
-    " c=mix(c,vec3(.98,.71,.55),.3*g(q,vec2(.62,.22)*s+.07*vec2(cos(t*1.1),sin(t*.7)),.3));",
-    " c=mix(c,vec3(1.,.988,.965),.5*g(q,vec2(.42,.46)*s,.24));",
-    " c+=(h(gl_FragCoord.xy)-.5)/255.;",
-    " gl_FragColor=vec4(c,1.);",
-    "}"].join("\n");
-  function sh(type, src) { var o = gl.createShader(type); gl.shaderSource(o, src); gl.compileShader(o); return o; }
-  var pr = gl.createProgram();
-  gl.attachShader(pr, sh(gl.VERTEX_SHADER, "attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}"));
-  gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, FS));
-  gl.linkProgram(pr);
-  if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) return;
-  gl.useProgram(pr);
-  gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
-  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
-  var at = gl.getAttribLocation(pr, "p"); gl.enableVertexAttribArray(at); gl.vertexAttribPointer(at, 2, gl.FLOAT, false, 0, 0);
-  var uR = gl.getUniformLocation(pr, "R"), uT = gl.getUniformLocation(pr, "T");
-  var on = true, raf = 0, last = 0, t0 = performance.now();
-  function size() {
-    var r = sky.getBoundingClientRect(), w = Math.max(1, Math.ceil(r.width / 4)), h = Math.max(1, Math.ceil(r.height / 4));
-    if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; gl.viewport(0, 0, w, h); }
-    gl.uniform2f(uR, w, h);
+  var sky = document.querySelector(".sky"), cv = sky && sky.querySelector("canvas");
+  if (!cv || !cv.getContext) return;
+  var cx = cv.getContext("2d"), off = document.createElement("canvas"), ox = off.getContext("2d");
+  var F3 = 1 / 3, G3 = 1 / 6, P = new Uint8Array(512), PM = new Uint8Array(512), seed = 7;
+  var GR = [1,1,0,-1,1,0,1,-1,0,-1,-1,0,1,0,1,-1,0,1,1,0,-1,-1,0,-1,0,1,1,0,-1,1,0,1,-1,0,-1,-1];
+  (function () {
+    var p = [], i, j, t;
+    for (i = 0; i < 256; i++) p[i] = i;
+    for (i = 255; i > 0; i--) { seed = (seed * 16807) % 2147483647; j = seed % (i + 1); t = p[i]; p[i] = p[j]; p[j] = t; }
+    for (i = 0; i < 512; i++) { P[i] = p[i & 255]; PM[i] = P[i] % 12; }
+  })();
+  function noise(x, y, z) {
+    var s = (x + y + z) * F3, i = Math.floor(x + s), j = Math.floor(y + s), k = Math.floor(z + s);
+    var t = (i + j + k) * G3, x0 = x - i + t, y0 = y - j + t, z0 = z - k + t, i1, j1, k1, i2, j2, k2;
+    if (x0 >= y0) { if (y0 >= z0) { i1 = 1; j1 = 0; k1 = 0; i2 = 1; j2 = 1; k2 = 0; } else if (x0 >= z0) { i1 = 1; j1 = 0; k1 = 0; i2 = 1; j2 = 0; k2 = 1; } else { i1 = 0; j1 = 0; k1 = 1; i2 = 1; j2 = 0; k2 = 1; } }
+    else { if (y0 < z0) { i1 = 0; j1 = 0; k1 = 1; i2 = 0; j2 = 1; k2 = 1; } else if (x0 < z0) { i1 = 0; j1 = 1; k1 = 0; i2 = 0; j2 = 1; k2 = 1; } else { i1 = 0; j1 = 1; k1 = 0; i2 = 1; j2 = 1; k2 = 0; } }
+    var x1 = x0 - i1 + G3, y1 = y0 - j1 + G3, z1 = z0 - k1 + G3, x2 = x0 - i2 + 2 * G3, y2 = y0 - j2 + 2 * G3, z2 = z0 - k2 + 2 * G3;
+    var x3 = x0 - 1 + 3 * G3, y3 = y0 - 1 + 3 * G3, z3 = z0 - 1 + 3 * G3, ii = i & 255, jj = j & 255, kk = k & 255, n = 0, g, q;
+    q = .6 - x0 * x0 - y0 * y0 - z0 * z0; if (q > 0) { g = PM[ii + P[jj + P[kk]]] * 3; q *= q; n += q * q * (GR[g] * x0 + GR[g + 1] * y0 + GR[g + 2] * z0); }
+    q = .6 - x1 * x1 - y1 * y1 - z1 * z1; if (q > 0) { g = PM[ii + i1 + P[jj + j1 + P[kk + k1]]] * 3; q *= q; n += q * q * (GR[g] * x1 + GR[g + 1] * y1 + GR[g + 2] * z1); }
+    q = .6 - x2 * x2 - y2 * y2 - z2 * z2; if (q > 0) { g = PM[ii + i2 + P[jj + j2 + P[kk + k2]]] * 3; q *= q; n += q * q * (GR[g] * x2 + GR[g + 1] * y2 + GR[g + 2] * z2); }
+    q = .6 - x3 * x3 - y3 * y3 - z3 * z3; if (q > 0) { g = PM[ii + 1 + P[jj + 1 + P[kk + 1]]] * 3; q *= q; n += q * q * (GR[g] * x3 + GR[g + 1] * y3 + GR[g + 2] * z3); }
+    return 32 * n;
   }
+  var W = 0, H = 0, DPR = 1, CELL = 12, cols = 0, rows = 0, F = null, img = null;
+  var STEP = .34, LINE = "rgba(40,44,32,.075)", PATCH = [236, 237, 231], BG = "#FCFCFA";
+  var px = -1e4, py = -1e4, tx = -1e4, ty = -1e4, pw = 0, tw = 0;
+  var SEG = [[], "LB", "BR", "LR", "TR", "LTBR", "TB", "LT", "LT", "TB", "TLRB", "TR", "LR", "BR", "LB", []];
+  function size() {
+    var r = sky.getBoundingClientRect();
+    DPR = Math.min(window.devicePixelRatio || 1, 2); W = r.width; H = r.height;
+    cv.width = Math.round(W * DPR); cv.height = Math.round(H * DPR);
+    CELL = W < 600 ? 9 : 12;
+    cols = Math.ceil(W / CELL) + 1; rows = Math.ceil(H / CELL) + 1;
+    F = new Float32Array(cols * rows); off.width = cols; off.height = rows; img = ox.createImageData(cols, rows);
+  }
+  function field(t) {
+    var sc = 1 / Math.max(520, Math.min(W, 1500) * .6), r2 = Math.pow(W < 600 ? 110 : 170, 2), i, j, x, y, d, v;
+    for (j = 0; j < rows; j++) for (i = 0; i < cols; i++) {
+      x = i * CELL; y = j * CELL;
+      v = noise(x * sc, y * sc, t) * .82 + noise(x * sc * 2.3 + 40, y * sc * 2.3, t * 1.4) * .18;
+      d = (x - px) * (x - px) + (y - py) * (y - py);
+      if (pw > .001 && d < r2 * 9) v += .14 * pw * Math.exp(-d / r2);
+      F[j * cols + i] = v;
+    }
+  }
+  function patches() {
+    var a = img.data, n = cols * rows, k, v, e;
+    for (k = 0; k < n; k++) {
+      v = F[k]; e = Math.max(0, Math.min(1, (v - .33) / .06)) * (1 - Math.max(0, Math.min(1, (v - .5) / .06)));
+      a[k * 4] = PATCH[0]; a[k * 4 + 1] = PATCH[1]; a[k * 4 + 2] = PATCH[2]; a[k * 4 + 3] = Math.round(e * 150);
+    }
+    ox.putImageData(img, 0, 0);
+    cx.imageSmoothingEnabled = true; cx.imageSmoothingQuality = "high";
+    cx.drawImage(off, 0, 0, cols, rows, 0, 0, cols * CELL, rows * CELL);
+  }
+  function PT(c, T, R, B, L) { return c === "T" ? T : c === "R" ? R : c === "B" ? B : L; }
+  function lines() {
+    var lv, i, j, a, b, c, d, k, s, m, x, y, T, R, B, L, p, q;
+    cx.beginPath();
+    for (lv = -1; lv <= 1.0001; lv += STEP) {
+      for (j = 0; j < rows - 1; j++) for (i = 0; i < cols - 1; i++) {
+        a = F[j * cols + i] - lv; b = F[j * cols + i + 1] - lv; c = F[(j + 1) * cols + i + 1] - lv; d = F[(j + 1) * cols + i] - lv;
+        k = (a > 0 ? 8 : 0) | (b > 0 ? 4 : 0) | (c > 0 ? 2 : 0) | (d > 0 ? 1 : 0);
+        if (k === 0 || k === 15) continue;
+        x = i * CELL; y = j * CELL;
+        T = [x + CELL * a / (a - b), y]; R = [x + CELL, y + CELL * b / (b - c)]; B = [x + CELL * d / (d - c), y + CELL]; L = [x, y + CELL * a / (a - d)];
+        s = SEG[k];
+        for (m = 0; m < s.length; m += 2) { p = PT(s[m], T, R, B, L); q = PT(s[m + 1], T, R, B, L); cx.moveTo(p[0], p[1]); cx.lineTo(q[0], q[1]); }
+      }
+    }
+    cx.strokeStyle = LINE; cx.lineWidth = 1; cx.stroke();
+  }
+  function hush() {
+    /* the lines and patches fade out where the title and the pictures stand, then the ground goes under them */
+    var g = cx.createRadialGradient(W / 2, H * .5, 0, W / 2, H * .5, Math.max(W, H) * .55);
+    var k = W < 600 ? .55 : 1;                     /* a phone: less fading, or its few lines would all but go */
+    g.addColorStop(0, "rgba(0,0,0," + (.6 * k) + ")"); g.addColorStop(.55, "rgba(0,0,0," + (.4 * k) + ")"); g.addColorStop(1, "rgba(0,0,0,0)");
+    cx.globalCompositeOperation = "destination-out"; cx.fillStyle = g; cx.fillRect(0, 0, W, H);
+    cx.globalCompositeOperation = "destination-over"; cx.fillStyle = BG; cx.fillRect(0, 0, W, H);
+    cx.globalCompositeOperation = "source-over";
+  }
+  var on = true, raf = 0, last = 0, t0 = performance.now();
   function frame(now) {
     raf = 0;
     if (!on || document.hidden) return;
-    if (now - last > 32) { last = now; gl.uniform1f(uT, (now - t0) / 1000); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4); sky.classList.add("on"); }
+    if (now - last > 32) {
+      last = now;
+      px += (tx - px) * .1; py += (ty - py) * .1; pw += (tw - pw) * .05;
+      cx.setTransform(DPR, 0, 0, DPR, 0, 0);
+      cx.clearRect(0, 0, W, H);
+      field((now - t0) / 1000 * .03);
+      patches(); lines(); hush();
+      sky.classList.add("on");
+    }
     raf = requestAnimationFrame(frame);
   }
   function go() { if (on && !raf && !document.hidden) raf = requestAnimationFrame(frame); }
-  size(); go();
+  size();
   var rt = 0;
   addEventListener("resize", function () { clearTimeout(rt); rt = setTimeout(function () { size(); last = 0; go(); }, 120); });
+  var hero = sky.parentElement;
+  function point(e) { var r = cv.getBoundingClientRect(); tx = e.clientX - r.left; ty = e.clientY - r.top; if (px < -1e3) { px = tx; py = ty; } tw = 1; }
+  hero.addEventListener("pointermove", point, { passive: true });
+  hero.addEventListener("pointerleave", function () { tw = 0; });
   document.addEventListener("visibilitychange", go);
   if ("IntersectionObserver" in window) new IntersectionObserver(function (es) { on = es[0].isIntersecting; go(); }).observe(sky);
+  go();
 })();
 /* MindMarket's characters, from its Rive.js («c-rive», data-reveal): a picture springs up as soon as any of it is on
    the screen, once: after .15s, scale .75 → 1 and 100px → 0 over 1.75s on GSAP's elastic.out(1, .3), its opacity
