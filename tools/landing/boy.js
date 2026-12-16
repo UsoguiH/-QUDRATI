@@ -1,8 +1,12 @@
-// The welcome page's hero video (assets/landing/hero-boy.mp4): renders the owner's boy's Rive file (RIV=<path to
-// mascot-rig.riv, from his rig's build>) frame by frame through boy.html, with no Rive splash. Made on 2026-12-15 with
-//   node boy.js FRAMES 14 30 1080 Splash
-// then: ffmpeg -framerate 30 -i FRAMES/f%04d.png -filter_complex "color=white:s=1080x1080:r=30[bg];[bg][0]overlay=shortest=1,
-//   crop=816:976:150:14,format=yuv420p" -c:v libx264 -preset veryslow -crf 23 -tune animation -movflags +faststart -an hero-boy.mp4
+// The welcome page's hero video (assets/landing/hero-boy-a.mp4): renders the owner's boy's Rive file (RIV=<path to
+// mascot-rig.riv, from his rig's build: rive-rig-v3/build) frame by frame through boy.html, with no Rive splash, each
+// frame with its transparency. Made on 2026-12-16 (the first video, of 2026-12-15, was flattened on white) with
+//   PW=<playwright-core> RIV=<mascot-rig.riv> node boy.js FRAMES 14 30 1080 Splash
+// then the colour over black stacked over the alpha, which home.html's WebGL puts back together:
+//   ffmpeg -framerate 30 -i FRAMES/f%04d.png -filter_complex "[0]crop=816:976:150:14,split[a][b];color=black:s=816x976:r=30[bk];
+//   [bk][a]overlay=shortest=1:format=rgb,format=rgb24[c];[b]alphaextract,format=rgb24[m];[c][m]vstack,format=yuv420p"
+//   -c:v libx264 -preset veryslow -crf 23 -tune animation -movflags +faststart -an hero-boy-a.mp4
+// and the stills hero-boy-a.webp (frame 0) and hero-boy-a99.webp (frame 305), cropped the same, WebP with alpha
 // (its idle loop repeats every 115 frames at 30fps, which home.html's script relies on)
 // usage: node boy.js <outdir> <seconds> <fps> <size> [artboard]
 const path = require("path"), fs = require("fs"), http = require("http");

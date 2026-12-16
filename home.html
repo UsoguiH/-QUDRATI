@@ -27,7 +27,7 @@
 <link rel="preload" href="/assets/landing/type.css?v=be7f16f4" as="style">
 <link rel="stylesheet" href="/assets/landing/type.css?v=be7f16f4" media="print" onload="this.media='all'">
 <noscript><link rel="stylesheet" href="/assets/landing/type.css?v=be7f16f4"></noscript>
-<link rel="preload" href="/assets/landing/hero-boy.webp" as="image" fetchpriority="high">
+<link rel="preload" href="/assets/landing/hero-boy-a.webp" as="image" fetchpriority="high">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" type="image/png" sizes="96x96" href="/assets/app-icon/favicon-96.png">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/app-icon/favicon-32.png">
@@ -112,29 +112,20 @@ h1{font-size:32px;line-height:1.45;font-weight:700;color:var(--ink);margin:0 0 4
 }
 .pn-gold .node{--d:.5s}.pn-cur .node{--d:.66s}
 .mmjs .hero [data-rv]:not(.rv-on){opacity:0}
-/* the hero's sky (the user, 2026-12-16, with a picture of a soft mesh gradient, pink on one side, orange and yellow on
-   the other, cream between: «make our landing page hero section gradint like this … and has gradint effect moving,
-   but make gradint effect lesser than the image»): five soft pools of colour over the beige, paler than the picture,
-   each drifting on its own slow loop (transform only, so it stays on the GPU); it runs up under the header and fades
-   back into the beige before the course strip. No stacking context anywhere on the way: the boy's video multiplies
-   its white away onto whatever is behind it, and in an isolated hero (z-index:-1 under isolation) it found nothing
-   there and showed its white box; so the sky is a plain positioned layer and the column one after it */
+/* the hero's sky (the user, 2026-12-16, with a picture of a mesh gradient, pink on one side, orange and yellow on the
+   other, cream between: «make our landing page hero section gradint like this … and has gradint effect moving, but
+   make gradint effect lesser than the image»; then, of five drifting discs that also tinted the boy: «we want better
+   gradint but its doesnt effect the component in hero section»): one WebGL field (the script below), pools of colour
+   on a plane folded by noise, so the colours flow like silk instead of sliding as discs, paler than the picture;
+   drawn at a quarter of the screen's pixels (it is all blur), at most 30 times a second, paused off the screen; it
+   runs up under the header and fades into the beige before the course strip. Without WebGL the same colours stand
+   still in CSS. The pictures stand on it untouched: the boy's video carries its own transparency (below) */
 .hero{position:relative}
 .hero .col{position:relative}
-.sky{position:absolute;left:0;right:0;top:calc(-1 * var(--qsp,92px));bottom:0;overflow:hidden;pointer-events:none}
+.sky{position:absolute;left:0;right:0;top:calc(-1 * var(--qsp,92px));bottom:0;overflow:hidden;pointer-events:none;background:radial-gradient(45% 60% at 0% 58%,rgba(242,158,196,.5),rgba(242,158,196,0)),radial-gradient(40% 50% at 100% 0%,rgba(247,143,82,.45),rgba(247,143,82,0)),radial-gradient(50% 55% at 88% 82%,rgba(252,204,77,.5),rgba(252,204,77,0)),#FBF5EC}
+.sky canvas{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity .8s ease}
+.sky.on canvas{opacity:1}
 .sky::after{content:"";position:absolute;left:0;right:0;bottom:0;height:28%;background:linear-gradient(rgba(245,241,228,0),var(--beige))}
-.sk{position:absolute;display:block;border-radius:50%;will-change:transform;animation:var(--a) ease-in-out infinite}
-.sk1{--a:sk1 19s;left:-22%;top:6%;width:62vmax;height:62vmax;background:radial-gradient(closest-side,rgba(240,140,184,.52),rgba(240,140,184,0))}
-.sk2{--a:sk2 23s;right:-16%;top:-30%;width:58vmax;height:58vmax;background:radial-gradient(closest-side,rgba(250,140,70,.46),rgba(250,140,70,0))}
-.sk3{--a:sk3 27s;right:-4%;bottom:-26%;width:64vmax;height:64vmax;background:radial-gradient(closest-side,rgba(255,206,64,.58),rgba(255,206,64,0))}
-.sk4{--a:sk4 21s;left:26%;top:-8%;width:52vmax;height:52vmax;background:radial-gradient(closest-side,rgba(255,252,245,.8),rgba(255,252,245,0))}
-.sk5{--a:sk5 25s;left:8%;bottom:-30%;width:46vmax;height:46vmax;background:radial-gradient(closest-side,rgba(252,176,130,.4),rgba(252,176,130,0))}
-@keyframes sk1{0%,100%{transform:none}35%{transform:translate(10%,-7%) scale(1.1)}70%{transform:translate(-3%,8%) scale(.94)}}
-@keyframes sk2{0%,100%{transform:none}40%{transform:translate(-9%,10%) scale(1.12)}75%{transform:translate(4%,4%) scale(.95)}}
-@keyframes sk3{0%,100%{transform:none}30%{transform:translate(-8%,-6%) scale(1.06)}65%{transform:translate(6%,-10%) scale(1.14)}}
-@keyframes sk4{0%,100%{transform:none}45%{transform:translate(-12%,8%) scale(1.08)}}
-@keyframes sk5{0%,100%{transform:none}50%{transform:translate(14%,-8%) scale(1.1)}}
-.sky.off .sk{animation-play-state:paused}
 
 /* our art: فهيم among the things a lesson pays, floating */
 .art{position:absolute;display:block}
@@ -161,8 +152,17 @@ h1{font-size:32px;line-height:1.45;font-weight:700;color:var(--ink);margin:0 0 4
 /* the owner's boy, his «Splash» scene (the 99% درجة badge counting up, then its idle shine) as a video,
    not Rive: the Rive player shows its free-plan splash for seconds first (the user, 2026-12-15: «make it
    as video or mp4 because rive take splash screen 3 seconds»). Drawn frame by frame from
-   mascot-rig.riv's Splash artboard on white, so «multiply» lets the floating pieces show through it */
-.hero-art .boy{left:8%;top:1%;width:84%;height:auto;aspect-ratio:816/976;mix-blend-mode:multiply;background:#fff;transform-origin:50% 100%;animation:float 4.5s ease-in-out infinite}
+   mascot-rig.riv's Splash artboard with its transparency kept (tools/landing/boy.js): the video carries his colour
+   over black on top and his alpha under it, and a WebGL canvas puts them together, so the sky shows round him and
+   never tints him (on white, multiplied onto the page, the gradient turned his thobe and the badge yellow and pink;
+   the user: «its doesnt effect the component in hero section»). The still under the canvas is the first frame, so
+   the switch to the video does not show; without WebGL it is the 99% frame, still */
+.hero-art .boy{left:8%;top:1%;width:84%;height:auto;aspect-ratio:816/976;transform-origin:50% 100%;animation:float 4.5s ease-in-out infinite}
+.hero-art .boy>img,.hero-art .boy>canvas{position:absolute;left:0;top:0;width:100%;height:100%;display:block}
+.hero-art .boy>canvas{opacity:0}
+.hero-art .boy.gl>canvas{opacity:1}
+.hero-art .boy.gl>img{opacity:0}
+.hero-art .boy>video{position:absolute;left:0;top:0;width:2px;height:2px;opacity:0;pointer-events:none}
 
 /* the app's path nodes (css/style.css, copied): the finished lesson in gold with its shine and
    three stars, and the current one bobbing, with no ring (the user, 2026-12-11: «without levels»);
@@ -781,7 +781,7 @@ h2,h3,.big,.mmc-t,.ab-t{font-weight:700}
 
 <main id="main">
   <section class="hero">
-    <div class="sky" aria-hidden="true"><i class="sk sk1"></i><i class="sk sk2"></i><i class="sk sk3"></i><i class="sk sk4"></i><i class="sk sk5"></i></div>
+    <div class="sky" aria-hidden="true"><canvas></canvas></div>
     <div class="col">
       <div class="hero-art" aria-hidden="true">
         <svg class="nd-defs" width="0" height="0" aria-hidden="true"><clipPath id="ndGold"><path d="M35.50 0.00 L27.75 0.00 Q17.75 0.00 12.53 8.53 L5.22 20.47 Q0.00 29.00 5.22 37.53 L12.53 49.47 Q17.75 58.00 27.75 58.00 L43.25 58.00 Q53.25 58.00 58.47 49.47 L65.78 37.53 Q71.00 29.00 65.78 20.47 L58.47 8.53 Q53.25 0.00 43.25 0.00 Z"/></clipPath></svg><span class="pn pn-gold f2" style="left:3%;top:5%;--r:-6deg;--node-c:#FFC800;--node-s:#E6A000;--node-h:#FFE700"><span class="node node-done"><svg class="node-sh nd-gold" viewBox="0 0 71 58" aria-hidden="true"><path class="nd-lip" d="M35.50 0.00 L27.75 0.00 Q17.75 0.00 12.53 8.53 L5.22 20.47 Q0.00 29.00 5.22 37.53 L12.53 49.47 Q17.75 58.00 27.75 58.00 L43.25 58.00 Q53.25 58.00 58.47 49.47 L65.78 37.53 Q71.00 29.00 65.78 20.47 L58.47 8.53 Q53.25 0.00 43.25 0.00 Z"/><path class="nd-face" d="M35.50 0.00 L27.75 0.00 Q17.75 0.00 12.53 8.53 L5.22 20.47 Q0.00 29.00 5.22 37.53 L12.53 49.47 Q17.75 58.00 27.75 58.00 L43.25 58.00 Q53.25 58.00 58.47 49.47 L65.78 37.53 Q71.00 29.00 65.78 20.47 L58.47 8.53 Q53.25 0.00 43.25 0.00 Z"/><g class="nd-hi" clip-path="url(#ndGold)"><path d="M-6.76 64.35 L37.24 -11.85 L46.76 -6.35 L2.76 69.85 Z"/><path d="M22.40 65.60 L66.40 -10.60 L71.60 -7.60 L27.60 68.60 Z"/></g></svg><svg class="node-ic" viewBox="0 0 40 40" aria-hidden="true"><path class="f" d="M18.27 6.05c1.06-2.36 4.4-2.36 5.47 0l2.22 4.91c.44.99 1.39 1.66 2.47 1.75l5.33.47c2.66.24 3.71 3.57 1.66 5.29l-3.8 3.18a3.2 3.2 0 0 0-1 2.99l1.15 4.85c.6 2.55-2.12 4.59-4.4 3.3l-4.89-2.76a3.2 3.2 0 0 0-2.95 0l-4.89 2.76c-2.28 1.29-5-.75-4.4-3.3l1.15-4.85a3.2 3.2 0 0 0-1-2.99l-3.8-3.18c-2.05-1.72-1-5.05 1.66-5.29l5.33-.47a3.2 3.2 0 0 0 2.47-1.75z"/></svg><i class="nd-shine"></i></span><span class="node-stars"><svg class="ns on" viewBox="5 4 30 30"><path class="f" d="M18.27 6.05c1.06-2.36 4.4-2.36 5.47 0l2.22 4.91c.44.99 1.39 1.66 2.47 1.75l5.33.47c2.66.24 3.71 3.57 1.66 5.29l-3.8 3.18a3.2 3.2 0 0 0-1 2.99l1.15 4.85c.6 2.55-2.12 4.59-4.4 3.3l-4.89-2.76a3.2 3.2 0 0 0-2.95 0l-4.89 2.76c-2.28 1.29-5-.75-4.4-3.3l1.15-4.85a3.2 3.2 0 0 0-1-2.99l-3.8-3.18c-2.05-1.72-1-5.05 1.66-5.29l5.33-.47a3.2 3.2 0 0 0 2.47-1.75z"/></svg><svg class="ns on" viewBox="5 4 30 30"><path class="f" d="M18.27 6.05c1.06-2.36 4.4-2.36 5.47 0l2.22 4.91c.44.99 1.39 1.66 2.47 1.75l5.33.47c2.66.24 3.71 3.57 1.66 5.29l-3.8 3.18a3.2 3.2 0 0 0-1 2.99l1.15 4.85c.6 2.55-2.12 4.59-4.4 3.3l-4.89-2.76a3.2 3.2 0 0 0-2.95 0l-4.89 2.76c-2.28 1.29-5-.75-4.4-3.3l1.15-4.85a3.2 3.2 0 0 0-1-2.99l-3.8-3.18c-2.05-1.72-1-5.05 1.66-5.29l5.33-.47a3.2 3.2 0 0 0 2.47-1.75z"/></svg><svg class="ns on" viewBox="5 4 30 30"><path class="f" d="M18.27 6.05c1.06-2.36 4.4-2.36 5.47 0l2.22 4.91c.44.99 1.39 1.66 2.47 1.75l5.33.47c2.66.24 3.71 3.57 1.66 5.29l-3.8 3.18a3.2 3.2 0 0 0-1 2.99l1.15 4.85c.6 2.55-2.12 4.59-4.4 3.3l-4.89-2.76a3.2 3.2 0 0 0-2.95 0l-4.89 2.76c-2.28 1.29-5-.75-4.4-3.3l1.15-4.85a3.2 3.2 0 0 0-1-2.99l-3.8-3.18c-2.05-1.72-1-5.05 1.66-5.29l5.33-.47a3.2 3.2 0 0 0 2.47-1.75z"/></svg></span></span>
@@ -790,7 +790,7 @@ h2,h3,.big,.mmc-t,.ab-t{font-weight:700}
         <span class="flame" id="heroFlame" data-rv="360"><img src="/assets/icons/streak.svg" width="150" height="180" alt=""><canvas></canvas></span>
         <img width="168" height="160" class="art tw" style="left:44%;top:-2%;width:13%" src="/assets/icons/star-gold.svg" alt="">
         <img width="768" height="880" data-rv="300" class="art shield" style="right:14%;bottom:0;width:17%" src="/assets/icons/ranks/rank-gold.png" alt="">
-        <video class="art boy" id="heroBoy" data-rv="0" src="/assets/landing/hero-boy.mp4" poster="/assets/landing/hero-boy.webp" width="816" height="976" muted playsinline autoplay preload="auto" disablepictureinpicture disableremoteplayback tabindex="-1"></video>
+        <div class="art boy" id="heroBoyBox" data-rv="0"><img src="/assets/landing/hero-boy-a.webp" width="816" height="976" alt="" fetchpriority="high"><canvas width="816" height="976"></canvas><video id="heroBoy" src="/assets/landing/hero-boy-a.mp4" width="816" height="1952" muted playsinline autoplay preload="auto" disablepictureinpicture disableremoteplayback tabindex="-1"></video></div>
       </div>
       <div class="hero-text">
         <h1><span class="w" style="--i:0"><span class="sr">قدراتي</span><svg class="hmark" viewBox="0 0 2839 1162" aria-hidden="true"><path class="l" fill-rule="evenodd" d="M1470 1028C1466 1028 1460 1028 1458 1027L1455 1027 L1455 958C1455 893 1455 889 1457 888C1458 888 1468 888 1479 889C1568 893 1626 862 1647 801C1659 767 1658 710 1644 641C1640 619 1635 593 1634 590C1633 588 1633 585 1632 583C1631 576 1618 522 1612 499C1609 487 1607 476 1607 475C1607 474 1621 470 1633 467C1636 467 1642 465 1646 464C1651 463 1658 461 1661 460C1665 459 1673 457 1679 456C1686 454 1695 452 1700 450C1718 446 1723 445 1727 444C1732 442 1731 441 1738 468C1741 481 1744 496 1745 501C1750 519 1754 540 1756 548C1757 553 1759 563 1760 570C1765 592 1771 625 1773 641C1774 646 1775 652 1776 656C1784 710 1783 787 1773 828C1754 912 1727 957 1677 990C1648 1009 1617 1019 1569 1026C1553 1028 1494 1030 1470 1028Z M625 961C594 960 555 958 540 957C533 956 520 955 512 954C497 953 465 949 450 947C436 945 402 940 393 938C390 938 379 936 369 934C358 932 348 930 346 929C329 926 301 919 294 917C290 916 281 913 275 912C264 909 231 898 208 890C198 886 182 880 171 875C168 874 163 872 160 870C138 862 83 832 58 815C30 796 0 773 0 771C0 770 3 764 8 758C14 747 25 730 47 695C58 676 73 653 75 652C76 651 77 652 77 652C80 654 114 674 128 681C136 685 146 690 150 692C154 694 160 698 165 699C169 701 176 705 182 707C215 723 235 731 287 748C307 755 330 762 337 763C344 765 353 768 357 769C369 772 419 783 433 785C496 797 543 802 617 807C646 809 781 809 811 807C855 804 869 803 888 802C898 801 913 799 921 799C928 798 936 797 937 797C939 797 950 796 961 794C988 791 1034 785 1061 780C1072 779 1084 777 1088 776C1120 771 1183 756 1183 753C1183 753 1180 751 1176 750C1154 743 1148 742 1134 739C1125 738 1113 735 1106 734C1095 732 1045 725 1020 723C1013 722 1003 721 999 721C995 720 985 719 977 718C970 717 963 716 963 716C962 715 963 710 963 703C964 697 965 684 966 675C967 659 969 633 971 611C972 605 973 595 973 590C974 585 974 581 975 580C975 580 987 581 1002 582C1068 586 1102 576 1110 549C1112 541 1113 519 1111 507C1108 493 1104 471 1098 446C1095 433 1091 417 1090 411C1089 406 1087 398 1086 395C1082 378 1078 359 1079 358C1080 357 1094 354 1110 351C1126 348 1142 345 1145 344C1149 343 1160 341 1172 339C1183 336 1197 334 1202 332C1211 331 1215 331 1215 332C1215 333 1223 369 1226 380C1252 488 1255 523 1242 565C1240 570 1238 574 1238 575C1237 575 1237 576 1237 577C1237 583 1215 608 1203 616C1200 618 1197 620 1197 621C1197 621 1205 626 1216 631C1248 647 1270 666 1286 692C1308 729 1306 779 1280 816C1273 828 1248 852 1239 857C1238 858 1237 858 1237 859C1232 864 1193 884 1169 894C1127 911 1060 928 1006 937C1002 938 993 940 985 941C951 946 941 948 905 951C895 952 885 953 883 954C882 954 870 955 857 956C777 962 692 963 625 961Z M1990 828C1919 822 1870 786 1845 723C1833 694 1828 670 1824 634C1823 625 1822 610 1822 601L1822 583 L1883 583L1943 584 L1943 587C1946 623 1958 640 1988 651C2001 655 2042 658 2065 655C2070 654 2078 653 2083 652C2107 649 2137 643 2172 633C2183 630 2183 631 2173 607C2163 585 2164 585 2161 578C2159 575 2158 573 2158 572C2158 572 2157 569 2155 566C2154 562 2152 559 2152 559C2152 558 2151 555 2150 552C2148 548 2146 544 2146 543C2145 542 2144 538 2142 535C2141 532 2138 526 2137 522C2134 514 2131 509 2125 495C2124 493 2122 487 2120 483C2118 479 2115 472 2113 467C2110 460 2099 435 2095 425C2094 422 2091 417 2089 412C2088 408 2086 404 2085 403C2084 402 2068 363 2067 361C2067 358 2067 356 2069 356C2070 356 2072 356 2073 355C2074 355 2080 352 2087 349C2093 346 2104 342 2112 338C2119 335 2135 328 2147 323C2159 318 2170 313 2172 313C2194 303 2193 303 2198 315C2200 321 2203 328 2204 331C2207 337 2209 341 2223 377C2228 389 2233 401 2234 403C2235 406 2239 414 2241 420C2244 427 2247 435 2249 438C2250 441 2252 445 2253 448C2254 451 2255 455 2256 457C2257 459 2260 464 2262 470C2267 482 2269 488 2271 492C2272 494 2276 504 2281 516C2285 527 2290 539 2292 543C2294 547 2298 557 2302 566C2308 582 2309 585 2316 599C2331 634 2346 651 2368 658L2375 661 L2489 661C2613 661 2612 661 2642 654C2706 639 2729 594 2714 515C2711 501 2710 495 2709 495C2708 495 2707 497 2706 499C2685 561 2648 595 2587 609C2567 614 2538 615 2525 612C2523 611 2519 610 2515 609C2479 602 2445 582 2424 556C2421 553 2418 550 2418 549C2417 549 2417 548 2417 548C2417 547 2415 545 2414 543C2410 538 2397 514 2396 510C2396 509 2394 504 2393 500C2381 467 2380 425 2390 388C2417 283 2510 217 2614 229C2686 238 2743 277 2783 346C2803 380 2820 423 2829 465C2829 469 2830 474 2831 476C2834 488 2836 501 2838 519C2839 531 2839 584 2838 595C2835 615 2834 620 2831 631C2814 703 2772 757 2708 788C2675 805 2653 812 2611 820C2584 825 2580 825 2452 825L2330 825 L2320 822C2274 807 2240 768 2207 690C2205 686 2203 683 2203 683C2202 683 2201 686 2200 690C2196 709 2192 723 2185 742C2183 748 2179 756 2178 760C2174 771 2167 781 2160 786C2159 786 2154 790 2149 793C2110 819 2049 832 1990 828Z M1368 825C1368 824 1367 672 1368 488L1368 153 L1436 153L1504 153 L1504 489L1505 826 L1436 826C1383 826 1368 826 1368 825Z M2615 477C2624 476 2632 475 2634 475C2636 475 2644 473 2652 472C2672 469 2695 464 2697 463C2698 462 2697 460 2695 455C2676 420 2648 395 2612 382C2543 358 2482 394 2505 445C2517 471 2558 483 2615 477Z"/><g class="qd g" style="--q:0"><path d="M2700 1L2778 85L2700 168L2622 85Z"/></g><g class="qd g" style="--q:1"><path d="M2544 1L2622 85L2544 168L2466 85Z"/></g><g class="qd o" style="--q:2"><path d="M1039 153L1117 236L1039 319L961 236Z"/></g><g class="qd o" style="--q:3"><path d="M883 153L961 236L883 319L805 236Z"/></g><g class="qd b" style="--q:4"><path d="M784 996L862 1079L784 1162L706 1079Z"/></g><g class="qd b" style="--q:5"><path d="M628 996L706 1079L628 1162L550 1079Z"/></g></svg>:</span> <span class="w" style="--i:1">تدرّب</span> <span class="w" style="--i:2">على</span> <span class="hl hl-b"><span class="w" style="--i:3">القسم</span> <span class="w" style="--i:4">الكمي</span></span> <span class="w" style="--i:5">في</span> <span class="w" style="--i:6">اختبار</span> <span class="w" style="--i:7">القدرات</span> <span class="hl hl-g"><span class="w" style="--i:8">وأنت</span> <span class="w" style="--i:9">تلعب!</span></span></h1>
@@ -1212,13 +1212,43 @@ function nodeFlip(ic) {
 }
 /* the boy's video: the count-up plays once, then only its idle loop, which repeats exactly every
    115 frames (3.833 s at 30 fps), so the end jumps back by that much with no seam. Where autoplay is
-   refused (an iPhone in low-power mode) it rests on the 99% frame instead of the 1% one */
+   refused (an iPhone in low-power mode) it rests on the 99% frame instead of the 1% one. Each frame is
+   his colour over black (top half) and his alpha (bottom half); WebGL draws colour × alpha, premultiplied,
+   on each new frame, and the video pauses while the hero is off the screen */
 (function () {
-  var v = document.getElementById("heroBoy"), LOOP = 115 / 30;
-  if (!v) return;
-  v.addEventListener("ended", function () { v.currentTime = Math.max(0, v.duration - LOOP); var p = v.play(); if (p && p.catch) p.catch(function () { }); });
-  var p = v.play();
-  if (p && p.catch) p.catch(function () { v.addEventListener("loadeddata", function () { v.currentTime = 305 / 30; }, { once: true }); if (v.readyState >= 2) v.currentTime = 305 / 30; });
+  var box = document.getElementById("heroBoyBox"), v = document.getElementById("heroBoy"), LOOP = 115 / 30;
+  if (!box || !v) return;
+  var cv = box.querySelector("canvas"), gl = null;
+  try { gl = cv.getContext("webgl", { alpha: true, premultipliedAlpha: true, antialias: false, depth: false, stencil: false, preserveDrawingBuffer: false }); } catch (e) { }
+  if (!gl) { v.removeAttribute("src"); v.load(); box.querySelector("img").src = "/assets/landing/hero-boy-a99.webp"; return; }
+  function sh(type, src) { var o = gl.createShader(type); gl.shaderSource(o, src); gl.compileShader(o); return o; }
+  var pr = gl.createProgram();
+  gl.attachShader(pr, sh(gl.VERTEX_SHADER, "attribute vec2 p;varying vec2 u;void main(){u=vec2(p.x*.5+.5,.5-p.y*.5);gl_Position=vec4(p,0.,1.);}"));
+  gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, "precision mediump float;uniform sampler2D t;varying vec2 u;void main(){vec3 c=texture2D(t,vec2(u.x,u.y*.5)).rgb;float a=clamp((texture2D(t,vec2(u.x,.5+u.y*.5)).r-.03)/.94,0.,1.);gl_FragColor=vec4(min(c,vec3(a)),a);}"));
+  gl.linkProgram(pr);
+  if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) { box.querySelector("img").src = "/assets/landing/hero-boy-a99.webp"; return; }
+  gl.useProgram(pr);
+  gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
+  var at = gl.getAttribLocation(pr, "p"); gl.enableVertexAttribArray(at); gl.vertexAttribPointer(at, 2, gl.FLOAT, false, 0, 0);
+  gl.bindTexture(gl.TEXTURE_2D, gl.createTexture());
+  [gl.TEXTURE_WRAP_S, gl.TEXTURE_WRAP_T].forEach(function (k) { gl.texParameteri(gl.TEXTURE_2D, k, gl.CLAMP_TO_EDGE); });
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+  gl.viewport(0, 0, cv.width, cv.height);
+  function draw() {
+    if (v.readyState < 2) return;
+    try { gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, v); } catch (e) { return; }
+    gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+    box.classList.add("gl");
+  }
+  if (v.requestVideoFrameCallback) { var each = function () { draw(); v.requestVideoFrameCallback(each); }; v.requestVideoFrameCallback(each); }
+  else (function loop() { if (!v.paused) draw(); requestAnimationFrame(loop); })();
+  v.addEventListener("loadeddata", draw); v.addEventListener("seeked", draw);
+  var refused = false;
+  function go() { var p = v.play(); if (p && p.catch) p.catch(function () { refused = true; v.addEventListener("loadeddata", function () { v.currentTime = 305 / 30; }, { once: true }); if (v.readyState >= 2) v.currentTime = 305 / 30; }); }
+  v.addEventListener("ended", function () { v.currentTime = Math.max(0, v.duration - LOOP); go(); });
+  go();
+  if ("IntersectionObserver" in window) new IntersectionObserver(function (es) { if (refused) return; if (es[0].isIntersecting) { if (v.paused) go(); } else v.pause(); }).observe(box);
 })();
 /* MindMarket's cards, as its Locomotive Scroll drives them: a card gets is-inview once its top passes 80% of the
    screen (never taken off); on a computer (no touch, 1000px and up) its column drifts by
@@ -1341,11 +1371,62 @@ function nodeFlip(ic) {
     go(el.getBoundingClientRect().top + scrollY - 96);
   });
 })();
-/* the hero's sky stops drifting while it is off the screen */
+/* the hero's sky: colour pools on a plane folded by two layers of value noise, drawn at a quarter of the pixels,
+   at most 30 times a second, while the hero is on the screen and the tab in front */
 (function () {
-  var sky = document.querySelector(".sky");
-  if (!sky || !("IntersectionObserver" in window)) return;
-  new IntersectionObserver(function (es) { sky.classList.toggle("off", !es[0].isIntersecting); }).observe(sky);
+  var sky = document.querySelector(".sky"), cv = sky && sky.querySelector("canvas"), gl = null;
+  if (!cv) return;
+  try { gl = cv.getContext("webgl", { alpha: false, antialias: false, depth: false, stencil: false }); } catch (e) { }
+  if (!gl) return;
+  var FS = [
+    "precision mediump float;uniform vec2 R;uniform float T;",
+    "float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}",
+    "float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1.,0.)),f.x),mix(h(i+vec2(0.,1.)),h(i+vec2(1.,1.)),f.x),f.y);}",
+    "float fb(vec2 p){float s=0.,a=.5;for(int i=0;i<4;i++){s+=a*n(p);p=p*2.03+vec2(1.7,9.2);a*=.5;}return s;}",
+    "float g(vec2 p,vec2 c,float r){vec2 d=p-c;return exp(-dot(d,d)/(r*r));}",
+    "void main(){",
+    " vec2 uv=gl_FragCoord.xy/R;uv.y=1.-uv.y;",
+    " vec2 s=R/max(R.x,R.y),p=uv*s;float t=T*.045;",
+    " vec2 w=vec2(fb(p*2.1+vec2(t,-t*.6)),fb(p*2.1+vec2(5.2-t*.7,1.3+t*.5)));",
+    " vec2 q=p+(w-.5)*.46;",
+    " vec3 c=vec3(.988,.965,.93);",
+    " c=mix(c,vec3(.95,.6,.76),.58*g(q,vec2(-.04,.56)*s+.05*vec2(sin(t*1.3),cos(t)),.38));",
+    " c=mix(c,vec3(.97,.55,.3),.5*g(q,vec2(1.04,.0)*s+.06*vec2(cos(t*.9),sin(t*1.1)),.36));",
+    " c=mix(c,vec3(.99,.79,.28),.58*g(q,vec2(.88,.82)*s+.06*vec2(sin(t*.8),cos(t*1.2)),.42));",
+    " c=mix(c,vec3(.98,.71,.55),.3*g(q,vec2(.62,.22)*s+.07*vec2(cos(t*1.1),sin(t*.7)),.3));",
+    " c=mix(c,vec3(1.,.988,.965),.5*g(q,vec2(.42,.46)*s,.24));",
+    " c+=(h(gl_FragCoord.xy)-.5)/255.;",
+    " gl_FragColor=vec4(c,1.);",
+    "}"].join("\n");
+  function sh(type, src) { var o = gl.createShader(type); gl.shaderSource(o, src); gl.compileShader(o); return o; }
+  var pr = gl.createProgram();
+  gl.attachShader(pr, sh(gl.VERTEX_SHADER, "attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}"));
+  gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, FS));
+  gl.linkProgram(pr);
+  if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) return;
+  gl.useProgram(pr);
+  gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
+  var at = gl.getAttribLocation(pr, "p"); gl.enableVertexAttribArray(at); gl.vertexAttribPointer(at, 2, gl.FLOAT, false, 0, 0);
+  var uR = gl.getUniformLocation(pr, "R"), uT = gl.getUniformLocation(pr, "T");
+  var on = true, raf = 0, last = 0, t0 = performance.now();
+  function size() {
+    var r = sky.getBoundingClientRect(), w = Math.max(1, Math.ceil(r.width / 4)), h = Math.max(1, Math.ceil(r.height / 4));
+    if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; gl.viewport(0, 0, w, h); }
+    gl.uniform2f(uR, w, h);
+  }
+  function frame(now) {
+    raf = 0;
+    if (!on || document.hidden) return;
+    if (now - last > 32) { last = now; gl.uniform1f(uT, (now - t0) / 1000); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4); sky.classList.add("on"); }
+    raf = requestAnimationFrame(frame);
+  }
+  function go() { if (on && !raf && !document.hidden) raf = requestAnimationFrame(frame); }
+  size(); go();
+  var rt = 0;
+  addEventListener("resize", function () { clearTimeout(rt); rt = setTimeout(function () { size(); last = 0; go(); }, 120); });
+  document.addEventListener("visibilitychange", go);
+  if ("IntersectionObserver" in window) new IntersectionObserver(function (es) { on = es[0].isIntersecting; go(); }).observe(sky);
 })();
 /* MindMarket's characters, from its Rive.js («c-rive», data-reveal): a picture springs up as soon as any of it is on
    the screen, once: after .15s, scale .75 → 1 and 100px → 0 over 1.75s on GSAP's elastic.out(1, .3), its opacity
