@@ -783,7 +783,7 @@ h2,h3,.big,.mmc-t,.ab-t{font-weight:700}
      at the game's size and place, its diamonds hopping in the game's wave (qsHop, copied unchanged) while the page's font
      loads, on a white panel (#FFFFFF, the game's own ground: «exactly 100% … like learnqudrati.com»; it was #fffefc) that leaves as mindmarket.com's preloader leaves
      (read with Playwright and from its own GSAP timeline, 2026-12-16): at a landing once the font is in, never before the
-     second wave has landed (the user: «make the dots hops jumping 2 time»), the panel lifts away from the bottom with rounded corners and a soft shadow (1s,
+     first wave has landed, as the game's (two waves were live for an hour: «make it one hop»), the panel lifts away from the bottom with rounded corners and a soft shadow (1s,
      cubic-bezier(.5,0,0,1)) while the logo rises a little, and the hero is under it. Theirs is a clip-path, which runs
      on the main thread; here the panel slides up and its inside slides down by as much, so the GPU plays it. On every
      load («everytime i احدث الصفحه i want the animation apper again»), whatever the reduced-motion setting, as the
@@ -827,14 +827,14 @@ html.ld .hero *,html.ld .qh>*{animation-play-state:paused!important}
       if (document.readyState === "complete") f(); else addEventListener("load", f);
     });
   }
-  /* how long until every diamond is down after the second wave (the last lands 922ms into each 1.2s wave), and after
+  /* how long until every diamond is down after the first wave (the last lands 922ms into each 1.2s wave), and after
      every wave from then on; nothing before the wave has started */
   var d0 = mk.querySelector(".qd");
   function restIn() {
     var a = d0 && d0.getAnimations ? d0.getAnimations()[0] : null;
     if (!a || a.currentTime === null) return 50;
     var t = a.currentTime - 450;
-    if (t < 2130) return 2130 - t;
+    if (t < 930) return 930 - t;
     var ph = t % 1200; return ph >= 930 && ph < 1150 ? 0 : (ph < 930 ? 930 - ph : 1200 - ph + 930);
   }
   function start() {
