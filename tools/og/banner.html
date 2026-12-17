@@ -3,12 +3,13 @@
 <title>صورة المشاركة — assets/og.png</title>
 <!-- the share image, assets/og.png (2026-12-17; the user, on the old green card with its star: «fix whatsapp banner its very
      very bad and make 255 questions to 1000+ … make the banner very very very amazing»): the welcome page as a card, its
-     art on the left (the boy holding his 99% under the gold node, the green node, the gem and the flame, captured off
-     home.html at rest into art.webp), the owner's diamond logo, «الكمّي صار لعبة!» in Thmanyah Sans 900 with its swashes,
+     art on the left (the boy holding his 99% under the gold node, the green node and the flame, captured off home.html
+     into art.webp with every sign at rest and the gold node level; the gem was taken out and the lines thinned on
+     2026-12-17: «delete this one … make the background lines less … this one is jumping dont make it jumping»), the owner's diamond logo, «الكمّي صار لعبة!» in Thmanyah Sans 900 with its swashes,
      and «١٠٠٠+ سؤال وتمرين» and «مجاناً» as the site's lipped buttons, on the page's warm white with contour lines.
      To redraw it: open this page at 1200 × 630, take a 2× screenshot, reduce it to 1200 × 630 and to 256 colours
      (about 175 KB; WhatsApp wants it small), save it over assets/og.png and raise the ?v= on every og:image that names
-     it, so WhatsApp fetches it again. ?v=b is a green version that was not picked -->
+     it (3 since that day), so WhatsApp fetches it again. ?v=b is a green version that was not picked -->
 <link rel="stylesheet" href="/assets/landing/type.css">
 <style>
 html,body{margin:0}
@@ -17,7 +18,7 @@ body{width:1200px;height:630px;overflow:hidden;font-family:"Thmanyah Sans",sans-
 .v-a .c{background:radial-gradient(900px 620px at 24% 52%,#FFFFFF 0,#FFFFFF 38%,#F7F4EC 100%)}
 .v-b .c{background:linear-gradient(160deg,#61D60A 0,#58CC02 45%,#4DB302 100%)}
 svg.topo{position:absolute;inset:0;width:1200px;height:630px}
-.v-a .topo path{fill:none;stroke:rgba(58,58,56,.075);stroke-width:2}
+.v-a .topo path{fill:none;stroke:rgba(58,58,56,.05);stroke-width:2}
 .v-b .topo path{fill:none;stroke:rgba(255,255,255,.16);stroke-width:2}
 .disc{position:absolute;left:36px;top:46px;width:540px;height:540px;border-radius:50%}
 .v-a .disc{background:#EEF8E3}
@@ -60,7 +61,7 @@ document.body.className="v-"+(new URLSearchParams(location.search).get("v")||"a"
 (function(){var t=document.getElementById("topo"),out="";
 function ring(cx,cy,r,k,ph){var pts=[],n=72;for(var i=0;i<n;i++){var a=i/n*Math.PI*2,rr=r*(1+.10*Math.sin(3*a+ph)+.06*Math.sin(5*a+ph*1.7+k)+.04*Math.sin(2*a-ph));pts.push([cx+rr*Math.cos(a)*1.25,cy+rr*Math.sin(a)])}
 var d="";for(var i=0;i<n;i++){var p0=pts[(i-1+n)%n],p1=pts[i],p2=pts[(i+1)%n],p3=pts[(i+2)%n];if(!i)d+="M"+p1[0].toFixed(1)+" "+p1[1].toFixed(1);var c1=[p1[0]+(p2[0]-p0[0])/6,p1[1]+(p2[1]-p0[1])/6],c2=[p2[0]-(p3[0]-p1[0])/6,p2[1]-(p3[1]-p1[1])/6];d+="C"+c1.map(function(v){return v.toFixed(1)}).join(" ")+" "+c2.map(function(v){return v.toFixed(1)}).join(" ")+" "+p2[0].toFixed(1)+" "+p2[1].toFixed(1)}return "<path d=\""+d+"Z\"/>"}
-for(var j=1;j<=11;j++)out+=ring(300,320,j*50,j*.35,.6+j*.08);
-for(var j=1;j<=7;j++)out+=ring(1140,40,j*58,j*.5,2.1+j*.1);
+for(var j=2;j<=10;j+=2)out+=ring(300,320,j*50,j*.35,.6+j*.08);
+for(var j=2;j<=6;j+=2)out+=ring(1140,40,j*58,j*.5,2.1+j*.1);
 t.innerHTML=out})();
 </script></body></html>
