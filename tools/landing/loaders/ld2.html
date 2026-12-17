@@ -9,7 +9,7 @@
      even while the hero starts -->
 <style>
 html.ld{overflow:hidden;scrollbar-gutter:stable}
-html.ld .hero *,html.ld .hero h1 .w::before,html.ld .hero h1 .w::after,html.ld .qh>*{animation-play-state:paused!important}
+html.ld .hero *,html.ld .qh>*{animation-play-state:paused!important}
 #ld{position:fixed;inset:0;z-index:1000;overflow:hidden;contain:strict}
 #ld .ld-cur{position:absolute;left:0;right:0;top:0;height:calc(100% + 56px);border-radius:0 0 56px 56px;overflow:hidden;background:#ebe4d2;will-change:transform}
 #ld .ld-in{position:absolute;left:0;right:0;top:0;height:calc(100% - 56px);display:flex;align-items:center;justify-content:center;padding-bottom:7vh;box-sizing:border-box;will-change:transform}
@@ -23,7 +23,7 @@ html.ld .hero *,html.ld .hero h1 .w::before,html.ld .hero h1 .w::after,html.ld .
 (function () {
   var H = document.documentElement, ld = document.getElementById("ld"), cur = ld.querySelector(".ld-cur"), inn = ld.querySelector(".ld-in"), mk = ld.querySelector(".ld-mk"), done = false;
   function warm() { var w = window.qdWarm || []; window.qdWarm = null; w.forEach(function (f) { try { f(); } catch (e) { } }); }
-  function release() { warm(); if (!H.classList.contains("ld")) return; H.classList.remove("ld"); var h = window.qdHold || []; window.qdHold = null; h.forEach(function (f) { try { f(); } catch (e) { } }); }
+  function release() { warm(); if (!H.classList.contains("ld")) return; if (window.qdLn) qdLn(260); H.classList.remove("ld");   /* the title starts a moment after the page is let in, once what that sets going has run */ var h = window.qdHold || []; window.qdHold = null; h.forEach(function (f) { try { f(); } catch (e) { } }); }
   function finish() { if (done) return; done = true; release(); if (ld.parentNode) ld.parentNode.removeChild(ld); }
   var safety = setTimeout(finish, 9000);
   function ready(cap) {

@@ -11,7 +11,7 @@
      colours, and the hero is under the last -->
 <style>
 html.ld{overflow:hidden;scrollbar-gutter:stable}
-html.ld .hero *,html.ld .hero h1 .w::before,html.ld .hero h1 .w::after,html.ld .qh>*{animation-play-state:paused!important}
+html.ld .hero *,html.ld .qh>*{animation-play-state:paused!important}
 #ld{position:fixed;inset:0;z-index:1000;overflow:hidden;will-change:transform;contain:strict}
 #ld .ld-sw{position:absolute;inset:0;width:100%;height:100%;display:block;overflow:visible}
 #ld .ld-sw path{fill:none;stroke-width:3000;stroke-linecap:round;stroke-dasharray:1 3;stroke-dashoffset:0}
@@ -29,7 +29,7 @@ html.ld .hero *,html.ld .hero h1 .w::before,html.ld .hero h1 .w::after,html.ld .
 (function () {
   var H = document.documentElement, ld = document.getElementById("ld"), mk = ld.querySelector(".ld-mk"), tr = ld.querySelector(".ld-tr"), tp = tr.querySelector("path"), done = false;
   function warm() { var w = window.qdWarm || []; window.qdWarm = null; w.forEach(function (f) { try { f(); } catch (e) { } }); }
-  function release() { warm(); if (!H.classList.contains("ld")) return; H.classList.remove("ld"); var h = window.qdHold || []; window.qdHold = null; h.forEach(function (f) { try { f(); } catch (e) { } }); }
+  function release() { warm(); if (!H.classList.contains("ld")) return; if (window.qdLn) qdLn(260); H.classList.remove("ld");   /* the title starts a moment after the page is let in, once what that sets going has run */ var h = window.qdHold || []; window.qdHold = null; h.forEach(function (f) { try { f(); } catch (e) { } }); }
   function finish() { if (done) return; done = true; release(); if (ld.parentNode) ld.parentNode.removeChild(ld); }
   var safety = setTimeout(finish, 9000);
   function tw(d, dl, ez, fn) { return new Promise(function (res) { var s = null; requestAnimationFrame(function f(t) { if (s === null) s = t + dl; var p = (t - s) / d; if (p < 0) { requestAnimationFrame(f); return; } if (p > 1) p = 1; fn(ez(p), p); if (p < 1) requestAnimationFrame(f); else res(); }); }); }

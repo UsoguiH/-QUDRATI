@@ -8,7 +8,7 @@
      splashOut lands it in its welcome title -->
 <style>
 html.ld{overflow:hidden;scrollbar-gutter:stable}
-html.ld .hero *,html.ld .hero h1 .w::before,html.ld .hero h1 .w::after,html.ld .qh>*{animation-play-state:paused!important}
+html.ld .hero *,html.ld .qh>*{animation-play-state:paused!important}
 #ld{position:fixed;inset:0;z-index:1000;display:flex;align-items:center;justify-content:center;padding-bottom:7vh;box-sizing:border-box;will-change:transform;contain:strict}
 #ld .ld-bg{position:absolute;inset:0;background:#f5f1e4}
 #ld .ld-mk{position:relative;display:block;width:calc(min(66vw, 264px) * .95945);height:auto;overflow:visible}
@@ -21,7 +21,7 @@ html.ld .hero *,html.ld .hero h1 .w::before,html.ld .hero h1 .w::after,html.ld .
 (function () {
   var H = document.documentElement, ld = document.getElementById("ld"), mk = ld.querySelector(".ld-mk"), bg = ld.querySelector(".ld-bg"), done = false;
   function warm() { var w = window.qdWarm || []; window.qdWarm = null; w.forEach(function (f) { try { f(); } catch (e) { } }); }
-  function release() { warm(); if (!H.classList.contains("ld")) return; H.classList.remove("ld"); var q = window.qdHold || []; window.qdHold = null; q.forEach(function (f) { try { f(); } catch (e) { } }); }
+  function release() { warm(); if (!H.classList.contains("ld")) return; if (window.qdLn) qdLn(260); H.classList.remove("ld");   /* the title starts a moment after the page is let in, once what that sets going has run */ var q = window.qdHold || []; window.qdHold = null; q.forEach(function (f) { try { f(); } catch (e) { } }); }
   function finish() { if (done) return; done = true; release(); if (ld.parentNode) ld.parentNode.removeChild(ld); }
   var safety = setTimeout(finish, 9000);
   function ready(cap) {
@@ -66,9 +66,9 @@ html.ld .hero *,html.ld .hero h1 .w::before,html.ld .hero h1 .w::after,html.ld .
       [].forEach.call(mk.querySelectorAll(".qd"), function (q) { q.style.animation = "none"; });
       var w0 = document.querySelector(".hero h1 .w"), hm = w0 && w0.querySelector(".hmark");
       if (!hm) return fade();
-      var c = w0.querySelector(".ldc"), qs = [].slice.call(hm.querySelectorAll(".qd")), cp = [].slice.call(w0.querySelectorAll(".hmb"));
-      w0.style.animation = "none"; hm.style.animation = "none"; w0.style.visibility = "hidden";
-      cp.forEach(function (k) { k.style.display = "none"; });
+      var c = w0.querySelector(".ldc"), qs = [].slice.call(hm.querySelectorAll(".qd"));
+      [].forEach.call(w0.querySelectorAll(".wt"), function (e) { e.style.animation = "none"; });   /* the title's own rise would move the mark under the name as it lands */
+      w0.style.clipPath = "none"; w0.style.visibility = "hidden";
       var r = hm.getBoundingClientRect(), b = mk.getBoundingClientRect();
       if (r.bottom < 0 || r.top > innerHeight || r.width < 4) { w0.style.visibility = ""; return fade(); }
       if (c) c.style.opacity = 0;
