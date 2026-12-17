@@ -6,13 +6,13 @@
      (about 1.4s), the panel lifts away from the bottom with rounded corners (1s, cubic-bezier(.5,0,0,1)) while the
      logo rises a little, and the hero is under it. Theirs is a clip-path, which runs on the main thread; here the panel
      slides up and its inside slides down by as much, the same picture made of two transforms, so the GPU plays it
-     even while the hero starts. The panel is the page's own light beige (it was darker: «this screen make it lighter
-     color», 2026-12-17), a soft shadow under its rounded edge showing it lift -->
+     even while the hero starts. The panel is near-white, #fffefc (it was a darker beige: «this screen make it lighter
+     color», then «even lighter more whity», 2026-12-17), a soft shadow under its rounded edge showing it lift -->
 <style>
 html.ld{overflow:hidden;scrollbar-gutter:stable}
 html.ld .hero *,html.ld .qh>*{animation-play-state:paused!important}
 #ld{position:fixed;inset:0;z-index:1000;overflow:hidden;contain:strict}
-#ld .ld-cur{position:absolute;left:0;right:0;top:0;height:calc(100% + 56px);border-radius:0 0 56px 56px;overflow:hidden;background:#fbf9f4;box-shadow:0 22px 48px rgba(58,58,56,.12);will-change:transform}
+#ld .ld-cur{position:absolute;left:0;right:0;top:0;height:calc(100% + 56px);border-radius:0 0 56px 56px;overflow:hidden;background:#fffefc;box-shadow:0 22px 48px rgba(58,58,56,.12);will-change:transform}
 #ld .ld-in{position:absolute;left:0;right:0;top:0;height:calc(100% - 56px);display:flex;align-items:center;justify-content:center;padding-bottom:7vh;box-sizing:border-box;will-change:transform}
 #ld .ld-mk{display:block;width:calc(min(66vw, 264px) * .95945);height:auto;overflow:visible;will-change:transform}
 #ld .ld-mk .l{fill:#3A3A38}
