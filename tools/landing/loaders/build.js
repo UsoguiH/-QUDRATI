@@ -3,7 +3,9 @@
 // each home.html with one loader from this folder (ld1.html, ld2.html, ld3.html) put in, and the hero told to wait
 // for it. The loaders draw the logo from home.html's own title mark, so they always match it.
 //   node tools/landing/loaders/build.js
-// Lab pages: noindex, never linked, not for main until the user picks one.
+// Lab pages: noindex, never linked, not for main until the user picks one. The same three are also written on the
+// contour-lines hero, from welcome-lines.html, as welcome-ld1-lines.html and so on (2026-12-17, the user: «Faint
+// contour lines show them in this»).
 const fs = require("fs"), path = require("path");
 const ROOT = path.join(__dirname, "..", "..", "..");
 const home = fs.readFileSync(path.join(ROOT, "home.html"), "utf8");
@@ -37,8 +39,9 @@ const G = { qd: qd.d + " " + hole.d, r: ra.d, a: alef.d, ty: ty.d };
 
 const fill = (t) => t.replace(/\{\{LETTERS\}\}/g, letters).replace(/\{\{QD\}\}/g, G.qd).replace(/\{\{R\}\}/g, G.r).replace(/\{\{A\}\}/g, G.a).replace(/\{\{TY\}\}/g, G.ty).replace(/\{\{DOTS\}\}/g, dots.join(""));
 
-for (const v of [1, 2, 3]) {
-  let s = home;
+const lines = fs.readFileSync(path.join(ROOT, "welcome-lines.html"), "utf8");
+for (const [src, tag] of [[home, ""], [lines, "-lines"]]) for (const v of [1, 2, 3]) {
+  let s = src;
   s = once(s, '<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">', '<meta name="robots" content="noindex, nofollow">', "robots");
   s = once(s, '<script>document.documentElement.classList.add("mmjs")</script>', '<script>document.documentElement.classList.add("mmjs");document.documentElement.classList.add("ld");window.qdHold=[];window.qdWarm=[];window.qdW=function(f){window.qdWarm?window.qdWarm.push(f):f()}</script>', "head flag");
   s = once(s, "<body>\n", "<body>\n" + fill(fs.readFileSync(path.join(__dirname, "ld" + v + ".html"), "utf8")) + "\n", "body");
@@ -49,7 +52,7 @@ for (const v of [1, 2, 3]) {
   s = once(s, "(function () {\n  var box = document.getElementById(\"heroBoyBox\")", "qdW(function () {\n  var box = document.getElementById(\"heroBoyBox\")", "boy warm");
   s = once(s, ".observe(box);\n})();", ".observe(box);\n});", "boy warm end");
   s = once(s, "(function () {\n  var sky = document.querySelector(\".sky\")", "qdW(function () {\n  var sky = document.querySelector(\".sky\")", "sky warm");
-  s = once(s, ".observe(sky);\n})();", ".observe(sky);\n});", "sky warm end");
+  { const a = s.indexOf("qdW(function () {\n  var sky"), b = s.indexOf("\n})();", a); if (a < 0 || b < 0) throw new Error("sky warm end"); s = s.slice(0, b) + "\n});" + s.slice(b + 6); }
   s = once(s, "(function () {\n  var sec = document.getElementById(\"ribbon\")", "qdW(function () {\n  var sec = document.getElementById(\"ribbon\")", "ribbon warm");
   s = once(s, "  addEventListener(\"resize\", soon);\n  draw();\n})();", "  addEventListener(\"resize\", soon);\n  draw();\n});", "ribbon warm end");
   // the page's font is switched on at the same moment: applying it lays the whole page out again
@@ -62,6 +65,6 @@ for (const v of [1, 2, 3]) {
   s = once(s, 'window.addEventListener("load", function () {\n  /* the flame plays once', 'window.addEventListener("load", function () { (window.qdHold ? function (f) { window.qdHold.push(f); } : function (f) { f(); })(function () {\n  /* the flame plays once', "flame");
   s = once(s, "  });\n});\n</script>\n</body>", "  });\n}); });\n</script>\n</body>", "flame end");
   s = once(s, "</svg>:</span>", '</svg><span class="ldc">:</span></span>', "colon");
-  fs.writeFileSync(path.join(ROOT, "welcome-ld" + v + ".html"), s);
-  console.log("wrote welcome-ld" + v + ".html", s.length);
+  fs.writeFileSync(path.join(ROOT, "welcome-ld" + v + tag + ".html"), s);
+  console.log("wrote welcome-ld" + v + tag + ".html", s.length);
 }
