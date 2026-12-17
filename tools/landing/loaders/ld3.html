@@ -11,7 +11,7 @@
      colours, and the hero is under the last -->
 <style>
 html.ld{overflow:hidden;scrollbar-gutter:stable}
-html.ld .hero *,html.ld .qh>*{animation-play-state:paused!important}
+html.ld .hero *,html.ld .hero h1 ::before,html.ld .hero h1 ::after,html.ld .qh>*{animation-play-state:paused!important}
 #ld{position:fixed;inset:0;z-index:1000;overflow:hidden;will-change:transform;contain:strict}
 #ld .ld-sw{position:absolute;inset:0;width:100%;height:100%;display:block;overflow:visible}
 #ld .ld-sw path{fill:none;stroke-width:3000;stroke-linecap:round;stroke-dasharray:1 3;stroke-dashoffset:0}
@@ -24,7 +24,7 @@ html.ld .hero *,html.ld .qh>*{animation-play-state:paused!important}
 #ld .ld-tr{position:absolute;inset:0;width:100%;height:100%;display:block;overflow:visible}
 #ld .ld-tr path{fill:none;stroke:#58CC02;stroke-linecap:round;stroke-linejoin:round;stroke-width:0;stroke-dasharray:0 3;visibility:hidden}
 </style>
-<div id="ld" aria-hidden="true"><svg class="ld-sw" viewBox="0 0 1500 1093" preserveAspectRatio="xMidYMid slice"><path class="rl" stroke="#13A1E1" pathLength="1" d="M1500 0C687 32 767 1069 0 1093"/><path class="lr" stroke="#FEBB22" pathLength="1" d="M0 0C812 32 732 1069 1500 1093"/><path class="rl" stroke="#7AC029" pathLength="1" d="M1500 0C687 32 767 1069 0 1093"/><path class="lr" stroke="#f5f1e4" pathLength="1" d="M0 0C812 32 732 1069 1500 1093"/></svg><svg class="ld-mk" viewBox="0 0 2839 1162"><g class="lg"><path class="l" fill-rule="evenodd" d="{{QD}}"/></g><g class="lg"><path class="l" d="{{R}}"/></g><g class="lg"><path class="l" d="{{A}}"/></g><g class="lg"><path class="l" d="{{TY}}"/></g>{{DOTS}}</svg><svg class="ld-tr"><path pathLength="1" d=""/></svg></div>
+<div id="ld" aria-hidden="true"><svg class="ld-sw" viewBox="0 0 1500 1093" preserveAspectRatio="xMidYMid slice"><path class="rl" stroke="#13A1E1" pathLength="1" d="M1500 0C687 32 767 1069 0 1093"/><path class="lr" stroke="#FEBB22" pathLength="1" d="M0 0C812 32 732 1069 1500 1093"/><path class="rl" stroke="#7AC029" pathLength="1" d="M1500 0C687 32 767 1069 0 1093"/><path class="lr" stroke="#fbf9f4" pathLength="1" d="M0 0C812 32 732 1069 1500 1093"/></svg><svg class="ld-mk" viewBox="0 0 2839 1162"><g class="lg"><path class="l" fill-rule="evenodd" d="{{QD}}"/></g><g class="lg"><path class="l" d="{{R}}"/></g><g class="lg"><path class="l" d="{{A}}"/></g><g class="lg"><path class="l" d="{{TY}}"/></g>{{DOTS}}</svg><svg class="ld-tr"><path pathLength="1" d=""/></svg></div>
 <script>
 (function () {
   var H = document.documentElement, ld = document.getElementById("ld"), mk = ld.querySelector(".ld-mk"), tr = ld.querySelector(".ld-tr"), tp = tr.querySelector("path"), done = false;
