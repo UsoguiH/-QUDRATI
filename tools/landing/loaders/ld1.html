@@ -8,12 +8,13 @@
      splashOut lands it in its welcome title -->
 <style>
 html.ld{overflow:hidden;scrollbar-gutter:stable}
-html.ld .hero *,html.ld .hero h1 ::before,html.ld .hero h1 ::after,html.ld .qh>*{animation-play-state:paused!important}
+html.ld .hero *,html.ld .qh>*{animation-play-state:paused!important}
 #ld{position:fixed;inset:0;z-index:1000;display:flex;align-items:center;justify-content:center;padding-bottom:7vh;box-sizing:border-box;will-change:transform;contain:strict}
 #ld .ld-bg{position:absolute;inset:0;background:#fbf9f4}
 #ld .ld-mk{position:relative;display:block;width:calc(min(66vw, 264px) * .95945);height:auto;overflow:visible}
 #ld .ld-mk .l{fill:#3A3A38}
 #ld .ld-mk .g{fill:#7AC029}#ld .ld-mk .o{fill:#FEBB22}#ld .ld-mk .b{fill:#13A1E1}
+.hero h1.ld-rest>:not(:first-child){animation:hrIn .6s ease-out .1s backwards}
 #ld .ld-mk .qd{transform-box:fill-box;transform-origin:50% 100%;animation:qsHop 1.2s calc(.45s + var(--q) * 50ms) infinite}
 </style>
 <div id="ld" aria-hidden="true"><div class="ld-bg"></div><svg class="ld-mk" viewBox="0 0 2839 1162"><path class="l" fill-rule="evenodd" d="{{LETTERS}}"/>{{DOTS}}</svg></div>
@@ -67,7 +68,7 @@ html.ld .hero *,html.ld .hero h1 ::before,html.ld .hero h1 ::after,html.ld .qh>*
       var w0 = document.querySelector(".hero h1 .w"), hm = w0 && w0.querySelector(".hmark");
       if (!hm) return fade();
       var c = w0.querySelector(".ldc"), qs = [].slice.call(hm.querySelectorAll(".qd"));
-      w0.style.animation = "none"; w0.style.visibility = "hidden";   /* the title's own rise would move the mark under the name as it lands */
+      var h1 = w0.parentNode; h1.style.animation = "none"; h1.classList.add("ld-rest"); w0.style.visibility = "hidden";   /* the title stands still for the name to land in it, and the rest of it fades in around the name */
       var r = hm.getBoundingClientRect(), b = mk.getBoundingClientRect();
       if (r.bottom < 0 || r.top > innerHeight || r.width < 4) { w0.style.visibility = ""; return fade(); }
       if (c) c.style.opacity = 0;
