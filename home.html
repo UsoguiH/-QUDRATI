@@ -786,8 +786,11 @@ h2,h3,.big,.mmc-t,.ab-t{font-weight:700}
      on the main thread; here the panel slides up and its inside slides down by as much, so the GPU plays it. On every
      load («everytime i احدث الصفحه i want the animation apper again»), whatever the reduced-motion setting, as the
      hero itself; never without JS: the head script sets html.ldx, which shows it, and html.ld, which holds the hero and goes as the lift starts (the hiding rule was first on .ld and hid the panel
-     before it moved). It waits for the page and its font, at most 6.5s, and a 9s guard
-     removes it whatever happens (a faster exit on a slow line was built and the user had it dropped the same day) -->
+     before it moved). It leaves on the game's own rules (2026-12-18, the user: «make the learnqudrati.com/welcome hoping
+     dots exactly like the duration and everything 100% like learnqudrati.com»; app.js qsFontReady, qsBeat, QS_WAVE): it
+     waits for its font, at most 4.5s, never for the rest of the page, then for the dots in the air to land (920ms into a
+     1.2s wave), and always for the first hop; it waited for the whole page and up to 6.5s before. A 9s guard removes it
+     whatever happens -->
 <style>
 html.ld{overflow:hidden;scrollbar-gutter:stable}
 html:not(.ldx) #ld{display:none}
@@ -822,24 +825,25 @@ html.ld .hero *,html.ld .qh>*{animation-play-state:paused!important}
         var F = document.fonts; if (!F || !F.load) return go();
         Promise.all([F.load("900 32px 'Thmanyah Sans'", "قدراتي"), F.load("700 32px 'Thmanyah Sans'", "قدراتي"), F.load("400 17px 'Thmanyah Sans'", "قدراتي")]).then(function () { return F.ready; }).then(function () { requestAnimationFrame(function () { requestAnimationFrame(go); }); }, go);
       }
-      if (document.readyState === "complete") f(); else addEventListener("load", f);
+      f();
     });
   }
-  /* how long until every diamond is down after the first wave (the last lands 922ms into each 1.2s wave), and after
-     every wave from then on; nothing before the wave has started */
+  /* the game's qsBeat on its way to the welcome screen: how long until every diamond in the air is down (the last lands
+     920ms into each 1.2s wave), waiting for the first wave even when the page is ready before it; nothing before the
+     wave has started */
   var d0 = mk.querySelector(".qd");
   function restIn() {
     var a = d0 && d0.getAnimations ? d0.getAnimations()[0] : null;
     if (!a || a.currentTime === null) return 50;
-    var t = a.currentTime - 450;
-    if (t < 930) return 930 - t;
-    var ph = t % 1200; return ph >= 930 && ph < 1150 ? 0 : (ph < 930 ? 930 - ph : 1200 - ph + 930);
+    var run = a.currentTime - 450;
+    if (run < 0) return 920 - run;
+    var ph = run % 1200; return ph < 920 ? 920 - ph : 0;
   }
   function start() {
   try {
     setTimeout(warm, 30);   /* the WebGL and the font are set up while the logo stands still and its diamonds hop on the GPU */
     var gone = false;
-    ready(6500).then(function go() {
+    ready(4500).then(function go() {
       if (gone) return;
       var w = restIn(); if (w > 0) return setTimeout(go, w);
       gone = true; lift();
