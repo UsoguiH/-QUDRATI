@@ -96,22 +96,20 @@ h1{font-size:32px;line-height:1.45;font-weight:700;color:var(--ink);margin:0 0 4
    words of a line a moment apart from the right (qdLn measures the lines once the font is in), each rising and
    growing a little into focus (two copies of the word already blurred, 8px ::before and 3px ::after, hand over to the
    sharp word .wt on an expo curve), and once they stand the key words light up: «القسم الكمي» and «وأنت تلعب!» arrive
-   in ink (.wt::after), which fades to show their colour under it, with a soft glow of that colour behind them
-   (.wt::before). No turn, no bounce; all of it opacity and transform, which the GPU plays while the page is busy. The
+   in ink (.wt::after), which fades to show their colour under it (a soft glow behind them went the same day:
+   «remove the glow please from green and blue»). No turn, no bounce; all of it opacity and transform, which the GPU plays while the page is busy. The
    copies are generated content, so the title's text is said once. It waits for the page's font (.fw, at most 1.5s) */
 .hero h1 .w{display:inline-block;position:relative;animation:hrRise 1s cubic-bezier(.16,1,.3,1) backwards,hrIn .5s ease-out backwards;animation-delay:var(--d,calc(.1s + var(--i) * .06s))}
 .hero h1 .wt{display:inline-block;position:relative;animation:hrB0 1s linear backwards;animation-delay:var(--d,calc(.1s + var(--i) * .06s))}
-.hero h1 .w[data-w]::before,.hero h1 .w[data-w]::after,.hero h1 .hl .wt[data-w]::before,.hero h1 .hl .wt[data-w]::after{content:attr(data-w) / "";position:absolute;inset:0;white-space:nowrap;pointer-events:none;opacity:0}
+.hero h1 .w[data-w]::before,.hero h1 .w[data-w]::after,.hero h1 .hl .wt[data-w]::after{content:attr(data-w) / "";position:absolute;inset:0;white-space:nowrap;pointer-events:none;opacity:0}
 .hero h1 .w[data-w]::before{filter:blur(8px);animation:hrB8 1s linear backwards;animation-delay:var(--d,calc(.1s + var(--i) * .06s))}
 .hero h1 .w[data-w]::after{filter:blur(3px);animation:hrB3 1s linear backwards;animation-delay:var(--d,calc(.1s + var(--i) * .06s))}
 .hero h1 .hl .w::before,.hero h1 .hl .w::after,.hero h1 .hl .wt::after{color:var(--ink)}
 .hero h1 .hl .wt[data-w]::after{animation:hrLit .55s ease-in-out backwards;animation-delay:calc(var(--d,calc(.1s + var(--i) * .06s)) + .75s)}
-.hero h1 .hl .wt[data-w]::before{filter:blur(9px);animation:hrGlow 1.1s ease-out backwards;animation-delay:calc(var(--d,calc(.1s + var(--i) * .06s)) + .75s)}
 .fw .hero h1 *,.fw .hero h1 ::before,.fw .hero h1 ::after{animation-play-state:paused}
 @keyframes hrRise{from{translate:0 .5em;scale:.94}}
 @keyframes hrIn{from{opacity:0}}
 @keyframes hrLit{from{opacity:1}}
-@keyframes hrGlow{0%{opacity:0}30%{opacity:.7}100%{opacity:0}}
 @keyframes hrB8{0%{opacity:1}5%{opacity:0.55}10%{opacity:0.21}15%{opacity:0}20%{opacity:0}25%{opacity:0}30%{opacity:0}35%{opacity:0}40%{opacity:0}50%{opacity:0}60%{opacity:0}80%{opacity:0}100%{opacity:0}}
 @keyframes hrB3{0%{opacity:0}5%{opacity:0.45}10%{opacity:0.79}15%{opacity:0.94}20%{opacity:0.66}25%{opacity:0.47}30%{opacity:0.33}35%{opacity:0.23}40%{opacity:0.16}50%{opacity:0.08}60%{opacity:0.03}80%{opacity:0}100%{opacity:0}}
 @keyframes hrB0{0%{opacity:0}5%{opacity:0}10%{opacity:0}15%{opacity:0.01}20%{opacity:0.18}25%{opacity:0.37}30%{opacity:0.53}35%{opacity:0.66}40%{opacity:0.76}50%{opacity:0.88}60%{opacity:0.95}80%{opacity:1}100%{opacity:1}}

@@ -1,11 +1,12 @@
-// Writes the three loading-screen versions of the welcome page (2026-12-16, the user: «we want splash screen or
-// loading screen create three amazing versions»): welcome-ld1.html, welcome-ld2.html, welcome-ld3.html at the root,
-// each home.html with one loader from this folder (ld1.html, ld2.html, ld3.html) put in, and the hero told to wait
-// for it. The loaders draw the logo from home.html's own title mark, so they always match it.
+// Writes the loading-screen versions of the welcome page (2026-12-16, the user: «we want splash screen or loading
+// screen create three amazing versions»): welcome-ld1.html and welcome-ld2.html at the root, each home.html with one
+// loader from this folder (ld1.html, ld2.html) put in, and the hero told to wait for it. The loaders draw the logo
+// from home.html's own title mark, so they always match it. The third, two26.studio's, was turned down on
+// 2026-12-17 («this one not») and is in git history.
 //   node tools/landing/loaders/build.js
-// Lab pages: noindex, never linked, not for main until the user picks one. The same three are also written on the
-// contour-lines hero, from welcome-lines.html, as welcome-ld1-lines.html and so on (2026-12-17, the user: «Faint
-// contour lines show them in this»).
+// Lab pages: noindex, never linked, not for main until the user picks one. The same two are also written on the
+// contour-lines hero, from welcome-lines.html, as welcome-ld1-lines.html and welcome-ld2-lines.html (2026-12-17, the
+// user: «Faint contour lines show them in this»).
 const fs = require("fs"), path = require("path");
 const ROOT = path.join(__dirname, "..", "..", "..");
 const home = fs.readFileSync(path.join(ROOT, "home.html"), "utf8");
@@ -40,7 +41,7 @@ const G = { qd: qd.d + " " + hole.d, r: ra.d, a: alef.d, ty: ty.d };
 const fill = (t) => t.replace(/\{\{LETTERS\}\}/g, letters).replace(/\{\{QD\}\}/g, G.qd).replace(/\{\{R\}\}/g, G.r).replace(/\{\{A\}\}/g, G.a).replace(/\{\{TY\}\}/g, G.ty).replace(/\{\{DOTS\}\}/g, dots.join(""));
 
 const lines = fs.readFileSync(path.join(ROOT, "welcome-lines.html"), "utf8");
-for (const [src, tag] of [[home, ""], [lines, "-lines"]]) for (const v of [1, 2, 3]) {
+for (const [src, tag] of [[home, ""], [lines, "-lines"]]) for (const v of [1, 2]) {
   let s = src;
   s = once(s, '<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">', '<meta name="robots" content="noindex, nofollow">', "robots");
   s = once(s, '<script>document.documentElement.classList.add("mmjs")</script>', '<script>document.documentElement.classList.add("mmjs");document.documentElement.classList.add("ld");window.qdHold=[];window.qdWarm=[];window.qdW=function(f){window.qdWarm?window.qdWarm.push(f):f()}</script>', "head flag");
