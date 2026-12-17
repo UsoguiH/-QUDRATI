@@ -1,49 +1,31 @@
-<!-- loader:start — version 2, «شريطة القاف»: mindmarket.com's preloader, read with Playwright and from its own GSAP
-     timeline (Preloader.astro, 2026-12-16), made ours. Theirs: on a beige panel their mark is drawn as one thick
-     green ribbon (DrawSVG 0→100%, power1.inOut, 1s) while it rises 15% and fades in (power2.inOut, 1s), two dark
-     gradients fade in where the ribbon passes under itself (at .39s and .58s), its dot springs up (scaleY, elastic
-     1, .3, 1s), the mark rises 15% more, and at 1.25s the panel lifts away from the bottom with rounded corners
-     (clip-path, 1s, cubic-bezier(.5,0,0,1)). Ours: the ribbon is a «ق», the first letter of قدراتي, written in the
-     logo's green, its shadow where its tail crosses over its rising stroke, and its two diamonds spring up in the
-     logo's gold and blue; while the page still loads they hop in the game's wave; the panel lifts as soon as the
-     page is ready (never before 1.25s), and the hero comes in under it -->
+<!-- loader:start — version 2, «الستارة»: the game's own loading screen, exactly as version 1 has it (the owner's logo
+     still from the first frame at the game's size and place, its diamonds hopping in the game's wave while the page
+     loads; the user, 2026-12-17: «for second version do the same thing i want our effect exactly»), on a beige panel
+     that leaves as mindmarket.com's preloader leaves (read with Playwright and from its own GSAP timeline,
+     Preloader.astro, 2026-12-16): once the page is ready, at a landing of the wave and never before the first one
+     (about 1.4s), the panel lifts away from the bottom with rounded corners (1s, cubic-bezier(.5,0,0,1)) while the
+     logo rises a little, and the hero is under it. Theirs is a clip-path, which runs on the main thread; here the panel
+     slides up and its inside slides down by as much, the same picture made of two transforms, so the GPU plays it
+     even while the hero starts -->
 <style>
 html.ld{overflow:hidden;scrollbar-gutter:stable}
-html.ld .hero *,html.ld .qh>*{animation-play-state:paused!important}
-#ld{position:fixed;inset:0;z-index:1000;will-change:transform;contain:strict}
-#ld .ld-cur{position:absolute;left:0;right:0;top:0;height:calc(100% + 56px);padding-bottom:56px;box-sizing:border-box;background:#ebe4d2;clip-path:inset(0 0 0 0 round 0 0 56px 56px);display:flex;align-items:center;justify-content:center}
-#ld .ld-wrap{opacity:0}
-#ld .ld-q{display:block;width:240px;height:auto;overflow:visible}
-@media (min-width:700px){#ld .ld-q{width:300px}}
-#ld .ld-q path{fill:none;stroke-width:42;stroke-linecap:round;stroke-linejoin:round}
-#ld .ld-q .rb{stroke:#7AC029;stroke-dasharray:1000 1000;stroke-dashoffset:1000}
-#ld .ld-q .sh{stroke:url(#ldsh);stroke-dasharray:150 2000;stroke-dashoffset:-485;opacity:0}
-#ld .ld-q .ov{stroke:#7AC029;stroke-dashoffset:-880;visibility:hidden}
-#ld .ld-q .dq{transform-box:fill-box;transform-origin:50% 100%;transform:scaleY(0)}
-#ld .ld-q .dq.o path{fill:#FEBB22}#ld .ld-q .dq.b path{fill:#13A1E1}
-#ld .ld-q.hop .dq{animation:ldHop2 1.2s calc(var(--q) * 70ms) infinite}
-@keyframes ldHop2{
-  0%{transform:none;animation-timing-function:ease-in-out}
-  7%{transform:scale(1.18,.82);animation-timing-function:cubic-bezier(.2,.8,.4,1)}
-  23%{transform:translateY(-34px) scale(.9,1.12);animation-timing-function:ease-out}
-  30%{transform:translateY(-37px);animation-timing-function:cubic-bezier(.6,0,.9,.6)}
-  40%{transform:translateY(-1px) scale(.93,1.09);animation-timing-function:ease-out}
-  45%{transform:scale(1.22,.78);animation-timing-function:ease-out}
-  51%{transform:translateY(-3px) scale(.97,1.04);animation-timing-function:ease-in-out}
-  56%,100%{transform:none}
-}
+html.ld .hero *,html.ld .hero h1 .w::before,html.ld .hero h1 .w::after,html.ld .qh>*{animation-play-state:paused!important}
+#ld{position:fixed;inset:0;z-index:1000;overflow:hidden;contain:strict}
+#ld .ld-cur{position:absolute;left:0;right:0;top:0;height:calc(100% + 56px);border-radius:0 0 56px 56px;overflow:hidden;background:#ebe4d2;will-change:transform}
+#ld .ld-in{position:absolute;left:0;right:0;top:0;height:calc(100% - 56px);display:flex;align-items:center;justify-content:center;padding-bottom:7vh;box-sizing:border-box;will-change:transform}
+#ld .ld-mk{display:block;width:calc(min(66vw, 264px) * .95945);height:auto;overflow:visible;will-change:transform}
+#ld .ld-mk .l{fill:#3A3A38}
+#ld .ld-mk .g{fill:#7AC029}#ld .ld-mk .o{fill:#FEBB22}#ld .ld-mk .b{fill:#13A1E1}
+#ld .ld-mk .qd{transform-box:fill-box;transform-origin:50% 100%;animation:qsHop 1.2s calc(.45s + var(--q) * 50ms) infinite}
 </style>
-<div id="ld" aria-hidden="true"><div class="ld-cur"><div class="ld-wrap"><svg class="ld-q" viewBox="0 0 440 400"><defs><linearGradient id="ldsh" gradientUnits="userSpaceOnUse" x1="386" y1="272" x2="386" y2="150"><stop offset="0" stop-color="#2D6B0B" stop-opacity="0"/><stop offset=".56" stop-color="#2D6B0B" stop-opacity=".85"/><stop offset="1" stop-color="#2D6B0B" stop-opacity="0"/></linearGradient></defs><path class="rb" pathLength="1000" d="M78 150C52 262 122 352 226 352C332 352 392 290 386 206C382 158 356 124 318 124C278 124 252 152 254 188C256 226 300 240 342 228C374 218 394 200 412 172"/><path class="sh" pathLength="1000" d="M78 150C52 262 122 352 226 352C332 352 392 290 386 206C382 158 356 124 318 124C278 124 252 152 254 188C256 226 300 240 342 228C374 218 394 200 412 172"/><path class="ov" pathLength="1000" d="M78 150C52 262 122 352 226 352C332 352 392 290 386 206C382 158 356 124 318 124C278 124 252 152 254 188C256 226 300 240 342 228C374 218 394 200 412 172"/><g class="dq o" style="--q:0"><path d="M293 28L316 54L293 80L270 54Z"/></g><g class="dq b" style="--q:1"><path d="M347 28L370 54L347 80L324 54Z"/></g></svg></div></div></div>
+<div id="ld" aria-hidden="true"><div class="ld-cur"><div class="ld-in"><svg class="ld-mk" viewBox="0 0 2839 1162"><path class="l" fill-rule="evenodd" d="{{LETTERS}}"/>{{DOTS}}</svg></div></div></div>
 <script>
 (function () {
-  var H = document.documentElement, ld = document.getElementById("ld"), cur = ld.querySelector(".ld-cur"), wrap = ld.querySelector(".ld-wrap"), q = ld.querySelector(".ld-q");
-  var rb = q.querySelector(".rb"), sh = q.querySelector(".sh"), ov = q.querySelector(".ov"), dq = [].slice.call(q.querySelectorAll(".dq")), done = false;
+  var H = document.documentElement, ld = document.getElementById("ld"), cur = ld.querySelector(".ld-cur"), inn = ld.querySelector(".ld-in"), mk = ld.querySelector(".ld-mk"), done = false;
   function warm() { var w = window.qdWarm || []; window.qdWarm = null; w.forEach(function (f) { try { f(); } catch (e) { } }); }
   function release() { warm(); if (!H.classList.contains("ld")) return; H.classList.remove("ld"); var h = window.qdHold || []; window.qdHold = null; h.forEach(function (f) { try { f(); } catch (e) { } }); }
   function finish() { if (done) return; done = true; release(); if (ld.parentNode) ld.parentNode.removeChild(ld); }
   var safety = setTimeout(finish, 9000);
-  function tw(d, dl, ez, fn) { return new Promise(function (res) { var s = null; requestAnimationFrame(function f(t) { if (s === null) s = t + dl; var p = (t - s) / d; if (p < 0) { requestAnimationFrame(f); return; } if (p > 1) p = 1; fn(ez(p)); if (p < 1) requestAnimationFrame(f); else res(); }); }); }
-  function quad(t) { return t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2; }
   function ready(cap) {
     return new Promise(function (res) {
       var ok = false; function go() { if (!ok) { ok = true; res(); } }
@@ -51,51 +33,44 @@ html.ld .hero *,html.ld .qh>*{animation-play-state:paused!important}
       function f() {
         if (window.qdWarm || !window.qdType) { setTimeout(f, 50); return; }   /* the page's font stylesheet is put in with the WebGL (warm) */
         var F = document.fonts; if (!F || !F.load) return go();
-        Promise.all([F.load("700 32px 'Thmanyah Sans'", "قدراتي"), F.load("400 17px 'Thmanyah Sans'", "قدراتي")]).then(function () { return F.ready; }).then(function () { requestAnimationFrame(function () { requestAnimationFrame(go); }); }, go);
+        Promise.all([F.load("900 32px 'Thmanyah Sans'", "قدراتي"), F.load("700 32px 'Thmanyah Sans'", "قدراتي"), F.load("400 17px 'Thmanyah Sans'", "قدراتي")]).then(function () { return F.ready; }).then(function () { requestAnimationFrame(function () { requestAnimationFrame(go); }); }, go);
       }
       if (document.readyState === "complete") f(); else addEventListener("load", f);
     });
   }
-  /* GSAP's elastic.out(1, .3), sampled for CSS's linear() */
-  function elastic() {
-    var pts = [];
-    for (var i = 0; i <= 120; i++) { var t = i / 120; pts.push((t === 1 ? 1 : Math.pow(2, -10 * t) * Math.sin((t - .075) * 2 * Math.PI / .3) + 1).toFixed(4)); }
-    return window.CSS && CSS.supports && CSS.supports("animation-timing-function", "linear(0, 1)") ? "linear(" + pts.join(",") + ")" : "cubic-bezier(.34,1.56,.64,1)";
+  /* how long until every diamond is down (as version 1 reads it): the last lands 922ms into each 1.2s wave */
+  var d0 = mk.querySelector(".qd");
+  function restIn() {
+    var a = d0 && d0.getAnimations ? d0.getAnimations()[0] : null;
+    if (!a || a.currentTime === null) return 0;
+    var t = a.currentTime - 450;
+    if (t < 930) return 930 - t;
+    var ph = t % 1200; return ph >= 930 && ph < 1150 ? 0 : (ph < 930 ? 930 - ph : 1200 - ph + 930);
   }
-  var IO2 = "cubic-bezier(.645,.045,.355,1)";
-  /* everything starts on the first frame the screen shows, so no part of it is lost to the page still opening */
   function start() {
   try {
-    wrap.animate([{ transform: "translateY(15%)", opacity: 0 }, { transform: "none", opacity: 1 }], { duration: 1000, easing: IO2, fill: "both" });
-    tw(1000, 0, quad, function (p) {
-      var d = p * 1000;
-      rb.style.strokeDashoffset = 1000 - d;
-      if (d > 880) { ov.style.visibility = "visible"; ov.style.strokeDasharray = (d - 880) + " 2000"; }
-    }).then(function () { setTimeout(warm, 30); });
-    sh.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 250, delay: 720, easing: "linear", fill: "both" });
-    var EL = elastic(), popped = Promise.all(dq.map(function (g, i) {
-      var a = g.animate([{ transform: "scaleY(0)" }, { transform: "none" }], { duration: 1000, delay: 750 + i * 110, easing: EL, fill: "both" });
-      return a.finished.then(function () { g.style.transform = "none"; a.cancel(); });
-    }));
-    var isReady = false, hopT = null, gone = false, early = new Promise(function (r) { setTimeout(r, 1250); });
-    popped.then(function () { if (!isReady) { q.classList.add("hop"); hopT = performance.now(); } });
-    Promise.all([early, ready(6500)]).then(function () {
-      isReady = true;
-      if (hopT === null) return lift();
-      var ph = (performance.now() - hopT) % 1200, wait = ph < 760 ? 760 - ph : 0;   /* the second diamond lands 742ms into the wave */
-      setTimeout(function () { q.classList.remove("hop"); lift(); }, wait);
+    setTimeout(warm, 30);   /* the WebGL and the font are set up while the logo stands still and its diamonds hop on the GPU */
+    var gone = false;
+    ready(6500).then(function go() {
+      if (gone) return;
+      var w = restIn(); if (w > 0) return setTimeout(go, w);
+      gone = true; lift();
     });
-    /* the panel lifts from the bottom, its corners rounded, and the hero comes in under it */
+    /* the panel lifts from the bottom, its corners rounded, and the hero comes in under it: the panel slides up by its
+       height while what is inside it slides down by as much (so it stays where it was, cut by the rising edge, as a
+       clip would cut it) and the logo drifts up on its own */
     function lift() {
-      if (gone) return; gone = true;
+      [].forEach.call(mk.querySelectorAll(".qd"), function (q) { q.style.animation = "none"; });
       release(); ld.style.pointerEvents = "none";
-      wrap.animate([{ transform: "none", opacity: 1 }, { transform: "translateY(-15%)", opacity: 1 }], { duration: 1000, delay: 50, easing: IO2, fill: "forwards" });
-      cur.animate([{ clipPath: "inset(0 0 0 0 round 0 0 56px 56px)" }, { clipPath: "inset(0 0 100% 0 round 0 0 56px 56px)" }], { duration: 1000, easing: "cubic-bezier(.5,0,0,1)", fill: "forwards" }).finished.then(function () { clearTimeout(safety); finish(); });
+      var P = cur.offsetHeight, E = "cubic-bezier(.5,0,0,1)";
+      cur.animate([{ transform: "none" }, { transform: "translateY(" + (-P) + "px)" }], { duration: 1000, easing: E, fill: "forwards" });
+      inn.animate([{ transform: "none" }, { transform: "translateY(" + P + "px)" }], { duration: 1000, easing: E, fill: "forwards" });
+      mk.animate([{ transform: "none" }, { transform: "translateY(-40%)" }], { duration: 1000, delay: 50, easing: "cubic-bezier(.645,.045,.355,1)", fill: "forwards" })
+        .finished.then(function () { clearTimeout(safety); finish(); });
     }
   } catch (e) { finish(); }
   }
   var kicked = false; function kick() { if (!kicked) { kicked = true; start(); } }
-  /* it starts once the page has been read: the page's first layout would otherwise stall its first second on a slow phone */
   function begin() { requestAnimationFrame(function () { requestAnimationFrame(kick); }); }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", begin); else begin();
   setTimeout(kick, 2500);

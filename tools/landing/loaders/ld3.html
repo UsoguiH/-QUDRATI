@@ -11,7 +11,7 @@
      colours, and the hero is under the last -->
 <style>
 html.ld{overflow:hidden;scrollbar-gutter:stable}
-html.ld .hero *,html.ld .qh>*{animation-play-state:paused!important}
+html.ld .hero *,html.ld .hero h1 .w::before,html.ld .hero h1 .w::after,html.ld .qh>*{animation-play-state:paused!important}
 #ld{position:fixed;inset:0;z-index:1000;overflow:hidden;will-change:transform;contain:strict}
 #ld .ld-sw{position:absolute;inset:0;width:100%;height:100%;display:block;overflow:visible}
 #ld .ld-sw path{fill:none;stroke-width:3000;stroke-linecap:round;stroke-dasharray:1 3;stroke-dashoffset:0}
@@ -42,7 +42,7 @@ html.ld .hero *,html.ld .qh>*{animation-play-state:paused!important}
       function f() {
         if (window.qdWarm || !window.qdType) { setTimeout(f, 50); return; }   /* the page's font stylesheet is put in with the WebGL (warm) */
         var F = document.fonts; if (!F || !F.load) return go();
-        Promise.all([F.load("700 32px 'Thmanyah Sans'", "قدراتي"), F.load("400 17px 'Thmanyah Sans'", "قدراتي")]).then(function () { return F.ready; }).then(function () { requestAnimationFrame(function () { requestAnimationFrame(go); }); }, go);
+        Promise.all([F.load("900 32px 'Thmanyah Sans'", "قدراتي"), F.load("700 32px 'Thmanyah Sans'", "قدراتي"), F.load("400 17px 'Thmanyah Sans'", "قدراتي")]).then(function () { return F.ready; }).then(function () { requestAnimationFrame(function () { requestAnimationFrame(go); }); }, go);
       }
       if (document.readyState === "complete") f(); else addEventListener("load", f);
     });

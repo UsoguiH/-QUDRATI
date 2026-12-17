@@ -35,9 +35,7 @@ const ra = by((s) => ![qd, ty, hole, alef].includes(s))[0];
 if (!hole || !alef || !ra) throw new Error("could not tell the letters apart");
 const G = { qd: qd.d + " " + hole.d, r: ra.d, a: alef.d, ty: ty.d };
 
-const strokes = JSON.parse(fs.readFileSync(path.join(__dirname, "strokes.json"), "utf8"));
-const masks = Object.keys(G).map((k) => `<mask id="ldw-${k}" class="wm" maskUnits="userSpaceOnUse" x="-60" y="-60" width="2960" height="1290">${strokes[k].map(([d, w]) => `<path d="${d}" stroke-width="${w}" pathLength="1"/>`).join("")}</mask>`).join("");
-const fill = (t) => t.replace(/\{\{MASKS\}\}/g, masks).replace(/\{\{QD\}\}/g, G.qd).replace(/\{\{R\}\}/g, G.r).replace(/\{\{A\}\}/g, G.a).replace(/\{\{TY\}\}/g, G.ty).replace(/\{\{DOTS\}\}/g, dots.join(""));
+const fill = (t) => t.replace(/\{\{LETTERS\}\}/g, letters).replace(/\{\{QD\}\}/g, G.qd).replace(/\{\{R\}\}/g, G.r).replace(/\{\{A\}\}/g, G.a).replace(/\{\{TY\}\}/g, G.ty).replace(/\{\{DOTS\}\}/g, dots.join(""));
 
 for (const v of [1, 2, 3]) {
   let s = home;
@@ -56,9 +54,9 @@ for (const v of [1, 2, 3]) {
   s = once(s, "  addEventListener(\"resize\", soon);\n  draw();\n})();", "  addEventListener(\"resize\", soon);\n  draw();\n});", "ribbon warm end");
   // the page's font is switched on at the same moment: applying it lays the whole page out again
   {
-    const m = s.match(/<link rel="stylesheet" href="([^"]+type\.css[^"]*)" media="print" onload="this\.media='all'">/);
+    const m = s.match(/<link rel="stylesheet" href="([^"]+type\.css[^"]*)" media="print" onload="this\.media='all';qdFt\(\)">/);
     if (!m) throw new Error("font link");
-    s = once(s, m[0], `<script>qdW(function(){var l=document.createElement("link");l.rel="stylesheet";l.href="${m[1]}";l.onload=l.onerror=function(){window.qdType=1};document.head.appendChild(l)})</script>`, "font warm");
+    s = once(s, m[0], `<script>qdW(function(){var l=document.createElement("link");l.rel="stylesheet";l.href="${m[1]}";l.onload=l.onerror=function(){window.qdType=1;window.qdFt&&qdFt()};document.head.appendChild(l)})</script>`, "font warm");
   }
   s = once(s, " muted playsinline autoplay preload", " muted playsinline preload", "autoplay");
   s = once(s, 'window.addEventListener("load", function () {\n  /* the flame plays once', 'window.addEventListener("load", function () { (window.qdHold ? function (f) { window.qdHold.push(f); } : function (f) { f(); })(function () {\n  /* the flame plays once', "flame");

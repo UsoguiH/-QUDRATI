@@ -301,7 +301,7 @@ Qudrati (learnqudrati.com) is a free, independent browser game for practising th
 # تعرّف على قدراتي Qudrati — تدرّب على القسم الكمي في القدرات وأنت تلعب
 
 - الرابط: https://learnqudrati.com/welcome
-- آخر تحديث: 2026-12-16
+- آخر تحديث: 2026-12-17
 - الوصف: قدراتي لعبة مجانية للتدريب على القسم الكمي في اختبار القدرات: ٢٥٥ سؤالاً أصلياً بحلولها في ٢٦ درساً، و٤٠٣ قوانين، واختبار محاكي بمؤقّت، بدون تسجيل.
 
 # قدراتي : تدرّب على القسم الكمي في اختبار القدرات وأنت تلعب!
@@ -4347,12 +4347,12 @@ Qudrati (learnqudrati.com) is a free, independent browser game for practising th
 # عن قدراتي (Qudrati): من نحن وكيف نكتب الأسئلة ونصحّحها
 
 - الرابط: https://learnqudrati.com/about.html
-- آخر تحديث: 2026-12-15
+- آخر تحديث: 2026-12-17
 - الوصف: قدراتي (learnqudrati.com) لعبة مجانية مستقلة مفتوحة المصدر للتدريب على القسم الكمي: ٢٥٥ سؤالاً أصلياً في ٢٦ درساً. كيف نكتبها ونفحصها ونصحّحها.
 
 # عن قدراتي (Qudrati): من نحن، ومن أين تأتي الأسئلة، وكيف نصحّحها
 
-آخر تحديث: ١٥ ديسمبر ٢٠٢٦
+آخر تحديث: ١٧ ديسمبر ٢٠٢٦
 
 قدراتي (learnqudrati.com) لعبة مجانية ومفتوحة المصدر للتدريب على القسم الكمي في اختبار القدرات العامة لطلاب الثانوية في السعودية: دروس قصيرة، وأسئلة بأسلوب الاختبار مع حلها خطوة بخطوة، وهدف يومي وسلسلة أيام. تطوّره وتشغّله شركة «تحقق». مشروع مستقل غير تابع لهيئة تقويم التعليم والتدريب، يعمل في المتصفح بلا حساب إلزامي (الملف اختياري: اسم يُحفظ على جهازك فقط)، ويحفظ تقدّمك على جهازك.
 
@@ -4429,6 +4429,10 @@ Qudrati (learnqudrati.com) is a free, independent browser game for practising th
 نستقبل البلاغات والاقتراحات في [صفحة البلاغات على GitHub](https://github.com/UsoguiH/-QUDRATI/issues)، بالعربية أو الإنجليزية.
 
 ويمكنك أن [تضيف قدراتي إلى مصادرك المفضّلة في Google](https://www.google.com/preferences/source?q=learnqudrati.com)، فتُميَّز لك صفحاته بشارة «مفضّل» حين تظهر في إجابات Google بالذكاء الاصطناعي.
+
+## الاعتمادات
+
+نموذج الجوال ثلاثي الأبعاد في [صفحة التعريف بقدراتي](https://learnqudrati.com/welcome): «[Apple iPhone 15 Pro Max Black](https://sketchfab.com/3d-models/apple-iphone-15-pro-max-black-df17520841214c1792fb8a44c6783ee7)» من [polyman](https://sketchfab.com/Polyman_3D)، برخصة [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)، بلون مختلف وشاشات من قدراتي. Apple وiPhone علامتان تجاريتان لشركة Apple Inc.
 
 ## أسئلة شائعة
 
