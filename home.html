@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#58CC02">
-<script>(function(){var H=document.documentElement,s=null;H.classList.add("mmjs");try{s=sessionStorage.getItem("qdLd");sessionStorage.setItem("qdLd","1")}catch(e){}if(!s&&!(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches)){H.classList.add("ld");H.classList.add("ldx");window.qdHold=[];window.qdWarm=[]}window.qdW=function(f){window.qdWarm?window.qdWarm.push(f):f()}})()</script>
+<script>(function(){var H=document.documentElement;H.classList.add("mmjs");H.classList.add("ld");H.classList.add("ldx");window.qdHold=[];window.qdWarm=[];window.qdW=function(f){window.qdWarm?window.qdWarm.push(f):f()}})()</script>
 <script>(function(){var H=document.documentElement,k=0;function go(){if(!k){k=1;window.qdLn&&qdLn();H.classList.remove("fw")}}H.classList.add("fw");setTimeout(go,1500);window.qdFt=function(){var F=document.fonts;if(!F||!F.load)return go();Promise.all([F.load("900 32px 'Thmanyah Sans'","قدراتي"),F.load("400 17px 'Thmanyah Sans'","قدراتي")]).then(function(){requestAnimationFrame(go)},go)}})()</script>
 <title>تعرّف على قدراتي Qudrati — تدرّب على القسم الكمي في القدرات وأنت تلعب</title>
 <meta name="description" content="قدراتي لعبة مجانية للتدريب على القسم الكمي في اختبار القدرات: ٢٥٥ سؤالاً أصلياً بحلولها في ٢٦ درساً، و٤٠٣ قوانين، واختبار محاكي بمؤقّت، بدون تسجيل.">
@@ -785,9 +785,9 @@ h2,h3,.big,.mmc-t,.ab-t{font-weight:700}
      (read with Playwright and from its own GSAP timeline, 2026-12-16): at a landing once the font is in, never before the
      first wave has landed (about 1.4s), the panel lifts away from the bottom with rounded corners and a soft shadow (1s,
      cubic-bezier(.5,0,0,1)) while the logo rises a little, and the hero is under it. Theirs is a clip-path, which runs
-     on the main thread; here the panel slides up and its inside slides down by as much, so the GPU plays it. Once a
-     visit (sessionStorage qdLd), never under reduced motion and never without JS: the head script sets html.ldx, which shows
-     it, and html.ld, which holds the hero and goes as the lift starts (the hiding rule was first on .ld and hid the panel
+     on the main thread; here the panel slides up and its inside slides down by as much, so the GPU plays it. On every
+     load («everytime i احدث الصفحه i want the animation apper again»), whatever the reduced-motion setting, as the
+     hero itself; never without JS: the head script sets html.ldx, which shows it, and html.ld, which holds the hero and goes as the lift starts (the hiding rule was first on .ld and hid the panel
      before it moved). It waits for the page and its font, at most 6.5s, and a 9s guard
      removes it whatever happens (a faster exit on a slow line was built and the user had it dropped the same day) -->
 <style>
@@ -806,7 +806,7 @@ html.ld .hero *,html.ld .qh>*{animation-play-state:paused!important}
 <script>
 (function () {
   var H = document.documentElement, ld = document.getElementById("ld"), cur = ld.querySelector(".ld-cur"), inn = ld.querySelector(".ld-in"), mk = ld.querySelector(".ld-mk"), done = false;
-  if (!H.classList.contains("ldx")) { ld.parentNode.removeChild(ld); return; }   /* seen this visit, or reduced motion: the page is there at once */
+  if (!H.classList.contains("ldx")) { ld.parentNode.removeChild(ld); return; }
   function warm() { var w = window.qdWarm || []; window.qdWarm = null; w.forEach(function (f) { try { f(); } catch (e) { } }); }
   function release() { warm(); if (!H.classList.contains("ld")) return; if (window.qdLn) qdLn(260); H.classList.remove("ld");   /* the title starts a moment after the page is let in, once what that sets going has run */ var h = window.qdHold || []; window.qdHold = null; h.forEach(function (f) { try { f(); } catch (e) { } }); }
   function finish() { if (done) return; done = true; release(); if (ld.parentNode) ld.parentNode.removeChild(ld); }
