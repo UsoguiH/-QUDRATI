@@ -5,11 +5,14 @@
      very bad and make 255 questions to 1000+ … make the banner very very very amazing»): the welcome page as a card, its
      art on the left (the boy holding his 99% under the gold node, the green node and the flame, captured off home.html
      into art.webp with every sign at rest and the gold node level; the gem was taken out and the lines thinned on
-     2026-12-17: «delete this one … make the background lines less … this one is jumping dont make it jumping»), the owner's diamond logo, «الكمّي صار لعبة!» in Thmanyah Sans 900 with its swashes,
+     2026-12-17: «delete this one … make the background lines less … this one is jumping dont make it jumping»), the owner's diamond logo, the hook in Thmanyah Sans 900 with its swashes,
      and «١٠٠٠+ سؤال وتمرين» and «مجاناً» as the site's lipped buttons, on the page's warm white with contour lines.
+     Since the same day the hook is «تأسيس كمّي مضبوط، وأنت مبسوط!», two lines of one size, the first without swashes so it
+     fits (the user: «make it hook تأسيس مضبوط، وأنت مبسوط! and add كمي»), there is no disc behind the art, and the badge's
+     lavender sliver is painted over in its purple when the art is captured.
      To redraw it: open this page at 1200 × 630, take a 2× screenshot, reduce it to 1200 × 630 and to 256 colours
      (about 175 KB; WhatsApp wants it small), save it over assets/og.png and raise the ?v= on every og:image that names
-     it (3 since that day), so WhatsApp fetches it again. ?v=b is a green version that was not picked -->
+     it (4 since the hook), so WhatsApp fetches it again. ?v=b is a green version that was not picked -->
 <link rel="stylesheet" href="/assets/landing/type.css">
 <style>
 html,body{margin:0}
@@ -25,21 +28,29 @@ svg.topo{position:absolute;inset:0;width:1200px;height:630px}
 .v-b .disc{background:rgba(255,255,255,.14)}
 .art{position:absolute;left:30px;top:58px;height:520px;filter:drop-shadow(0 18px 24px rgba(58,58,56,.14))}
 .txt{position:absolute;right:58px;top:0;bottom:8px;width:572px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:0}
-.mark{width:226px;height:auto;margin:0 0 22px}
+.mark{width:204px;height:auto;margin:0 0 18px}
 .mark path{}
 .v-b .mark [data-part="body"]{fill:#fff}
-h1{margin:0;font-weight:900;font-size:116px;line-height:1.26;letter-spacing:-1px;white-space:nowrap}
+.kick{margin:0 0 4px;font-weight:900;font-size:70px;line-height:1.25;white-space:nowrap;color:#3A3A38;font-feature-settings:"calt","liga"}
+h1{margin:0;font-weight:900;line-height:1.22;letter-spacing:-1px;white-space:nowrap}
+h1 .l1{font-feature-settings:"calt","liga"}
+.h-c .art{left:22px;top:84px;height:476px}
+.h-c .txt{right:50px;width:640px}
+.h-c h1{font-size:70px}
+h1 .ln{display:block}
 .v-a h1{color:#3A3A38}.v-a .k1{color:#1487C8}.v-a .k2{color:#3F9E00}
 .v-b h1{color:#fff}.v-b .k1{color:#fff}.v-b .k2{color:#FFD900}
-.chips{display:flex;gap:14px;margin-top:32px;align-items:center}
+.chips{display:flex;gap:18px;margin-top:30px;align-items:center}
 .chip{font-weight:900;font-size:39px;line-height:1;padding:16px 26px 18px;border-radius:22px;white-space:nowrap}
 .v-a .chip.g{background:#58CC02;color:#fff;box-shadow:0 6px 0 #46A302}
 .v-a .chip.y{background:#FFC800;color:#7A4C00;box-shadow:0 6px 0 #E6A000}
+.v-a .chip.w{background:#fff;color:#3A3A38;box-shadow:0 0 0 3px #E5E5E5,0 6px 0 3px #E5E5E5;font-size:31px;padding:15px 20px 17px}
+
+.chev{width:30px;height:30px;fill:none;stroke:currentColor;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
 .v-b .chip.g{background:#fff;color:#3F9E00;box-shadow:0 6px 0 rgba(0,0,0,.16)}
 .v-b .chip.y{background:#FFC800;color:#7A4C00;box-shadow:0 6px 0 #E6A000}
 </style></head><body><div class="c">
 <svg class="topo" viewBox="0 0 1200 630" id="topo"></svg>
-<div class="disc"></div>
 <img class="art" src="art.webp" alt="">
 <div class="txt">
 <svg class="mark" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2839 1162">
@@ -52,11 +63,11 @@ h1{margin:0;font-weight:900;font-size:116px;line-height:1.26;letter-spacing:-1px
 <path data-part="dot" fill="#13A1E1" d="M784 996L862 1079L784 1162L706 1079Z"/>
 <path data-part="dot" fill="#13A1E1" d="M628 996L706 1079L628 1162L550 1079Z"/>
 </svg>
-<h1><span class="k1">الكمّي</span> صار<br><span class="k2">لعبة!</span></h1>
+<h1><span class="ln l1">تأسيس <span class="k1">كمّي</span> مضبوط،</span><span class="ln l2 k2">وأنت مبسوط!</span></h1>
 <div class="chips"><span class="chip g">١٠٠٠+ سؤال وتمرين</span><span class="chip y">مجاناً</span></div>
 </div></div>
 <script>
-document.body.className="v-"+(new URLSearchParams(location.search).get("v")||"a");
+var Q=new URLSearchParams(location.search);document.body.className="v-"+(Q.get("v")||"a")+" h-"+(Q.get("h")||"c");
 /* contour lines: nested closed curves round two centres, their radius bent by a few slow sines */
 (function(){var t=document.getElementById("topo"),out="";
 function ring(cx,cy,r,k,ph){var pts=[],n=72;for(var i=0;i<n;i++){var a=i/n*Math.PI*2,rr=r*(1+.10*Math.sin(3*a+ph)+.06*Math.sin(5*a+ph*1.7+k)+.04*Math.sin(2*a-ph));pts.push([cx+rr*Math.cos(a)*1.25,cy+rr*Math.sin(a)])}
