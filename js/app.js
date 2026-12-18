@@ -9104,17 +9104,21 @@ function renderWelcome() {
     <div class="wl-body">
       ${welcomeHero()}
       ${WORDMARK ? `<h1 class="wl-title wl-mark"><span class="qs-sr">قدراتي</span>${WORDMARK}</h1>` : `<h1 class="wl-title">قدراتي</h1>`}
-      <p class="wl-sub">تدرّب على القسم الكمي — درساً بعد درس</p>
-      <div class="login-badges wl-badges"><span>حيل تختصر الوقت</span><span>مجاني بالكامل</span><span>تعلّم وأنت تلعب</span></div>
+      <p class="wl-sub">حيل القسم الكمي اللي تخلّيك تحل السؤال في ثواني</p>
+      <div class="login-badges wl-badges"><span>تحدي ٣ دقائق</span><span>بدون تسجيل</span><span>مجاني</span></div>
     </div>
     <div class="wl-cta">
-      <button class="btn" onclick="A.obStart()">ابدأ الآن</button>
+      <button class="btn" onclick="A.firstRun()">جرّب التحدي</button>
     </div>
   </div>`;
   window.scrollTo(0, 0);
 }
 function renderLogin() { renderWelcome(); }
-A.login = function () { A.obStart(); };
+/* the first run lives in js/firstrun.js: two lessons played before a single
+   question is asked about the student. The old walk-through stays as the
+   fallback for a page that does not load that file (the dev harnesses). */
+A.firstRun = function () { if (window.FR) FR.start(); else A.obStart(); };
+A.login = function () { A.firstRun(); };
 A.loginGuest = function () { S.user = { name: "ضيف", guest: true }; save(); afterLogin(); };
 
 /* "إليك ما ستحصل عليه". Duolingo can afford one vague line here because
@@ -9948,6 +9952,7 @@ A.placeScratch = function () { if (obLocked()) return; snd("first-lesson-enter")
 
 function afterLogin() {
   S.joined = S.joined || todayKey();
+  if (!S.placeAsked && window.FR && FR.canResume()) { FR.resume(); return; }
   if (!S.placeAsked && !Object.keys(S.lessons || {}).length) { A.obStart(); return; }
   save(); render();
 }
@@ -10906,6 +10911,10 @@ window.__QI = new Proxy({}, { get: (t, n) => { if (typeof n !== "string") return
 /* the rules are ready before the first screen is drawn: a rule a finished lesson holds is counted in time for the path's card
    (QA, 2026-11-08: backfilled after boot, it showed only after a tab change) */
 if (window.LAWX) LAWX.ready();
+/* the first run (js/firstrun.js) gets the save and the lesson's own pieces;
+   its markup calls FR.* from onclick, so the result is a global */
+window.FR = window.FirstRun ? window.FirstRun({ get S() { return S; }, get OB() { return OB; }, set OB(v) { OB = v; },
+  $app, X_SVG, TIMER_SVG, CHECK_BADGE, BULB_SVG, ico, mascot, sayHtml, sayPlay, sayStop, obFrame, obTop, obReact, obSide, obLocked, obGoalFx, goalSay, glTiles, glWave, GOALS, OB_GOALS, DAILY_GOAL, qCount, goalTime, learnChoices, learnFmt, paintRadios, snd, sndWarm, sndBad, sndTap, cvTone, buzz, playCorrect, ansBuzz, answerFx, answerFxFail, fxPaintBar, fxClear, fxReduced, adWave, fbClear, dailyTick, save, toAr, toast, allLessons, learnSet, learnRec, gainXP, gainGems, todayKey, bumpStreak, showStreakCelebration, go, renderWelcome }) : null;
 boot();
 netBar();
 })();

@@ -1,0 +1,203 @@
+/* ============================================================
+   FIRST RUN — js/firstrun.js
+   Only what the first run adds. Its lesson screens are the
+   lesson's own (.screen-session .screen-learn), its talking
+   screens the onboarding's own (.ob-screen), so the answer
+   motion, the sheet and the bar look exactly as they do later.
+   ============================================================ */
+
+/* the big sum: one line, never broken mid-sum */
+.fr-big { font-size: 30px; letter-spacing: 1px; white-space: nowrap; }
+.fr-big .nw { white-space: nowrap; }
+@media (max-width: 360px) { .fr-big { font-size: 25px; } }
+
+/* the hook's chips carry a glyph */
+.fr-chips span { display: inline-flex; align-items: center; gap: 5px; }
+.fr-chips img { display: block; }
+
+/* ---------- the trick: tap two numbers that make 100 ---------- */
+.fr-nums {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px;
+  margin: 4px 0 14px; position: relative;
+}
+.fr-nums .fr-n {
+  position: relative; min-height: 70px; font-size: 30px; font-weight: 800;
+  border-radius: 16px; animation: fadeUp .35s ease backwards;
+}
+.fr-nums .fr-n:nth-child(2) { animation-delay: .06s; }
+.fr-nums .fr-n:nth-child(3) { animation-delay: .12s; }
+.fr-nums .fr-n:nth-child(4) { animation-delay: .18s; }
+.fr-n.sel { border-color: var(--blue-border); background: var(--blue-light); color: var(--blue-dk); }
+/* a found pair: Duolingo's right chip (adWave adds .ad-ok), then it rests */
+.fr-n.ad-ok, .fr-chip.ad-ok, .fr-sum.ad-ok {
+  border-style: solid; border-color: var(--green-pale); background: var(--green-bg); color: var(--green-dk);
+}
+.fr-nums.solved { display: none; }
+.fr-n.used { background: var(--green-bg); border-color: var(--green-pale); color: var(--green-dk); opacity: .55; pointer-events: none; }
+
+.fr-sums { display: grid; grid-template-columns: repeat(2, auto); justify-content: center; justify-items: center; gap: 8px 10px; min-height: 12px; }
+.fr-total { grid-column: 1 / -1; }
+.fr-nums.solved + .fr-sums { gap: 12px; margin-top: 8px; }
+.fr-nums.solved + .fr-sums .fr-sum { font-size: 22px; padding: 8px 14px; }
+.fr-nums.solved + .fr-sums .fr-total { font-size: 30px; }
+.fr-sum {
+  position: relative; display: inline-flex; align-items: center; gap: 8px;
+  padding: 6px 16px; border-radius: 13px; background: #fff;
+  border: 2px solid var(--line); border-bottom-width: 4px;
+  font-size: 21px; font-weight: 700; color: var(--ink);
+  animation: tilePop .22s ease;
+}
+.fr-sum b { font-weight: 800; color: var(--green-dk); }
+.fr-total { font-size: 25px; border-color: var(--green-pale); background: var(--green-bg); color: var(--green-dk); }
+
+/* فهيم's corner on a lesson screen */
+.fr-coach {
+  display: flex; align-items: flex-end; gap: 8px; margin-top: 16px;
+  transition: opacity .2s ease;
+  animation: fadeUp .35s .2s ease backwards;
+}
+.fr-coach.off { opacity: 0; pointer-events: none; }
+.fr-coach-duo { width: 64px; height: auto; flex-shrink: 0; }
+.fr-coach-say {
+  position: relative; flex: 1; min-width: 0;
+  padding: 10px 14px; border-radius: 16px; background: #fff;
+  border: 2px solid var(--line);
+  font-size: 16px; font-weight: 700; line-height: 1.55; color: var(--ink);
+}
+/* the bubble points at him (he stands on the right, in RTL) */
+.fr-coach-say::before {
+  content: ""; position: absolute; right: -9px; bottom: 16px; width: 14px; height: 14px;
+  background: #fff; border-right: 2px solid var(--line); border-top: 2px solid var(--line);
+  transform: rotate(45deg);
+}
+.fr-coach-say .w { opacity: 0; transition: opacity .12s ease; }
+.fr-coach-say .w.on { opacity: 1; }
+.fr-coach-say .hl, .fr-coach-say .hl-w .hl { color: var(--blue-dk); }
+
+/* ---------- lesson two: tap the operation that goes first ---------- */
+.fr-expr {
+  display: flex; align-items: center; justify-content: center; gap: 8px; flex-wrap: nowrap;
+  min-height: 96px; padding: 14px 10px; margin: 0 0 6px;
+  background: #fff; border: 2px solid var(--line); border-radius: 18px; box-shadow: 0 2px 0 var(--line);
+  font-size: 34px; font-weight: 800; color: var(--ink);
+}
+.fr-tok { padding: 0 2px; }
+.fr-grp { display: inline-flex; align-items: center; gap: 8px; padding: 2px 6px; border-radius: 14px; transition: background .2s ease, transform .3s ease; }
+.fr-grp.hot { background: var(--green-bg); color: var(--green-dk); transform: scale(.88); }
+.fr-op {
+  min-width: 54px; height: 54px; border-radius: 14px; padding: 0 8px;
+  background: var(--blue-light); color: var(--blue-dk);
+  border: 2px solid var(--blue-border); border-bottom-width: 4px;
+  font: inherit; font-size: 30px; font-weight: 800; line-height: 1; cursor: pointer;
+  animation: opPulse 1.6s 1.2s ease-in-out infinite;
+}
+.fr-op:active { transform: translateY(2px); border-bottom-width: 2px; }
+@keyframes opPulse { 0%, 100% { box-shadow: 0 0 0 0 rgba(28, 176, 246, 0); } 50% { box-shadow: 0 0 0 6px rgba(28, 176, 246, .18); } }
+.fr-chip { position: relative; font-size: 32px; min-width: 70px; padding: 6px 16px; text-align: center; animation: tilePop .22s ease; }
+.fr-final { font-size: 40px; min-width: 96px; }
+
+/* ---------- lesson two: the rule as a ladder ---------- */
+.fr-rule2 .ln-h { margin-bottom: 14px; }
+.fr-ladder { display: flex; flex-direction: column; gap: 8px; text-align: start; }
+.fr-rung {
+  display: flex; align-items: center; gap: 12px;
+  padding: 10px 14px; border-radius: 14px; background: #fff;
+  border: 2px solid var(--line); border-bottom-width: 4px;
+  font-size: 18px; animation: fadeUp .35s var(--d) ease backwards;
+}
+.fr-rung b { flex: 1; font-weight: 800; color: var(--ink); }
+.fr-rk {
+  width: 30px; height: 30px; border-radius: 50%; flex-shrink: 0;
+  display: grid; place-items: center; background: var(--purple-tint); color: var(--purple-dk);
+  font-weight: 800; font-size: 16px;
+}
+.fr-rs { font-weight: 800; color: var(--purple-dk); font-size: 20px; direction: ltr; }
+.fr-rule-note {
+  display: flex; align-items: flex-start; gap: 8px; margin-top: 12px; padding: 10px 12px;
+  border-radius: 14px; background: var(--gold-bg); color: #7A5D00; text-align: start;
+  font-size: 15px; font-weight: 700; line-height: 1.55;
+  animation: fadeUp .35s var(--d) ease backwards;
+}
+.fr-rule-note svg { width: 20px; height: 20px; flex-shrink: 0; margin-top: 2px; }
+
+/* ---------- the reveal: the difference in seconds ---------- */
+.fr-reveal { display: flex; flex-direction: column; align-items: center; text-align: center; width: 100%; padding-top: 6px; }
+.fr-rv-duo { width: 118px; height: auto; animation: frPop .5s cubic-bezier(.34, 1.56, .64, 1) backwards; }
+.fr-rv-kick { margin-top: 6px; font-size: 14px; font-weight: 800; color: var(--purple-dk); letter-spacing: .3px; }
+.fr-rv-head { margin: 2px 0 14px; font-size: 34px; font-weight: 800; line-height: 1.25; color: var(--green-dk); }
+.fr-bars { display: flex; flex-direction: column; gap: 12px; width: 100%; }
+.fr-bar {
+  display: grid; grid-template-columns: 72px 1fr auto 24px; align-items: center; gap: 10px;
+  padding: 12px 14px; border-radius: 16px; background: #fff; border: 2px solid var(--line); border-bottom-width: 4px;
+}
+.fr-bar-l { font-size: 15px; font-weight: 800; color: var(--gray); text-align: start; }
+.fr-bar-track { height: 14px; border-radius: 999px; background: #F2F2F2; overflow: hidden; direction: rtl; }
+.fr-bar-track i { display: block; height: 100%; width: 0; border-radius: inherit; transition: width .7s cubic-bezier(.2, .8, .2, 1); }
+.fr-bar.on .fr-bar-track i { width: var(--w); }
+.fr-bar.slow .fr-bar-track i { background: var(--orange); }
+.fr-bar.fast .fr-bar-track i { background: var(--green); }
+.fr-bar-v { font-size: 20px; font-weight: 800; color: var(--ink); min-width: 62px; text-align: end; font-variant-numeric: tabular-nums; }
+.fr-bar-v small { font-size: 13px; color: var(--gray); }
+.fr-bar.fast .fr-bar-v { color: var(--green-dk); }
+.fr-bar-mk { width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; font-size: 13px; font-weight: 800; color: #fff; }
+.fr-bar-mk.ok { background: var(--green); }
+.fr-bar-mk.no { background: var(--red); }
+.fr-bar-mk svg { width: 15px; height: 15px; }
+.fr-rv-line { margin: 16px 4px 0; font-size: 17px; font-weight: 700; line-height: 1.6; color: var(--ink); text-wrap: pretty; }
+.fr-rv-line .hl, .fr-rv-line .hl-w .hl { color: var(--blue-dk); }
+.fr-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; width: 100%; }
+.fr-stat {
+  display: flex; flex-direction: column; align-items: center; gap: 2px;
+  padding: 14px 8px; border-radius: 16px; background: #fff; border: 2px solid var(--line); border-bottom-width: 4px;
+}
+.fr-stat b { font-size: 30px; font-weight: 800; color: var(--green-dk); line-height: 1.2; }
+.fr-stat span { font-size: 14px; font-weight: 700; color: var(--gray); }
+.fr-rv .ob-cta { display: flex; flex-direction: column; gap: 6px; }
+
+/* ---------- the plan ---------- */
+.fr-plan {
+  display: flex; flex-direction: column; gap: 0; width: 100%;
+  border-radius: 18px; background: #fff; border: 2px solid var(--line); border-bottom-width: 4px;
+  overflow: hidden; animation: fadeUp .4s var(--se, .3s) ease backwards;
+}
+.fr-plan-row {
+  display: grid; grid-template-columns: 30px auto 1fr; align-items: center; gap: 10px;
+  padding: 13px 16px; border-top: 2px solid var(--line); font-size: 16px;
+}
+.fr-plan-row:first-child { border-top: 0; }
+.fr-plan-row span img { display: block; }
+.fr-plan-row b { font-weight: 800; color: var(--gray); }
+.fr-plan-row em { font-style: normal; font-weight: 800; color: var(--ink); text-align: end; }
+.fr-plan-row.good em { color: var(--green-dk); }
+.fr-plan-row.warn em { color: var(--orange-dk); }
+.fr-plan-up {
+  margin: 0 12px 12px; padding: 10px; border-radius: 12px;
+  border: 2px solid var(--orange); background: var(--orange-bg); color: var(--orange-dk);
+  font: inherit; font-size: 15px; font-weight: 800; cursor: pointer;
+}
+
+/* hold to commit: the button fills from the right under the finger */
+.fr-hold { position: relative; overflow: hidden; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+.fr-hold span { position: relative; z-index: 1; }
+.fr-hold-fill {
+  position: absolute; inset: 0; z-index: 0; display: block;
+  background: rgba(255, 255, 255, .35);
+  transform: scaleX(0); transform-origin: 100% 50%;
+}
+.fr-hold.held { transform: translateY(2px) scale(.985); }
+.fr-hold.done { background: var(--green); }
+.fr-hold.done .fr-hold-fill { background: rgba(255, 255, 255, .2); }
+
+@media (max-height: 640px) {
+  .fr-rv-duo { width: 84px; }
+  .fr-rv-head { font-size: 28px; margin-bottom: 10px; }
+  .fr-nums .fr-n { min-height: 58px; font-size: 26px; }
+  .fr-coach-duo { width: 50px; }
+  .fr-expr { min-height: 80px; font-size: 30px; }
+  .fr-plan-row { padding: 10px 14px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fr-op { animation: none; }
+  .fr-bar-track i { transition: none; }
+}
+@keyframes frPop { from { transform: scale(.3) translateY(20px); opacity: 0; } to { transform: none; opacity: 1; } }
