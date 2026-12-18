@@ -9109,6 +9109,7 @@ function renderWelcome() {
     </div>
     <div class="wl-cta">
       <button class="btn" onclick="A.firstRun()">جرّب التحدي</button>
+      <button class="login-skip wl-restore" onclick="A.restoreShow()">عندي رمز تقدّم من جهاز ثاني</button>
     </div>
   </div>`;
   window.scrollTo(0, 0);
@@ -9251,7 +9252,9 @@ function sayPlay(delay) {
     }, SAY_STEP);
   }, delay == null ? SAY_AT : delay);
 }
-const buzz = ms => { try { if (navigator.vibrate && (S.haptic === undefined ? S.sound !== false : S.haptic)) navigator.vibrate(ms); } catch (e) { } };
+/* a phone only vibrates after the student has touched the page: a screen drawn on load (a reload mid-first-run, the
+   first time back) used to call it anyway, and the browser logged an error for each blocked call */
+const buzz = ms => { try { if (navigator.userActivation && !navigator.userActivation.hasBeenActive) return; if (navigator.vibrate && (S.haptic === undefined ? S.sound !== false : S.haptic)) navigator.vibrate(ms); } catch (e) { } };
 /* he answers the pick: the bubble says his reaction and he gives a small hop —
    Duolingo's Duo "writes down" the answer at this beat */
 function obReact(text) {
@@ -9954,6 +9957,8 @@ function afterLogin() {
   S.joined = S.joined || todayKey();
   if (!S.placeAsked && window.FR && FR.canResume()) { FR.resume(); return; }
   if (!S.placeAsked && !Object.keys(S.lessons || {}).length) { A.obStart(); return; }
+  /* the first time back after the first run: one tap into today's lesson (js/firstrun.js; only a save the first run made) */
+  if (window.FR && FR.welcomeBack && FR.welcomeBack()) return;
   save(); render();
 }
 /* dev harness: open the first run on one step (preview.html#ob-goal …) */

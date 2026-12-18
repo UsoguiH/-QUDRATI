@@ -40,7 +40,7 @@ window.FirstRun = function (K) {
   /* ---------- the steps ---------- */
   const L1 = ["r1", "trick", "r2"];
   const L2 = ["g2", "tap2", "rule2", "q2a", "q2b", "q2c", "exam2"];
-  const STEPS = ["hook"].concat(L1, ["reveal", "cliff"], L2, ["win2", "when", "aim", "goal", "plan"]);
+  const STEPS = ["hook"].concat(L1, ["reveal", "cliff"], L2, ["win2", "when", "aim", "goal", "plan", "remind"]);
   const ASKS = ["when", "aim", "goal", "plan"];
 
   /* ---------- the numbers ---------- */
@@ -386,9 +386,12 @@ window.FirstRun = function (K) {
     obState();
     const t1 = F.t1 || 0, t2 = F.t2 || 0, x = t2 > 0 ? t1 / t2 : 1;
     const faster = F.ok2 && x >= 1.15;
+    /* a first round that ran long (a phone call, a second read) makes the ratio
+       absurd — «×٣٩» reads as a bug — so past ×٦ the seconds saved speak instead */
+    const gain = x > 6 ? `وفّرت ${fmtSec(t1 - t2)} ثانية` : `أسرع ×${fmtX(x)}`;
     let head, line;
-    if (!F.ok1 && F.ok2) { head = faster ? `صح، وأسرع ×${fmtX(x)}` : "من غلط… إلى صح"; line = "الأولى طاحت، والثانية — وهي أكبر — *جبتها*. هذا اللي تسويه الحيلة."; }
-    else if (faster) { head = `أسرع ×${fmtX(x)}`; line = "وهذي *أول حيلة* بس. في الاختبار عندك قرابة دقيقة للسؤال — كل ثانية توفّرها تروح للسؤال الصعب."; }
+    if (!F.ok1 && F.ok2) { head = faster ? `صح، و${gain}` : "من غلط… إلى صح"; line = "الأولى طاحت، والثانية — وهي أكبر — *جبتها*. هذا اللي تسويه الحيلة."; }
+    else if (faster) { head = gain; line = "وهذي *أول حيلة* بس. في الاختبار عندك قرابة دقيقة للسؤال — كل ثانية توفّرها تروح للسؤال الصعب."; }
     else if (F.ok2) { head = "سريع من أول!"; line = "أنت أصلاً سريع — والحيلة تخليك *أدق* لما تكبر الأرقام. في الاختبار عندك قرابة دقيقة للسؤال."; }
     else { head = "الحيلة صارت معك"; line = "الثانية طاحت؟ عادي — أول مرة دايماً كذا. *الحيلة تثبت مع التكرار*، وبترجع لك في الدروس."; }
     const max = Math.max(t1, t2, .1);
@@ -398,7 +401,9 @@ window.FirstRun = function (K) {
         <b class="fr-bar-v" data-t="${t}">${fmtSec(0)}<small> ث</small></b>
         <span class="fr-bar-mk ${ok ? "ok" : "no"}">${ok ? CHECK_BADGE : "✕"}</span>
       </div>`;
-    const share = navigator.share || navigator.clipboard ? `<button class="login-skip" onclick="FR.share()">شارك نتيجتك</button>` : "";
+    /* the dare goes out as a picture: a story card is what gets passed around,
+       a link with a line of text is not. It is drawn now, so the tap shares at once */
+    const share = `<button class="fr-share" id="frShare" onclick="FR.share()" hidden><span class="fr-share-th" aria-hidden="true"><img id="frShareImg" alt=""></span><span class="fr-share-tx"><b>تحدَّ ربعك</b><small>صورة جاهزة للستوري</small></span></button>`;
     obFrame(`<div class="fr-reveal">
         ${mascot(faster || F.ok2 ? "celebrate" : "encourage", "fr-rv-duo")}
         <div class="fr-rv-kick">الدرس الأول خلص</div>
@@ -427,15 +432,99 @@ window.FirstRun = function (K) {
     const hd = $(".fr-rv-head");
     if (hd && window.gsap && !reduced()) gsap.fromTo(hd, { scale: .6, opacity: 0 }, { scale: 1, opacity: 1, duration: .45, delay: .95, ease: "back.out(2.4)" });
     lessonDone("tens", F.ok1 && F.ok2 ? 100 : F.ok1 || F.ok2 ? 50 : 0);
+    cardReady();
   };
+  const HOST = /learnqudrati/.test(location.hostname) ? location.host : "learnqudrati.com";
+  const HOME = /learnqudrati/.test(location.hostname) ? location.origin + "/" : "https://learnqudrati.com/";
+  function shareText() {
+    return F && F.ok2 && F.t2
+      ? `حليتها في ${fmtSec(F.t2)} ثانية. تقدر أسرع؟ ${plus(R2.n)}`
+      : `تقدر تجمعها في ١٠ ثواني؟ ${plus(R2.n)}`;
+  }
+  /* ---------- the story card: 1080×1920, the dare and the student's own seconds ---------- */
+  function cardReady() {
+    if (!F) return;
+    const run = F;
+    drawCard().then(blob => {
+      if (!blob || F !== run) return;
+      run.card = new File([blob], "qudrati-challenge.png", { type: "image/png" });
+      const b = $("#frShare"), img = $("#frShareImg");
+      if (!b || !img) return;
+      img.src = URL.createObjectURL(blob);
+      b.hidden = false;
+    }).catch(() => {});
+  }
+  function drawCard() {
+    const W = 1080, H = 1920, FONT = '"Baloo Bhaijaan 2", "Segoe UI", Tahoma, sans-serif';
+    const fonts = document.fonts && document.fonts.load ? Promise.all([document.fonts.load(`800 80px ${FONT}`), document.fonts.load(`700 40px ${FONT}`)]).catch(() => {}) : Promise.resolve();
+    const pic = new Promise(res => { const im = new Image(); im.onload = () => res(im); im.onerror = () => res(null); im.src = "assets/mascot/qaddour-celebrate.png"; });
+    return Promise.all([fonts, pic]).then(([, im]) => new Promise(res => {
+      const c = document.createElement("canvas"); c.width = W; c.height = H;
+      const x = c.getContext("2d");
+      x.direction = "rtl"; x.textAlign = "center"; x.textBaseline = "middle";
+      const font = (w, px) => { x.font = `${w} ${px}px ${FONT}`; };
+      const fit = (t, w, px, max) => { font(w, px); while (x.measureText(t).width > max && px > 20) { px -= 2; font(w, px); } };
+      const rr = (x0, y0, w, h, r) => { x.beginPath(); x.moveTo(x0 + r, y0); x.arcTo(x0 + w, y0, x0 + w, y0 + h, r); x.arcTo(x0 + w, y0 + h, x0, y0 + h, r); x.arcTo(x0, y0 + h, x0, y0, r); x.arcTo(x0, y0, x0 + w, y0, r); x.closePath(); };
+      const g = x.createLinearGradient(0, 0, 0, H); g.addColorStop(0, "#58CC02"); g.addColorStop(1, "#3E9A00");
+      x.fillStyle = g; x.fillRect(0, 0, W, H);
+      /* a few quiet sums in the background, the app's own colours */
+      x.globalAlpha = .1; x.fillStyle = "#fff"; font(800, 120);
+      [["١٠٠", 170, 470], ["+", 930, 380], ["×", 140, 1640], ["١٠", 940, 1700], ["٪", 900, 140]].forEach(([t, a, b]) => x.fillText(t, a, b));
+      x.globalAlpha = 1;
+      x.fillStyle = "#fff"; font(800, 112); x.fillText("قدراتي", W / 2, 140);
+      font(700, 44); x.globalAlpha = .9; x.fillText("القسم الكمي — بالحيل", W / 2, 222); x.globalAlpha = 1;
+      /* the card */
+      x.save(); x.shadowColor = "rgba(0,0,0,.18)"; x.shadowOffsetY = 18; x.shadowBlur = 0;
+      x.fillStyle = "#fff"; rr(70, 600, W - 140, 1000, 64); x.fill(); x.restore();
+      if (im) x.drawImage(im, W / 2 - 170, 300, 340, 340);
+      const ok = F.ok2 && F.t2, t1 = F.t1 || 0, t2 = F.t2 || 0, faster = ok && t1 > t2 * 1.15;
+      x.fillStyle = "#58A700";
+      fit(ok ? `حليتها في ${fmtSec(t2)} ثانية` : "تقدر تجمعها في ١٠ ثواني؟", 800, 92, W - 260);
+      x.fillText(ok ? `حليتها في ${fmtSec(t2)} ثانية` : "تقدر تجمعها في ١٠ ثواني؟", W / 2, 745);
+      x.fillStyle = "#4B4B4B"; font(800, 60); x.fillText(ok ? "تقدر أسرع مني؟" : "بدون آلة حاسبة", W / 2, 845);
+      /* the sum itself, as the dare */
+      x.fillStyle = "#F7F7F7"; rr(130, 920, W - 260, 200, 40); x.fill();
+      x.strokeStyle = "#E5E5E5"; x.lineWidth = 6; x.stroke();
+      /* a canvas does not order a run of Arabic-Indic numbers the way the page does:
+         right-to-left marks around each sign keep the first number on the right */
+      const dare = "\u200F" + R2.n.map(toAr).join(" \u200F+\u200F ") + " \u200F=\u200F ؟";
+      x.fillStyle = "#4B4B4B"; fit(dare, 800, 88, W - 320); x.fillText(dare, W / 2, 1022);
+      if (faster) {
+        const max = Math.max(t1, t2, .1), row = (lbl, t, col, y) => {
+          x.textAlign = "right"; x.fillStyle = "#777"; fit(lbl, 800, 44, 230); x.fillText(lbl, W - 140, y);
+          x.fillStyle = "#F2F2F2"; rr(300, y - 20, 380, 40, 20); x.fill();
+          const w = Math.max(40, 380 * t / max); x.fillStyle = col; rr(300 + 380 - w, y - 20, w, 40, 20); x.fill();
+          x.textAlign = "left"; x.fillStyle = "#4B4B4B"; font(800, 48); x.fillText(fmtSec(t) + " ث", 140, y);
+          x.textAlign = "center";
+        };
+        row("قبل الحيلة", t1, "#FF9600", 1235);
+        row("بعد الحيلة", t2, "#58CC02", 1335);
+        x.fillStyle = "#A568CC"; font(800, 46); x.fillText("الحيلة؟ تلقاها في قدراتي", W / 2, 1480);
+      } else {
+        x.fillStyle = "#777"; font(700, 46); x.fillText("فيها حيلة تخليك تشوفها بنظرة", W / 2, 1250);
+        x.fillStyle = "#A568CC"; font(800, 50); x.fillText("تلقاها في قدراتي — مجاناً", W / 2, 1360);
+      }
+      x.fillStyle = "#fff"; font(800, 58); x.fillText("جرّب التحدي", W / 2, 1720);
+      font(800, 64); x.direction = "ltr"; x.fillText(HOST, W / 2, 1810);
+      c.toBlob(b => res(b), "image/png");
+    }));
+  }
   FR.share = function () {
-    const t1 = F.t1 || 0, t2 = F.t2 || 0;
-    const text = F.ok2 && t1 > t2 * 1.15
-      ? `جمعت أربعة أرقام في ${fmtSec(t1)} ثانية… وبعد حيلة وحدة صرت أحلها في ${fmtSec(t2)} ثانية. جرّب أنت:`
-      : `تعلمت حيلة تخليني أجمع الأرقام الكبيرة بنظرة. جرّبها:`;
-    const url = location.origin + location.pathname;
-    if (navigator.share) { navigator.share({ title: "قدراتي", text, url }).catch(() => {}); return; }
-    navigator.clipboard.writeText(text + " " + url).then(() => toast("انسخت — الصقها لربعك"), () => {});
+    if (!F) return;
+    snd("choice-select");
+    const f = F.card, text = shareText();
+    try {
+      if (f && navigator.canShare && navigator.canShare({ files: [f] })) { navigator.share({ files: [f], text: text + " " + HOME }).catch(() => {}); return; }
+    } catch (e) {}
+    if (f) {
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(f); a.download = f.name;
+      document.body.appendChild(a); a.click(); a.remove();
+      toast("انحفظت الصورة — نزّلها ستوري وتحدَّ ربعك");
+      return;
+    }
+    if (navigator.share) { navigator.share({ title: "قدراتي", text, url: HOME }).catch(() => {}); return; }
+    if (navigator.clipboard) navigator.clipboard.writeText(text + " " + HOME).then(() => toast("تم نسخ التحدي — الصقه لربعك"), () => {});
   };
 
   /* ---------- the cliffhanger ---------- */
@@ -745,12 +834,118 @@ window.FirstRun = function (K) {
     K.S.placeAsked = true; K.S.introSeen = true;
     const up = bumpStreak();
     save();
+    /* the day's flame plays over this screen, not over the path: on the path the
+       tab bar sits above the celebration and hid its «متابعة» (a tap there hit
+       the tab bar). After it, tomorrow is fixed before the student leaves */
     setTimeout(() => {
       clearAll();
-      F = null; K.OB = null;
-      go("path");
-      if (up) showStreakCelebration(K.S.streak.count, () => go("path"));
+      const next = () => { if (!F) return; F.dir = 1; F.i = STEPS.indexOf("remind"); show(); };
+      if (up) showStreakCelebration(K.S.streak.count, next); else next();
     }, 450);
   }
+
+  /* ---------- tomorrow, fixed now: a time, and a reminder that does not need us ----------
+     Without a server there is no push, so the reminder lives where the student
+     already looks: their own calendar. Naming the hour is the point — a plan
+     with a when and a where is kept far more often than a plain intention. */
+  const TIMES = [{ h: 16, t: "٤ العصر" }, { h: 19, t: "٧ المسا" }, { h: 21, t: "٩ الليل" }, { h: 23, t: "١١ الليل" }];
+  const timeLbl = h => (TIMES.find(o => o.h === h) || TIMES[2]).t;
+  /* the node's next short lesson, the one tomorrow opens */
+  function nextLesson() {
+    const first = allLessons()[0], L = learnSet(first.key);
+    if (!L || !L.lessons) return null;
+    const done = learnRec(first.key).done, li = L.lessons.findIndex(l => done.indexOf(l.id) < 0);
+    return li < 0 ? null : { first, li, les: L.lessons[li] };
+  }
+  function teaser(nx, kick) {
+    if (!nx) return "";
+    if (nx.les.id === "series") return `<div class="fr-tease"><span class="fr-tease-k">${kick}</span><div class="fr-tease-big"><span class="nw">١ + ٢ + ٣ + … + ١٠٠</span></div><span class="fr-tease-s">تجمعها كلها بخطوة وحدة</span></div>`;
+    if (nx.les.id === "ops") return `<div class="fr-tease"><span class="fr-tease-k">${kick}</span><div class="fr-tease-big"><span class="nw">٢ + ٣ × ٤</span></div><span class="fr-tease-s">الفخ المشهور — أغلب اللي يستعجلون يطيحون فيه</span></div>`;
+    return `<div class="fr-tease"><span class="fr-tease-k">${kick}</span><div class="fr-tease-t">${nx.les.title}</div></div>`;
+  }
+  VIEW.remind = function () {
+    obState();
+    F.rem = F.rem || null;
+    obFrame(`${obSide("cheer", "سلسلتك بدأت! *متى أذكّرك بكرة؟*", "اختر الوقت اللي بتكون فاضي فيه")}
+      ${teaser(nextLesson(), "بكرة")}
+      <div class="fr-times" role="radiogroup" aria-label="وقت التذكير">${TIMES.map((o, i) => `<button class="ob-opt fr-time${F.rem === o.h ? " sel" : ""}" role="radio" aria-checked="${F.rem === o.h}" data-v="${o.h}" style="--d:calc(var(--se, .25s) + ${(i * 0.06).toFixed(2)}s)" onclick="FR.remPick(${o.h})"><b>${o.t}</b></button>`).join("")}</div>
+      <p class="ob-note fr-rem-note" id="frRemNote">تذكير يومي في تقويم جوالك — تحذفه وقت ما تبي</p>`,
+      `<button class="btn" id="obGo" onclick="FR.remSet()" ${F.rem ? "" : "disabled"}>حطه في تقويمي</button><button class="login-skip" onclick="FR.finish()">بدون تذكير</button>`,
+      100, "", "fr-remind", false);
+  };
+  FR.remPick = function (h) {
+    if (!F) return;
+    F.rem = h; snd("ob-pick", () => sndTap()); buzz(12);
+    $$(".fr-time").forEach(b => { const on = +b.dataset.v === h; b.classList.toggle("sel", on); b.setAttribute("aria-checked", on); });
+    obReact(`*${timeLbl(h)}* — اتفقنا. درس واحد وتصير سلسلتك *يومين*.`);
+    const go = $("#obGo"); if (go) go.disabled = false;
+  };
+  const pad = n => String(n).padStart(2, "0");
+  /* Android: Google Calendar's own form. Everywhere else: a static calendar file,
+     one per hour (assets/remind/), a daily event at that local hour — iPhone
+     Safari opens it as «add to calendar». The second try always takes the file */
+  FR.remSet = function (file) {
+    if (!F || !F.rem) return;
+    const h = F.rem, d = new Date(Date.now() + 864e5), day = d.getFullYear() + pad(d.getMonth() + 1) + pad(d.getDate());
+    const ua = navigator.userAgent || "", ics = `assets/remind/qudrati-${h}.ics`;
+    const ios = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+    try {
+      if (/Android/.test(ua) && !file) {
+        let tz = ""; try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ""; } catch (e) {}
+        const q = new URLSearchParams({ action: "TEMPLATE", text: "قدراتي: درس اليوم", dates: `${day}T${pad(h)}0000/${day}T${pad(h)}1000`,
+          details: "درس واحد ويكبر حماسك\n" + HOME, recur: "RRULE:FREQ=DAILY;UNTIL=20271231T235959" });
+        if (tz) q.set("ctz", tz);
+        window.open("https://calendar.google.com/calendar/render?" + q.toString(), "_blank", "noopener");
+      } else if (ios) location.href = ics;
+      else { const a = document.createElement("a"); a.href = ics; a.download = "qudrati-reminder.ics"; document.body.appendChild(a); a.click(); a.remove(); }
+    } catch (e) {}
+    K.S.fr = Object.assign(K.S.fr || {}, { rem: h });
+    save();
+    snd("ob-goal-pick"); buzz([20, 40, 60]);
+    obReact(`تم! *موعدنا بكرة ${timeLbl(h)}*. ولو ما طلع التذكير، افتح التقويم وتأكد إنه انضاف.`);
+    const cta = $(".ob-cta");
+    if (cta) cta.innerHTML = `<button class="btn" onclick="FR.finish()">يلا للمسار</button><button class="login-skip" onclick="FR.remSet(true)">ما انضاف؟ نزّل ملف التقويم</button>`;
+  };
+  FR.finish = function () {
+    if (!F) return;
+    snd("continue");
+    if (F.rem) K.S.fr = Object.assign(K.S.fr || {}, { rem: F.rem });
+    save();
+    clearAll();
+    F = null; K.OB = null;
+    go("path");
+  };
+
+  /* ---------- the first time back: one screen, one tap into today's lesson ----------
+     The second day decides more than any other whether a student stays. Coming
+     back to a map of eight nodes asks them to choose; this asks nothing. It shows
+     once, for a student the first run itself started, and never for an old save. */
+  const yKey = () => { const y = new Date(Date.now() - 864e5); return y.getFullYear() + "-" + (y.getMonth() + 1) + "-" + y.getDate(); };
+  FR.welcomeBack = function () {
+    const S = K.S, fr = S.fr;
+    if (!fr || !fr.at || fr.back || fr.at === todayKey() || !S.placeAsked) return false;
+    const nx = nextLesson(); if (!nx) return false;
+    fr.back = todayKey(); save();
+    F = null; K.OB = { dir: 1, pct: 0, fr: true };
+    const st = S.streak || {}, alive = st.last === yKey() && st.count > 0;
+    const onTime = fr.rem && Math.abs(new Date().getHours() + new Date().getMinutes() / 60 - fr.rem) <= 1.5;
+    const say = alive
+      ? `${onTime ? "جيت *على الموعد*!" : "رجعت!"} درس اليوم يخلّي سلسلتك *${toAr(st.count + 1)} أيام*.`.replace("*٢ أيام*", "*يومين*")
+      : "أهلاً من جديد! *ولا يهمك* — سلسلة جديدة تبدأ بدرس واحد اليوم.";
+    obFrame(obTop(alive ? "cheer" : "wave", say, teaser(nx, "درس اليوم") +
+        `<div class="obt-chips fr-chips"><span>${ico("timer", 16)} قرابة ٣ دقائق</span><span>أول سؤال: حيلة أمس</span></div>`),
+      `<button class="btn" onclick="FR.today()">يلا — درس اليوم</button><button class="login-skip" onclick="FR.home()">أشوف المسار</button>`,
+      0, "FR.home()", "ob-hello fr-back", false);
+    setTimeout(() => buzz([30, 140, 70]), 250);
+    return true;
+  };
+  FR.today = function () {
+    const nx = nextLesson();
+    K.OB = null;
+    if (!nx) { go("path"); return; }
+    snd("start-lesson");
+    A.startLearn(nx.first.dom.key, nx.first.les.key, nx.li);
+  };
+  FR.home = function () { snd("continue"); K.OB = null; go("path"); };
   return FR;
 };

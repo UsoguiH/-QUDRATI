@@ -225,3 +225,53 @@
 .gl-list .ob-opt.sel .fr-gm { color: var(--blue-dk); }
 @media (max-height: 640px) { .fr-ring { width: 50px; height: 50px; } .fr-ring-n b { font-size: 17px; } }
 @media (prefers-reduced-motion: reduce) { .fr-ring-arc, .fr-ring.go, .fr-ring.go .fr-ring-arc { animation: none; } }
+
+/* ---------- the reveal's dare: the story card, with its own thumbnail ---------- */
+.fr-share {
+  display: flex; align-items: center; gap: 12px; width: 100%; min-height: 56px;
+  padding: 7px 12px; border-radius: 16px; background: #fff; cursor: pointer;
+  border: 2px solid var(--line); border-bottom-width: 4px; font: inherit; color: var(--ink); text-align: start;
+  animation: fadeUp .35s ease backwards;
+}
+.fr-share[hidden] { display: none; }
+.fr-share:active { transform: translateY(2px); border-bottom-width: 2px; }
+.fr-share-th { width: 27px; height: 48px; flex-shrink: 0; border-radius: 6px; overflow: hidden; background: var(--green); box-shadow: 0 0 0 2px var(--green-pale, #D7FFB8); }
+.fr-share-th img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.fr-share-tx { display: flex; flex-direction: column; line-height: 1.3; }
+.fr-share-tx b { font-size: 16px; font-weight: 800; color: var(--blue-dk); }
+.fr-share-tx small { font-size: 13px; font-weight: 700; color: var(--gray); }
+.fr-rv .ob-cta { gap: 10px; }
+
+/* ---------- tomorrow: what comes next, and when ---------- */
+.fr-tease {
+  display: flex; flex-direction: column; align-items: center; gap: 4px; width: 100%;
+  margin: 14px 0 4px; padding: 12px 14px 14px; border-radius: 18px;
+  background: #FAF3FF; border: 2px dashed var(--purple-pale);
+  animation: fadeUp .4s var(--se, .3s) ease backwards;
+}
+.fr-tease-k { font-size: 13px; font-weight: 800; color: var(--purple-dk); }
+.fr-tease-big { font-size: 26px; font-weight: 800; color: var(--ink); white-space: nowrap; }
+.fr-tease-t { font-size: 20px; font-weight: 800; color: var(--ink); text-align: center; }
+.fr-tease-s { font-size: 14px; font-weight: 700; color: var(--gray); text-align: center; }
+.fr-times { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; width: 100%; margin-top: 12px; }
+.fr-times .fr-time { justify-content: center; min-height: 56px; padding: 10px; }
+.fr-times .fr-time b { font-size: 18px; font-weight: 800; }
+.fr-rem-note { margin-top: 10px; }
+.fr-remind .ob-cta { display: flex; flex-direction: column; gap: 6px; }
+.fr-back .obt .fr-tease { margin-top: 6px; }
+.fr-back .ob-cta { display: flex; flex-direction: column; gap: 6px; }
+@media (max-height: 640px) {
+  .fr-tease { margin-top: 8px; padding: 8px 12px 10px; }
+  .fr-tease-big { font-size: 22px; }
+  .fr-times { gap: 8px; margin-top: 8px; }
+  .fr-times .fr-time { min-height: 46px; padding: 6px; }
+  .fr-share { min-height: 50px; padding: 5px 10px; }
+  .fr-share-th { width: 22px; height: 40px; }
+}
+@media (prefers-reduced-motion: reduce) { .fr-share, .fr-tease { animation: none; } }
+:root[data-motion="reduced"] .fr-share, :root[data-motion="reduced"] .fr-tease { animation: none; }
+
+/* the welcome's way back in for a student with a backup code: it waits for the button's own entrance */
+.wl-cta .wl-restore { font-size: 15px; }
+.wl-in.wl-morph .wl-cta .wl-restore { visibility: hidden; }
+.wl-in.wl-morph.wl-cta-on .wl-cta .wl-restore, .wl-in.wl-morph.wl-landed .wl-cta .wl-restore { visibility: visible; }
