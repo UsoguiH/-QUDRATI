@@ -588,7 +588,7 @@ window.FirstRun = function (K) {
   FR.opt = function (field, v) {
     if (!F) return;
     F[field] = field === "goal" ? +v : v;
-    if (field === "goal") obGoalFx(v); else { snd("ob-pick", () => sndTap()); buzz(12); }
+    if (field === "goal") { obGoalFx(v); ringReplay(v); } else { snd("ob-pick", () => sndTap()); buzz(12); }
     $$(".ob-opt").forEach(b => { const on = b.dataset.v === String(v); b.classList.toggle("sel", on); b.setAttribute("aria-checked", on); });
     const list = field === "exam" ? EXAM : field === "aim" ? AIM : null;
     obReact(list ? list.find(o => o.k === v).say : goalSay(+v));
@@ -613,14 +613,30 @@ window.FirstRun = function (K) {
         const on = F.goal === g;
         return `<button class="ob-opt${on ? " sel" : ""}" role="radio" aria-checked="${on}" data-v="${g}" style="--d:calc(var(--se, .25s) + ${(i * 0.07).toFixed(2)}s)" onclick="FR.opt('goal','${g}')">
           ${g === recGoal() ? `<span class="gl-badge">مقترح لك</span>` : ""}
-          ${glTiles(g)}
-          <span class="ob-tx"><b>${qCount(g)} يومياً</b><span>${goalTime(g)}</span></span>
+          ${goalRing(g, i)}
+          <span class="ob-tx"><b>${qCount(g)} يومياً</b><span>يعني <em class="fr-gm">${toAr(g * 30)} سؤال</em> بالشهر</span></span>
           <span class="gl-tag">${OB_GOALS[g][0]}</span></button>`;
       }).join("")}</div>
       <p class="ob-note">تقدر تغيّره من الإعدادات وقت ما تبي</p>`,
-      askCta(F.goal), askPct("goal"), "FR.back()", "ob-goal", true);
-    if (F.goal != null) setTimeout(() => glWave(F.goal), 700);
+      askCta(F.goal), askPct("goal"), "FR.back()", "ob-goal fr-goal", true);
   };
+  /* a goal drawn as a day's ring with the minutes it costs in its middle: a
+     third, two thirds, a full ring. Picking one draws its ring again */
+  const RING_C = 2 * Math.PI * 21;
+  const RING_TONE = { 5: "var(--green)", 10: "var(--blue)", 20: "var(--orange)" };
+  function goalRing(g, i) {
+    const f = { 5: 1 / 3, 10: 2 / 3, 20: 1 }[g] || .5, mins = Math.max(1, Math.round(g * 36 / 60));
+    return `<span class="fr-ring" style="--tone:${RING_TONE[g] || "var(--blue)"};--len:${(f * RING_C).toFixed(1)};--c:${RING_C.toFixed(1)};--rd:calc(var(--se, .25s) + ${(.15 + i * .1).toFixed(2)}s)" aria-hidden="true">
+      <svg viewBox="0 0 52 52"><circle class="fr-ring-bg" cx="26" cy="26" r="21"/><circle class="fr-ring-arc" cx="26" cy="26" r="21"/></svg>
+      <span class="fr-ring-n"><b>${toAr(mins)}</b><small>${mins >= 3 && mins <= 10 ? "دقائق" : "دقيقة"}</small></span></span>`;
+  }
+  function ringReplay(v) {
+    $$(".gl-list .ob-opt").forEach(b => {
+      const r = b.querySelector(".fr-ring"); if (!r) return;
+      r.classList.toggle("go", false);
+      if (b.dataset.v === String(v)) { void r.offsetWidth; r.classList.toggle("go", true); }
+    });
+  }
   /* the goal that fits the exam: the closer it is, the bigger the suggestion */
   function recGoal() {
     if (!F) return DAILY_GOAL;

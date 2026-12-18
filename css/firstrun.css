@@ -201,3 +201,27 @@
   .fr-bar-track i { transition: none; }
 }
 @keyframes frPop { from { transform: scale(.3) translateY(20px); opacity: 0; } to { transform: none; opacity: 1; } }
+
+/* ---------- the daily goal as a day's ring ---------- */
+.fr-goal .gl-list .ob-opt { gap: 12px; }
+.fr-ring { position: relative; flex-shrink: 0; width: 58px; height: 58px; display: grid; place-items: center; }
+/* the arc starts at the top and runs the way Arabic reads */
+.fr-ring svg { position: absolute; inset: 0; width: 100%; height: 100%; transform: rotate(-90deg) scaleY(-1); }
+.fr-ring circle { fill: none; stroke-width: 6; }
+.fr-ring-bg { stroke: var(--line); }
+.fr-ring-arc {
+  stroke: var(--tone); stroke-linecap: round;
+  stroke-dasharray: var(--len) var(--c);
+  animation: frRing .8s var(--rd, .3s) cubic-bezier(.3, .9, .3, 1) backwards;
+}
+.fr-ring.go .fr-ring-arc { animation: frRing .6s cubic-bezier(.3, .9, .3, 1); }
+.fr-ring.go { animation: frRingPop .45s cubic-bezier(.34, 1.56, .64, 1); }
+@keyframes frRing { from { stroke-dasharray: 0 var(--c); } }
+@keyframes frRingPop { 0% { transform: scale(1); } 40% { transform: scale(1.12); } 100% { transform: scale(1); } }
+.fr-ring-n { position: relative; display: flex; flex-direction: column; align-items: center; line-height: 1; }
+.fr-ring-n b { font-size: 19px; font-weight: 800; color: var(--ink); }
+.fr-ring-n small { font-size: 9.5px; font-weight: 800; color: var(--gray); margin-top: 2px; }
+.fr-gm { font-style: normal; font-weight: 800; color: var(--ink); }
+.gl-list .ob-opt.sel .fr-gm { color: var(--blue-dk); }
+@media (max-height: 640px) { .fr-ring { width: 50px; height: 50px; } .fr-ring-n b { font-size: 17px; } }
+@media (prefers-reduced-motion: reduce) { .fr-ring-arc, .fr-ring.go, .fr-ring.go .fr-ring-arc { animation: none; } }
