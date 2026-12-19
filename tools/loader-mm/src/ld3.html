@@ -1,0 +1,148 @@
+<!-- loader:start — «شريطة القاف» on mindmarket.com's preloader (2026-12-19; the owner: «i want it to make [this] the
+     loading and timing exactly like https://mindmarket.com/ exactly», then «clone the same timing exactly and their dot
+     motion and exactly like their dot»). Read from their own GSAP timeline (Preloader.astro…xSRRisHR.js) and checked
+     against 3,100 samples of their page filmed at a tenth of its speed (tools/loader-mm/lab.html): on a white panel a
+     «ق» drawn as one thick green ribbon. Everything is timed from the panel's first painted frame (0):
+       mark      fades in and rises from 15% of its height, 0 to 1s, power2.inOut; rises to -15%, 1.30 to 2.30s, power2.inOut
+       ribbon    drawn from its start, 0 to 1s, power1.inOut
+       shadow    fades in, linear, 0.25s, from the moment the line reaches it (theirs at .39 and .58s; ours at .50s)
+       diamonds  grow from their top edge, scaleY 0 to 1, elastic.out(1, .3), 1s from .75s (their dot), never hop
+       panel     at 1.25s, whatever the page is doing, lifts away from the bottom in 1s, cubic-bezier(.5,0,0,1); it is
+                 100% + 50px tall and its bottom corners are 50px, shrinking with what is left of it (theirs is a
+                 clip-path, inset(0 0 0 0 round 0 0 50px 50px) to inset(0 0 100%)); here the panel is a body, a strip
+                 and two quarter discs, and what is inside it a box sliding up with its inside sliding down, all
+                 transforms the GPU plays, so a busy page never stops it
+       page      let in at 1.25s; the header drops and the title starts 0.2s after, as their menu and title do
+       gone      at 2.30s, when their timeline ends
+     Their mark is 20rem wide from 1000px (15rem under it, their rem 15 to 21.5px), 428:369; ours fills the same box.
+     They show no loading screen at all under 700px or on a touch screen; here it plays on phones too, at the size
+     theirs has under 1000px. The ribbon and diamonds are painted by a worker (OffscreenCanvas) so a slow phone never
+     sees them freeze; without it the same drawing runs on the page's thread once the page has been read. On every
+     load, whatever the reduced-motion setting; never without JS (html.ldx, set by the head script, shows it); a 9s
+     guard removes it whatever happens -->
+<style>
+html.ld{overflow:hidden;scrollbar-gutter:stable}
+html:not(.ldx) #ld{display:none}
+html.ld .hero *,html.ld .qh>*{animation-play-state:paused!important}
+html.ldx .qh>*{animation-delay:.2s}html.ldx .qh>.qh-cta{animation-delay:.32s}
+#ld{position:fixed;inset:0;z-index:1000;overflow:hidden;contain:strict}
+#ld>i{position:absolute;display:block;background:#FFFFFF;will-change:transform}
+#ld .ld-a{left:0;top:0;width:100%;height:calc(100% + 1px)}
+#ld .ld-b{left:0;top:100%;width:100%;height:50px;transform-origin:50% 0}
+#ld .ld-l,#ld .ld-r{top:100%;width:50px;height:50px}
+#ld .ld-l{left:0;border-bottom-left-radius:50px;transform-origin:0 0}
+#ld .ld-r{right:0;border-bottom-right-radius:50px;transform-origin:100% 0}
+#ld .ld-c{position:absolute;left:0;top:0;width:100%;height:calc(100% + 50px);overflow:hidden;will-change:transform}
+#ld .ld-in{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;will-change:transform}
+#ld .ld-mk{opacity:0;will-change:transform,opacity}
+#ld .ld-cv{display:block;width:241px;height:208px}
+</style>
+<div id="ld" aria-hidden="true"><i class="ld-a"></i><i class="ld-b"></i><i class="ld-l"></i><i class="ld-r"></i><div class="ld-c"><div class="ld-in"><div class="ld-mk"><canvas class="ld-cv" width="241" height="208"></canvas></div></div></div></div>
+<script>
+(function () {
+  var H = document.documentElement, ld = document.getElementById("ld"), done = false;
+  if (!H.classList.contains("ldx")) { ld.parentNode.removeChild(ld); return; }
+  var q = function (s) { return ld.querySelector(s); }, A = q(".ld-a"), B = q(".ld-b"), CL = q(".ld-l"), CR = q(".ld-r"), C = q(".ld-c"), inn = q(".ld-in"), mk = q(".ld-mk"), cv = q(".ld-cv");
+  var SP = +window.qdLdSpeed || 1;   /* 1 on the site; the lab page plays it at a quarter and a tenth */
+  /* the drawing, in a worker (self is the worker) or, without OffscreenCanvas, on this page (self a stand-in): the «ق»
+     in its own units (the ribbon 961.41 long, 42 wide; the diamonds 54 × 60 at x 287 and 351, their top at y 22) */
+  function LDW(self) {
+    var X, cvs, K, OX, OY, T0, S = 1, raf = self.requestAnimationFrame ? self.requestAnimationFrame.bind(self) : function (f) { return setTimeout(function () { f(self.performance.now()); }, 8); };
+    var LEN = 961.41, u = LEN / 1000, RIB, GR, DQ = [287, 351], G = "#7AC029", DBG = 0, FT = [];
+    function cl(x) { return x < 0 ? 0 : x > 1 ? 1 : x; }
+    function quad(t) { return t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2; }   /* GSAP power1.inOut */
+    function elastic(t) { return t <= 0 ? 0 : t >= 1 ? 1 : Math.pow(2, -10 * t) * Math.sin((t - .075) * 2 * Math.PI / .3) + 1; }   /* GSAP elastic.out(1, .3) */
+    function frame(t) {
+      X.setTransform(1, 0, 0, 1, 0, 0); X.clearRect(0, 0, cvs.width, cvs.height);
+      X.setTransform(K, 0, 0, K, OX, OY);
+      X.lineWidth = 42; X.lineCap = "round"; X.lineJoin = "round";
+      var d = quad(cl(t)) * 1000;
+      if (d > 0) { X.strokeStyle = G; X.setLineDash([d * u, 2 * LEN]); X.lineDashOffset = 0; X.stroke(RIB); }
+      var sa = cl((t - .5) / .25), sl = Math.min(150, d - 485);
+      if (sa > 0 && sl > 0) { X.globalAlpha = sa; X.strokeStyle = GR; X.setLineDash([sl * u, 2 * LEN]); X.lineDashOffset = -485 * u; X.stroke(RIB); X.globalAlpha = 1; }
+      if (d > 880) { X.strokeStyle = G; X.setLineDash([(d - 880) * u, 2 * LEN]); X.lineDashOffset = -880 * u; X.stroke(RIB); }
+      X.setLineDash([]); X.fillStyle = G;
+      var s = elastic(t - .75);
+      if (s > 0) for (var i = 0; i < 2; i++) {
+        var cx = DQ[i];
+        X.save(); X.translate(cx, 22); X.scale(1, s); X.translate(-cx, -22);
+        X.beginPath(); X.moveTo(cx, 22); X.lineTo(cx + 27, 52); X.lineTo(cx, 82); X.lineTo(cx - 27, 52); X.closePath(); X.fill(); X.restore();
+      }
+    }
+    function draw(ts) {
+      var t = (self.performance.timeOrigin + ts - T0) * S / 1000;
+      if (DBG) FT.push(Math.round(t * 1000));
+      if (t >= 1.75) { frame(9); if (DBG) self.postMessage({ c: "log", ft: FT }); return; }   /* every part has landed: the last frame stays */
+      frame(t); raf(draw);
+    }
+    self.onmessage = function (e) {
+      var m = e.data;
+      if (m.c === "init") {
+        cvs = m.canvas; X = cvs.getContext("2d"); K = m.K; OX = m.OX; OY = m.OY; DBG = m.dbg;
+        RIB = new Path2D("M78 150C52 262 122 352 226 352C332 352 392 290 386 206C382 158 356 124 318 124C278 124 252 152 254 188C256 226 300 240 342 228C374 218 394 200 412 172");
+        GR = X.createLinearGradient(386, 272, 386, 150); GR.addColorStop(0, "rgba(45,107,11,0)"); GR.addColorStop(.56, "rgba(45,107,11,.85)"); GR.addColorStop(1, "rgba(45,107,11,0)");
+      } else if (m.c === "go") { T0 = m.T0; S = m.S; raf(draw); }
+    };
+  }
+  function warm() { var w = window.qdWarm || []; window.qdWarm = null; w.forEach(function (f) { try { f(); } catch (e) { } }); }
+  function release() { warm(); if (!H.classList.contains("ld")) return; if (window.qdLn) qdLn(200); H.classList.remove("ld"); var h = window.qdHold || []; window.qdHold = null; h.forEach(function (f) { try { f(); } catch (e) { } }); }
+  var W = null, safety = setTimeout(finish, 9000 / SP);
+  function finish() { if (done) return; done = true; release(); if (W && W.terminate) W.terminate(); if (ld.parentNode) ld.parentNode.removeChild(ld); }
+  /* GSAP's power2.inOut as keyframes, so the mark moves on their curve and not on a bezier that comes close to it */
+  function p2(t) { return t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
+  function rise(a, b, op) { var k = [], n = 40; for (var i = 0; i <= n; i++) { var e = p2(i / n), f = { offset: i / n, transform: "translateY(" + (a + (b - a) * e).toFixed(3) + "%)" }; if (op) f.opacity = e.toFixed(4); k.push(f); } return k; }
+  try {
+    /* their mark: 20rem wide from 1000px, 15rem under it, their rem 15px from 1000 to 1199px, 19px from 2000px, 21.5px
+       from 2400px, else clamp(16px, 15.65px + .1087vw, 17px); its box 428:369, its drawing (442 × 377) fitted inside; ours,
+       x 51.6 to 432.8 and y 22 to 373, fills the place their drawing takes */
+    var vw = innerWidth, fs = vw >= 2400 ? 21.5 : vw >= 2000 ? 19 : vw >= 1000 && vw < 1200 ? 15 : Math.min(17, Math.max(16, 15.6528 + vw * .001087));
+    var bw = (vw >= 1000 ? 20 : 15) * fs, bh = bw * 369 / 428, s9 = Math.min(bw / 442, bh / 377), iw = 442 * s9, ih = 377 * s9;
+    var k = Math.min(iw / 381.23, ih / 351), dpr = Math.min(window.devicePixelRatio || 1, 3);
+    cv.style.width = bw + "px"; cv.style.height = bh + "px";
+    cv.width = Math.round(bw * dpr); cv.height = Math.round(bh * dpr);
+    var sx = cv.width / bw, K = k * sx, OX = ((bw - 381.23 * k) / 2 - 51.55 * k) * sx, OY = ((bh - 351 * k) / 2 - 22 * k) * sx;
+    var off = null;
+    try {
+      if (cv.transferControlToOffscreen && window.Worker && window.Blob && window.URL) {
+        W = new Worker(URL.createObjectURL(new Blob(["(" + LDW + ")(self);"], { type: "text/javascript" })));
+        off = cv.transferControlToOffscreen();
+        W.postMessage({ c: "init", canvas: off, K: K, OX: OX, OY: OY, dbg: !!window.qdLdDbg }, [off]);
+        W.onmessage = function (e) { if (e.data && e.data.c === "log") window.qdLdLog = e.data.ft; };   /* the lab reads how often it drew */
+      }
+    } catch (e) { W = null; off = null; }
+    if (!W) {   /* no OffscreenCanvas: the same drawing on this page's thread */
+      var St = { performance: { timeOrigin: performance.timeOrigin || 0, now: function () { return performance.now(); } }, requestAnimationFrame: function (f) { return requestAnimationFrame(f); }, postMessage: function (m) { window.qdLdLog = m.ft; } };
+      LDW(St); W = { postMessage: function (m) { St.onmessage({ data: m }); } };
+      W.postMessage({ c: "init", canvas: cv, K: K, OX: OX, OY: OY, dbg: !!window.qdLdDbg });
+    }
+    var worker = !!off;
+    function go(T0) {
+      window.qdLdT0 = T0;
+      W.postMessage({ c: "go", T0: (performance.timeOrigin || 0) + T0, S: SP });
+      function an(el, k, o) { o.duration /= SP; if (o.delay) o.delay /= SP; var a = el.animate(k, o); a.id = "ld"; a.startTime = T0; return a; }
+      an(mk, rise(15, 0, true), { duration: 1000, fill: "both" });
+      an(mk, rise(0, -15), { duration: 1000, delay: 1300, fill: "forwards" });
+      /* the lift, scheduled now so it starts at 1.25s on the GPU even when the page is busy then: the body's foot rises
+         to H(1 - e), the strip and the corners under it shrink from 50px to nothing as e goes to 1 */
+      var Hh = ld.offsetHeight, Ww = ld.offsetWidth, E = function () { return { duration: 1000, delay: 1250, easing: "cubic-bezier(.5,0,0,1)", fill: "forwards" }; };
+      an(A, [{ transform: "translateY(0)" }, { transform: "translateY(" + (-Hh) + "px)" }], E());
+      an(B, [{ transform: "translateY(0) scale(" + (Ww - 98) / Ww + ",1)" }, { transform: "translateY(" + (-Hh) + "px) scale(" + (Ww + 2) / Ww + ",0)" }], E());
+      an(CL, [{ transform: "translateY(0) scale(1)" }, { transform: "translateY(" + (-Hh) + "px) scale(0)" }], E());
+      an(CR, [{ transform: "translateY(0) scale(1)" }, { transform: "translateY(" + (-Hh) + "px) scale(0)" }], E());
+      an(C, [{ transform: "translateY(0)" }, { transform: "translateY(" + (-Hh - 50) + "px)" }], E());
+      an(inn, [{ transform: "translateY(0)" }, { transform: "translateY(" + (Hh + 50) + "px)" }], E());
+      var at = function (ms, f) { setTimeout(f, Math.max(0, ms / SP - (performance.now() - T0))); };
+      at(1250, function () { release(); ld.style.pointerEvents = "none"; });
+      at(2300, function () { clearTimeout(safety); finish(); });
+      /* with the drawing off this thread the WebGL and the font are set up at once; on this thread, once it is drawn */
+      setTimeout(warm, worker ? 30 : 1030);
+    }
+    var kicked = false; function kick(ts) { if (!kicked) { kicked = true; go(typeof ts === "number" ? ts : performance.now()); } }
+    /* in a worker it starts on the panel's first painted frame; on this thread, once the page has been read */
+    function begin() { requestAnimationFrame(function () { requestAnimationFrame(kick); }); }
+    if (worker || document.readyState !== "loading") begin(); else document.addEventListener("DOMContentLoaded", begin);
+    setTimeout(kick, 2500);
+  } catch (e) { finish(); }
+})();
+</script>
+<!-- loader:end -->

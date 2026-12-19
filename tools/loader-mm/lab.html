@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Loader lab</title>
+<style>
+:root{--bg:#16181a;--card:#202326;--line:#33373b;--ink:#eceff1;--dim:#9aa3ab;--g:#7AC029;--gd:#58A700}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:1240px;margin:0 auto;padding:18px 16px 48px}
+h1{font-size:20px;margin:0 0 2px}
+.sub{color:var(--dim);margin:0 0 14px}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}
+.bar button{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:7px 14px;cursor:pointer}
+.bar button.on{background:var(--g);border-color:var(--g);color:#10200a;font-weight:700}
+.bar .rp{background:#fff;color:#111;font-weight:700;border-color:#fff}
+.bar .sp{flex:1}
+.t{font-variant-numeric:tabular-nums;color:var(--dim);min-width:150px;text-align:right}
+.stage{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.pane{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px}
+.pane h2{font-size:13px;font-weight:600;margin:0 0 8px;color:var(--dim)}
+.pane h2 b{color:var(--ink)}
+.box{position:relative;width:100%;overflow:hidden;border-radius:8px;background:#000}
+.box video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000}
+.box .fr{position:absolute;left:0;top:0;border:0;transform-origin:0 0;background:#fff}
+.note{color:var(--dim);font-size:12.5px;margin:8px 2px 0}
+.tl{position:relative;height:46px;margin:14px 0 6px;background:var(--card);border:1px solid var(--line);border-radius:10px}
+.tl .ph{position:absolute;top:0;bottom:0;width:2px;background:#fff;left:0}
+.tl .ev{position:absolute;top:6px;bottom:6px;width:1px;background:var(--line)}
+.tl .ev span{position:absolute;top:0;left:4px;font-size:11px;color:var(--dim);white-space:nowrap}
+.tl .ev.o span{top:auto;bottom:0;color:var(--g)}
+table{width:100%;border-collapse:collapse;margin-top:18px;font-size:13px}
+th,td{text-align:left;vertical-align:top;padding:8px 10px;border-bottom:1px solid var(--line)}
+th{color:var(--dim);font-weight:600}
+td:first-child{color:var(--dim);width:150px}
+code{font:12px ui-monospace,Consolas,monospace;color:#cfe8b5}
+@media (max-width:760px){.stage{grid-template-columns:1fr}.t{min-width:0}td:first-child{width:auto}}
+</style>
+</head>
+<body>
+<main>
+  <h1>«شريطة القاف» on mindmarket.com's loader</h1>
+  <p class="sub">Left: mindmarket.com filmed (Chrome, 19 Dec 2026). Right: ours, live. Both are lined up on the loader's own clock.</p>
+  <div class="bar">
+    <button data-sp="1" class="on">1×</button><button data-sp="0.25">¼×</button><button data-sp="0.1">⅒×</button>
+    <button data-dev="pc" class="on">computer</button><button data-dev="phone">phone</button>
+    <button class="rp" id="rp">replay</button>
+    <span class="sp"></span><span class="t" id="tt">—</span>
+  </div>
+  <div class="stage">
+    <div class="pane"><h2><b>mindmarket.com</b> — recorded <span id="thn">1440 × 900</span></h2><div class="box" id="tb"><video id="tv" muted playsinline preload="auto"></video></div><p class="note" id="tnote"></p></div>
+    <div class="pane"><h2><b>ours</b> — live <span id="oun">1440 × 900</span></h2><div class="box" id="ob"><iframe class="fr" id="of" title="ours"></iframe></div><p class="note" id="onote"></p></div>
+  </div>
+  <div class="tl" id="tl"><div class="ph" id="ph"></div></div>
+  <table>
+    <tr><th></th><th>mindmarket.com (measured)</th><th>ours</th></tr>
+    <tr><td>appears</td><td>panel at first paint, empty until its script runs: 230ms on a fast computer, 180ms on reload, 2.0s with the CPU 4× slower, 2.9s at 6×</td><td>panel at first paint, the drawing starts on its next frame (a worker draws it)</td></tr>
+    <tr><td>mark</td><td>fades in and rises from 15% of its height, 0–1s, <code>power2.inOut</code></td><td>the same</td></tr>
+    <tr><td>line</td><td>drawn from its start, 0–1s, <code>power1.inOut</code></td><td>the same</td></tr>
+    <tr><td>shadows</td><td>two, each 0.25s linear, at 0.39s and 0.58s: as the line reaches each</td><td>one, 0.25s linear, at 0.50s: as the line reaches it</td></tr>
+    <tr><td>dot</td><td>one, grows from its top: <code>scaleY 0→1</code>, <code>elastic.out(1, .3)</code>, 1s from 0.75s (peaks at 137%); no hop</td><td>both diamonds, the same</td></tr>
+    <tr><td>while loading</td><td>nothing waits: a busy page freezes its drawing (12 frames in all at 6× CPU)</td><td>nothing waits; the drawing and the lift never freeze</td></tr>
+    <tr><td>leaves</td><td>at 1.25s, always; the panel (100% + 50px, corners 50px) lifts from the bottom in 1s, <code>cubic-bezier(.5,0,0,1)</code>, its corners shrinking to 0</td><td>the same, on the GPU</td></tr>
+    <tr><td>mark as it leaves</td><td>rises to −15%, 1.30–2.30s, <code>power2.inOut</code></td><td>the same</td></tr>
+    <tr><td>page under it</td><td>menu drops 0.2s after the lift starts (0.4s), title rises 80px 0.2s after (0.8s), line 0.1s after</td><td>header drops and the title starts 0.2s after the lift starts, each with our own entrance</td></tr>
+    <tr><td>gone</td><td>2.30s (panel out at 2.25s)</td><td>2.30s</td></tr>
+    <tr><td>reload</td><td>plays every time</td><td>plays every time</td></tr>
+    <tr><td>phone</td><td>none: hidden under 700px wide and on touch screens; the page shows at once</td><td>plays, at the size theirs has under 1000px</td></tr>
+    <tr><td>size</td><td>20rem wide from 1000px (340px at 1440), 15rem under it (248px at 800)</td><td>fills the same box</td></tr>
+  </table>
+</main>
+<script>
+(function () {
+  var SP = 1, DEV = "pc", tv = document.getElementById("tv"), of = document.getElementById("of"), tt = document.getElementById("tt"), ph = document.getElementById("ph");
+  var tb = document.getElementById("tb"), ob = document.getElementById("ob"), started = false, raf = 0, t0real = 0;
+  var EV = [[0, "start"], [390, "shadow 1"], [580, "shadow 2"], [750, "dot"], [1000, "drawn"], [1250, "lift"], [2250, "panel out"], [2300, "end"]];
+  var EVO = [[500, "our shadow"]];
+  var MAXT = 2600, tl = document.getElementById("tl");
+  EV.concat(EVO.map(function (e) { return [e[0], e[1], 1]; })).forEach(function (e) { var d = document.createElement("div"); d.className = "ev" + (e[2] ? " o" : ""); d.style.left = (e[0] / MAXT * 100) + "%"; d.innerHTML = "<span>" + e[1] + "</span>"; tl.appendChild(d); });
+  function size() {
+    var W = DEV === "pc" ? 1440 : 390, H = DEV === "pc" ? 900 : 844;
+    [tb, ob].forEach(function (b) { b.style.aspectRatio = W + " / " + H; });
+    var k = ob.clientWidth / W; of.style.width = W + "px"; of.style.height = H + "px"; of.style.transform = "scale(" + k + ")";
+    document.getElementById("thn").textContent = document.getElementById("oun").textContent = W + " × " + H;
+  }
+  /* the films are held whole in memory, so they seek anywhere (a server without byte ranges cannot seek them) */
+  var BL = {};
+  function vsrc() { return DEV === "pc" ? "rec/theirs-computer-x" + (SP === 1 ? 1 : SP === .25 ? 4 : 10) + ".mp4" : "rec/theirs-phone-x1.mp4"; }
+  function blob(s) { return BL[s] || (BL[s] = fetch(s).then(function (r) { return r.blob(); }).then(function (b) { return URL.createObjectURL(b); })); }
+  ["rec/theirs-computer-x1.mp4", "rec/theirs-computer-x4.mp4", "rec/theirs-computer-x10.mp4", "rec/theirs-phone-x1.mp4"].forEach(blob);
+  function replay() {
+    cancelAnimationFrame(raf); started = false; size();
+    var s = vsrc(); blob(s).then(function (u) { if (vsrc() === s && tv.src !== u) tv.src = u; });
+    tv.pause(); try { tv.currentTime = 0; } catch (e) { }
+    document.getElementById("tnote").textContent = DEV === "pc" ? "Filmed at a tenth of its speed (its clock slowed), so every speed here is smooth." : "On a phone mindmarket.com shows no loading screen: this is a fresh load, from the tap to the page, at real speed.";
+    document.getElementById("onote").textContent = SP === 1 ? "" : "The whole page is slowed with it, as far as a page can be (the video and the WebGL keep their own speed).";
+    of.src = "welcome.html" + (SP === 1 ? "" : "?speed=" + SP);
+    t0real = performance.now();
+    loop();
+  }
+  function loop() {
+    raf = requestAnimationFrame(loop);
+    var w = null; try { w = of.contentWindow; } catch (e) { }
+    var t = null;
+    if (w && w.qdLdT0 !== undefined && w.performance) t = (w.performance.now() - w.qdLdT0) * SP;
+    if (w && SP !== 1 && w.document && w.document.getAnimations) w.document.getAnimations().forEach(function (a) { if (a.id !== "ld" && !a.__s) { a.__s = 1; try { a.playbackRate = SP; } catch (e) { } } });
+    if (t !== null && !started) {
+      started = true;
+      if (DEV === "pc") { var per = SP === 1 ? 1000 : SP === .25 ? 250 : 100; tv.currentTime = Math.max(0, (t + 200) / per); tv.playbackRate = 1; }
+      else { tv.currentTime = 0; tv.playbackRate = SP; }
+      tv.play().catch(function () { });
+    }
+    /* theirs follows our clock: a seek before the video has loaded is dropped, and a player drifts */
+    if (t !== null && DEV === "pc" && tv.readyState >= 1) {
+      var pr = SP === 1 ? 1000 : SP === .25 ? 250 : 100, want = (t + 200) / pr;
+      if (want < tv.duration && Math.abs(tv.currentTime - want) * pr > 25) tv.currentTime = want;
+      if (tv.paused && want < tv.duration) tv.play().catch(function () { });
+    }
+    if (t !== null) { tt.textContent = "ours " + Math.round(t) + " ms"; ph.style.left = Math.min(100, Math.max(0, t / MAXT * 100)) + "%"; }
+    else tt.textContent = "loading…";
+    if (t !== null && t > MAXT + 600) cancelAnimationFrame(raf);
+  }
+  [].forEach.call(document.querySelectorAll("[data-sp]"), function (b) { b.onclick = function () { SP = +b.dataset.sp; [].forEach.call(document.querySelectorAll("[data-sp]"), function (x) { x.classList.toggle("on", x === b); }); replay(); }; });
+  [].forEach.call(document.querySelectorAll("[data-dev]"), function (b) { b.onclick = function () { DEV = b.dataset.dev; [].forEach.call(document.querySelectorAll("[data-dev]"), function (x) { x.classList.toggle("on", x === b); }); replay(); }; });
+  document.getElementById("rp").onclick = replay;
+  addEventListener("resize", size);
+  replay();
+})();
+</script>
+</body>
+</html>
