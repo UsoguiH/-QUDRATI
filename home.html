@@ -248,6 +248,9 @@ h2{font-size:48px;line-height:1.3;font-weight:700;color:var(--g);margin:0 0 24px
 .rib{position:absolute;top:25svh;left:50%;z-index:-1;width:90%;height:100%;transform:translateX(-50%);pointer-events:none}
 .rib svg{display:block;width:100%;height:auto;overflow:visible}
 @media (max-width:1000px){.rib{top:15svh;width:275%}}
+/* no ribbon on a phone (the user, 2026-12-19: «in phone version please remove the orange scroll one»); its script waits
+   for a wider window before it starts */
+@media (max-width:600px){.rib{display:none}}
 
 /* the text cards: MindMarket's «c-tile-animated» (mindmarket.com, the «No more chaos.» card), right to left. When
    its top passes 80% of the screen, a coral tile and then a white one (.2s later) spring up from nothing on a
@@ -1341,6 +1344,10 @@ qdW(function () {
    so there the ribbon begins at that card's middle, behind it, and nothing of it shows until it starts drawing out
    from under the card (2026-12-16: the dot showed under the strip before the card had come in) */
 qdW(function () {
+  var ph = matchMedia("(max-width:600px)");
+  if (!ph.matches) return run();
+  if (ph.addEventListener) ph.addEventListener("change", function wide() { if (!ph.matches) { ph.removeEventListener("change", wide); run(); } });
+  function run() {
   var sec = document.getElementById("ribbon"), svg = sec && sec.querySelector(".rib svg"), path = svg && svg.querySelector("path");
   if (!path || !path.getTotalLength || !svg.getScreenCTM) return;
   var LINE = .6, PACE = .12, D = path.getAttribute("d"), mq = matchMedia("(max-width:1000px)"), len, N, STEP, T, ticking = false;
@@ -1380,6 +1387,7 @@ qdW(function () {
   addEventListener("scroll", soon, { passive: true });
   addEventListener("resize", soon);
   draw();
+  }
 });
 /* smooth scrolling for a mouse wheel, as MindMarket's Lenis does it (lerp .1 a frame at 60fps, written frame-rate
    free): the page eases to where the wheel sends it, so the ribbon drawing in and the drifting cards glide (the user,
