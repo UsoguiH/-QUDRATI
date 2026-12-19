@@ -47,7 +47,14 @@
 :root{--g:#58CC02;--g-lip:#58A700;--g-ink:#3F7F00;--g-pale:#D7FFB8;--g-link:#A5ED6E;--blue:#1CB0F6;--navy:#042C60;--ink:#4B4B4B;--ink2:#3C3C3C;--mut:#777;--line:#E5E5E5;--gold:#FFC800;--gold-lip:#E6A700;--purple:#CE82FF;--orange:#FF9600;--col:988px;--beige:#fbf9f4;--sans:'Thmanyah Sans',system-ui,'Segoe UI',Tahoma,sans-serif;
   --spring:linear(0,0.007,0.03 2.1%,0.122 4.6%,0.243 6.9%,0.645 13.7%,0.85 18.1%,0.926,0.987,1.032 24.7%,1.064 27.1%,1.077 28.7%,1.085,1.088 32.3%,1.086 34.3%,1.074 37.8%,1.033 45.8%,1.015 50%,1.002 54.7%,0.994 59.6%,0.992 66.4%,0.999 85%,1.001)}
 *{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;-webkit-tap-highlight-color:transparent}
+/* no blue square over a tapped link, chip or arrow, and no text picked up by a long press on one (the user, 2026-12-19:
+   «remove this squres of web and i dont want to see it in all the welcome landing page»); each answers the finger itself */
+a,button,summary,label{-webkit-tap-highlight-color:transparent}
+.strip,.btn,.arrow,.mmb,.pn,summary{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+:focus:not(:focus-visible){outline:none}
+.strip a{transition:scale .12s ease-out}.strip a:active{scale:.94}
+.arrow{transition:scale .12s ease-out,color .12s}.arrow:active{scale:.86;color:var(--mut)}
 /* MindMarket's beige behind everything (the user: «make the background like this so the cards appear well») */
 body{margin:0;background:var(--beige);color:var(--ink2);font-family:var(--sans);font-size:17px;line-height:1.5;font-weight:400;overflow-x:hidden}
 a{color:inherit}
@@ -147,9 +154,6 @@ h1{font-size:32px;line-height:1.45;font-weight:700;color:var(--ink);margin:0 0 4
 
 /* each piece of the hero its own life, on top of its float */
 @keyframes twinkle{0%,100%{rotate:-10deg;scale:1}50%{rotate:12deg;scale:1.16}}
-.hero-art .gem{transform-origin:50% 90%;animation:float 5.6s ease-in-out -3.1s infinite,rock 3.6s ease-in-out infinite,glint 4.2s ease-in-out 1s infinite}
-@keyframes rock{0%,100%{rotate:-12deg}50%{rotate:5deg}}
-@keyframes glint{0%,78%,100%{filter:brightness(1)}86%{filter:brightness(1.28)}}
 @keyframes swing{0%,100%{rotate:-7deg}50%{rotate:7deg}}
 /* the owner's boy, his «Splash» scene (the 99% درجة badge counting up, then its idle shine) as a video,
    not Rive: the Rive player shows its free-plan splash for seconds first (the user, 2026-12-15: «make it
@@ -204,13 +208,6 @@ h1{font-size:32px;line-height:1.45;font-weight:700;color:var(--ink);margin:0 0 4
 @keyframes springIn{0%{transform:scale(0);opacity:0}60%{transform:scale(1.15);opacity:1}80%{transform:scale(.94)}100%{transform:scale(1);opacity:1}}
 @keyframes nodeBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
 @keyframes coinShine{0%,60%{transform:translateX(81.8182%)}90%,100%{transform:translateX(-81.8182%)}}
-/* the user's streak flame (js/streak-flame.js), played once and left on its settled frame.
-   The canvas is the file's 92-unit view laid so the flame stands where the icon (its settled
-   frame, 37.6 units wide) stood: the icon 16% wide, a unit 16% / 37.615 */
-.flame{position:absolute;left:68.38%;top:47.33%;width:39.13%;aspect-ratio:1;pointer-events:none}
-.flame img{position:absolute;left:29.69%;top:29.58%;width:40.89%;height:auto}
-.flame canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
-.flame.on img{visibility:hidden}
 /* the gold node's three stars twinkle in turn once they have sprung in */
 /* the gold node's stars twinkle on their own shape (an SVG child plays on the GPU; on the <svg> itself next to its
    spring-in it ran on the main thread, frame after frame, for as long as the page was open) */
@@ -218,10 +215,6 @@ h1{font-size:32px;line-height:1.45;font-weight:700;color:var(--ink);margin:0 0 4
 .pn-gold .node-stars .ns:nth-child(2) path{animation-delay:1.8s}
 .pn-gold .node-stars .ns:nth-child(3) path{animation-delay:2.2s}
 @keyframes nsTw{0%,40%,100%{transform:none}20%{transform:scale(1.3) rotate(18deg)}}
-/* the flame, once its one burst has played, breathes on its foot */
-.flame{transform-origin:50% 72%}
-.flame.lit{animation:breathe 1.7s ease-in-out infinite}
-@keyframes breathe{0%,100%{scale:1 1}50%{scale:.96 1.06}}
 /* the topics strip */
 .strip{border-top:2px solid #e0dbce;border-bottom:2px solid #e0dbce;height:78px;display:flex;align-items:center}
 .strip .col{display:flex;align-items:center;gap:8px}
@@ -309,8 +302,6 @@ html:not(.mmjs) .mmc-bg{transform:scale(1)}
 .any .chip{opacity:.95}
 
 /* the pages block */
-.pages .copy .btn{display:flex;margin-top:12px}
-.feat.pages{overflow-x:clip}
 
 /* «ما هو قدراتي؟» (2026-12-15; the user, first: «keep it for AI when they want to research … but for users its very bad
    and very long», then: «make it animational and better UI very very amazing»): its title rises in word by word; the
@@ -632,7 +623,7 @@ h2,h3,.big,.mmc-t,.ab-t{font-weight:700}
     "width": 1200,
     "height": 630
    },
-   "dateModified": "2026-12-17"
+   "dateModified": "2026-12-19"
   },
   {
    "@type": "WebApplication",
@@ -725,15 +716,7 @@ h2,h3,.big,.mmc-t,.ab-t{font-weight:700}
    "name": "هل الأسئلة من اختبارات قياس الحقيقية؟",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "لا. كل الأسئلة أصلية أُلِّفت بأسلوب الاختبار الرسمي ومستوياته ولا تمثّل أسئلة الاختبار الفعلية. وقدراتي مبادرة مستقلة غير تابعة لهيئة تقويم التعليم والتدريب (قياس) وغير معتمدة منها."
-   }
-  },
-  {
-   "@type": "Question",
-   "name": "هل قدراتي هو «اختبارات قدراتي» التي تقدّمها هيئة تقويم التعليم والتدريب؟",
-   "acceptedAnswer": {
-    "@type": "Answer",
-    "text": "لا. «اختبارات قدراتي» سلسلة اختبارات رسمية من الهيئة لطلاب الصفوف من الثالث الابتدائي إلى الأول الثانوي. أما قدراتي (learnqudrati.com) فلعبة مستقلة للتدريب على القسم الكمي في اختبار القدرات العامة الذي يتقدّم له طلاب الثانوية، ولا علاقة لها بتلك الاختبارات."
+    "text": "نعم. كتبها فريق قدراتي من اختبارات قياس الحقيقية، بنفس أسلوبها ومستواها، وكل سؤال معه طريقة الحل خطوة بخطوة."
    }
   },
   {
@@ -883,8 +866,6 @@ html.ld .hero *,html.ld .qh>*{animation-play-state:paused!important}
       <div class="hero-art" aria-hidden="true">
         <svg class="nd-defs" width="0" height="0" aria-hidden="true"><clipPath id="ndGold"><path d="M35.50 0.00 L27.75 0.00 Q17.75 0.00 12.53 8.53 L5.22 20.47 Q0.00 29.00 5.22 37.53 L12.53 49.47 Q17.75 58.00 27.75 58.00 L43.25 58.00 Q53.25 58.00 58.47 49.47 L65.78 37.53 Q71.00 29.00 65.78 20.47 L58.47 8.53 Q53.25 0.00 43.25 0.00 Z"/></clipPath></svg><span class="pn pn-gold f2" style="left:3%;top:5%;--r:-6deg;--node-c:#FFC800;--node-s:#E6A000;--node-h:#FFE700"><span class="node node-done"><svg class="node-sh nd-gold" viewBox="0 0 71 58" aria-hidden="true"><path class="nd-lip" d="M35.50 0.00 L27.75 0.00 Q17.75 0.00 12.53 8.53 L5.22 20.47 Q0.00 29.00 5.22 37.53 L12.53 49.47 Q17.75 58.00 27.75 58.00 L43.25 58.00 Q53.25 58.00 58.47 49.47 L65.78 37.53 Q71.00 29.00 65.78 20.47 L58.47 8.53 Q53.25 0.00 43.25 0.00 Z"/><path class="nd-face" d="M35.50 0.00 L27.75 0.00 Q17.75 0.00 12.53 8.53 L5.22 20.47 Q0.00 29.00 5.22 37.53 L12.53 49.47 Q17.75 58.00 27.75 58.00 L43.25 58.00 Q53.25 58.00 58.47 49.47 L65.78 37.53 Q71.00 29.00 65.78 20.47 L58.47 8.53 Q53.25 0.00 43.25 0.00 Z"/><g class="nd-hi" clip-path="url(#ndGold)"><path d="M-6.76 64.35 L37.24 -11.85 L46.76 -6.35 L2.76 69.85 Z"/><path d="M22.40 65.60 L66.40 -10.60 L71.60 -7.60 L27.60 68.60 Z"/></g></svg><svg class="node-ic" viewBox="0 0 40 40" aria-hidden="true"><path class="f" d="M18.27 6.05c1.06-2.36 4.4-2.36 5.47 0l2.22 4.91c.44.99 1.39 1.66 2.47 1.75l5.33.47c2.66.24 3.71 3.57 1.66 5.29l-3.8 3.18a3.2 3.2 0 0 0-1 2.99l1.15 4.85c.6 2.55-2.12 4.59-4.4 3.3l-4.89-2.76a3.2 3.2 0 0 0-2.95 0l-4.89 2.76c-2.28 1.29-5-.75-4.4-3.3l1.15-4.85a3.2 3.2 0 0 0-1-2.99l-3.8-3.18c-2.05-1.72-1-5.05 1.66-5.29l5.33-.47a3.2 3.2 0 0 0 2.47-1.75z"/></svg><i class="nd-shine"></i></span><span class="node-stars"><svg class="ns on" viewBox="5 4 30 30"><path class="f" d="M18.27 6.05c1.06-2.36 4.4-2.36 5.47 0l2.22 4.91c.44.99 1.39 1.66 2.47 1.75l5.33.47c2.66.24 3.71 3.57 1.66 5.29l-3.8 3.18a3.2 3.2 0 0 0-1 2.99l1.15 4.85c.6 2.55-2.12 4.59-4.4 3.3l-4.89-2.76a3.2 3.2 0 0 0-2.95 0l-4.89 2.76c-2.28 1.29-5-.75-4.4-3.3l1.15-4.85a3.2 3.2 0 0 0-1-2.99l-3.8-3.18c-2.05-1.72-1-5.05 1.66-5.29l5.33-.47a3.2 3.2 0 0 0 2.47-1.75z"/></svg><svg class="ns on" viewBox="5 4 30 30"><path class="f" d="M18.27 6.05c1.06-2.36 4.4-2.36 5.47 0l2.22 4.91c.44.99 1.39 1.66 2.47 1.75l5.33.47c2.66.24 3.71 3.57 1.66 5.29l-3.8 3.18a3.2 3.2 0 0 0-1 2.99l1.15 4.85c.6 2.55-2.12 4.59-4.4 3.3l-4.89-2.76a3.2 3.2 0 0 0-2.95 0l-4.89 2.76c-2.28 1.29-5-.75-4.4-3.3l1.15-4.85a3.2 3.2 0 0 0-1-2.99l-3.8-3.18c-2.05-1.72-1-5.05 1.66-5.29l5.33-.47a3.2 3.2 0 0 0 2.47-1.75z"/></svg><svg class="ns on" viewBox="5 4 30 30"><path class="f" d="M18.27 6.05c1.06-2.36 4.4-2.36 5.47 0l2.22 4.91c.44.99 1.39 1.66 2.47 1.75l5.33.47c2.66.24 3.71 3.57 1.66 5.29l-3.8 3.18a3.2 3.2 0 0 0-1 2.99l1.15 4.85c.6 2.55-2.12 4.59-4.4 3.3l-4.89-2.76a3.2 3.2 0 0 0-2.95 0l-4.89 2.76c-2.28 1.29-5-.75-4.4-3.3l1.15-4.85a3.2 3.2 0 0 0-1-2.99l-3.8-3.18c-2.05-1.72-1-5.05 1.66-5.29l5.33-.47a3.2 3.2 0 0 0 2.47-1.75z"/></svg></span></span>
         <a class="pn pn-cur" href="/" tabindex="-1" aria-label="ابدأ أول درس"><span class="node-col bob"><span class="node" style="--node-c:#58CC02;--node-s:#58A700;--node-h:#71DC1A"><svg class="node-sh" viewBox="0 0 71 58" aria-hidden="true"><path class="nd-lip" d="M35.50 0.00 L27.75 0.00 Q17.75 0.00 12.53 8.53 L5.22 20.47 Q0.00 29.00 5.22 37.53 L12.53 49.47 Q17.75 58.00 27.75 58.00 L43.25 58.00 Q53.25 58.00 58.47 49.47 L65.78 37.53 Q71.00 29.00 65.78 20.47 L58.47 8.53 Q53.25 0.00 43.25 0.00 Z"/><path class="nd-face" d="M35.50 0.00 L27.75 0.00 Q17.75 0.00 12.53 8.53 L5.22 20.47 Q0.00 29.00 5.22 37.53 L12.53 49.47 Q17.75 58.00 27.75 58.00 L43.25 58.00 Q53.25 58.00 58.47 49.47 L65.78 37.53 Q71.00 29.00 65.78 20.47 L58.47 8.53 Q53.25 0.00 43.25 0.00 Z"/><path class="nd-hi" d="M35.50 4.00 L30.25 4.00 Q22.25 4.00 17.83 10.67 L13.42 17.33 Q9.00 24.00 13.42 30.67 L17.83 37.33 Q22.25 44.00 30.25 44.00 L40.75 44.00 Q48.75 44.00 53.17 37.33 L57.58 30.67 Q62.00 24.00 57.58 17.33 L53.17 10.67 Q48.75 4.00 40.75 4.00 Z"/></svg><svg class="node-ic" viewBox="0 0 40 40" aria-hidden="true"><path class="s" d="M12 6v12M6 12h12M24 12h11M24 27l10 10M34 27l-10 10M6 32h12"/><circle class="f" cx="12" cy="26.5" r="2.4"/><circle class="f" cx="12" cy="37.5" r="2.4"/></svg></span></span></a>
-        <img width="68" height="88" data-rv="240" class="art gem" style="left:-2%;bottom:16%;width:17%" src="/assets/icons/gem.svg" alt="">
-        <span class="flame" id="heroFlame" data-rv="360"><img src="/assets/icons/streak.svg" width="150" height="180" alt=""><canvas></canvas></span>
         <div class="art boy" id="heroBoyBox" data-rv="0"><img src="/assets/landing/hero-boy-a.webp" width="816" height="976" alt="" fetchpriority="high"><canvas width="816" height="976"></canvas><video id="heroBoy" src="/assets/landing/hero-boy-a.mp4" width="816" height="1952" muted playsinline preload="auto" disablepictureinpicture disableremoteplayback tabindex="-1"></video></div>
       </div>
       <div class="hero-text">
@@ -1005,27 +986,6 @@ html.ld .hero *,html.ld .qh>*{animation-play-state:paused!important}
     </div>
   </section>
 
-  <section class="feat pages">
-    <div class="col">
-      <div class="row">
-        <div class="copy">
-          <h2>القسم الكمي كله، في صفحات مجانية</h2>
-          <p>دليل القسم الكمي من صفحات الهيئة، وحساب درجة القدرات، وأسئلة محلولة بطريقة الحل، ومقارنة صريحة بين مصادر التدريب. تقرأها كلها بدون تسجيل.</p>
-          <a class="btn ghost" href="/qudrat-kami.html">دليل القسم الكمي</a>
-          <a class="btn ghost" href="/qudrat-score.html">حساب درجة القدرات</a>
-          <a class="btn ghost" href="/qudrat-methods.html">أسئلة قدرات كمي محلولة</a>
-          <a class="btn ghost" href="/qudrat/laws.pdf" download>قوانين القدرات كمي PDF</a>
-          <a class="btn ghost" href="/qudrat-resources.html">أفضل مصادر التدريب</a>
-        </div>
-        <div class="pic" aria-hidden="true">
-          <img data-rv="0" class="fh f2" style="position:absolute;left:10%;top:10%;width:80%" src="/assets/mascot/qaddour-wave.png" width="512" height="512" alt="" loading="lazy">
-          <img width="168" height="128" data-rv="160" class="chip f1" style="right:6%;top:14%;width:70px;height:70px" src="/assets/icons/book.svg" alt="">
-          <img width="88" height="88" data-rv="300" class="chip f3" style="left:4%;bottom:18%;width:64px;height:64px" src="/assets/icons/guide.svg" alt="">
-        </div>
-      </div>
-    </div>
-  </section>
-
   <section class="about" id="about">
     <div class="ab-deco" aria-hidden="true"><i data-rv="0" style="--c:#ff705d;--z:38px;top:11%;right:9%"></i><i data-rv="90" style="--c:#2ba0ff;--z:22px;top:33%;left:6%;--b:-2s"></i><i data-rv="180" style="--c:#f9d314;--z:56px;top:7%;left:15%;--b:-4s"></i><i data-rv="270" style="--c:#8ed462;--z:28px;bottom:18%;right:5%;--b:-1s"></i><i data-rv="360" style="--c:#ebc1ff;--z:46px;bottom:9%;left:9%;--b:-3s"></i></div>
     <div class="col">
@@ -1099,9 +1059,7 @@ html.ld .hero *,html.ld .qh>*{animation-play-state:paused!important}
           <dt class="msg q"><div class="bubble"><span class="typing" aria-hidden="true"><i></i><i></i><i></i></span><p>هل أحتاج إلى حساب لأبدأ؟</p></div></dt>
           <dd class="msg a"><div class="bubble"><span class="typing" aria-hidden="true"><i></i><i></i><i></i></span><p>لا. تبدأ فوراً، ويُحفظ تقدّمك <b class="tg tg-ar">في جهازك نفسه</b>، وبعد أول درس تختار أن تحفظه باسمك أو تبقى ضيفاً. ولا يرسل قدراتي تقدّمك إلى أي خادم.</p></div></dd>
           <dt class="msg q"><div class="bubble"><span class="typing" aria-hidden="true"><i></i><i></i><i></i></span><p>هل الأسئلة من اختبارات قياس الحقيقية؟</p></div></dt>
-          <dd class="msg a"><div class="bubble"><span class="typing" aria-hidden="true"><i></i><i></i><i></i></span><p>لا. كل الأسئلة <b class="tg"><i class="tg-i"><svg class="ph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1.2-4.4L15.8 5a2.1 2.1 0 013 3L8.4 18.8z"/><path d="M13.8 7l3 3"/></svg></i><b class="tg-w">أصلية</b></b> أُلِّفت بأسلوب الاختبار الرسمي ومستوياته ولا تمثّل أسئلة الاختبار الفعلية. وقدراتي مبادرة مستقلة غير تابعة لهيئة تقويم التعليم والتدريب (قياس) وغير معتمدة منها.</p></div></dd>
-          <dt class="msg q"><div class="bubble"><span class="typing" aria-hidden="true"><i></i><i></i><i></i></span><p>هل قدراتي هو «اختبارات قدراتي» التي تقدّمها هيئة تقويم التعليم والتدريب؟</p></div></dt>
-          <dd class="msg a"><div class="bubble"><span class="typing" aria-hidden="true"><i></i><i></i><i></i></span><p>لا. <a href="https://etec.gov.sa/ar/centers/qiyas/p/p-739fe0f2-0bfc-43a1-839f-0873eb6302ac" rel="noopener">«اختبارات قدراتي»</a> سلسلة اختبارات رسمية من الهيئة لطلاب الصفوف من الثالث الابتدائي إلى الأول الثانوي. أما قدراتي (learnqudrati.com) فلعبة <b class="tg tg-ar">مستقلة</b> للتدريب على القسم الكمي في اختبار القدرات العامة الذي يتقدّم له طلاب الثانوية، ولا علاقة لها بتلك الاختبارات.</p></div></dd>
+          <dd class="msg a"><div class="bubble"><span class="typing" aria-hidden="true"><i></i><i></i><i></i></span><p>نعم. كتبها <b class="tg"><i class="tg-i"><svg class="ph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1.2-4.4L15.8 5a2.1 2.1 0 013 3L8.4 18.8z"/><path d="M13.8 7l3 3"/></svg></i><b class="tg-w">فريق قدراتي</b></b> من اختبارات قياس الحقيقية، بنفس أسلوبها ومستواها، وكل سؤال معه طريقة الحل خطوة بخطوة.</p></div></dd>
           <dt class="msg q"><div class="bubble"><span class="typing" aria-hidden="true"><i></i><i></i><i></i></span><p>ما الذي يغطيه قدراتي من القسم الكمي؟</p></div></dt>
           <dd class="msg a"><div class="bubble"><span class="typing" aria-hidden="true"><i></i><i></i><i></i></span><p>أربع وحدات: مهارات وقوانين هامة في القدرات، أساسيات القدرات، النسب والنسبة المئوية، والهندسة، وكل سؤال معه طريقة الحل خطوة بخطوة. ولا يشمل بعدُ كل مجالات القسم الكمي؛ فتفسير البيانات الممثلة بالرسوم والجداول، وهو من مجالات الاختبار <a href="https://etec.gov.sa/ar/centers/qiyas/p/p-7d1870ff-a881-4e9a-9f9d-8f2a2c4df032" rel="noopener">بحسب هيئة تقويم التعليم والتدريب</a>، ليس له درس بعد.</p></div></dd>
           <dt class="msg q"><div class="bubble"><span class="typing" aria-hidden="true"><i></i><i></i><i></i></span><p>كيف يحاكي قدراتي الاختبار الحقيقي؟</p></div></dt>
@@ -1261,7 +1219,6 @@ html.ld .hero *,html.ld .qh>*{animation-play-state:paused!important}
   });
 })();
 </script>
-<script src="/js/streak-flame.js?v=1" defer></script>
 <script>
 /* the star flip, copied from js/app.js (STAR_FLIP, nodeFlip) */
 const STAR_FLIP = [
@@ -1777,16 +1734,6 @@ qdW(function () {
   check();
 })();
 window.addEventListener("load", function () { (window.qdHold ? function (f) { window.qdHold.push(f); } : function (f) { f(); })(function () {
-  /* the flame plays once — the coal, the burst, the flame — and stops on its settled frame
-     (frame 141, the file's own STILL for the burst), never replaying; then it breathes («lit»).
-     It and the flips below play whatever the system's reduced-motion setting says (the user,
-     2026-12-11: «make them have motion») */
-  var box = document.getElementById("heroFlame"), c = box && box.querySelector("canvas");
-  if (c && window.STREAKFLAME) setTimeout(function () {
-    box.classList.add("on");
-    var h = STREAKFLAME.play(c, { onFrame: function (f) { if (f >= 141 && h) { h.stop(); h = null; STREAKFLAME.play(c, { still: true }); box.classList.add("lit"); } } });
-  }, 350);
-  else if (box) box.classList.add("lit");
   /* both signs flip every two seconds, the gold one a second after the green (the user,
      2026-12-11: «make them do the same animation of =+- they loop and spin»), only while seen */
   var ics = [".pn-cur .node-ic", ".pn-gold .node-ic"].map(function (q) { return document.querySelector(q); });
