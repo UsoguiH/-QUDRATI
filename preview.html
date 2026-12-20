@@ -174,16 +174,20 @@
         if (h === "teachcheck") { A.teachNext(); A.teachNext(); A.teachPick(0); }
       } else if (h === "rulewords" || h === "rulenums") {
         /* the two screens after a short lesson's rule: its terms to fill back in, then the rule as numbers */
-        A.startLearn("skills", "bigsum", 1);   /* the ops lesson: its rule's own two screens (the first lesson shows its rule whole) */
+        A.startLearn("skills", "bigsum", 0);   /* the ops lesson, the node's first since 2026-12-04: its rule's own two screens */
         A.debugLearnGo(it => it && (h === "rulewords" ? it.fill === "words" : it.rf === "nums"));
       } else if (h === "learnfrac") {
         /* the probability node's first card: its fractions drawn as the exam prints them */
         A.startLearn("skills", "probstats", 0);
         A.debugLearnGo(it => it && it.t === "see");
       } else if (h === "learnpairs") {
-        /* the first «وصّل» of lesson 1: a tally per pair, then the correct sound */
-        A.startLearn("skills", "bigsum", 0);
+        /* the first «وصّل» of the pairs lesson (the node's second since 2026-12-04): a tally per pair, then the correct sound */
+        A.startLearn("skills", "bigsum", 1);
         A.debugLearnGo(it => it && it.t === "pairs");
+      } else if (h === "qbagain") {
+        /* the «خطأ سابق» badge: a question marked as a missed one coming back (its gate screen first, «يلا» goes on) */
+        A.startLearn("skills", "bigsum", 1);
+        A.debugLearnGo(it => it && it.t === "pick" && !it.free && (it.again = true));
       } else if (h === "learntype") {
         /* the first «اكتب الناتج» of lesson 1: the answer typed on the Arabic keypad */
         A.startLearn("skills", "bigsum", 0);

@@ -191,13 +191,25 @@
   const REV_IC = `<svg viewBox="0 0 71 65" aria-hidden="true"><g stroke-width="8" stroke-linejoin="round"><polygon points="${HEXLIP}" fill="#E07800" stroke="#E07800"/><polygon points="${HEX}" fill="#FF9600" stroke="#FF9600"/></g>
     <g fill="none" stroke="#fff" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"><path d="M47 29a11.5 11.5 0 1 1-3.4-8.2"/><path d="M45.5 15.5v7h-7"/></g></svg>`;
   const revTag = () => `<div class="nw-tag lw-rv"><span class="lw-rv-ic">${REV_IC}</span><span>مراجعة</span></div>`;
-  const obs = st => `<div class="obs"><img class="obs-duo" src="${C().FH(st)}" alt=""><div class="obs-say"><p class="obs-bubble"><span class="tx"></span></p></div></div>`;
+  /* `boy`: the owner's boy in Rive stands in فهيم's place, over his picture (boyTeach) */
+  const obs = (st, boy) => `<div class="obs">${boy ? `<span class="obs-duo obs-rv"><img src="${C().FH(st)}" alt=""><canvas aria-hidden="true"></canvas></span>` : `<img class="obs-duo" src="${C().FH(st)}" alt="">`}<div class="obs-say"><p class="obs-bubble"><span class="tx"></span></p></div></div>`;
+  /* «قانون جديد»'s card: the owner's boy teaches beside the bubble (the owner, 2026-12-10, for this one place): `teach` once he
+     has drawn, then his loop — a finger up beside his head as he talks, the open hand presenting the bubble, a tap on the
+     «قدرات» book at his chest. فهيم's picture stays until he has drawn, and is all there is under reduced motion or
+     without the file; he is cleaned up whenever the screen goes */
+  let BOY = null;
+  const boyStop = () => { if (BOY) { BOY.stop(); BOY = null; } };
+  function boyTeach(scr) {
+    const cv = scr.querySelector('.obs-rv canvas');
+    if (!cv || call('motionReduced')) return;
+    BOY = call('boyRive', cv, cv.clientWidth, cv.clientHeight, b => { cv.parentElement.classList.add('on'); b.fire('teach'); }) || null;
+  }
   let SCR = null;
   /* a screen left by the app (✕, a jump elsewhere) stops its timers and sounds */
-  new MutationObserver(() => { if (SCR && !SCR.isConnected) { SCR = null; C().wipe(); } }).observe($app, { childList: true });
+  new MutationObserver(() => { if (SCR && !SCR.isConnected) { SCR = null; C().wipe(); boyStop(); } }).observe($app, { childList: true });
   function mount(html) {
     const c = C(), q = Q();
-    c.wipe();
+    c.wipe(); boyStop();
     $app.innerHTML = html;
     SCR = $app.firstElementChild;
     c.setCur(SCR); c.setL({ miss: 0 });
@@ -292,21 +304,49 @@
     scr.querySelector('#dcap').textContent = '';
     return g;
   }
+  /* «ترتيب العمليات» keeps its own card on its new-rule screen (law-more-bigsum.js, C.OPS4); every other card is card 13 */
+  const cardOf = fc => (fc && fc._op4 && C().OPS4) || C().CARD;
+  /* what a proof drives: its waits, sounds, caption and the card, all dropped once another run starts */
+  /* a proof's sound climbs (law-core.js, ladder) one note for each step of the rule, the same note the step has everywhere (the
+     user, 2026-12-20: «its not matching the movment of law its not same thing»: step ٣ of the order rule sounded as note ٥ or ٦,
+     while the card's row ٣ sounds note ٣). A step's own mark (t1 … t5) is its note; what else moves in that step (a number landing,
+     drop / click / on) plays the same note, softer; a proof with no marks climbs a note with each of those. The counting ticks (tap)
+     and a «no» (off) keep their own; its answer (hint, sum) is the lesson's right answer, and the card does not play it again */
+  const PROOF_STEP = { drop: 1, click: 1, on: 1 };
+  function proofCtl(scr, fc, K) {
+    const c = C(), tok = c.run(), alive = () => c.alive(tok) && scr.isConnected;
+    let n = 0, marked = false;
+    return {
+      alive,
+      wait: ms => new Promise(res => setTimeout(() => { if (alive()) res(); }, ms)),
+      s: (k, r, v) => {
+        if (!alive()) return;
+        if (k === 'hint' || k === 'sum') { c.snd('right', 1, .4); if (fc) fc._hush = Date.now(); }
+        else if (/^t[1-9]$/.test(k)) { marked = true; n = +k.slice(1); c.ladder(n, .42); }
+        else if (PROOF_STEP[k]) { if (marked) c.ladder(Math.max(1, n), .3); else c.ladder(++n, .42); }
+        else c.snd(k, r, v);
+      },
+      cap: t => { const p = scr.querySelector('#dcap'); if (!p || !alive()) return; p.innerHTML = c.fx(t); c.anim(p, c.RISE, { duration: 260 }); },
+      val: (slot, text, src) => { if (alive()) K.val(fc, slot, text, src); },
+      half: (slot, text) => { if (alive() && K.half) K.half(fc, slot, text); },
+      upto: (n, vals) => { if (alive() && K.upto) K.upto(fc, n, vals); },
+      say: text => { const tx = scr.querySelector('.tx'); if (tx && alive()) c.sayInto(tx, text, 0); },
+    };
+  }
   function proof(scr, R, then) {
-    const c = C(), tok = c.run(), alive = () => c.alive(tok) && scr.isConnected, fc = scr.querySelector('#fc');
-    c.CARD.reset(fc);
+    const c = C(), fc = scr.querySelector('#fc'), K = cardOf(fc);
+    K.reset(fc);
     const st = scr.querySelector('#stage'); st.style.display = '';
     const g = drawDia(scr, R);
     c.anim(g.parentNode, [{ opacity: 0 }, { opacity: 1 }], { duration: 260 });
-    const ctl = {
-      wait: ms => new Promise(res => setTimeout(() => { if (alive()) res(); }, ms)),
-      s: (k, r, v) => { if (alive()) c.snd(k, r, v); },
-      cap: t => { const p = scr.querySelector('#dcap'); if (!p || !alive()) return; p.innerHTML = c.fx(t); c.anim(p, c.RISE, { duration: 260 }); },
-      val: (slot, text, src) => { if (alive()) c.CARD.val(fc, slot, text, src); },
-      half: (slot, text) => { if (alive() && c.CARD.half) c.CARD.half(fc, slot, text); },
-      say: text => { const tx = scr.querySelector('.tx'); if (tx && alive()) c.sayInto(tx, text, 0); },
-    };
-    c.DIA[R.key].run(g, ctl).then(() => { if (alive()) then(); });
+    const ctl = proofCtl(scr, fc, K);
+    c.DIA[R.key].run(g, ctl).then(() => { if (ctl.alive()) then(); });
+  }
+  /* a step under the drawing tapped (the order rule): that step alone is worked again, from where the example stood before it */
+  function proofStep(scr, R, i) {
+    const c = C(), fc = scr.querySelector('#fc'), g = scr.querySelector('#stage').firstElementChild, D = c.DIA[R.key];
+    if (!g || !D.step) return;
+    D.step(g, proofCtl(scr, fc, cardOf(fc)), i);
   }
 
   /* the three words stand above «كمّل»: a column too tall for the room goes two to a row, then a size smaller */
@@ -327,16 +367,16 @@
     if (it.fill === 'play') return PLAY[it.law](it);
     if (it.fill) return fillScreen(it);
     const c = C(), q = Q(), S = q.SES, R = rule(it.law);
-    const review = status(R.key) !== 'new';
+    const review = status(R.key) !== 'new', op4 = !review && R.key === 'ops' && !!c.OPS4;
     if (!pending) pending = [];
     if (!pending.some(p => p.k === R.key)) pending.push({ k: R.key, fresh: !review });
     const d = window.QBANK[S.domKey], U = q.UNIT_COLORS || {}, u = U[d.color] || U.green || { c: '#58CC02', s: '#58A700', h: '#71DC1A' };
-    const scr = mount(`<div class="screen screen-full screen-session screen-learn law lw-learn" data-fit="off" style="--li-c:${u.c};--li-s:${u.s};--li-h:${u.h}">
+    const scr = mount(`<div class="screen screen-full screen-session screen-learn law lw-learn${op4 ? ' lw-op4' : ''}" data-fit="off" style="--li-c:${u.c};--li-s:${u.s};--li-h:${u.h}">
       ${topHtml(call('sesPct') || 0, S.safe, S.hearts, 'A.quitSession()')}
       <div class="lw-area">
         ${review ? revTag() : c.nwTag(R)}
-        ${obs('teach')}
-        <div class="lw-fc" id="fc">${c.CARD.html(R)}</div>
+        ${obs('teach', !review && !call('motionReduced'))}
+        <div class="lw-fc" id="fc">${op4 ? c.OPS4.html(R) : c.CARD.html(R)}</div>
         <div class="lw-pk" id="lwPk"></div>
         <div class="stage" id="stage" title="أعد الرسم"></div><p class="dcap" id="dcap"></p>
       </div>
@@ -344,6 +384,8 @@
       <div class="feedback" id="fb" role="status"></div><div class="storm" id="storm" aria-hidden="true"></div>
     </div>`);
     call('fxPaintBar', S.run);
+    if (op4) scr.querySelector('#fc')._op4 = 1;
+    if (!review) boyTeach(scr);
     let kept = false;
     play(scr, R, review, () => {
       if (review && ST[R.key]) {
@@ -388,6 +430,21 @@
      for each thing to find, nothing in between. A miss is tried again on the spot: the wrong ones go red and come back to
      the tiles, the right ones stay, and the help grows — the rule in words, then the tiles that fit nowhere fade, then how
      many are left. It costs no heart. */
+  /* the order is asked as it is taught, top to bottom (the user, 2026-12-19, on the four blanks in a row with arrows between them:
+     «make it vertical and better than this garbage layout»): four rows numbered ١ to ٤ down a rail, as on its rule card
+     (law-more-bigsum.js, C.OPS4), each row a blank the size of the row, filled from the tiles under it */
+  const chainCard = slots => `<div class="op4 lfo lf-chain"><div class="op4-list">${slots.map((s, i) => `<div class="lfo-r"><span class="op4-n">${C().A(i + 1)}</span><button type="button" class="k lf-b gap" data-s="${s}"><span class="kb-m"><span class="kb-w"></span></span></button></div>`).join('')}<i class="op4-rail" aria-hidden="true"></i></div></div>`;
+  /* in: the rows rise one after another, each disc growing in as its row lands, the rail drawing down between them; then the tiles */
+  function chainIn(fc, T) {
+    const c = C(), rows = [...fc.querySelectorAll('.lfo-r')], XO = c.XO, n = rows.length;
+    c.anim(fc.querySelector('.op4-rail'), [{ transform: 'scaleY(0)' }, { transform: 'scaleY(1)' }], { duration: (n - 1) * 90 + 420, delay: 260, easing: 'cubic-bezier(.65,0,.35,1)', fill: 'backwards' });
+    rows.forEach((r, i) => {
+      const d = 120 + i * 90;
+      c.anim(r, [{ opacity: 0, transform: 'translateY(16px)' }, { opacity: 1, transform: 'none' }], { duration: 480, delay: d, easing: XO, fill: 'backwards' });
+      c.anim(r.querySelector('.op4-n'), [{ opacity: 0, transform: 'scale(.3)' }, { opacity: 1, transform: 'scale(1.1)', offset: .6 }, { opacity: 1, transform: 'none' }], { duration: 400, delay: d + 80, easing: 'ease-out', fill: 'backwards' });
+    });
+    T.forEach((t, i) => c.anim(t, c.RISE, { duration: 300, delay: 120 + n * 90 + 120 + i * 60, easing: 'ease-out', fill: 'backwards' }));
+  }
   function fillScreen(it) {
     const c = C(), q = Q(), S = q.SES, words = it.fill === 'words', R0 = lfRule(rule(it.law)), N = NUMS[R0.key];
     /* a rule that is an order (القوس ← الأس ← …) asks for the order alone (the user, 2026-11-08, on «أول» and «آخر» offered
@@ -424,7 +481,7 @@
       <div class="lw-area"><div class="lw-in">
         <p class="lf-ask">${chain ? 'رتّبها: مين يبدأ أول؟' : words ? 'كمّل القانون:' : 'حطّ أرقام المثال في القانون:'}</p>
         ${words ? '' : `<div class="lf-ex"><span class="lf-ex-t">المثال</span><p>${c.fx(N.ex)}</p></div>`}
-        <div class="lw-fc" id="fc"><div class="kb12 kb13 lf${LFV ? ' lfv' + LFV : ''}${chain ? ' lf-chain' : ''}"><div class="kb-card"><span class="kb-tag">القانون</span>${lfCard(R, cell)}</div></div></div>
+        <div class="lw-fc" id="fc">${chain ? chainCard(slots) : `<div class="kb12 kb13 lf${LFV ? ' lfv' + LFV : ''}"><div class="kb-card"><span class="kb-tag">القانون</span>${lfCard(R, cell)}</div></div>`}</div>
         <div class="lf-help" id="lfHelp"></div>
         <div class="ln-tiles lf-tiles">${tiles.map((t, i) => `<button type="button" class="ln-tile" data-i="${i}">${c.fx(t)}</button>`).join('')}</div>
       </div></div>
@@ -457,10 +514,10 @@
       B.forEach(b => { const m = b.querySelector('.kb-m'), fz = parseFloat(getComputedStyle(m).fontSize); m.style.minWidth = m.offsetWidth / fz + 'em'; });
     };
     B.forEach(b => { b.querySelector('.kb-w').innerHTML = c.fx(widest); b.classList.remove('gap'); });
-    const long = LFV === 5 ? (capW(), c.fit(line, 12), capW(), c.fit(line, 12), false) : LFN ? (fitLine(line, free, 30, 10), false) : bigLine(line, capW);
-    const fs = line.style.fontSize;
+    const long = chain ? false : LFV === 5 ? (capW(), c.fit(line, 12), capW(), c.fit(line, 12), false) : LFN ? (fitLine(line, free, 30, 10), false) : bigLine(line, capW);
+    const fs = line ? line.style.fontSize : '';
     B.forEach(b => { b.querySelector('.kb-w').innerHTML = ''; b.classList.add('gap'); });
-    line.style.fontSize = fs;
+    if (line) line.style.fontSize = fs;
     const put = B.map(() => null), lock = B.map(() => false);
     let target = 0, misses = 0, done = false;
     const lens = LFV === 3 ? lensOf(fc, B) : null;
@@ -477,16 +534,50 @@
       put[i] = ti; T[ti].classList.add('used'); order.push(i);
       const b = B[i], m = b.querySelector('.kb-m'), was = m.offsetWidth;
       b.classList.remove('gap', 'ask', 'no'); const w = b.querySelector('.kb-w'); w.style.fontSize = ''; w.innerHTML = c.fx(tiles[ti]);
-      if (LFN) grow(m, was);
+      if (LFN && line) grow(m, was);
       else {
         /* a word longer than its blank shrinks inside it: measured at its own width against the blank's room inside its padding */
         const ms = getComputedStyle(m), room = m.clientWidth - parseFloat(ms.paddingLeft) - parseFloat(ms.paddingRight) - 2;
         w.style.maxWidth = 'none'; const over = w.scrollWidth / Math.max(1, room); w.style.maxWidth = '';
         if (over > 1) w.style.fontSize = Math.max(.55, 1 / over) + 'em';
       }
-      if (src) c.flyFrom(lens ? lens.hold(i) : m, src, 320, 18);
+      if (src && chain) chainFly(i, b, src);
+      else if (src) c.flyFrom(lens ? lens.hold(i) : m, src, 320, 18);
     };
-    const unplace = i => { const ti = put[i]; if (ti == null) return; T[ti].classList.remove('used'); put[i] = null; order.splice(order.indexOf(i), 1); const b = B[i], m = b.querySelector('.kb-m'), was = m.offsetWidth; b.classList.add('gap'); b.classList.remove('no'); b.querySelector('.kb-w').innerHTML = ''; if (LFN) grow(m, was); };
+    /* the order's tile: a copy of it slides in a straight line from its place to its row, fast then easing to a stop, above every
+       row, and on its way it grows into the long card it fills, so what lands is the row itself; the row shows its word as the copy
+       goes (the user, 2026-12-19: «be a tall card because its tall card … very smooth», and «its own code»). A word sent back flies
+       the same way home to its tile */
+    const flying = new Map(), FLY_MS = 240, FLY_EASE = 'cubic-bezier(.33,1,.68,1)';
+    const flyBox = (el, r) => { const cs = getComputedStyle(el), k = r.height / (el.offsetHeight || r.height || 1);
+      return { transform: `translate(${r.left}px, ${r.top}px)`, width: r.width + 'px', height: r.height + 'px', borderRadius: parseFloat(cs.borderTopLeftRadius) * k + 'px', fontSize: parseFloat(cs.fontSize) * k + 'px' }; };
+    const flyGhost = (html, from, to, colors, done, delay = 0) => {
+      const g = document.createElement('div'); g.className = 'lfo-fly'; g.innerHTML = `<span>${html}</span>`;
+      Object.assign(g.style, { width: to.width, height: to.height });
+      document.body.appendChild(g);
+      const f = c.anim(g, [Object.assign({}, from, colors ? colors[0] : {}), Object.assign({}, to, colors ? colors[1] : {})], { duration: FLY_MS, delay, easing: FLY_EASE, fill: 'both' });
+      const end = () => { g.remove(); done(); };
+      if (f) f.onfinish = end; else end();
+      return g;
+    };
+    const chainFly = (i, b, src) => {
+      const m = b.querySelector('.kb-m');
+      b.classList.add('inc');
+      let g = null;
+      const land = () => { if (!flying.has(i)) return; flying.delete(i); if (g) g.remove(); b.classList.remove('inc'); };
+      flying.set(i, { land, drop: () => { flying.delete(i); if (g) g.remove(); b.classList.remove('inc'); } });
+      g = flyGhost(src.innerHTML, flyBox(src, src.getBoundingClientRect()), flyBox(m, m.getBoundingClientRect()), null, land);
+    };
+    /* a word leaves its row: its tile stays grey until the word is home again, red at first if it was the wrong one */
+    const chainBack = (b, t, html, bad, delay) => {
+      const m = b.querySelector('.kb-m'), from = flyBox(m, m.getBoundingClientRect());
+      t.classList.add('used', 'home');
+      flyGhost(html, from, flyBox(t, t.getBoundingClientRect()), bad ? [{ backgroundColor: '#FFDFE0', borderColor: '#FF8F8F', color: '#EA2B2B' }, { backgroundColor: '#FFFFFF', borderColor: '#E5E5E5', color: '#4B4B4B' }] : null,
+        () => { if (!t.classList.contains('home')) return; t.classList.remove('used', 'home'); }, delay);
+    };
+    const unplace = (i, delay = 0) => { const ti = put[i]; if (ti == null) return; if (flying.has(i)) flying.get(i).drop(); const b = B[i], bad = b.classList.contains('no');
+      if (chain && !done) chainBack(b, T[ti], T[ti].innerHTML, bad, delay); else T[ti].classList.remove('used');
+      put[i] = null; order.splice(order.indexOf(i), 1); const m = b.querySelector('.kb-m'), was = m.offsetWidth; b.classList.add('gap'); b.classList.remove('no'); b.querySelector('.kb-w').innerHTML = ''; if (LFN && line) grow(m, was); };
     /* a blank takes its new word's width with a little spring, and the line steps down a size if it ever had to (it never should) */
     const grow = (m, was) => {
       const now = m.offsetWidth;
@@ -510,6 +601,7 @@
     if (!words) slots.forEach((s, a) => slots.forEach((u, b) => { if (a < b && terms[s] === terms[u] && !swaps.some(p => p[0] === a && p[1] === b)) swaps.push([a, b]); }));
     chk.onclick = () => {
       if (done || put.some(x => x == null)) return;
+      [...flying.values()].forEach(f => f.land());
       const got = put.map(ti => tiles[ti]);
       swaps.forEach(([a, b]) => { if (lock[a] || lock[b] || want[a] === want[b]) return;
         if ((got[a] === want[b] && got[b] !== want[b]) || (got[b] === want[a] && got[a] !== want[a])) { const x = want[a]; want[a] = want[b]; want[b] = x; } });
@@ -544,7 +636,8 @@
       call('snd', 'wrong-answer', () => call('sndBad')); c.buzz([30, 40, 30]);
       chk.disabled = true;
       c.later(750, () => {
-        B.forEach((b, i) => { if (!ok[i]) unplace(i); });
+        let home = 0;
+        B.forEach((b, i) => { if (!ok[i]) unplace(i, 70 * home++); });
         target = ok.findIndex(x => !x); mark();
         const left = ok.filter(x => !x).length;
         let h;
@@ -566,8 +659,11 @@
     };
     mark(); fitIn(scr);
     /* the screen comes in as the lesson's do: the card, then the tiles one after another */
-    c.anim(fc.querySelector('.kb-card'), c.RISE, { duration: 360, delay: 120, easing: 'ease-out', fill: 'backwards' });
-    T.forEach((t, i) => c.anim(t, c.RISE, { duration: 280, delay: 320 + i * 50, easing: 'ease-out', fill: 'backwards' }));
+    if (chain) chainIn(fc, T);
+    else {
+      c.anim(fc.querySelector('.kb-card'), c.RISE, { duration: 360, delay: 120, easing: 'ease-out', fill: 'backwards' });
+      T.forEach((t, i) => c.anim(t, c.RISE, { duration: 280, delay: 320 + i * 50, easing: 'ease-out', fill: 'backwards' }));
+    }
   }
   /* «الأعداد المكمّلة» is practised as the trick itself, not copied into blanks (the user, 2026-11-08, on «كمّل الخطوة» with
      the pairs: «people here will get a lot of thing wrong although they knew the right answer … we want the best lesson
@@ -985,11 +1081,17 @@
     fc._placed = pick => fitPick(scr, pick);
     let study = null;
     c.anim(scr.querySelector('.obs-duo'), [{ opacity: 0, transform: 'translateY(30px) scale(.82)' }, { opacity: 1, transform: 'none' }], { duration: 460, delay: 120, easing: 'cubic-bezier(.3,1.5,.5,1)', fill: 'backwards' });
-    const t = c.sayInto(tx, review ? `${playedIn(R.key) ? 'تتذكّر' : 'تعرف'} *${R.name}*؟ وش الناقص فيه؟` : R.say, 380);
+    const op4 = !review && fc._op4 && c.OPS4;
+    const t = c.sayInto(tx, review ? `${playedIn(R.key) ? 'تتذكّر' : 'تعرف'} *${R.name}*؟ وش الناقص فيه؟` : op4 ? op4.say : R.say, 380);
     const line = () => fc.querySelector('.kb-fx');
     /* the card fits its rule again once every word is in, and gives the choices' room back */
     const ready = () => { const k = fc.querySelector('.kb-card'); if (k) k.classList.add('asked'); c.later(60, () => { if (line()) c.fit(line(), least()); }); };
-    const cue = () => { go.disabled = false; c.later(500, () => { if (scr.isConnected) c.sayInto(tx, R.cue, 0); }); c.jump(go, 400); };
+    /* «كمّل» is live from the moment the rule stands whole on its card and its proof begins, and a tap goes on: the proof is for
+       whoever wants to watch it (the user, 2026-12-04, on the button locked 12.6 seconds in lesson 1, 16 and 26 in lesson 3:
+       «زر كمّل مقفول ١٢ ثانية»). The button still hops when the proof ends, and the drawing replays on a tap only after that */
+    let shown = false;
+    const open = () => { go.disabled = false; };
+    const cue = () => { shown = true; go.disabled = false; c.later(500, () => { if (scr.isConnected) c.sayInto(tx, R.cue, 0); }); c.jump(go, 400); };
     let t2 = t;
     if (!review) {
       const ic = scr.querySelector('.nw-ic'), ws = [...scr.querySelectorAll('.tx .w')], wi = Math.max(0, ws.findIndex(w => w.querySelector('em')));
@@ -1017,7 +1119,10 @@
         /* once the word is in, فهيم moves on with the proof instead of asking for six more seconds (QA, 2026-11-08) */
         fc._got = () => { if (scr.isConnected) c.sayInto(tx, 'صح! *شوف* من وين يجي.', 0); };
       }
-      c.CARD.intro(fc, R, t2).then(() => { if (!fc.isConnected) return; ready(); st.style.visibility = ''; proof(scr, R, cue); });
+      /* the order rule's steps come in one at a time with his line for each, and «كمّل» is live while they do: a button is never
+         held behind an animation (the user, 2026-12-04) */
+      if (op4) { fc._say = (text, d, step) => (scr.isConnected ? c.sayInto(tx, text, d, true, step) : 0); c.later(t2, open); }
+      cardOf(fc).intro(fc, R, t2).then(() => { if (!fc.isConnected) return; ready(); st.style.visibility = ''; open(); proof(scr, R, cue); });
     } else {
       const tag = scr.querySelector('.lw-rv');
       c.anim(tag, [{ opacity: 0, transform: 'translateX(10px)' }, { opacity: 1, transform: 'none' }], { duration: 330, delay: 250, easing: 'cubic-bezier(.14,.76,0,1)', fill: 'backwards' });
@@ -1030,10 +1135,18 @@
           c.sayInto(tx, playedIn(R.key) ? c.pick(['صح! *تذكرته* من أول مرة.', 'كفو! ما *نسيته*.', 'بالضبط! *ثابت* عندك.']) : c.pick(['صح! *عرفته* من أول مرة.', 'كفو! *تعرفه* زين.']), 150);
           go.disabled = false; c.jump(go, 700);
           if (onRemember) onRemember();
-        } else { c.sayInto(tx, c.pick(['ولا يهمك، شوفه مرة ثانية.', 'قريب! خلّنا نشوفه مرة ثانية.']), 100); c.later(350, () => proof(scr, R, cue)); }
+        } else { c.sayInto(tx, c.pick(['ولا يهمك، شوفه مرة ثانية.', 'قريب! خلّنا نشوفه مرة ثانية.']), 100); c.later(350, () => { open(); proof(scr, R, cue); }); }
       });
     }
-    st.onclick = () => { if (!go.disabled) { c.snd('tap'); proof(scr, R, cue); } };
+    /* on the order rule's screen each step under the drawing is a button that works that step again (law-more-bigsum.js, dia.ops.step),
+       and a tap elsewhere on the drawing does nothing */
+    /* a rule whose drawing has steps to tap names them (`chips`: the order rule's steps, the 100s rule's labels) */
+    const chips = (c.DIA[R.key] || {}).step && (c.DIA[R.key] || {}).chips;
+    st.onclick = e => {
+      const sp = chips && e.target.closest(chips);
+      if (sp) { const i = [...st.querySelectorAll(chips)].indexOf(sp); if (!shown) cue(); proofStep(scr, R, i); return; }
+      if (shown && !fc._op4) { c.snd('tap'); proof(scr, R, cue); }
+    };
     go.onclick = () => {
       if (go.disabled) return;
       c.snd('tap');
@@ -1123,13 +1236,17 @@
     return ks;
   };
   function peekMount() {
-    const scr = $app.firstElementChild; if (!scr || !scr.classList.contains('screen-session') || scr.querySelector('.lw-peek')) return;
+    const scr = $app.firstElementChild; if (!scr || !scr.classList.contains('screen-session') || scr.querySelector('.lw-peek, .ln-gate')) return;   /* never on a screen between questions («تدريب صعب», «خلّنا نصلّح») */
     const S = Q().SES, it = S && S.queue && S.queue[S.idx];
     if (!it || (it.law && !it.fill) || it.fill === 'words') return;   /* never on «كمّل القانون»: the rule would be the answer one tap away */
     const ks = seenLaws(), top = scr.querySelector('.session-top'); if (!ks.length || !top) return;
     const b = document.createElement('button');
-    b.type = 'button'; b.className = 'lw-peek';
-    b.innerHTML = `<span class="lw-peek-hx">${hexSvg(rule(ks[ks.length - 1]))}</span><span>${ks.length > 1 ? 'القوانين' : 'القانون'}</span>`;
+    /* the hexagon's micro-interaction (the user, 2026-12-04: «make this UI icon animated … a small micro interaction»): it
+       flips in once a lesson, on the first screen after the rule, then a light crosses it and a glint twinkles every few
+       seconds, and it squashes under the finger */
+    const flip = !S._peekFlip; S._peekFlip = true;
+    b.type = 'button'; b.className = 'lw-peek' + (flip ? ' flip' : '');
+    b.innerHTML = `<span class="lw-peek-hx"><span class="lw-peek-in">${hexSvg(rule(ks[ks.length - 1]))}</span><span class="lw-peek-gl"><i></i></span><i class="lw-peek-tw"></i></span><span>${ks.length > 1 ? 'القوانين' : 'القانون'}</span>`;
     b.onclick = () => peekOpen(ks);
     top.after(b);
     /* the button takes room the screen was fitted without: fit it again (the pairs' tiles ran under the button at 375 wide) */

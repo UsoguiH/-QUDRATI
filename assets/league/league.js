@@ -2315,10 +2315,15 @@
 
   // ---------- playback ----------
   let start = 0, frameNow = 1, playing = false;
+  // Embedded, it tells the app when its beats come, on its own clock, so the app's sounds land on them (2026-12-20): the padlock
+  // springs, the gold lock-in starts 27 frames early (its hit is .45s into the file) and the burst
+  const BEATS = [[BREAK, 'break'], [BURST - 27, 'gold'], [BURST, 'burst']];
+  let beatAt = 0;
   function tick(now) {
     if (playing) {
       if (!start) start = now;
       frameNow = 1 + ((now - start) / 1000) * FPS;
+      if (params.has('embed')) while (beatAt < BEATS.length && frameNow >= BEATS[beatAt][0]) parent.postMessage({ league: 'beat', beat: BEATS[beatAt++][1] }, '*');
     }
     render(frameNow);   // keeps going past END so the rays keep turning
     requestAnimationFrame(tick);
@@ -2327,6 +2332,7 @@
     playing = true;
     start = 0;
     frameNow = 1;
+    beatAt = 0;
     buzz();
   }
   function onTap() {

@@ -5,6 +5,10 @@
   const C = window.LAWCORE, M = window.LAWMORE; if (!C || !M) return;
   const H = M.h, { A, fx, anim, RISE, POP, pulse, pop, show, up, rnd, pick, shuffle, four } = C;
   const $ = (st, s) => st.querySelector(s), $$ = (st, s) => [...st.querySelectorAll(s)];
+  /* «ترتيب العمليات»: its example and the four steps that work it, shared by the proof and by a step tapped under it */
+  const OPS_EX = ['١٠', '−', '(', '١', '+', '٢', ')', '²', '÷', '٣'];
+  const OPS_ST = [[2, 7, '٣', 'القوس أول: ١ + ٢ = ٣'], [2, 4, '٩', 'بعده الأس: ٣² = ٩'], [2, 5, '٣', 'بعدها القسمة: ٩ ÷ ٣ = ٣'], [0, 3, '٧', 'وآخر شي الطرح: ١٠ − ٣ = ٧']];
+  const opsTok = t => `<span class="${t === '²' ? 'sup' : /[−+÷()]/.test(t) ? 'o' : ''}">${C.fx(t)}</span>`;
   const S = 'green';
 
   const rules = [
@@ -44,29 +48,58 @@
     tens: {
       html: () => `<div class="dg"><div class="cells tn">${[37, 25, 63, 75].map((v, i) => `<span class="cell" data-i="${i}">${A(v)}</span>`).join('')}</div>
         <div class="tn-s"><span class="p1">١٠٠</span><span class="p2">١٠٠</span></div>
-        ${H.lab([['الزوج الأول'], ['الزوج الثاني'], ['المجموع', '؟']])}</div>`,
+        ${H.lab([['الزوج الأول'], ['الزوج الثاني'], ['المجموع', '؟']]).replace('class="dlab"', 'class="dlab tap"')}</div>`,
+      /* the three labels under the drawing are buttons (the user, 2026-12-20, on «المجموع ٢٠٠»: «when i click it i dont hear sound»):
+         each puts the drawing back as it stood before its step and plays that step, as the order rule's steps do */
+      chips: '.dlab > span',
+      async step(st, c, i) {
+        const t = document.createElement('div'); t.innerHTML = dia.tens.html(); st.innerHTML = t.firstElementChild.innerHTML;   /* st is the drawing itself */
+        const row = $(st, '.tn'), cs = $$(st, '.cell'), p1 = $(st, '.p1'), p2 = $(st, '.p2'), n1 = $(st, '.n1'), n2 = $(st, '.n2'), n3 = $(st, '.n3'), lb = $$(st, '.dlab > span');
+        lb.forEach((x, j) => x.classList.toggle('on', j === i)); pulse(lb[i]);
+        if (i > 0) { cs[0].classList.add('on'); cs[2].classList.add('on'); [cs[0], cs[2], cs[1], cs[3]].forEach(e => row.appendChild(e)); show(p1); n1.innerHTML = fx('١٠٠'); }
+        if (i > 1) { cs[1].classList.add('on2'); cs[3].classList.add('on2'); show(p2); n2.innerHTML = fx('١٠٠'); }
+        if (i === 0) {
+          c.cap('٣٧ يكمّله ٦٣'); await c.wait(240);
+          cs[0].classList.add('on'); pulse(cs[0]); c.s('t1'); await c.wait(380);
+          cs[2].classList.add('on'); pulse(cs[2]); c.s('t1'); await c.wait(420);
+          H.flip(row, [cs[0], cs[2], cs[1], cs[3]]); await c.wait(560);
+          pop(p1); H.set(n1, '١٠٠'); c.s('drop');
+        } else if (i === 1) {
+          c.cap('٢٥ يكمّله ٧٥'); await c.wait(240);
+          cs[1].classList.add('on2'); cs[3].classList.add('on2'); pulse(cs[1]); pulse(cs[3], 60); c.s('t2'); await c.wait(420);
+          pop(p2); H.set(n2, '١٠٠'); c.s('drop');
+        } else {
+          c.cap('١٠٠ + ١٠٠ = ٢٠٠ — بدون ما تجمع ٣٧ + ٢٥'); await c.wait(240);
+          pulse(p1); pulse(p2, 80); await c.wait(380);
+          H.set(n3, '٢٠٠'); c.s('sum');
+        }
+        await c.wait(500); lb[i].classList.remove('on');
+      },
       async run(st, c) {
         const row = $(st, '.tn'), cs = $$(st, '.cell'), p1 = $(st, '.p1'), p2 = $(st, '.p2'), n1 = $(st, '.n1'), n2 = $(st, '.n2'), n3 = $(st, '.n3');
         H.rise(cs, 0, 70); await c.wait(560);
         c.cap('دوّر عددين يكمّلون بعض لـ١٠٠');
         await c.wait(500);
-        cs[0].classList.add('on'); pulse(cs[0]); c.s('t1', 1, .42); await c.wait(380);
-        cs[2].classList.add('on'); pulse(cs[2]); c.s('t2', 1, .42); await c.wait(420);
-        H.flip(row, [cs[0], cs[2], cs[1], cs[3]]); c.s('drop', 1, .4); await c.wait(560);
-        pop(p1); H.set(n1, '١٠٠'); c.s('hint', 1, .4); await c.wait(600);
-        cs[1].classList.add('on2'); cs[3].classList.add('on2'); pulse(cs[1]); pulse(cs[3], 60); c.s('t3', 1, .42); await c.wait(420);
-        pop(p2); H.set(n2, '١٠٠'); c.s('hint', 1.12, .4); await c.wait(600);
-        c.cap('١٠٠ + ١٠٠ = ٢٠٠ — بدون ما تجمع ٣٧ + ٢٥'); H.set(n3, '٢٠٠'); c.s('on', 1.1, .45);
+        /* one note for each step of the rule, the same note its chip plays: the first pair ١ (each of its numbers, then its ١٠٠ a
+           little softer), the second pair ٢, the total the answer; the tiles' swap is part of the pair and makes no sound */
+        cs[0].classList.add('on'); pulse(cs[0]); c.s('t1'); await c.wait(380);
+        cs[2].classList.add('on'); pulse(cs[2]); c.s('t1'); await c.wait(420);
+        H.flip(row, [cs[0], cs[2], cs[1], cs[3]]); await c.wait(560);
+        pop(p1); H.set(n1, '١٠٠'); c.s('drop'); await c.wait(600);
+        cs[1].classList.add('on2'); cs[3].classList.add('on2'); pulse(cs[1]); pulse(cs[3], 60); c.s('t2'); await c.wait(420);
+        pop(p2); H.set(n2, '١٠٠'); c.s('drop'); await c.wait(600);
+        c.cap('١٠٠ + ١٠٠ = ٢٠٠ — بدون ما تجمع ٣٧ + ٢٥'); H.set(n3, '٢٠٠'); c.s('sum', 1, .5);
         await c.wait(620);
       },
     },
     ops: {
-      html: () => `<div class="dg"><div class="ex">${['١٠', '−', '(', '١', '+', '٢', ')', '²', '÷', '٣'].map(t => `<span class="${t === '²' ? 'sup' : /[−+÷()]/.test(t) ? 'o' : ''}">${fx(t)}</span>`).join('')}</div>
+      chips: '.ex-st span',
+      html: () => `<div class="dg"><div class="ex">${OPS_EX.map(opsTok).join('')}</div>
         <div class="ex-st">${['القوس', 'الأس', '× ÷', '+ −'].map(t => `<span>${t}</span>`).join('<i>←</i>')}</div></div>`,
       async run(st, c) {
         const ex = $(st, '.ex'), stp = $$(st, '.ex-st span');
         H.rise($$(st, '.ex span'), 0, 45); await c.wait(700);
-        const steps = [[2, 7, '٣', 'القوس أول: ١ + ٢ = ٣'], [2, 4, '٩', 'بعده الأس: ٣² = ٩'], [2, 5, '٣', 'بعدها القسمة: ٩ ÷ ٣ = ٣'], [0, 3, '٧', 'وآخر شي الطرح: ١٠ − ٣ = ٧']];
+        const steps = OPS_ST;
         for (let i = 0; i < steps.length; i++) {
           const [a, b, v, cap] = steps[i], sp = [...ex.children].slice(a, b);
           stp.forEach((x, j) => x.classList.toggle('on', j === i)); pulse(stp[i]);
@@ -78,8 +111,30 @@
           r.classList.remove('res');
         }
         stp.forEach(x => x.classList.remove('on'));
-        const last = ex.firstElementChild; last.classList.add('ans'); pulse(last); c.s('hint', 1, .45);
+        /* the answer plays one sound, the card's own as ٧ lands in it (the user, 2026-12-20: «the sound here please remove it … just keep
+           duoilngo answer sound only») */
+        const last = ex.firstElementChild; last.classList.add('ans'); pulse(last);
         await c.wait(300); c.val(0, '٧', last); await c.wait(300);
+      },
+      /* a step under the drawing is a button (the user, 2026-12-19: «when i touch anyone of these … go back to its operation», then
+         «i cant click»): the example comes back as it stood before that step, the step lights, and it is worked again, its number
+         flying into its row of the card; the last one lands the answer */
+      async step(st, c, i) {
+        const ex = $(st, '.ex'), stp = $$(st, '.ex-st span'), t = OPS_EX.slice();
+        for (let j = 0; j < i; j++) { const [a, b, v] = OPS_ST[j]; t.splice(a, b - a, v); }
+        ex.innerHTML = t.map(opsTok).join('');
+        if (c.upto) c.upto(i, OPS_ST.map(x => x[2]));
+        stp.forEach((x, j) => x.classList.toggle('on', j === i)); pulse(stp[i]);
+        const [a, b, v, cap] = OPS_ST[i], sp = [...ex.children].slice(a, b);
+        sp.forEach(x => x.classList.add('hl')); c.s('t' + (i + 1), 1, .42); c.cap(cap);
+        await c.wait(700);
+        const r = document.createElement('span'); r.className = 'res'; r.textContent = v;
+        ex.insertBefore(r, sp[0]); sp.forEach(x => x.remove()); pop(r, 340); c.s('drop', up(i), .35);
+        c.val(i + 1, v, r); await c.wait(760);
+        r.classList.remove('res');
+        if (i < OPS_ST.length - 1) return;
+        stp.forEach(x => x.classList.remove('on')); r.classList.add('ans'); pulse(r);
+        await c.wait(300); c.val(0, v, r);
       },
     },
     /* the proof in «مجموع ١ إلى ن»'s grammar (the user, 2026-11-16: «do the same thing you did to 1 to n law exactly»): the example
@@ -447,6 +502,9 @@
 .law .tn-s { display: grid; grid-template-columns: 104px 104px; gap: 8px; margin-top: -4px; }
 .law .tn-s span { opacity: 0; text-align: center; font-size: 17px; font-weight: 800; color: var(--blue-dk); border-top: 3px solid var(--blue); border-radius: 3px; padding-top: 2px; }
 .law .tn-s .p2 { color: var(--purple-dk, #A568CC); border-color: var(--purple); }
+.law .dlab.tap > span { cursor: pointer; border-bottom-width: 3px; transition: background-color .15s, border-color .15s, color .15s; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+.law .dlab.tap > span:active { transform: translateY(1px); border-bottom-width: 2px; }
+.law .dlab.tap > span.on { border-color: var(--blue-border); background: var(--blue-light); color: var(--blue-dk); }
 .law .ex { display: flex; align-items: center; gap: 5px; font-size: 32px; font-weight: 800; color: var(--ink2); line-height: 1.3; min-height: 54px; }
 .law .ex span { padding: 0 3px; border-radius: 9px; transition: background .2s, color .2s; }
 .law .ex .o { color: var(--gray-icon); }
@@ -456,6 +514,9 @@
 .law .ex .ans { background: var(--green-bg); color: var(--green-dk); padding: 0 9px; }
 .law .ex-st { display: flex; align-items: center; gap: 4px; font-size: 13px; font-weight: 800; color: var(--gray); }
 .law .ex-st span { border: 2px solid var(--line); border-radius: 9px; padding: 1px 7px; transition: all .2s; white-space: nowrap; }
+/* the order rule's steps are buttons on its new-rule screen (law.js proofStep) */
+.lw-op4 .ex-st span { cursor: pointer; -webkit-tap-highlight-color: transparent; user-select: none; }
+.lw-op4 .ex-st span:active { transform: translateY(1px) scale(.94); }
 .law .ex-st span.on { border-color: var(--blue); color: var(--blue-dk); background: var(--blue-light); }
 .law .ex-st i { font-style: normal; color: var(--gray-icon); }
 .law .os { display: flex; align-items: center; gap: 14px; }
@@ -471,5 +532,162 @@
 .law .df-m { font-size: 18px; font-weight: 800; color: var(--gray-icon); line-height: 1; }
 .law .df-r { margin-top: 4px; font-size: 18px; font-weight: 800; color: var(--green-dk); background: var(--green-bg); border-radius: 8px; padding: 0 7px; }
 `;
+  /* «ترتيب العمليات» as its own card on «قانون جديد» (the user, 2026-12-19, on a numbered list of the four steps: «build it with
+     the same color and make it animated very nice»; for this rule only, and only on its new-rule screen: a review, the peek and
+     the books keep card 13). The steps stand as four rows, ١ to ٤, each with its name and its sign, joined by a rail down their
+     discs; the yellow tip under them became a little blue «من اليمين» on the two pairs of equal rank («make it in blue and hicks
+     law just little text»). The proof under it is the rule's own and unchanged: each number it works out glides up into its
+     row, where it takes the sign's place as a flat disc like the step's own number, and the last row's number turns green
+     as the answer (a «الناتج» chip beside the title was turned down: «its location i think its bad»); then the rule comes back clean. The same day the user turned down a first take: a spin and a flip on the way in, a purple
+     border on the row at work, numbers on a 3D lip and a green 3D answer («the first animation and flip is very bad», «i dont
+     want borders like this», «make the numbers like this», «not 3d»): now everything comes in by a fade and a short rise,
+     nothing turns, and every number is flat */
+  const OP4 = [['الأقواس', '( )'], ['الأسس', '<span class="cn">٣</span><sup>٢</sup>'], ['الضرب والقسمة', '× ÷', 1], ['الجمع والطرح', '+ −', 1]];
+  const { later, snd, buzz, XO } = C;
+  const EIO = 'cubic-bezier(.65,0,.35,1)';
+  /* a number glides from the proof into its place: a flat disc the size of the place, starting at the number's own size, on a
+     gentle arc, turning nowhere */
+  const op4Fly = (src, dst, html, done) => {
+    if (!src || !dst || !src.isConnected) return done();
+    const a = src.getBoundingClientRect(), z = dst.getBoundingClientRect();
+    const g = document.createElement('span'); g.className = 'op4-fly'; g.innerHTML = html;
+    Object.assign(g.style, { left: z.left + 'px', top: z.top + 'px', width: z.width + 'px', height: z.height + 'px' });
+    document.body.appendChild(g);
+    const dx = a.left + a.width / 2 - (z.left + z.width / 2), dy = a.top + a.height / 2 - (z.top + z.height / 2), s0 = Math.max(.8, Math.min(2.2, a.height / (z.height || 1)));
+    const f = anim(g, [{ transform: `translate(${dx}px, ${dy}px) scale(${s0})`, opacity: 0 }, { opacity: 1, offset: .12 },
+      { transform: `translate(${dx * .45}px, ${dy * .5 - 22}px) scale(${(s0 + 1) / 2})`, offset: .55 }, { transform: 'none', opacity: 1 }],
+      { duration: 640, easing: EIO, fill: 'forwards' });
+    if (!f) { g.remove(); return done(); }
+    f.oncancel = () => g.remove(); f.onfinish = () => { g.remove(); done(); };
+  };
+  const op4Stop = fc => fc.querySelectorAll('.op4-v, .op4-sy, .op4-n, .op4-r').forEach(e => e.getAnimations().forEach(x => x.cancel()));
+  /* the rule comes back as it was: each number shrinks away, then its sign grows back in its place, row after row */
+  const op4Back = fc => {
+    const rows = $$(fc, '.op4-r');
+    rows.forEach((r, i) => later(i * 90, () => {
+      if (!r.isConnected) return;
+      const had = r.classList.contains('vl');
+      r.classList.remove('on', 'dn');
+      if (!had) return;
+      const v = $(r, '.op4-v'), sy = $(r, '.op4-sy');
+      anim(v, [{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'scale(.4)' }], { duration: 220, easing: 'ease-in', fill: 'forwards' });
+      later(200, () => {
+        if (!r.isConnected) return;
+        r.classList.remove('vl'); v.classList.remove('ans'); v.getAnimations().forEach(x => x.cancel());
+        anim(sy, [{ opacity: 0, transform: 'scale(.5)' }, { opacity: 1, transform: 'scale(1.08)', offset: .65 }, { opacity: 1, transform: 'none' }], { duration: 360, easing: 'ease-out', fill: 'backwards' });
+        snd('tap', 1.2 + i * .08, .14);
+      });
+    }));
+  };
+  /* the four steps brought in one at a time (the user, 2026-12-19: «make each one of them introduce as 1 and then 2 and 3 and 4 …
+     step by step with the explain, not all of them appear immediately»): the boy says what the step is while its row rises, its
+     disc lit; the rail draws down to it; the next comes once he has said it, each a little sooner and said a little quicker
+     than the one before (the user, 2026-12-20: «make 1 2 3 4 each time a little bit faster … people want something faster»),
+     and then a light runs down the four */
+  const OP4_PACE = [1, .82, .68, .58];
+  const OP4_SAY = ['أول شي *القوس*: اللي داخله تحسبه قبل أي شي.', 'بعده *الأس*: يعني ٣² = ٣ × ٣.', 'بعدها *الضرب والقسمة*: اللي يجي أول من اليمين.', 'وآخر شي *الجمع والطرح*: برضو من اليمين.'];
+  const op4Guided = (fc, t) => {
+    fc._kbT = (fc._kbT || 0) + 1;
+    const tk = fc._kbT, rows = $$(fc, '.op4-r'), rail = $(fc, '.op4-rail'), n = rows.length, t0 = Math.max(0, t - 450);
+    anim($(fc, '.op4-tag'), [{ opacity: 0, transform: 'translateY(6px)' }, { opacity: 1, transform: 'none' }], { duration: 420, delay: t0, easing: XO, fill: 'backwards' });
+    anim($(fc, '.op4-t'), [{ opacity: 0, transform: 'translateY(10px)' }, { opacity: 1, transform: 'none' }], { duration: 520, delay: t0 + 80, easing: XO, fill: 'backwards' });
+    let T = t0 + 520;
+    rows.forEach((r, i) => {
+      const d = T, k = OP4_PACE[i], step = Math.round(85 * k), words = OP4_SAY[i].split(' ').length, say = 120 + words * step;
+      anim(r, [{ opacity: 0, transform: 'translateY(22px) scale(.96)' }, { opacity: 1, transform: 'none' }], { duration: 620 * k, delay: d, easing: XO, fill: 'backwards' });
+      anim($(r, '.op4-n'), [{ opacity: 0, transform: 'scale(.2)' }, { opacity: 1, transform: 'scale(1.16)', offset: .55 }, { opacity: 1, transform: 'scale(.95)', offset: .8 }, { opacity: 1, transform: 'none' }], { duration: 560, delay: d + 120, easing: 'ease-out', fill: 'backwards' });
+      anim($(r, '.op4-w'), [{ opacity: 0, transform: 'translateX(14px)' }, { opacity: 1, transform: 'none' }], { duration: 520, delay: d + 200, easing: XO, fill: 'backwards' });
+      anim($(r, '.op4-sy'), [{ opacity: 0, transform: 'translateY(6px) scale(.7)' }, { opacity: 1, transform: 'none' }], { duration: 480, delay: d + 320, easing: XO, fill: 'backwards' });
+      const note = $(r, '.op4-note');
+      if (note) anim(note, [{ opacity: 0, transform: 'translateX(10px)' }, { opacity: 1, transform: 'none' }], { duration: 460, delay: d + say - 200, easing: XO, fill: 'backwards' });
+      anim($(r, '.op4-sh b'), [{ transform: 'translateX(0)' }, { transform: 'translateX(-420%)' }], { duration: 900, delay: d + 260, easing: 'cubic-bezier(.65,0,.35,1)' });
+      if (i) anim(rail, [{ transform: `scaleY(${(i - 1) / (n - 1)})` }, { transform: `scaleY(${i / (n - 1)})` }], { duration: 420, delay: d, easing: 'cubic-bezier(.65,0,.35,1)', fill: i === 1 ? 'both' : 'forwards' });
+      later(d, () => {
+        if (fc._kbT !== tk || !r.isConnected) return;
+        rows.forEach((x, j) => x.classList.toggle('on', j === i));
+        snd('t' + (i + 1), 1, .4); buzz(6);
+        if (fc._say) fc._say(OP4_SAY[i], 120, step);
+      });
+      T = d + say + Math.round(700 * k);
+    });
+    later(T - 300, () => { if (fc._kbT === tk && fc.isConnected) rows.forEach(x => x.classList.remove('on')); });
+    rows.forEach((r, i) => anim($(r, '.op4-sh b'), [{ transform: 'translateX(0)' }, { transform: 'translateX(-420%)' }], { duration: 900, delay: T - 300 + i * 100, easing: 'cubic-bezier(.65,0,.35,1)' }));
+    later(T - 300, () => { if (fc._kbT === tk && fc.isConnected) snd('on', 1.2, .2); });
+    return C.at$(T + 200);
+  };
+  C.OPS4 = {
+    /* the boy's first line on this screen: the steps follow one by one */
+    say: '*ترتيب* العمليات: أربع خطوات، وحدة وحدة.',
+    html: () => `<div class="op4"><div class="op4-head"><span class="op4-tag">القانون</span><span class="op4-t">مين يبدأ أول؟</span></div>
+      <div class="op4-list" role="list">${OP4.map(([w, s, n], i) => `<div class="op4-r" role="listitem" data-s="${i + 1}"><span class="op4-n">${A(i + 1)}</span><span class="op4-w">${w}</span>${n ? '<span class="op4-note">من اليمين</span>' : ''}<span class="op4-s"><span class="op4-sy" dir="ltr">${s}</span><span class="op4-v"></span></span><i class="op4-sh" aria-hidden="true"><b></b></i></div>`).join('')}<i class="op4-rail" aria-hidden="true"></i></div></div>`,
+    /* in: the title rises, then the rows rise in one after another, each disc growing in on a note a step higher, its name
+       sliding out from the disc and its sign fading up; the rail draws down between the discs as they come; the blue notes
+       fade in, and a soft light runs down the four rows in their order */
+    intro(fc, R, t) {
+      if (fc._say) return op4Guided(fc, t);
+      fc._kbT = (fc._kbT || 0) + 1;
+      const t0 = Math.max(0, t - 450), rows = $$(fc, '.op4-r'), R0 = t0 + 280, GAP = 120;
+      anim($(fc, '.op4-tag'), [{ opacity: 0, transform: 'translateY(6px)' }, { opacity: 1, transform: 'none' }], { duration: 420, delay: t0, easing: XO, fill: 'backwards' });
+      anim($(fc, '.op4-t'), [{ opacity: 0, transform: 'translateY(10px)' }, { opacity: 1, transform: 'none' }], { duration: 520, delay: t0 + 80, easing: XO, fill: 'backwards' });
+      anim($(fc, '.op4-rail'), [{ transform: 'scaleY(0)' }, { transform: 'scaleY(1)' }], { duration: 3 * GAP + 460, delay: R0 + 200, easing: EIO, fill: 'backwards' });
+      rows.forEach((r, i) => {
+        const d = R0 + i * GAP;
+        anim(r, [{ opacity: 0, transform: 'translateY(18px)' }, { opacity: 1, transform: 'none' }], { duration: 560, delay: d, easing: XO, fill: 'backwards' });
+        anim($(r, '.op4-n'), [{ transform: 'scale(.3)', opacity: 0 }, { transform: 'scale(1.1)', opacity: 1, offset: .6 }, { transform: 'none', opacity: 1 }], { duration: 420, delay: d + 90, easing: 'ease-out', fill: 'backwards' });
+        anim($(r, '.op4-w'), [{ opacity: 0, transform: 'translateX(10px)' }, { opacity: 1, transform: 'none' }], { duration: 460, delay: d + 140, easing: XO, fill: 'backwards' });
+        anim($(r, '.op4-sy'), [{ opacity: 0, transform: 'scale(.6)' }, { opacity: 1, transform: 'scale(1.06)', offset: .6 }, { opacity: 1, transform: 'none' }], { duration: 400, delay: d + 220, easing: 'ease-out', fill: 'backwards' });
+        later(d + 90, () => { if (r.isConnected) { snd('t' + (i + 1), 1, .36); buzz(5); } });
+      });
+      const nt = R0 + 3 * GAP + 560;
+      $$(fc, '.op4-note').forEach((e, j) => {
+        anim(e, [{ opacity: 0, transform: 'translateX(8px)' }, { opacity: 1, transform: 'none' }], { duration: 420, delay: nt + j * 120, easing: XO, fill: 'backwards' });
+      });
+      later(nt, () => { if (fc.isConnected) snd('on', 1.2, .2); });
+      const sh = nt + 420;
+      rows.forEach((r, i) => anim($(r, '.op4-sh b'), [{ transform: 'translateX(0)' }, { transform: 'translateX(-420%)' }], { duration: 900, delay: sh + i * 100, easing: EIO }));
+      return C.at$(nt + 380);
+    },
+    review(fc, R, go) { go(); },
+    reset(fc) {
+      fc._kbT = (fc._kbT || 0) + 1;
+      op4Stop(fc);
+      $$(fc, '.op4-r').forEach(r => r.classList.remove('on', 'dn', 'vl'));
+      $$(fc, '.op4-v').forEach(v => v.classList.remove('ans'));
+      document.querySelectorAll('.op4-fly').forEach(g => g.remove());
+    },
+    half() {},
+    /* a step tapped under the drawing: the rows before it hold their numbers, the rest their signs, and nothing goes back by itself */
+    upto(fc, n, vals) {
+      this.reset(fc);
+      $$(fc, '.op4-r').forEach((r, j) => { if (j >= n) return; $(r, '.op4-v').innerHTML = fx(vals[j]); r.classList.add('vl', 'dn'); });
+    },
+    /* a number of the proof: its row's disc fills, the sign steps out of the way, and the number glides up into the empty place
+       and settles there; the answer (slot 0) settles beside the title, and a little later the rule comes back as it was */
+    val(fc, slot, text, src) {
+      if (src) pulse(src);
+      const tk = fc._kbT, rows = $$(fc, '.op4-r');
+      if (slot === 0) {
+        const r = rows[rows.length - 1], v = r && $(r, '.op4-v'); if (!v) return;
+        rows.forEach(x => { x.classList.remove('on'); x.classList.add('dn'); });
+        v.classList.add('ans'); if (!C.hushed(fc)) snd('right', 1, .34); buzz(10);
+        anim(v, [{ transform: 'none' }, { transform: 'translateY(-7px) scale(.94, 1.08)', offset: .4 }, { transform: 'translateY(1px) scale(1.08, .92)', offset: .7 }, { transform: 'none' }], { duration: 480, easing: 'ease-out' });
+        later(2700, () => { if (fc._kbT === tk && fc.isConnected) op4Back(fc); });
+        return;
+      }
+      const r = rows[slot - 1]; if (!r) return;
+      rows.forEach((x, j) => { x.classList.toggle('on', j === slot - 1); if (j < slot - 1) { x.classList.remove('on'); x.classList.add('dn'); } });
+      pulse($(r, '.op4-n'));
+      const v = $(r, '.op4-v'), sy = $(r, '.op4-sy');
+      v.innerHTML = fx(text);
+      anim(sy, [{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'scale(.5)' }], { duration: 220, delay: 120, easing: 'ease-in', fill: 'forwards' });
+      op4Fly(src, v, fx(text), () => {
+        if (fc._kbT !== tk || !r.isConnected) return;
+        r.classList.add('vl'); sy.getAnimations().forEach(x => x.cancel());
+        anim(v, [{ transform: 'scale(1.14, .88)' }, { transform: 'scale(.96, 1.04)', offset: .5 }, { transform: 'none' }], { duration: 320, easing: 'ease-out' });
+        buzz(6);   /* the proof's own step is the sound (law-core.js, ladder) */
+        if (C.SONG) snd('click', 1.02, .3);   /* «لحن القانون»: the number snaps into its row (law-core.js) */
+      });
+    },
+  };
   M.add({ rules, dia, g, sign, where, nums, css });
 })();

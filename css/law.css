@@ -10,6 +10,15 @@
 .lw-learn .nw-tag { margin: 0 2px 4px; }
 .lw-learn .obs { margin-bottom: 10px; }
 .lw-learn .obs-duo { width: 84px; height: 84px; }
+/* «قانون جديد»'s card: the owner's boy in Rive (boyTeach) over فهيم's picture, which stays until he has drawn; 30% taller
+   than فهيم's square, at its width, so the boy (880 × 1300) is not drawn smaller than he reads */
+.law .obs-rv { position: relative; display: block; }
+.lw-learn .obs-duo.obs-rv { height: auto; aspect-ratio: 10 / 13; }
+.law .obs-rv > img, .law .obs-rv > canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.law .obs-rv > img { object-fit: contain; object-position: 50% 100%; }
+.law .obs-rv > canvas { opacity: 0; }
+.law .obs-rv.on > canvas { opacity: 1; }
+.law .obs-rv.on > img { visibility: hidden; }
 .lw-learn .obs-bubble { font-size: 16.5px; font-weight: 700; line-height: 1.5; }
 .lw-learn .lw-fc { flex: none; }
 .lw-learn .kb-card { margin: 0; }
@@ -560,8 +569,36 @@ html[data-motion="reduced"] .lw3-shine { animation: none; display: none; }
   border-radius: 14px; border: 2px solid var(--line); border-bottom-width: 4px; background: var(--snow); color: var(--ink);
   font: 800 15px/1 var(--font, inherit); cursor: pointer; -webkit-tap-highlight-color: transparent; flex: none; }
 .lw-peek:active { transform: translateY(2px); border-bottom-width: 2px; margin-bottom: 6px; }
-.lw-peek-hx { display: block; width: 24px; height: 22px; }
+.lw-peek-hx { position: relative; display: block; width: 24px; height: 22px; perspective: 140px; }
 .lw-peek-hx svg { display: block; width: 100%; height: 100%; }
+/* the hexagon's micro-interaction: a flip in (once a lesson), a light across it and a glint at its corner every six seconds,
+   a squash under the finger; transforms and opacity only, so the loop stays on the GPU */
+.lw-peek-in { display: block; width: 100%; height: 100%; transform-origin: 50% 62%; transition: transform .38s cubic-bezier(.3, 1.7, .5, 1); }
+.lw-peek.flip .lw-peek-in { animation: lwPkFlip .66s cubic-bezier(.3, 1.2, .5, 1) .34s backwards; }
+@keyframes lwPkFlip {
+  0% { transform: rotateY(-200deg) scale(.5); opacity: 0; }
+  30% { opacity: 1; }
+  62% { transform: rotateY(14deg) scale(1.14); }
+  80% { transform: scale(1.16, .84); }
+  100% { transform: none; }
+}
+.lw-peek:active .lw-peek-in { transform: scale(.8, .9); transition-duration: .06s; }
+.lw-peek-gl { position: absolute; inset: 0 0 13%; overflow: hidden; pointer-events: none;
+  clip-path: polygon(27.5% 7%, 72.5% 7%, 94% 51%, 72.5% 95%, 27.5% 95%, 6% 51%); }
+.lw-peek-gl i { position: absolute; top: -30%; bottom: -30%; left: 0; width: 38%; background: linear-gradient(90deg, rgba(255, 255, 255, 0), rgba(255, 255, 255, .9), rgba(255, 255, 255, 0));
+  transform: translateX(-180%) skewX(-18deg); animation: lwPkGlint 6s ease-in-out 1.5s infinite; }
+@keyframes lwPkGlint { 0% { transform: translateX(-180%) skewX(-18deg); } 13%, 100% { transform: translateX(320%) skewX(-18deg); } }
+.lw-peek-tw { position: absolute; top: -5px; left: -5px; width: 10px; height: 10px; background: var(--gold); pointer-events: none;
+  clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%);
+  transform: scale(0); opacity: 0; animation: lwPkTw 6s ease-out 1.5s infinite; }
+@keyframes lwPkTw {
+  0%, 10% { transform: scale(0) rotate(0); opacity: 0; }
+  15% { transform: scale(1.15) rotate(45deg); opacity: 1; }
+  20% { transform: scale(.9) rotate(70deg); opacity: 1; }
+  25%, 100% { transform: scale(0) rotate(90deg); opacity: 0; }
+}
+html[data-motion="reduced"] .lw-peek-hx * { animation: none !important; transition: none !important; }
+html[data-motion="reduced"] .lw-peek-gl, html[data-motion="reduced"] .lw-peek-tw { display: none; }
 .lw-pk-veil { position: fixed; inset: 0; z-index: 900; display: flex; align-items: flex-end; justify-content: center; background: rgba(0, 0, 0, .5); }
 .lw-pk { position: relative; width: 100%; max-width: 560px; max-height: 88vh; overflow: auto; padding: 10px 16px calc(18px + env(safe-area-inset-bottom));
   border-radius: 24px 24px 0 0; background: var(--snow); display: flex; flex-direction: column; gap: 12px; }
@@ -922,3 +959,118 @@ html[data-law-hue="5"] .law .kb13.hide .k:not(.ca) .kb-m::before, html[data-law-
    like this one»), and the ٢ the proof brings in with it */
 .law .pl.cn, .law .kb13 .pl.cn { color: var(--orange); font-weight: 800; }
 .law .ex .hl.r-cn { background: var(--orange-bg); color: var(--orange); }
+/* «ترتيب العمليات»'s own card on its new-rule screen (js/law/law-more-bigsum.js, C.OPS4; the user, 2026-12-19): the four steps
+   as rows ١ to ٤ in the list's own colours (flat white rows in a grey ring, a card to read and not to press: «make it 2d not
+   3d»; the step's number on a pale blue disc, its sign in blue), a rail joining the discs, «من اليمين» in small blue on the
+   two pairs of equal rank, the answer green in the last row. It wears every rule's colours, the blue of card 13 and its digits in
+   orange, as its fill screen does (the user, 2026-12-20: «the operations law color solve its coloring issue and the next screen
+   its same color as law»; it was purple) */
+.op4 { position: relative; padding: 2px 2px 6px; }
+.op4-head { position: relative; display: flex; flex-direction: column; align-items: center; margin-bottom: 8px; }
+.op4-tag { display: inline-block; margin-bottom: 6px; padding: 1px 10px; border-radius: 8px; background: var(--blue-light); font-size: 12px; font-weight: 800; color: var(--blue-dk); line-height: 1.55; }
+.op4-t { font-size: 21px; font-weight: 800; color: var(--ink); line-height: 1.3; }
+.op4-list { position: relative; display: flex; flex-direction: column; gap: 8px; }
+.op4-rail { position: absolute; inset-inline-start: 25.5px; top: 23px; bottom: 23px; width: 3px; border-radius: 2px; background: var(--blue-light); transform-origin: 50% 0; z-index: 0; }
+.op4-r { position: relative; z-index: 1; display: flex; align-items: center; gap: 10px; height: 46px; padding: 0 10px 0 14px;
+  background: #fff; border: 2px solid var(--line); border-radius: 16px; }
+.op4-n { flex: none; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: var(--blue-light); color: var(--blue-dk);
+  font-size: 16px; font-weight: 800; transition: background-color .25s ease, color .25s ease; }
+.op4-w { font-size: 18px; font-weight: 800; color: var(--ink); white-space: nowrap; }
+.op4-note { font-size: 12px; font-weight: 800; color: var(--blue); white-space: nowrap; }
+.op4-s { position: relative; display: grid; place-items: center; margin-inline-start: auto; min-width: 54px; height: 30px; perspective: 300px; }
+.op4-sy, .op4-v { grid-area: 1 / 1; }
+.op4-sy { font-size: 19px; font-weight: 800; color: var(--blue-dk); letter-spacing: 1px; white-space: nowrap; }
+.op4-sy .cn, .op4-sy sup { color: var(--orange); }
+.op4-sy sup { font-size: .62em; vertical-align: .55em; line-height: 0; }
+.op4-v { opacity: 0; display: grid; place-items: center; min-width: 30px; height: 30px; padding: 0 6px; border-radius: 15px; background: var(--blue-light); color: var(--blue-dk);
+  font-size: 17px; font-weight: 800; line-height: 1; white-space: nowrap; }
+.op4-r.vl .op4-sy { opacity: 0; }
+.op4-r.vl .op4-v { opacity: 1; }
+.op4-v.ans { background: var(--green-bg); color: var(--green-dk); }
+.op4-r.on .op4-n, .op4-r.dn .op4-n { background: var(--blue); color: #fff; }
+.op4-sh { position: absolute; inset: 0; border-radius: 14px; overflow: hidden; pointer-events: none; }
+.op4-sh b { position: absolute; top: 0; bottom: 0; inset-inline-start: -42%; width: 36%; background: linear-gradient(100deg, rgba(28,176,246,0), rgba(28,176,246,.16) 45%, rgba(255,255,255,.6) 55%, rgba(28,176,246,0)); }
+.op4-fly { position: fixed; z-index: 450; display: grid; place-items: center; pointer-events: none; border-radius: 15px; background: var(--blue-light);
+  color: var(--blue-dk); font-size: 17px; font-weight: 800; white-space: nowrap; line-height: 1; }
+.lw-op4 .lw-fc { margin-top: 2px; }
+@media (max-height: 700px) {
+  .op4-head { margin-bottom: 6px; }
+  .op4-t { font-size: 20px; }
+  .op4-list { gap: 6px; }
+  .op4-r { height: 41px; }
+  .op4-w { font-size: 17px; }
+  .op4-rail { top: 20.5px; bottom: 20.5px; }
+  .lw-op4 .stage { min-height: 104px; }
+}
+@media (max-height: 660px) {
+  .op4-head { flex-direction: row; justify-content: center; align-items: center; gap: 8px; }
+  .op4-tag { margin-bottom: 0; }
+  .op4-t { font-size: 19px; }
+}
+@media (max-height: 600px) {
+  .op4-t { font-size: 17px; }
+  .op4-list { gap: 5px; }
+  .op4-r { height: 34px; border-radius: 14px; gap: 8px; }
+  .op4-n { width: 25px; height: 25px; font-size: 14px; }
+  .op4-w { font-size: 15.5px; }
+  .op4-sy { font-size: 17px; }
+  .op4-v { min-width: 26px; height: 26px; font-size: 15px; }
+  .op4-rail { inset-inline-start: 23px; top: 17px; bottom: 17px; }
+  .lw-op4 .stage { min-height: 76px; }
+}
+/* «رتّبها: مين يبدأ أول؟» top to bottom (law.js chainCard; the user, 2026-12-19: «make it vertical»): four rows down a rail,
+   each a numbered disc and a blank as wide as the row; the row being asked lights its disc and its blank in blue, and a right
+   order turns every row green with the wave of a right answer */
+.lfo { position: relative; padding: 4px 2px 2px; }
+.lfo .op4-list { gap: 10px; }
+.lfo-r { position: relative; z-index: 1; display: flex; align-items: center; gap: 12px; }
+.lfo-r .op4-n { width: 34px; height: 34px; font-size: 17px; }
+.lfo .op4-rail { inset-inline-start: 15.5px; top: 25px; bottom: 25px; }
+.lfo .lf-b { flex: 1; display: block; min-width: 0; }
+.lfo .lf-b .kb-m { position: relative; display: flex; align-items: center; justify-content: center; width: 100%; min-width: 0; height: 50px; padding: 0 12px; box-sizing: border-box;
+  border-radius: 14px; background: #fff; box-shadow: inset 0 0 0 2px var(--line), inset 0 -4px 0 var(--line); color: var(--ink); font-size: 20px; font-weight: 700; }
+.lfo .lf-b.gap .kb-m { min-width: 0; height: 50px; background: #F7F7F7; box-shadow: none; }
+.lfo .lf-b.gap .kb-m::before { content: ""; position: absolute; inset: 0; border-radius: 14px; border: 2px dashed var(--gray-icon); }
+.lfo .lf-b.ask .kb-m { background: #F2FAFF; }
+.lfo .lf-b.ask .kb-m::before { border-color: var(--blue); }
+.lfo-r:has(.lf-b.ask) .op4-n { background: var(--blue); color: #fff; }
+.lfo .lf-b.no .kb-m { background: var(--red-bg, #FFDFE0); color: var(--red-dk, #EA2B2B); box-shadow: inset 0 0 0 2px #FF8F8F, inset 0 -4px 0 #FF8F8F; }
+.lfo .lf-b.ok .kb-m { background: var(--green-bg); color: var(--green-dk); box-shadow: inset 0 0 0 2px var(--green-pale), inset 0 -4px 0 var(--green-pale); }
+.lfo-r:has(.lf-b.ok) .op4-n { background: var(--green); color: #fff; }
+.lfo-r .op4-n, .lfo .lf-b .kb-m { transition: background-color .2s ease, color .2s ease, box-shadow .2s ease; }
+@media (max-height: 660px) {
+  .lfo .op4-list { gap: 8px; }
+  .lfo .lf-b .kb-m, .lfo .lf-b.gap .kb-m { height: 44px; font-size: 18px; }
+  .lfo .op4-rail { top: 22px; bottom: 22px; }
+}
+@media (max-height: 600px) {
+  .lfo .op4-list { gap: 6px; }
+  .lfo-r .op4-n { width: 30px; height: 30px; font-size: 15px; }
+  .lfo .op4-rail { inset-inline-start: 13.5px; top: 19px; bottom: 19px; }
+  .lfo .lf-b .kb-m, .lfo .lf-b.gap .kb-m { height: 38px; font-size: 17px; border-radius: 12px; }
+  .lfo .lf-b.gap .kb-m::before { border-radius: 12px; }
+}
+/* its four tiles stand in one row of equal width under the four rows, on every phone (three and one wrapped at 360 wide) */
+.lw-fill:has(.lfo) .lf-tiles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin-top: 18px; }
+.lw-fill:has(.lfo) .lf-tiles .ln-tile { min-width: 0; padding-inline: 4px; white-space: nowrap; font-size: 20px; }
+@media (max-width: 340px) { .lw-fill:has(.lfo) .lf-tiles .ln-tile { font-size: 18px; } }
+/* the order rule's screen on a phone 640 high: the rows a little shorter, so the proof and its caption keep clear of «كمّل» */
+@media (max-height: 660px) {
+  .op4-head { margin-bottom: 4px; }
+  .op4-list { gap: 4px; }
+  .op4-r { height: 37px; }
+  .op4-rail { top: 18.5px; bottom: 18.5px; }
+  .lw-op4 .stage { min-height: 92px; }
+}
+@media (max-height: 600px) {
+  .op4-list { gap: 4px; }
+  .op4-r { height: 33px; }
+  .op4-rail { top: 16.5px; bottom: 16.5px; }
+  .lw-op4 .stage { min-height: 70px; }
+}
+/* the order's tile on its way to its row (law.js chainFly): above everything, growing from the tile into the row's card; the row waits in blue until it lands */
+.lfo-fly { position: fixed; left: 0; top: 0; z-index: 450; display: grid; will-change: transform; place-items: center; box-sizing: border-box; pointer-events: none; background: #fff;
+  border: 2px solid var(--line); border-bottom-width: 4px; color: var(--ink); font-weight: 700; white-space: nowrap; line-height: 1; }
+.lfo .lf-b.inc .kb-m { background: #F2FAFF; box-shadow: none; }
+.lfo .lf-b.inc .kb-m::before { content: ""; position: absolute; inset: 0; border-radius: inherit; border: 2px dashed var(--blue); }
+.lfo .lf-b.inc .kb-w { opacity: 0; }

@@ -13,6 +13,7 @@ const vm = require("vm");
 
 const RUNS = 300;
 const MAX_ITEMS = 12;          // a short lesson that grows past this is not short
+const MAX_FLOW = 14;           // a Duolingo-flow lesson (`flow`): its rule screen, three levels and the exam question
 const MAX_WORDS = 22;          // per prompt / row / rule / why line
 
 const dataDir = path.join(__dirname, "..", "js", "data");
@@ -49,11 +50,18 @@ const bankIds = {};
 for (const [dk, d] of Object.entries(QBANK)) for (const l of d.lessons) for (const q of l.questions) bankIds[q.id] = `${dk}.${l.key}`;
 
 function texts(it) {
-  const out = [it.q, it.big, it.h, it.kick, it.rule, it.ok, it.unit, it.eq, it.go].concat(it.cmp || []);
+  const out = [it.q, it.sub, it.say, it.big, it.h, it.kick, it.rule, it.ok, it.unit, it.eq, it.go].concat(it.cmp || []);
   [].concat(it.rows || [], it.ch || [], it.tiles || [], it.a == null || typeof it.a === "boolean" ? [] : [].concat(it.a)).forEach(x => out.push(x));
+  (it.hint || []).forEach(x => out.push(x));
   (it.p || []).forEach(pr => out.push(pr[0], pr[1]));
   if (it.why && typeof it.why === "object") Object.keys(it.why).forEach(k => { out.push(it.why[k]); if (k !== "_") out.push(k); });
   else out.push(it.why);
+  if (it.close) Object.keys(it.close).forEach(k => out.push(k, it.close[k]));
+  (it.steps || []).forEach(st => {
+    out.push(st.ask, st.tag, st.line, st.from, st.to);
+    (st.ch || []).forEach(x => out.push(x));
+    Object.keys(st.why || {}).forEach(k => out.push(k, st.why[k]));
+  });
   return out.filter(x => x != null);
 }
 
@@ -62,6 +70,18 @@ function checkItem(it, where) {
   for (const k of ["q", "h", "rule", "ok"]) if (it[k] && words(it[k]) > MAX_WORDS) warn(where, `${k} is ${words(it[k])} words`);
   if (typeof it.why === "string" && words(it.why) > MAX_WORDS + 6) warn(where, `why is ${words(it.why)} words`);
   if (typeof it.fig === "string" && it.fig[0] === "@" && !(ctx.window.QTEACH_FIG || {})[it.fig.slice(1)]) err(where, `no figure «${it.fig}»`);
+  /* the Duolingo flow's fields (FLOW in app.js) */
+  if (it.close) {
+    if (it.t !== "pick" && it.t !== "type") err(where, `close on a ${it.t}`);
+    Object.keys(it.close).forEach(k => { if ([].concat(it.a).indexOf(k) >= 0) err(where, `the «قريب!» slip «${k}» is the answer itself`); });
+  }
+  if (it.help) { if (it.help.help) err(where, "a help item with its own help"); checkItem(it.help, where + " (help)"); }
+  if (it.opt && !it.hard) err(where, "opt outside the hard part");
+  if (it.say !== undefined) {
+    if (it.t !== "pick") err(where, `say on a ${it.t}`);
+    if ((String(it.say).match(/_/g) || []).length !== 1) err(where, "a rule sentence needs exactly one blank");
+    if (!it.big) err(where, "a rule sentence without its worked example");
+  }
   switch (it.t) {
     case "see":
       if (!(it.rows || []).length) err(where, "see without rows");
@@ -107,8 +127,33 @@ function checkItem(it, where) {
       if ((it.tiles || []).length <= blanks) warn(where, "fill with no spare tile — nothing to choose");
       break;
     }
+    case "multi": {
+      const ch = it.ch || [], a = it.a || [];
+      if (ch.length !== 4) err(where, `multi with ${ch.length} choices`);
+      if (new Set(ch).size !== ch.length) err(where, `duplicate choices ${JSON.stringify(ch)}`);
+      if (!Array.isArray(a) || a.length < 2 || a.length >= ch.length) err(where, "multi needs two or more right and a wrong one");
+      a.forEach(x => { if (ch.indexOf(x) < 0) err(where, `answer «${x}» not among the choices`); });
+      if (!/الاثنين|الزوجين|الثلاثة/.test(it.q || "")) err(where, "multi must say how many to pick");
+      if (!it.why) err(where, "multi without why");
+      break;
+    }
+    case "steps": {
+      const st = it.steps || [];
+      if (st.length < 2 || st.length > 5) err(where, `steps with ${st.length} steps`);
+      const plain = x => String(x).replace(/[\[\]]/g, "");
+      st.forEach((x, i) => {
+        const w = `${where} step ${i + 1}`;
+        if ((x.ch || []).indexOf(x.a) < 0) err(w, `answer «${x.a}» not among ${JSON.stringify(x.ch)}`);
+        if (new Set(x.ch).size !== (x.ch || []).length) err(w, "duplicate choices");
+        [x.from, x.to].forEach(l => { if ((String(l).match(/\[/g) || []).length !== 1) err(w, `«${l}» needs exactly one [part]`); });
+        if (i && plain(x.from) !== plain(st[i - 1].to)) err(w, `does not start where step ${i} ended`);
+        (x.ch || []).forEach(c => { if (c !== x.a && !(x.why || {})[c]) warn(w, `no why for «${c}»`); });
+      });
+      break;
+    }
     case "type": {
       const want = [].concat(it.a);
+      if (it.eq !== undefined && (String(it.eq).match(/_/g) || []).length !== 1) err(where, "a typed line needs exactly one blank");
       if (!want.length) err(where, "type without an answer");
       want.forEach(x => { if (!/^−?[٠-٩٫/]+$/.test(x)) err(where, `type answer «${x}» cannot be typed on the keypad`); });
       want.forEach(x => { if (/[−٫/]/.test(x) && !(it.keys || []).some(k => x.indexOf(k) >= 0)) err(where, `type answer «${x}» needs a key the pad does not have`); });
@@ -119,12 +164,37 @@ function checkItem(it, where) {
       if (L.length < 3 || L.length > 5) err(where, `pairs with ${L.length} pairs`);
       if (new Set(L).size !== L.length || new Set(Rr).size !== Rr.length) err(where, "pairs are not distinct on both sides");
       if (L.some(x => Rr.indexOf(x) >= 0)) err(where, "a pairs entry appears on both sides");
+      if (it.hint && (it.hint.length !== L.length || it.hint.some(h => !h))) err(where, "a hint for every pair, or none");
       break;
     }
     case "order":
       if ((it.tiles || []).length < 2) err(where, "order with fewer than two tiles");
       if (new Set(it.tiles).size !== it.tiles.length) err(where, "order tiles repeat");
       break;
+    case "pairup": {
+      /* ten numbers (or eight) that pair up to `sum`, each exactly one partner, no partner beside it */
+      const n = it.n || [];
+      if (n.length < 8 || n.length > 10 || n.length % 2) err(where, `pairup with ${n.length} numbers`);
+      if (new Set(n).size !== n.length) err(where, `pairup numbers repeat ${JSON.stringify(n)}`);
+      n.forEach((v, i) => { const k = n.filter((w, j) => j !== i && v + w === it.sum).length; if (k !== 1) err(where, `${v} has ${k} partners to ${it.sum}`); });
+      if (n.some((v, i) => i && v + n[i - 1] === it.sum)) warn(where, "a pair stands side by side");
+      if (!it.hint || it.hint.length !== n.length || it.hint.some(h => !h || latin(h))) err(where, "a hint for every number, in Arabic digits");
+      break;
+    }
+    case "touch": {
+      const rs = it.rounds || [], OPS = ["+", "−", "×", "÷"];
+      if (rs.length < 2 || rs.length > 4) err(where, `touch with ${rs.length} rounds`);
+      rs.forEach((r, i) => {
+        const w = `${where} round ${i + 1}`, e = r.e || [];
+        const tap = s => OPS.indexOf(s) >= 0 || /²/.test(s);
+        if (!tap(e[r.a])) err(w, `the answer «${e[r.a]}» is not a sign the student can touch`);
+        if (e.filter(tap).length < 2) err(w, "one sign only: nothing to choose");
+        Object.keys(r.why || {}).forEach(k => { if (!tap(e[k]) || +k === r.a) err(w, `a why for «${e[k]}», which is not a wrong sign`); });
+        e.filter((s, j) => tap(s) && j !== r.a).forEach(s => { if (!(r.why || {})[e.indexOf(s)]) warn(w, `no why for «${s}»`); });
+        e.concat(Object.values(r.why || {})).forEach(s => { if (latin(s)) err(w, `Latin digit in «${s}»`); });
+      });
+      break;
+    }
     case "bank":
       if (!bankIds[it.id]) err(where, `no bank question «${it.id}»`);
       break;
@@ -149,7 +219,14 @@ for (const [key, L] of Object.entries(QLEARN)) {
     (sl.rules || []).forEach(n => { if (!ruleNs.has(n)) err(w, `rule ${n} is not a rule of ${key}`); });
     const graded = sl.items.length;
     total += graded;
-    if (graded > MAX_ITEMS) warn(w, `${graded} items — a short lesson stops at ${MAX_ITEMS}`);
+    /* the user, 2026-12-04: a keypad answer costs about seven taps, «they must be just 1 only 1» */
+    if (sl.flow) {
+      const R0 = { int: (a, b) => a + Math.floor(Math.random() * (b - a + 1)), pick: l => l[Math.floor(Math.random() * l.length)], shuffle: l => l.slice().sort(() => Math.random() - .5), ar: n => String(n), opts: (c, w) => [c].concat(w) };
+      const typed = sl.items.map(x => typeof x === "function" ? x(R0) : x).filter(x => x.t === "type").length;
+      if (typed > 1) err(w, `${typed} keypad questions — a flow lesson has one at most`);
+    }
+    const most = sl.flow ? MAX_FLOW : MAX_ITEMS;
+    if (graded > most) warn(w, `${graded} items — a short lesson stops at ${most}`);
     if (!sl.items.some(x => typeof x !== "function" && x.t === "bank")) warn(w, "no real question at the end");
     sl.items.forEach((src, ii) => {
       const iw = `${w} item ${ii + 1}`;

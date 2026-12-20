@@ -48,6 +48,7 @@
       C.anim(l, [{ strokeDashoffset: n + 'px' }, { strokeDashoffset: '0px' }], { duration: ms, easing: 'ease-out' }); },
     /* tiles take their new order, each gliding from where it stood (in the drawing's own scale) */
     flip: (par, order, ms = 440) => {
+      if (C.SONG) C.snd('lift', 1, .5);   /* «لحن القانون»: what moves swishes as it goes (law-core.js) */
       const k = C.scaleOf(par), r0 = new Map(order.map(e => [e, e.getBoundingClientRect()]));
       order.forEach(e => par.appendChild(e));
       order.forEach((e, i) => { const a = r0.get(e), b = e.getBoundingClientRect(), dx = (a.left - b.left) / k, dy = (a.top - b.top) / k;
@@ -55,6 +56,7 @@
     },
     /* an svg element */
     el: (tag, at, parent) => { const e = document.createElementNS(C.NS, tag); Object.keys(at).forEach(k => e.setAttribute(k, at[k])); if (parent) parent.appendChild(e); return e; },
-    rise: (els, d = 0, step = 40) => els.forEach((x, i) => C.anim(x, C.RISE, { duration: 260, delay: d + i * step, fill: 'backwards' })),
+    rise: (els, d = 0, step = 40) => els.forEach((x, i) => { C.anim(x, C.RISE, { duration: 260, delay: d + i * step, fill: 'backwards' });
+      if (C.SONG && i < 10 && (i === 0 || Math.floor(i * step / 70) > Math.floor((i - 1) * step / 70))) C.later(d + i * step, () => C.snd('tap', 1 + i * .05, .12)); }),   /* «لحن القانون»: a soft tick a tile, 70ms apart at the closest */
   };
 })();

@@ -691,6 +691,12 @@ function mascot(state, cls) {
   if (!MASCOT_STATES[state]) return "";
   return `<img class="mascot ${cls || ""}" src="assets/mascot/qaddour-${state}.png" alt="" aria-hidden="true">`;
 }
+/* where the owner's boy stands in فهيم's place and plays `clip` (boyIn): the slot keeps the picture's square and the
+   picture stays in it until he has drawn; under reduced motion it is the picture alone */
+function boySlot(state, cls, clip) {
+  if (motionReduced()) return mascot(state, cls);
+  return `<span class="${cls} boy-rv" data-clip="${clip}" aria-hidden="true">${mascot(state)}<canvas></canvas></span>`;
+}
 
 /* The win-screen hero. Nothing behind him: the character is the celebration.
    One jump only, and it is the entrance: he drops in from above under gravity, lands
@@ -2176,7 +2182,7 @@ function sfxHush() {
   });
 }
 var SFX_HOLD = false;   // set while a skipped timeline jumps to its end
-function sfxPlay(k, gain, fallback, rate, end) {
+function sfxPlay(k, gain, fallback, rate, end, from) {
   if (!S.sound || SFX_HOLD) return;
   const ac = audioCtx();
   if (SFX_BUF[k] && ac) {
@@ -2184,14 +2190,14 @@ function sfxPlay(k, gain, fallback, rate, end) {
       const src = ac.createBufferSource(), g = ac.createGain();
       src.buffer = SFX_BUF[k]; g.gain.value = gain || 1;
       if (rate) src.playbackRate.value = rate;
-      src.connect(g); g.connect(ac.destination); src.start();
+      src.connect(g); g.connect(ac.destination); src.start(0, from || 0);   /* `from`: seconds into the file, past a silent lead-in */
+      const e = { src, g, at: ac.currentTime, from: from || 0, gain: gain || 1 };   /* returned, so a caller can shape it (the streak's fire) */
       if (src.buffer.duration > 1.5) {
-        const e = { src, g, at: ac.currentTime };
         SFX_LIVE.push(e);
         src.onended = () => { const i = SFX_LIVE.indexOf(e); if (i >= 0) SFX_LIVE.splice(i, 1); };
       }
       if (end) { const t = ac.currentTime + end; g.gain.setValueAtTime(gain || 1, t - .12); g.gain.linearRampToValueAtTime(0, t); src.stop(t); }
-      return;
+      return e;
     } catch (e) { /* the fallback below */ }
   }
   sfxLoad(k);
@@ -2278,7 +2284,7 @@ const SND_MAP = {
   "settings-segment": "lightweight-choice",
   "settings-name-saved": "assessment-submit"
 };
-const SND_FILES = ["assessment-click-option-1","assessment-click-option-2","assessment-click-option-3","assessment-click-option-4","assessment-dont-know","assessment-submit","continue","diagnostic-answer","diagnostic-complete","drag-released","drag-started","endstate","highlight-node","hint","incorrect","lesson-complete","lesson-failed","level-failed","level-mastered","level-passed","lightweight-choice","router-koji-recommendation","skip","start-lesson","streak-celebration","streak-charge","streak-inlesson","toggle-off","toggle-on","tutor-xp-countup-start","tutor-xp-countup-stop","welcome-to-leagues","xp-tally-1","xp-tally-2","xp-tally-3","xp-tally-4","xp-tally-5","xp-tally-final"];
+const SND_FILES = ["correct","assessment-click-option-1","assessment-click-option-2","assessment-click-option-3","assessment-click-option-4","assessment-dont-know","assessment-submit","continue","diagnostic-answer","diagnostic-complete","drag-released","drag-started","endstate","highlight-node","hint","incorrect","lesson-complete","lesson-failed","level-failed","level-mastered","level-passed","lightweight-choice","router-koji-recommendation","skip","start-lesson","streak-celebration","streak-charge","streak-inlesson","toggle-off","toggle-on","tutor-xp-countup-start","tutor-xp-countup-stop","welcome-to-leagues","xp-tally-1","xp-tally-2","xp-tally-3","xp-tally-4","xp-tally-5","xp-tally-final"];
 const SND_ONCE = { "chest-gems-tick": 1500 };      // a counted-up number calls on every step; Brilliant's count-up is one sound
 const SND_DELAY = { "answer-run": 260 };           // the streak sting lands just after the correct sound
 const SND_END = { "node-gold-turn": 1.25,            // level-passed keeps only its first hit, stopping before the second (1.28s): the user, 2026-10-28, «remove the last part of the sound», twice
@@ -2292,18 +2298,18 @@ const SND_LEVEL = { "timer-tick": 10, "placement-answer": 6, "taste-swap-lift": 
 const SND_GAIN = Object.assign({ "say-word": .31 }, SND_LEVEL);              // فهيم's typing (the user's pick, 2026-10-28, option ٢ on tools/brilliant-sounds/type.html, no bell at the end) at −22 dB, a little under the app's other clicks: the file peaks at −11.9
 const sndLast = {};
 SND_FILES.forEach(f => { SFX_SRC["b:" + f] = "assets/sounds/bri/" + f + ".mp3"; });
-function snd(id, fn, file, rate) {
+function snd(id, fn, file, rate, from) {
   const f = file === undefined ? SND_MAP[id] : file;
   if (f === undefined) { if (fn) fn(); return; }
   if (!f || !S.sound) return;
   if (SND_ONCE[id]) { const t = performance.now(); if (t - (sndLast[id] || -1e9) < SND_ONCE[id]) return; sndLast[id] = t; }
-  const go = () => sfxPlay("b:" + f, SND_GAIN[id] || .9, fn, rate, SND_END[id]);
-  if (SND_DELAY[id]) setTimeout(go, SND_DELAY[id]); else go();
+  const go = () => sfxPlay("b:" + f, SND_GAIN[id] || .9, fn, rate, SND_END[id], from);
+  if (SND_DELAY[id]) setTimeout(go, SND_DELAY[id]); else return go();
 }
 const SND_FIRST = ["continue", "lightweight-choice", "assessment-click-option-1", "assessment-click-option-2", "assessment-click-option-3",
   "assessment-click-option-4", "toggle-on", "toggle-off", "start-lesson", "skip", "drag-started", "drag-released", "highlight-node",
   "incorrect", "streak-inlesson", "tutor-xp-countup-stop", "xp-tally-1", "diagnostic-answer"];
-const SND_CHEST = ["assessment-click-option-1", "level-mastered", "continue"];
+const SND_CHEST =["assessment-click-option-1", "level-mastered", "continue"];
 function sndWarm(list) { (Array.isArray(list) ? list : SND_FILES).forEach(f => sfxLoad("b:" + f)); }
 const sndFirst = () => sndWarm(SND_FIRST);
 addEventListener("pointerdown", sndFirst, { once: true, capture: true });
@@ -3502,6 +3508,8 @@ function fxClear() {
 }
 
 /* ---------- the jump ---------- */
+/* tools/answer-shine.html's «قبل» phone plays the typed answers as they were before 2026-12-20 (preview.html?noshine=1, the harness only) */
+const FX_NOSHINE = /(^|\/)preview\.html$/.test(location.pathname) && /[?&]noshine=1(&|$)/.test(location.search);
 function fxAddJump(tl, card, at) {
   /* a whole «وصّل» board hops a third as high, so it never rises over its question (QA, 2026-11-08: 25–32px into the line) */
   const k = card.classList.contains("ln-pairs") ? .35 : 1, sq = v => 1 + (FXA(v) - 1) * k;
@@ -3850,7 +3858,8 @@ function answerFxFail(card) {
 /* Plays on every correct answer. `run` is the consecutive-correct count, and
    it alone decides whether a strike rides along. Falls back to doing nothing
    if GSAP is unavailable — the answer still resolves, it just does not hop. */
-function answerFx(card, run) {
+/* stay: the card plays its own jump (typedFx), and this brings only what goes with it: the confetti, the sheet's slide, its crest */
+function answerFx(card, run, stay) {
   if (run >= 3) snd("answer-run");             // every answer that lights the bar (the user: «make it for every lighting»)
   /* a tile answer has no card to jump: its run still counts on the tag and the bar, which lagged one answer behind
      (QA, 2026-11-08: «لا شيء يوقفك!» over «٤ على التوالي» on an orange bar) */
@@ -3862,7 +3871,7 @@ function answerFx(card, run) {
      but there is no travel, no bolts and no confetti. */
   if (fxReduced()) {
     fxTl = gsap.timeline();
-    fxTl.fromTo(card, { scale: .97 }, { scale: 1, y: FXP(-7), duration: .18, ease: 'power2.out' });
+    if (!stay) fxTl.fromTo(card, { scale: .97 }, { scale: 1, y: FXP(-7), duration: .18, ease: 'power2.out' });
     return;
   }
   const TH = fxThemeFor(run);
@@ -3874,7 +3883,7 @@ function answerFx(card, run) {
   fxCanvas();                            // sized to the column before anything is seeded
   fxFrames = fxLite() ? null : { last: performance.now(), gaps: [] };
   fxTl = gsap.timeline({ onUpdate: fxTick, onComplete: fxDone });
-  fxAddJump(fxTl, card, 0);
+  if (!stay) fxAddJump(fxTl, card, 0);
   fxAddStrike(fxTl, TH, 0, run);         // STRIKE = 0: fires with the jump
 }
 
@@ -3925,7 +3934,7 @@ function sesPct(resolved) {
      item again at the end, but the bar holds its ground instead of dropping */
   if (SES.mode === "learn") {
     const at = Math.min(SES.base, SES.got + (resolved === undefined ? 0 : resolved - SES.idx));
-    return Math.round(Math.min(1, at / Math.max(1, SES.base)) * 100);
+    return Math.round(flowCurve(Math.min(1, at / Math.max(1, SES.base))) * 100);
   }
   const t = SES.teach;
   const at = (t ? t.seen + (t.cur ? t.cur.i + 1 : 0) : 0)
@@ -4014,7 +4023,11 @@ function learnMake(src, tag) {
     it._r = shuffle(it.p.map((x, i) => i)); it._l = shuffle(it.p.map((x, i) => i));
     it.ui.matched = []; it.ui.pick = null; it.ui.miss = 0;
   }
+  if (it.t === "pairup") { it.ui.done = []; it.ui.pick = null; it.ui.miss = 0; }
   if (it.t === "type") it.ui.val = "";
+  if (it.t === "multi") { it._ch = shuffle(it.ch); it.ui.on = []; }
+  if (it.t === "touch") { it.ui.k = 0; it.ui.miss = 0; it.ui.busy = false; }
+  if (it.t === "steps") { it.ui.k = 0; it.ui.miss = 0; }
   return it;
 }
 /* a long line steps its type down instead of wrapping mid-expression */
@@ -4257,7 +4270,10 @@ A.startLearn = function (domKey, lesKey, li, boost) {
   les.items.forEach(src => {
     /* a rule card of nodes 1–3 becomes the rule's own three screens (js/law/law.js) */
     const lx = window.LAWX && LAWX.swap(src, key, les, L);
-    if (lx) { lx.forEach(x => queue.push(learnMake(x))); return; }
+    /* a Duolingo-flow lesson keeps the rule's own screen and drops the fills after it: its own questions follow (FLOW);
+       with `lawFill` it keeps «كمّل القانون» too, straight after the rule (the user, 2026-12-05, on lesson 1: «after the law
+       screen is the law and you should complete it») */
+    if (lx) { (les.flow ? lx.slice(0, les.lawFill ? 2 : 1) : lx).forEach(x => queue.push(learnMake(x))); return; }
     const it = learnMake(src), last = queue[queue.length - 1];
     /* an «ahead» item (the rule with numbers in it) goes before the worked example its rule just got */
     if (it && it.ahead && last && (last.rf === "nums" || last.fill === "play")) queue.splice(queue.length - 1, 0, it);
@@ -4269,7 +4285,7 @@ A.startLearn = function (domKey, lesKey, li, boost) {
   const prev = li > 0 ? L.lessons[li - 1] : null;
   if (prev) {
     const pool = prev.items.map(src => learnMake(src, "تذكّر من الدرس السابق"))
-      .filter(it => learnGraded(it) && it.t !== "bank" && it.t !== "pairs");
+      .filter(it => learnGraded(it) && it.t !== "bank" && it.t !== "pairs" && it.t !== "pairup");
     const rc = pool.filter(it => it.recall);
     const pickOne = (rc.length ? rc : pool)[Math.floor(Math.random() * (rc.length || pool.length))];
     if (pickOne) queue.unshift(pickOne);
@@ -4284,7 +4300,7 @@ A.startLearn = function (domKey, lesKey, li, boost) {
     queue, total: queue.filter(learnGraded).length, idx: 0, done: 0, firstTry: {}, retried: {},
     sel: null, locked: false, xp: 0, gems: 0, replay: learnRec(key).done.indexOf(les.id) >= 0,
     xpBoost, safe, notime: true, hearts: LEVEL_HEARTS, left: Q_SECS, timer: null, tSpent: 0, tAnswered: 0, run: 0, t0: Date.now(),
-    base: queue.length, got: 0 };
+    base: queue.length, got: 0, flow: !!les.flow, miss: 0, calm: false, gate: false };
   renderSession();
 };
 
@@ -4292,14 +4308,18 @@ function learnReady(it) {
   if (it.t === "fill") return it.ui.slots.length === it.a.length && it.ui.slots.every(k => k !== undefined);
   if (it.t === "order") return it.ui.seq.length === it.tiles.length;
   if (it.t === "type") return it.ui.val.length > 0;
-  if (it.t === "pick" || it.t === "tf" || it.t === "bank") return SES.sel !== null;
+  if (it.t === "pick" || it.t === "tf" || it.t === "bank" || it.t === "steps") return SES.sel != null;
+  if (it.t === "multi") return it.ui.on.length === it.a.length;
   return false;
 }
 function learnTag(it) {
   const tag = it.again ? "خطأ سابق — جرّبه مرة ثانية" : it.tag
-    || (it.t === "bank" ? "سؤال قدرات" : it.free ? "خمّن بسرعة" : "");
+    || (it.t === "bank" ? "سؤال قدرات" : it.free ? "خمّن بسرعة" : it.helped ? "خطوة أسهل" : it.fresh ? "مفهوم جديد" : "");
   if (!tag) return "";
-  const cls = it.again ? " again" : it.t === "bank" ? " exam" : it.tag ? " recall" : "";
+  const cls = it.again ? " again" : it.t === "bank" ? " exam" : it.tag ? " recall" : it.helped ? " easier" : it.fresh ? " fresh" : "";
+  /* «خطأ سابق» is a badge: a disc with the mistakes' arrow turning in and the word in its colour (the user, 2026-12-07,
+     on Duolingo's question badge: «show it to me»; our own drawing and motion) */
+  if (cls === " again") return `<div class="ln-tag qb again"><span class="qb-ic" aria-hidden="true"><span class="qb-gl">${FIX_ARROW}</span></span>خطأ سابق</div>`;
   return `<div class="ln-tag${cls}">${it.t === "bank" ? ico("star", 14) : ""}${esc(tag)}</div>`;
 }
 function learnChoices(items, cls) {
@@ -4577,11 +4597,12 @@ function rfBody(c, verdict, unfill, tile) {
     ${rfNow(c) ? tiles + hint : hint + tiles}`;   /* «كمّل الخطوة» has no button: its help goes under the tiles, so a miss never moves them mid-tap (QA, 2026-11-08) */
 }
 function learnBody(it) {
-  const q = it.q && it.t !== "bank" ? `<div class="ln-q">${learnFmt(it.q)}</div>` : "";
-  const big = it.cmp ? `<div class="cmp-wrap">
-      <div class="cmp-box"><div class="cmp-t">القيمة الأولى</div><div class="cmp-v">${learnFmt(it.cmp[0])}</div></div>
+  /* `sub`: one quiet line under the ask that says what the screen is about («نفس الأرقام — والترتيب يغيّر الناتج») */
+  const q = it.q && it.t !== "bank" ? `<div class="ln-q${it.sub ? " has-sub" : ""}">${learnFmt(it.q)}</div>${it.sub ? `<div class="ln-sub">${learnFmt(it.sub)}</div>` : ""}` : "";
+  const big = it.cmp ? `<div class="cmp-wrap${it.grp ? " cmp-long" : ""}">
+      <div class="cmp-box"><div class="cmp-t">القيمة الأولى</div><div class="cmp-v">${it.grp ? grpLine(it.cmp[0]) : learnFmt(it.cmp[0])}</div></div>
       <div class="cmp-box"><div class="cmp-t">القيمة الثانية</div><div class="cmp-v">${learnFmt(it.cmp[1])}</div></div></div>`
-    : it.big ? `<div class="ln-big${learnFs(it.big)}">${learnFmt(it.big)}</div>` : "";
+    : it.big ? `<div class="ln-big${learnFs(it.big)}${it.grp ? " gp-line" + (/[٠-٩]{3}/.test(it.big) ? " gp-3" : "") : ""}">${it.grp ? grpLine(it.big) : it.big.indexOf("_") >= 0 ? flowSlot(it.big, it, false) : SES && SES.flow ? flowFmt(it.big) : learnFmt(it.big)}</div>` : "";
   /* "@skills.keylaws:9" borrows a card figure from teach-figures.js */
   const svgFig = it.fig && it.fig[0] === "@" ? (window.QTEACH_FIG || {})[it.fig.slice(1)] : it.fig;
   const fig = svgFig ? `<div class="q-figure ln-fig">${svgFig}</div>` : "";
@@ -4603,9 +4624,19 @@ function learnBody(it) {
     }
     case "pick": {
       const short = it._ch.every(c => String(c).length <= 7);
-      const cls = short ? ` ch-grid n${it._ch.length}` : "";
-      return q + big + fig + learnChoices(it._ch.map(c => `<span class="ch-txt">${learnFmt(c)}</span>`), cls);
+      /* the exam's four fixed comparison answers stand two by two: as a list of four the screen was fitted down to 83% */
+      const cls = short ? ` ch-grid n${it._ch.length} dm-sq` : it.cmp ? " ch-grid ch-cmp" : "";
+      /* Duolingo's «مفهوم جديد»: the rule as one sentence with one blank, over the worked example it names (FLOW) */
+      const say = it.say ? `<div class="ln-say" dir="rtl">${flowSlot(it.say, it, false)}</div>` : "";
+      return q + say + big + (it.grp && !it.cmp ? '<div class="gp-made" id="gpMade" aria-live="polite"></div>' : "") + fig + learnChoices(it._ch.map(c => `<span class="ch-txt">${SES && SES.flow ? flowFmt(c) : learnFmt(c)}</span>`), cls);
     }
+    case "multi":
+      return q + big + fig + learnChoices(it._ch.map(c => `<span class="mc-box" aria-hidden="true">${MC_TICK}</span><span class="ch-txt" dir="rtl">${flowFmt(c)}</span>`), " ch-grid ln-multi")
+        .replace(/A\.pick\(/g, "A.lMulti(").replace(/role="radio"/g, 'role="checkbox"').replace('role="radiogroup"', 'role="group"');
+    case "touch":
+      return q + touchBody(it);
+    case "steps":
+      return stepsBody(it);
     case "tf":
       return q.replace("ln-q", "ln-q ln-q-tf") + big + fig + learnChoices([
         `<span class="tf-ico ok">✓</span><span class="ch-txt">صح</span>`,
@@ -4621,16 +4652,31 @@ function learnBody(it) {
           `<button class="ln-tile" data-k="${k}" onclick="A.lTile(${k})">${learnFmt(it.tiles[k])}</button>`).join("")}</div>`;
     case "type": {
       const keys = ["١", "٢", "٣", "٤", "٥", "٦", "٧", "٨", "٩", (it.keys || [])[0] || "", "٠", "⌫"];
+      /* Duolingo's TypeFill: the blank stands inside the line, the width of its answer (FLOW) */
+      if (it.eq) return q + `<div class="ln-big ln-eqline${learnFs(it.eq)}" dir="rtl" aria-live="polite">${flowSlot(it.eq, it, true)}</div>` + fig
+        + `<div class="ln-pad" dir="ltr">${keys.map(k => k
+          ? `<button class="ln-key${k === "⌫" ? " del" : ""}" onclick="A.lKey('${k}')" aria-label="${k === "⌫" ? "امسح" : k}">${k === "⌫" ? DEL_KEY : k}</button>`
+          : `<span></span>`).join("")}</div>`;
       return q + big + fig + `<div class="ln-input" id="lnIn" dir="ltr" aria-live="polite"><span class="ln-caret"></span></div>
         ${it.unit ? `<div class="ln-unit">${esc(it.unit)}</div>` : ""}
         <div class="ln-pad" dir="ltr">${keys.map(k => k
-          ? `<button class="ln-key${k === "⌫" ? " del" : ""}" onclick="A.lKey('${k}')" aria-label="${k === "⌫" ? "امسح" : k}">${k}</button>`
+          ? `<button class="ln-key${k === "⌫" ? " del" : ""}" onclick="A.lKey('${k}')" aria-label="${k === "⌫" ? "امسح" : k}">${k === "⌫" ? DEL_KEY : k}</button>`
           : `<span></span>`).join("")}</div>`;
     }
     case "pairs": {
       const col = (side, order) => order.map(k =>
         `<button class="ln-pr${learnFs(it.p[k][side === "a" ? 0 : 1]).replace("fs-m", "fs-s")}" data-side="${side}" data-k="${k}" onclick="A.lPair('${side}',${k})">${learnFmt(it.p[k][side === "a" ? 0 : 1])}</button>`).join("");
-      return q + `<div class="ln-pairs"><div class="ln-col">${col("a", it._r)}</div><div class="ln-col">${col("b", it._l)}</div></div>`;
+      return q + `<div class="ln-pairs"><div class="ln-col">${col("a", it._r)}</div><div class="ln-col">${col("b", it._l)}</div></div>`
+        + (it.hint ? `<div class="tc-why" id="prWhy" role="status"></div>` : "");
+    }
+    case "pairup": {
+      /* the sum as it is written, five numbers a row, the second row opening on its «+», and «= ؟» under them: the numbers are
+         the tiles (A.lPu) */
+      let k = 0;
+      const tok = v => `<button class="ln-pr pu-n" data-k="${k}" onclick="A.lPu(${k++})">${toAr(v)}</button>`, op = '<span class="pu-op">+</span>';
+      const rows = [it.n.slice(0, 5), it.n.slice(5)].map((r, j) => `<div class="pu-row">${j ? op : ""}${r.map(tok).join(op)}</div>`).join("");
+      return q + `<div class="pu-eq">${rows}<div class="pu-row pu-end"><span class="pu-op">=</span><span class="pu-sum" id="puSum" aria-live="polite">؟</span></div></div>
+        <div class="tc-why" id="prWhy" role="status"></div>`;
     }
     case "bank":
       return it.q ? questionBody(it.q, SES.sel, false, null, null) : `<div class="ln-q">هذا السؤال غير متاح.</div>`;
@@ -4647,7 +4693,7 @@ function renderLearn() {
     : rfNow(it) ? `<button class="btn rf-chk" id="checkBtn" onclick="A.check()" ${learnReady(it) ? "" : "disabled"}>تحقق</button>`
     : `<button class="btn" id="checkBtn" onclick="A.check()" ${learnReady(it) ? "" : "disabled"}>تحقق</button>`;
   $app.innerHTML = `
-    <div class="screen screen-full screen-session screen-learn" style="--li-c:${u.c};--li-s:${u.s};--li-h:${u.h}">
+    <div class="screen screen-full screen-session screen-learn${SES.flow ? " fl-big" : ""}" style="--li-c:${u.c};--li-s:${u.s};--li-h:${u.h}">
       <div class="session-top">
         <button class="x-btn" onclick="A.quitSession()" aria-label="إنهاء الدرس">${X_SVG}</button>
         <div class="prog-wrap">
@@ -4659,7 +4705,7 @@ function renderLearn() {
           : `<span class="sess-hearts" id="sesHearts" aria-label="القلوب المتبقية: ${toAr(SES.hearts)}">${ico("heart", 22)} ${toAr(SES.hearts)}</span>`}
       </div>
       <div class="q-area ln-area lt-${it.t}">${learnTag(it)}${learnBody(it)}</div>
-      <div class="action-bar">${it.t === "pairs" ? `<button class="btn" disabled>وصّل الأزواج</button>` : btn}</div>
+      <div class="action-bar">${it.t === "pairs" || it.t === "pairup" ? `<button class="btn" disabled>وصّل الأزواج</button>` : it.t === "touch" ? `<button class="btn" disabled>المس العملية</button>` : btn}</div>
       <div class="feedback" id="fb" role="status" aria-live="assertive"></div>
       <div class="storm" id="storm" aria-hidden="true"></div>
     </div>`;
@@ -4764,7 +4810,9 @@ A.lPair = function (side, k) {
   const A1 = el({ side: "a", k: a }), B1 = el({ side: "b", k: b });
   it.ui.pick = null;
   [A1, B1].forEach(x => x.classList.remove("sel"));
+  const wl = document.getElementById("prWhy");
   if (it.p[a][1] === it.p[b][1]) {
+    if (wl) wl.innerHTML = "";
     it.ui.matched.push(a + "a", b + "b");
     [A1, B1].forEach(x => { x.classList.add("ok"); x.disabled = true; });
     /* a matched pair plays Duolingo's right-answer wave, as the fill's chips do
@@ -4788,9 +4836,52 @@ A.lPair = function (side, k) {
     [A1, B1].forEach(x => { x.classList.remove("bad"); void x.offsetWidth; x.classList.add("bad"); });
     pairMiss([A1, B1]);
     setTimeout(() => [A1, B1].forEach(x => x.classList.remove("bad")), 520);
+    /* where that sum starts (the user, 2026-12-05: «every question he get wrong, you give him hint of what he should start with») */
+    if (wl && it.hint && it.hint[a]) { wl.innerHTML = `<span class="sl-x">✕</span><span>${learnFmt(it.hint[a])}</span>`; wl.classList.remove("go"); void wl.offsetWidth; wl.classList.add("go"); }
   }
 };
 const sndTap = () => beep([[520, .04]]);
+/* «ما قيمة المجموع؟» with ten numbers (`pairup`, lesson 2; the user, 2026-12-20: «make it touch two numbers until i pair all of them but
+   make it like معادله … exactly like duoilngo files»): Duolingo's Match, read from its code, played on the numbers of the sum itself.
+   A tap selects a number in blue, a tap on it again lets it go; a second number judges the pair at once, with no «تحقق». A pair that
+   makes the sum turns green, plays the chips' wave (adWave) and greys out where it stands, a tally a step higher each time, and «؟»
+   under the line counts up a thousand; a pair that does not flashes red, sinks and shakes (pairMiss) and lets go, and the line under
+   says where to start with the first number picked. The last pair makes «؟» the total, which takes the answer's own jump. A miss
+   costs the clean run, never a heart, as on «وصّل». */
+A.lPu = function (k) {
+  const it = SES && SES.queue[SES.idx]; if (!it || it.t !== "pairup" || SES.locked) return;
+  if (it.ui.done.indexOf(k) >= 0) return;
+  const el = j => document.querySelector(`.pu-n[data-k="${j}"]`), p = it.ui.pick;
+  if (p === k) { el(k).classList.remove("sel"); it.ui.pick = null; return; }
+  if (p === null) { it.ui.pick = k; el(k).classList.add("sel"); snd("pair-pick", () => sndTap()); return; }
+  it.ui.pick = null;
+  const A1 = el(p), B1 = el(k), wl = document.getElementById("prWhy"), tot = document.getElementById("puSum");
+  [A1, B1].forEach(x => x.classList.remove("sel"));
+  if (it.n[p] + it.n[k] === it.sum) {
+    if (wl) wl.innerHTML = "";
+    it.ui.done.push(p, k);
+    const n = it.ui.done.length / 2, last = it.ui.done.length === it.n.length;
+    [A1, B1].forEach(x => { x.classList.add("ok"); x.disabled = true; });
+    adWave([A1, B1]);
+    setTimeout(() => [A1, B1].forEach(x => { x.classList.remove("ad-ok"); x.classList.add("gone"); }), 900);
+    snd("pair-match", () => sndGood(), "xp-tally-" + Math.min(n, 5));
+    if (tot) {
+      tot.textContent = toAr(n * it.sum); tot.classList.add("on");
+      if (!fxReduced()) tot.animate([{ transform: "none" }, { transform: "translateY(-6px) scale(1.08)" }, { transform: "none" }], { duration: 300, easing: "cubic-bezier(.3, 0, .3, 1)" });
+    }
+    if (last) {
+      SES.locked = true;
+      setTimeout(() => { if (tot) { tot.classList.remove("on"); tot.classList.add("ok"); } learnResolve(it, it.ui.miss === 0, "", tot, true); }, 520);
+    }
+  } else {
+    it.ui.miss++;
+    snd("pair-miss", () => sndBad());
+    [A1, B1].forEach(x => { x.classList.remove("bad"); void x.offsetWidth; x.classList.add("bad"); });
+    pairMiss([A1, B1]);
+    setTimeout(() => [A1, B1].forEach(x => x.classList.remove("bad")), 520);
+    if (wl && it.hint && it.hint[p]) { wl.innerHTML = `<span class="sl-x">✕</span><span>${learnFmt(it.hint[p])}</span>`; wl.classList.remove("go"); void wl.offsetWidth; wl.classList.add("go"); }
+  }
+};
 
 /* A rule screen is answered until it is right (the user, 2026-10-26: «if i'm
    wrong i want you to try help me but not giving me the answer»): a miss turns
@@ -4872,6 +4963,85 @@ function adWave(chips) {
     setTimeout(() => c.classList.add("ad-ok"), D + 100);
     setTimeout(() => { slab.remove(); sh.remove(); c.querySelectorAll(".ad-sp").forEach(x => x.remove()); c.classList.remove("ad-go"); }, D + 700);
   });
+}
+/* Duolingo's right answer on a typed answer, read from its decompiled app and rebuilt here (the user, 2026-12-20, on the number
+   typed in a line, the answer box and the last value of «احسبها خطوة خطوة», after the choice card's jump on them: «very bad»,
+   «make the shadows less», «use duoilngo files … see how they use the animation and apply it on us … make it our code»):
+   - "blank", a number in a blank of a line, and the steps' last value: TypeComplete's blank (o9a0, ovv, and the text input's
+     view_juicy_text_input_with_atomic_delight.xml): one small hop of 16 / −32 / 0 / −11 / 0 device px over 650ms (taken at
+     2.75 device px a px), a band 200 device px wide leaning back H/1.6 from 105ms, and three sparkles, 16 at the top start
+     from 133ms, 20 and 12 at the bottom end from 383 and 450ms, each growing to 1.15 and going in 400ms as it turns 39°.
+     No slab, no squash.
+   - "box", the answer box under a question: Duolingo Math's type-fill box (AnimatedTypeFillTextInput, q32, lfo): the word
+     tile's 650ms jump (AD_JUMP) on the box alone, never squashed, the grey slab on the ground from 100 to 650ms only (AD_SLAB,
+     its sides closing to nothing at the end), a band 100 device px wide leaning back H/1.3 from 100ms, and two sparkles, 12 at
+     the top start and 8 at the bottom end, 8 in, turning 30° to 43°.
+   - "tile", a number in a blank of a line and the steps' last value: the word tile's own answer (AtomicDelightAnimation, as
+     adWave plays it on chips): the same jump with its squash and stretch (AD_SQ), the slab on the ground in the air, a band
+     leaning back H/2 and two sparkles, 12 and 8, 4 in. The blank's small hop was too little there (the user, 2026-12-20: «there
+     is no jumping and motion enough … make it better»; the box: «this one is nice love it»).
+   Either lands back on its place, with nothing left under it. The green is the verdict's own (.right). Reduced motion: none. */
+const TD_DPX = 2.75;
+const TD_HOP = [[0, 0, "cubic-bezier(.333,0,0,1)"], [100 / 650, 16, "cubic-bezier(.073,0,0,1)"], [233 / 650, -32, "cubic-bezier(1,0,.954,.634)"],
+  [450 / 650, 0, "cubic-bezier(.086,.617,.402,1)"], [550 / 650, -11, "cubic-bezier(.887,0,.946,.769)"], [1, 0]];
+function typedFx(el, kind) {
+  if (!el || !fxOn() || fxReduced() || !Element.prototype.animate) return;
+  const tile = kind === "tile", box = kind === "box" || tile, W = el.offsetWidth || 1, H = el.offsetHeight || 1, rad = getComputedStyle(el).borderRadius;
+  const ease = e => (e ? { easing: e } : {}), bits = [];
+  /* the slab is laid where the box stands, measured in its own scale (the box may carry the fit's zoom, its parent not) */
+  if (box && el.parentElement) {
+    const par = el.parentElement, slab = document.createElement("i");
+    if (getComputedStyle(par).position === "static") par.style.position = "relative";
+    slab.className = "ad-slab"; slab.setAttribute("aria-hidden", "true");
+    const z = getComputedStyle(el).zoom; if (z && z !== "1") slab.style.zoom = z;
+    Object.assign(slab.style, { left: el.offsetLeft + "px", top: el.offsetTop + "px", width: W + "px", height: H + "px", borderRadius: rad });
+    par.insertBefore(slab, el);
+    const r = el.getBoundingClientRect(), q = slab.getBoundingClientRect(), k = q.width / W || 1;
+    if (Math.abs(r.left - q.left) > .5 || Math.abs(r.top - q.top) > .5 || Math.abs(r.width - q.width) > .5)
+      Object.assign(slab.style, { left: el.offsetLeft + (r.left - q.left) / k + "px", top: el.offsetTop + (r.top - q.top) / k + "px", width: r.width / k + "px", height: r.height / k + "px" });
+    /* its sides close in by the word tile's share of its width: on a tile as narrow as «٢٠» the tile's own pixels left a grey stick
+       half its width poking out under it (the user, 2026-12-21: «the shadow please fix it make it better») */
+    const K = tile ? AD_SLAB.k.map(v => v * Math.min(1, W / 70)) : [5.9, 7.1, 1.27, 4.72, 0];
+    slab.animate(AD_SLAB.at.map((o, j) => Object.assign({ offset: o, opacity: 1,
+      clipPath: `inset(${(AD_SLAB.l[j] + AD_SLAB.m[j]).toFixed(2)}px ${K[j]}px ${(AD_SLAB.l[j] - AD_SLAB.m[j]).toFixed(2)}px ${K[j]}px round ${rad})` }, ease(AD_SLAB.ease[j]))),
+      { duration: 550, delay: 100 });
+    bits.push(slab);
+  }
+  if (getComputedStyle(el).position === "static") el.style.position = "relative";
+  el.classList.add("td-go");
+  if (box) el.animate(AD_JUMP.map(([o, y, e]) => Object.assign({ offset: o, translate: `0 ${y}px` }, ease(e))), { duration: 650 });
+  if (tile) el.animate(AD_SQ.map(([o, w, h, e]) => Object.assign({ offset: o, scale: `${(1 + 2 * w / W).toFixed(4)} ${(1 + 2 * h / H).toFixed(4)}` }, ease(e))), { duration: 550 });
+  else el.animate(TD_HOP.map(([o, y, e]) => Object.assign({ offset: o, translate: `0 ${(y / TD_DPX).toFixed(2)}px` }, ease(e))), { duration: 650 });
+  /* the band */
+  const sh = document.createElement("i");
+  sh.className = "ad-sh"; sh.innerHTML = "<b></b>"; el.appendChild(sh); bits.push(sh);
+  /* on a narrow tile («٢٠» is 30px) a full band whitened the whole face at once and the number went pale (the user, 2026-12-20: «there
+     is shine that make the number not clear»): it is never wider than a third of the tile */
+  const band = sh.firstChild, bw = Math.min(tile ? 38 : (box ? 100 : 200) / TD_DPX, W / 3), lean = tile ? .5 : box ? 1 / 1.3 : 1 / 1.6;
+  band.style.width = bw.toFixed(1) + "px";
+  band.style.transform = `skewX(${(-Math.atan(lean) * 180 / Math.PI).toFixed(2)}deg)`;
+  /* it moves by `left`, painted on the answer's own surface: moved by `translate` it was a layer of its own under a rounded clip,
+     and the GPU stalled 35–41ms building that clip the first time, in the first answer a new student gives (traced 2026-12-21) */
+  const x = p => `${(-bw + (W + bw + H * lean) * p).toFixed(1)}px`;
+  band.style.translate = "none";
+  const B = box ? [[0, 0, "linear"], [17 / 350, .24, "cubic-bezier(.17,.17,.32,.73)"], [150 / 350, .47, "cubic-bezier(.63,.17,.83,.83)"], [1, 1]]
+                : [[0, 0, "linear"], [17 / 367, .192, "cubic-bezier(0,0,.321,.6)"], [167 / 367, .49, "cubic-bezier(.635,.294,1,1)"], [1, 1]];
+  band.animate(B.map(([o, p, e]) => Object.assign({ offset: o, left: x(p) }, ease(e))), { duration: box ? 350 : 367, delay: box ? 100 : 105, fill: "both" });
+  /* the sparkles: start is the right in Arabic; a blank smaller than Duolingo's box keeps them inside it */
+  const f = box ? 1 : Math.min(1, H / 56);
+  const rtl = getComputedStyle(document.documentElement).direction === "rtl";   /* the page's, not the box's own (digits run left to right) */
+  const SP = tile ? [[12, "top", "start", 4, 4, 100, 0], [8, "bottom", "end", 4, 4, 100, 0]] : box ? [[12, "top", "start", 8, 8, 100, 30], [8, "bottom", "end", 8, 8, 100, 30]]
+                 : [[16, "top", "start", 8, 9, 133, 0], [20, "bottom", "end", 12, 32, 383, 0], [12, "bottom", "end", 32, 12, 450, 0]];
+  SP.forEach(([size, v, hz, mv, mh, at, r0]) => {
+    const sp = document.createElement("i"), sz = Math.max(6, size * (box ? 1 : Math.min(1, H / 40)));
+    sp.className = "ad-sp"; sp.innerHTML = AD_STAR;
+    Object.assign(sp.style, { width: sz + "px", height: sz + "px", [v]: (mv * f).toFixed(1) + "px", [(hz === "start") === rtl ? "right" : "left"]: (mh * f).toFixed(1) + "px" });
+    el.appendChild(sp); bits.push(sp);
+    sp.animate([{ offset: 0, scale: 0, easing: "cubic-bezier(.17,.17,0,.89)" }, { offset: .5, scale: 1.1535, easing: "cubic-bezier(.8,-.09,.83,.83)" }, { offset: 1, scale: 0 }],
+      { duration: 400, delay: at, fill: "both" });
+    sp.animate([{ rotate: r0 + "deg" }, { rotate: (r0 + 39.05).toFixed(2) + "deg" }], { duration: 400, delay: at });
+  });
+  setTimeout(() => { bits.forEach(b => b.remove()); el.classList.remove("td-go"); }, 900);
 }
 /* a right rule screen: its chips play Duolingo's wave */
 function rfHop(eq, it) {
@@ -5073,6 +5243,13 @@ function learnCheck() {
   const it = SES.queue[SES.idx];
   if (SES.locked || !learnReady(it)) return;
   if (it.rf) { rfCheck(it); return; }
+  if (it.t === "steps") { stepsCheck(it); return; }
+  /* Duolingo's LENIENT_RETRY: an answer the lesson expected as a slip is told what slipped, never the answer, and tried
+     again once, with nothing lost (FLOW) */
+  if (it.close && !it.ui.closed) {
+    const said = it.t === "type" ? it.ui.val : it.t === "pick" ? it._ch[SES.sel] : null;
+    if (said != null && it.close[said] && [].concat(it.a).indexOf(said) < 0) { flowClose(it, it.close[said]); return; }
+  }
   SES.locked = true;
   const choices = Array.from(document.querySelectorAll(".ln-area .choice"));
   let ok = false, shown = "", card = null, why = it.why, wave = null;
@@ -5090,6 +5267,18 @@ function learnCheck() {
       else b.classList.add("dim");
     });
     card = choices[ok ? right : SES.sel];
+    /* a blank in the line takes the right answer once it is given */
+    const slot = ok && document.querySelector(".ln-area .ln-slot:not(.live)");
+    if (slot) { slot.innerHTML = flowFmt(it.a); slot.classList.add("right"); }
+  } else if (it.t === "multi") {
+    const want = it.a, on = it.ui.on;
+    ok = on.length === want.length && on.every(i => want.indexOf(it._ch[i]) >= 0);
+    shown = want.join(" ، ");
+    choices.forEach((b, j) => {
+      b.disabled = true; b.classList.remove("sel");
+      b.classList.add(want.indexOf(it._ch[j]) >= 0 ? "correct" : on.indexOf(j) >= 0 ? "wrong" : "dim");
+    });
+    card = ok ? choices[on[0]] : choices.find((b, j) => on.indexOf(j) >= 0 && want.indexOf(it._ch[j]) < 0);
   } else if (it.t === "fill") {
     ok = learnFillWant(it).every((x, j) => it.tiles[it.ui.slots[j]] === x);
     const eq = document.getElementById("lnEq");
@@ -5112,8 +5301,32 @@ function learnCheck() {
   document.querySelectorAll(".ln-tile, .ln-key, .ln-blank").forEach(b => { b.disabled = true; });
   learnResolve(it, ok, shown, card, false, why);
   if (wave) adWave(wave);
+  if (it.grp) grpReveal(it);
+}
+/* a sum whose numbers pair up (`grp`: lesson 2's «كم المجموع؟» and its comparison). Each number is its own span, and once the
+   answer is judged, right or wrong, the pairs light one after another in their colours, each with a hop and a click a step
+   higher, while «١٠٠ + ١٠٠ = ٢٠٠» is written under the line in the same colours: the trick seen working on the student's own
+   numbers (the user, 2026-12-20, on lesson 2: «student doesnt get the achivment effect»). In the comparison the other value
+   lights green instead, as the pairs come out equal to it, so the screen keeps its size on a short phone. Nothing changes
+   size: each number has its padding from the start and the row under the line is kept for it */
+function grpLine(s) { const v = String(s).split(" + "); return v.map((x, i) => `<span class="gp-w"><span class="gp" data-i="${i}">${flowFmt(x)}</span>${i < v.length - 1 ? '<span class="gp-op">+</span>' : ""}</span>`).join(""); }   /* a «+» stays with the number before it, so a line never opens on one */
+function grpReveal(it) {
+  const nums = Array.from(document.querySelectorAll(".ln-area .gp")), made = document.getElementById("gpMade"), other = it.cmp && document.querySelectorAll(".ln-area .cmp-v")[1];
+  if (!nums.length || !(made || other)) return;
+  const hop = el => { if (!fxReduced()) el.animate([{ transform: "none" }, { transform: "translateY(-7px)" }, { transform: "none" }], { duration: 320, easing: "cubic-bezier(.3, 0, .3, 1)" }); };
+  const { pairs, sum } = it.grp, k = pairs.length;
+  pairs.forEach(([a, b], j) => slLater(360 + j * 420, it, () => {
+    [nums[a], nums[b]].forEach((el, n) => { el.classList.add("on", "c" + (j + 1)); setTimeout(() => hop(el), n * 70); });
+    if (made) made.insertAdjacentHTML("beforeend", `${j ? '<span class="gp-plus">+</span>' : ""}<span class="gp-chip c${j + 1}">${toAr(sum)}</span>`);
+    snd("rule-terms-light", null, "assessment-click-option-" + (j + 1));
+    if (j === k - 1) slLater(380, it, () => {
+      if (made) made.insertAdjacentHTML("beforeend", `<span class="gp-plus gp-eq">= <b>${toAr(sum * k)}</b></span>`);
+      else { other.classList.add("gp-tot"); hop(other); }
+    });
+  }));
 }
 function learnRequeue(it) {
+  if (it.helped) return;   /* an easier step (FLOW) is not owed again: the question it helps with already comes back */
   SES.retried[it.uid] = (SES.retried[it.uid] || 0) + 1;
   if (SES.retried[it.uid] >= 3) { SES.got++; return; }     // let go of for this lesson, so the bar can still fill
   /* «بيرجع لك آخر الدرس بأرقام جديدة» is a promise: a generator with few
@@ -5124,6 +5337,305 @@ function learnRequeue(it) {
   for (let n = 0; typeof it.src === "function" && n < 12 && sig(again) === sig(it); n++) again = learnMake(it.src, it.tag);
   again.uid = it.uid; again.again = true;
   SES.queue.push(again);
+}
+/* ---------- THE DUOLINGO FLOW (FLOW) ----------
+   Node 1's first two lessons, after their rule's own screen (the user, 2026-12-04: «i want the best learning flow from after
+   the law screen … very very nice questions type like duolingo … levels … no questions has something not clear on it»; only
+   these two, «they are the one that will make the student decision»). Read out of Duolingo's own app, not from anything
+   built before (Duolingo Study/notes/fresh-math-question-types.md, fresh-lesson-levels-and-pacing.md,
+   fresh-in-lesson-engagement.md):
+   - one thing asked a screen, with one blank inside the line, as wide as its answer (Duolingo's TypeFill `blankElement`),
+     and choices of the same kind as the blank — whole expressions when the blank is an expression;
+   - its kinds: pick one (ProductSelect), «اختر الاثنين» (MultiSelect: four cards, two right), a blank typed on the pad
+     (TypeFill), pairs (Match), and the multi-step (`steps`: one decision
+     a step, the finished steps as numbered lines, MultiStepChallenge);
+   - an expected slip gets «قريب!», what slipped and one more try, never the answer (LENIENT_RETRY: `close` on an item);
+   - a miss brings an easier step of the same thing next (`help`: Duolingo Maths swaps the next challenge after a mistake),
+     and the missed one comes back at the end as before;
+   - badges over a step: «مفهوم جديد», «خطأ سابق» (the hard part carries none since 2026-12-07); the hard part opens on «عمل رائع! خلّنا نصعّبها شوي» only
+     for a student who has missed less than twice (Duolingo's adaptive tail), and a student who has missed twice skips the
+     hard part's optional step (`opt`); a hard answer pays twice, as Duolingo weighs it 2.0;
+   - the third miss of a lesson is met with one calm line, once (Duolingo's coach at three wrong);
+   - the bar is drawn ahead of the count, log(3p + 1) / log 4, so a quarter done shows as two fifths (pbw.java). */
+const MC_TICK = `<svg viewBox="0 0 16 16"><path d="M3.5 8.4l3 3 6-6.6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+const FLOW_CALM = ["عادي، الغلط جزء من التعلّم. كمّل.", "ولا يهمك، كل غلطة تثبّت القاعدة أكثر.", "كمّل، أنت تتعلّم حتى وأنت تغلط."];
+function flowFmt(s) { return supAr(learnFmt(s)); }
+/* the bar starts a tenth full and is drawn ahead of the count (pbw.java: log(3p + 1) / log 4) */
+function flowCurve(p) { return SES && SES.flow ? .1 + .9 * Math.log(3 * p + 1) / Math.log(4) : p; }
+/* the line with its blank: `_` becomes a box as wide as the longest right answer, typed into when live */
+function flowSlot(s, it, live) {
+  const w = Math.max(2, ...[].concat(it && it.a != null ? it.a : "").map(x => String(x).length));
+  return flowFmt(s).replace("_", `<span class="ln-slot${live ? " live" : ""}"${live ? ' id="lnIn"' : ""} style="--ch:${w}">${live ? '<span class="ln-caret"></span>' : ""}</span>`);
+}
+function flowClose(it, msg) {
+  it.ui.closed = true; SES.locked = true;
+  const el = it.t === "type" ? document.getElementById("lnIn") : document.querySelector(`.ln-area .choice[data-ci="${SES.sel}"]`);
+  if (el) { el.classList.add("close"); teachFx(el, false); }
+  snd("close-slip", () => sndTap(), "hint");
+  const fb = document.getElementById("fb");
+  fb.className = "feedback bad free show";
+  fb.innerHTML = `<div class="fb-head"><span class="fb-x">!</span> قريب!</div>
+    <div class="ln-why">${flowFmt(msg)}</div>
+    <button class="btn btn-blue" onclick="A.lRetry()">جرّب مرة ثانية</button>`;
+  fbClear();
+}
+A.lRetry = function () {
+  const it = SES && SES.queue[SES.idx]; if (!it || !it.ui || !it.ui.closed || !SES.locked) return;
+  snd("continue");
+  const fb = document.getElementById("fb"); if (fb) { fb.className = "feedback"; fb.innerHTML = ""; }
+  const qa = document.querySelector(".screen-session .q-area"); if (qa && qa._fbLift) fbLiftTo(qa, { by: 0, out: [] });
+  if (window.gsap) gsap.set(".ln-area .choice, #lnIn", { clearProps: "transform" });
+  if (it.t === "type") { it.ui.val = ""; const b = document.getElementById("lnIn"); if (b) b.classList.remove("close"); }
+  if (it.t === "pick") {
+    const c = document.querySelector(`.ln-area .choice[data-ci="${SES.sel}"]`);
+    if (c) { c.classList.remove("close", "sel"); c.classList.add("dim"); c.disabled = true; c.setAttribute("aria-checked", "false"); }
+    SES.sel = null;
+  }
+  SES.locked = false;
+  learnPaint();
+};
+/* a miss in a flow lesson: the easier step of the same thing comes next, and the third miss is met with a calm line */
+function flowMiss(it) {
+  SES.miss++; SES.wrow = (SES.wrow || 0) + 1;
+  if (it.help && !it.helped && !it.again) {
+    const h = learnMake(it.help);
+    h.helped = true; h.uid = it.uid + "h" + SES.miss;
+    SES.queue.splice(SES.idx + 1, 0, h); SES.total++;   /* outside the bar's count (A.next): the bar holds on it, never steps back */
+  }
+  if (SES.wrow < 3 || SES.calm) return "";   /* Duolingo's coach: three wrong in a row, once a lesson */
+  SES.calm = true;
+  return `<div class="ln-calm">${FLOW_CALM[Math.floor(Math.random() * FLOW_CALM.length)]}</div>`;
+}
+/* the hard part: Duolingo swaps in its hard pool only for a flawless run (yr10 l.9737), so a student with a miss goes on
+   without its optional step. It has no screen of its own: «عمل رائع! خلّنا نصعّبها شوي» stood before it until 2026-12-05
+   (the user: «remove this screen i dont want to see it»), and its «تدريب صعب» badge went on 2026-12-07 */
+function flowHard() {
+  const it = SES.queue[SES.idx];
+  if (!it || !it.hard || SES.gate) return;
+  SES.gate = true;
+  if (SES.miss >= 1) for (let j = SES.queue.length - 1; j >= SES.idx; j--) if (SES.queue[j].opt && !SES.queue[j].again) { SES.queue.splice(j, 1); SES.base--; SES.total--; }
+}
+/* a screen between questions with one button, «يلا» (the mistakes' gate) */
+function gateScreen(top, h, sub, cls) {
+  const d = window.QBANK[SES.domKey], u = UNIT_COLORS[d.color] || UNIT_COLORS.purple, pct = sesPct();
+  $app.innerHTML = `
+    <div class="screen screen-full screen-session screen-learn${SES.flow ? " fl-big" : ""}" style="--li-c:${u.c};--li-s:${u.s};--li-h:${u.h}">
+      <div class="session-top">
+        <button class="x-btn" onclick="A.quitSession()" aria-label="إنهاء الدرس">${X_SVG}</button>
+        <div class="prog-wrap">
+          <div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct}" aria-label="تقدمك في الدرس"><i style="width:${pct}%"></i><i class="prog-cool" style="width:${pct}%"></i></div>
+          <div class="fx-tag" id="fxTag" aria-hidden="true"></div>
+        </div>
+        ${SES.safe
+          ? `<span class="sess-hearts sess-review" aria-label="بدون قلوب">${ico("heart", 22)} ∞</span>`
+          : `<span class="sess-hearts" id="sesHearts" aria-label="القلوب المتبقية: ${toAr(SES.hearts)}">${ico("heart", 22)} ${toAr(SES.hearts)}</span>`}
+      </div>
+      <div class="q-area ln-area lt-gate"><div class="ln-gate${cls ? " " + cls : ""}">
+        ${top}
+        <h1 class="lg-h">${h}</h1>
+        <p class="lg-sub">${sub}</p>
+      </div></div>
+      <div class="action-bar"><button class="btn" onclick="A.flowGo()">يلا</button></div>
+    </div>`;
+  fxPaintBar(SES.run);
+}
+/* «خلّنا نصلّح اللي غلطت فيه»: before the first missed question comes back, a screen that says so (the user, 2026-12-04,
+   pointing at tools/flow4's version 2: «when there is some mistakes add this screen … make the icon spin smoothly»). The
+   refresh arrow turns in on a spring, then makes one smooth turn every few seconds */
+const FIX_ARROW = `<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M38.5 24A14.5 14.5 0 1 1 34.2 13.7" fill="none" stroke="currentColor" stroke-width="5.5" stroke-linecap="round"/><path d="M38.6 6.5v9.6H29" fill="none" stroke="currentColor" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+function fixGate() {
+  const it = SES.queue[SES.idx];
+  if (!it || !it.again || SES.fixed || SES.mode !== "learn") return false;
+  SES.fixed = true;
+  const back = SES.queue.slice(SES.idx).filter(x => x.again), n = back.length;
+  const fresh = back.some(x => typeof x.src === "function");
+  const what = n === 1 ? "سؤال واحد يرجع لك" : n === 2 ? "سؤالين يرجعون لك" : n <= 10 ? `${toAr(n)} أسئلة ترجع لك` : `${toAr(n)} سؤالاً ترجع لك`;
+  gateScreen(`<div class="lg-badge"><span class="lg-spin">${FIX_ARROW}</span></div>`,
+    "خلّنا نصلّح اللي غلطت فيه", `${what}${fresh ? " بأرقام جديدة" : ""} — هالمرة بتجيبها.`, "ln-fix");
+  snd("fix-gate", null, "hint");
+  return true;
+}
+A.flowGo = function () { if (!SES || SES.mode !== "learn") return; snd("continue"); renderSession(); };
+
+/* «اختر الاثنين»: a card is ticked and unticked; «تحقق» wakes when as many are ticked as the question asks for */
+A.lMulti = function (i) {
+  const it = SES && SES.queue[SES.idx]; if (!it || it.t !== "multi" || SES.locked) return;
+  const on = it.ui.on, j = on.indexOf(i);
+  if (j >= 0) on.splice(j, 1); else on.push(i);
+  snd("choice-select", null, "assessment-click-option-" + (Math.min(i, 3) + 1));
+  document.querySelectorAll(".ln-multi .choice").forEach((b, k) => { const x = on.indexOf(k) >= 0; b.classList.toggle("sel", x); b.setAttribute("aria-checked", x ? "true" : "false"); });
+  const cb = document.getElementById("checkBtn"); if (cb) cb.disabled = !learnReady(it);
+};
+
+/* «المس العملية اللي تبدأ فيها» (`touch`; version 4's «المسها» in tools/flow4, the user's ask on 2026-12-04 for the best
+   first question after the rule): the rule used where it lives, three rounds on one screen. The operations in the line are
+   the buttons, and a power's small «٢» is its own button raised over its number; a tap is judged at once (Duolingo's Match:
+   no «تحقق»). A right one plays the answer's wave on the sign touched and nothing more: no value (the user, 2026-12-04:
+   «dont make it appear answer») and no green wrap round its part («the first animation answer is enough»); the next round
+   comes by itself. A wrong one shakes, says where to start, and is tried again with nothing given away; a miss costs the
+   clean run only, as «وصّل» does */
+const TC_OPS = ["+", "−", "×", "÷"];
+const tcTap = (r, s) => TC_OPS.indexOf(s) >= 0 || /²/.test(s);
+function tcTok(r, s, i) {
+  if (/²/.test(s)) return `<span class="tc-pw" data-i="${i}"><span class="tc-t">${flowFmt(s.replace("²", ""))}</span><button class="tc-op tc-exp" data-i="${i}" onclick="A.lTouch(${i})" aria-label="الأس">٢</button></span>`;
+  return tcTap(r, s) ? `<button class="tc-op" data-i="${i}" onclick="A.lTouch(${i})">${flowFmt(s)}</button>`
+    : `<span class="tc-t${s === "(" || s === ")" ? " br" : ""}" data-i="${i}">${flowFmt(s)}</span>`;
+}
+const tcExprHtml = r => r.e.map((s, i) => tcTok(r, s, i)).join("");
+/* the keypad's delete key: a key-shaped tag with round corners and a round-capped cross, drawn rather than the font's ⌫ */
+const DEL_KEY = '<svg class="ln-del" viewBox="0 0 28 24" aria-hidden="true"><path d="M10.4 4h12.1A3.5 3.5 0 0 1 26 7.5v9a3.5 3.5 0 0 1-3.5 3.5H10.4a3.5 3.5 0 0 1-2.6-1.16L3.2 13.7a2.6 2.6 0 0 1 0-3.4l4.6-5.14A3.5 3.5 0 0 1 10.4 4Z" fill="currentColor"/><path d="M13.6 9l6 6M19.6 9l-6 6" stroke="#fff" stroke-width="2.4" stroke-linecap="round" fill="none"/></svg>';
+function touchBody(it) {
+  const k = it.ui.k, r = it.rounds[k];
+  return `<div class="tc-dots" id="tcDots" aria-hidden="true">${it.rounds.map((x, i) => `<i class="${i < k ? "on" : ""}"></i>`).join("")}</div>
+    <div class="ln-big tc-expr" id="tcExpr" dir="rtl">${tcExprHtml(r)}</div>
+    <div class="tc-why" id="tcWhy" role="status"></div>`;
+}
+A.lTouch = function (i) {
+  const it = SES && SES.queue[SES.idx]; if (!it || it.t !== "touch" || SES.locked || it.ui.busy) return;
+  const r = it.rounds[it.ui.k], box = document.getElementById("tcExpr"), el = box && box.querySelector(`.tc-op[data-i="${i}"]`);
+  const why = document.getElementById("tcWhy"); if (!el) return;
+  if (i !== r.a) {
+    it.ui.miss++;
+    snd("pair-miss", () => sndBad());
+    el.classList.remove("bad"); void el.offsetWidth; el.classList.add("bad");
+    pairMiss([el]);
+    setTimeout(() => el.classList.remove("bad"), 520);
+    if (why) { why.innerHTML = `<span class="sl-x">✕</span><span>${learnFmt((r.why && r.why[i]) || "مو هذي، دوّر على اللي تبدأ فيها")}</span>`; why.classList.remove("go"); void why.offsetWidth; why.classList.add("go"); }
+    return;
+  }
+  it.ui.busy = true;
+  const k = it.ui.k, last = k === it.rounds.length - 1;
+  if (why) why.innerHTML = "";
+  box.querySelectorAll(".tc-op").forEach(b => { b.disabled = true; });
+  el.classList.add("ok");
+  adWave([el]);
+  /* a right tap is Brilliant's own right answer, a step higher each round (the user, 2026-12-20: «make the sounds for this answer
+     better», then «take from brilliant sounds»), the last round's too (2026-12-21, on its silent «٢»: «this one doesnt have sound
+     when i click it … keep the same sound»); the lesson's own follows with the sheet, as after «وصّل»'s last pair */
+  snd("pair-match", () => sndGood(), "correct", [1, 1.06, 1.12][Math.min(k, 2)]);
+  const dot = document.querySelectorAll("#tcDots i")[k]; if (dot) dot.classList.add("on");
+  if (last) { SES.locked = true; slLater(760, it, () => learnResolve(it, it.ui.miss === 0, "", null, true)); return; }   /* the chip has jumped: the box does not jump again */
+  slLater(900, it, () => {
+    it.ui.k = k + 1; it.ui.busy = false;
+    box.innerHTML = tcExprHtml(it.rounds[k + 1]);
+    box.classList.remove("in"); void box.offsetWidth; box.classList.add("in");
+  });
+};
+
+/* the multi-step: Duolingo's MultiStepChallenge (fragment_math_multi_step.xml) — the problem's line, the steps already
+   done as numbered lines under it, one small pick at a time judged at «تحقق». A right step turns its part of the line into
+   its value in place (slMorph), the picked card jumps green, and the next step comes once it has landed; a wrong one says why that choice waits and is tried again with nothing lost. The room the records will take is kept
+   from the start, so the step is fitted once and never changes size */
+const slPlain = s => String(s).replace(/[\[\]]/g, "");
+const slPartOf = s => (String(s).match(/\[([^\]]*)\]/) || [0, s])[1];
+const slOutside = s => String(s).replace(/\[[^\]]*\]/, "[]");
+/* the line cut into its pieces: the part a step works, and the stretches of the line either side of it (`.sl-seg`), so each
+   can move on its own when the part becomes its value */
+function slExprHtml(s, cls) { return String(s).split(/[\[\]]/).map((p, i) => i % 2 ? `<span class="sl-part${cls ? " " + cls : ""}">${flowFmt(p)}</span>` : p ? `<span class="sl-seg">${flowFmt(p)}</span>` : "").join(""); }
+function slAskHtml(it) {
+  const st = it.steps[it.ui.k];
+  if (!it.ui.order) it.ui.order = shuffle(st.ch.map((x, i) => i));
+  return `<div class="sl-ask" id="slAsk"><span class="sl-n">${toAr(it.ui.k + 1)}</span>${esc(st.ask)}</div>
+    <div id="slCh">${learnChoices(it.ui.order.map(i => `<span class="ch-txt" dir="rtl">${flowFmt(st.ch[i])}</span>`), ` ch-grid n${st.ch.length}`)}</div>`;
+}
+function stepsBody(it) {
+  const k = it.ui.k;
+  return `<div class="ln-q">${learnFmt(it.q)}</div>
+    <div class="ln-big sl-expr" id="slExpr" dir="rtl">${slExprHtml(it.steps[k].from)}</div>
+    <div class="sl-hist" aria-live="polite">${it.steps.slice(0, -1).map((s, i) =>
+      `<div class="sl-done${i < k ? " in" : ""}" data-i="${i}"><span class="sl-num">${MC_TICK}</span><b class="sl-tag">${esc(s.tag)}</b><span class="sl-ln">${flowFmt(s.line)}</span></div>`).join("")}</div>
+    <div class="sl-step" id="slStep">${slAskHtml(it)}</div>
+    <div class="sl-why" id="slWhy" role="status"></div>
+    <div class="sl-room" id="slRoom" style="--left:${Math.max(0, it.steps.length - 1 - k)}" aria-hidden="true"></div>`;
+}
+/* a right step: its part of the line becomes its value as a finished step comes into Duolingo's multi-step history (a fade
+   and a scale from .9, 500 ms, FastOutSlowIn), green, while the old part fades where it stood and the rest of the line glides
+   to its new place; only transforms and opacity move (the user, 2026-12-20, on the value jumping as a tile out of the line:
+   «the animation … is very bad … search how duolingo make their animation here»; and before, 2026-12-07, on a width tweened
+   every frame: «not smooth … lagging»). A middle step's value fades back into the line; the last one stays green */
+function slMorph(st, last) {
+  const box = document.getElementById("slExpr"); if (!box) return;
+  const whole = slOutside(st.from) !== slOutside(st.to);
+  const html = whole ? `<span class="sl-part sl-all">${flowFmt(slPlain(st.to))}</span>` : slExprHtml(st.to);
+  const still = !fxOn() || fxReduced() || !Element.prototype.animate;
+  let segs = [], old = null;
+  if (!still) {
+    box.innerHTML = whole ? `<span class="sl-part sl-all">${flowFmt(slPlain(st.from))}</span>` : slExprHtml(st.from);
+    segs = Array.from(box.querySelectorAll(".sl-seg")).map(e => e.getBoundingClientRect().left);
+    const p = box.querySelector(".sl-part");
+    if (p) old = { html: p.innerHTML, r: p.getBoundingClientRect() };
+  }
+  box.innerHTML = html;
+  const part = box.querySelector(".sl-part"); if (!part) return;
+  part.classList.add("new");
+  if (!last) setTimeout(() => part.classList.remove("new"), 1300);
+  if (still) return;
+  const z = fitZ(box) || 1, br = box.getBoundingClientRect(), EASE = "cubic-bezier(.4,0,.2,1)";
+  Array.from(box.querySelectorAll(".sl-seg")).forEach((e, i) => {
+    const dx = (segs[i] - e.getBoundingClientRect().left) / z;
+    if (segs[i] != null && Math.abs(dx) > .5) e.animate([{ transform: `translateX(${dx}px)` }, { transform: "none" }], { duration: 460, easing: EASE });
+  });
+  if (old) {
+    const g = document.createElement("span");
+    g.className = "sl-ghost"; g.setAttribute("aria-hidden", "true"); g.innerHTML = old.html;
+    Object.assign(g.style, { left: (old.r.left - br.left) / z - box.clientLeft + "px", top: (old.r.top - br.top) / z - box.clientTop + "px" });
+    box.appendChild(g);
+    g.animate([{ opacity: 1, transform: "none" }, { opacity: 0, transform: "scale(.85)" }], { duration: 200, easing: "cubic-bezier(.4,0,1,1)", fill: "forwards" }).onfinish = () => g.remove();
+  }
+  /* the problem's answer plays the word tile's answer (typedFx "tile": the jump with its squash, the slab in the air, the band, two
+     sparkles; the user, 2026-12-20); a middle step's value comes in as Duolingo's history does */
+  if (last) { setTimeout(() => { if (part.isConnected) (FX_NOSHINE ? fqFx(part, true) : typedFx(part, "tile")); }, 60); return; }
+  part.animate([{ opacity: 0, transform: "scale(.9)" }, { opacity: 1, transform: "none" }], { duration: 500, delay: 60, easing: EASE, fill: "backwards" });
+}
+function slAsk(it) {
+  it.ui.order = null;
+  const box = document.getElementById("slStep"); if (!box) return;
+  box.innerHTML = slAskHtml(it);
+  box.classList.remove("in"); void box.offsetWidth; box.classList.add("in");
+  const w = document.getElementById("slWhy"); if (w) w.innerHTML = "";
+  fxBindPress(); SES.sel = null; SES.locked = false;
+  const cb = document.getElementById("checkBtn"); if (cb) cb.disabled = true;
+}
+function slLater(ms, it, fn) { setTimeout(() => { if (SES && SES.queue[SES.idx] === it) fn(); }, ms); }
+function stepsCheck(it) {
+  const k = it.ui.k, st = it.steps[k], pick = st.ch[it.ui.order[SES.sel]], right = pick === st.a, last = k === it.steps.length - 1;
+  const cards = Array.from(document.querySelectorAll("#slCh .choice")), card = cards[SES.sel];
+  SES.locked = true;
+  const cb = document.getElementById("checkBtn"); if (cb) cb.disabled = true;
+  if (!right) {
+    it.ui.miss++;
+    card.classList.remove("sel"); card.classList.add("wrong");
+    snd("rule-fill-miss", () => sndBad());
+    teachFx(card, false);
+    const w = document.getElementById("slWhy");
+    w.innerHTML = `<span class="sl-x">✕</span><span>${learnFmt((st.why && st.why[pick]) || "مو هذي، جرّب غيرها")}</span>`;
+    w.classList.remove("go"); void w.offsetWidth; w.classList.add("go");
+    slLater(700, it, () => {
+      card.classList.remove("wrong"); card.classList.add("dim", "sl-gone"); card.disabled = true; card.setAttribute("aria-checked", "false");
+      if (window.gsap) gsap.to(card, { y: 0, x: 0, scaleX: 1, scaleY: 1, duration: .16 });
+      SES.sel = null; SES.locked = false;
+    });
+    return;
+  }
+  /* the picked card keeps its colour, then jumps and turns green 100 ms in, as Duolingo's maths card does (the answer's wave,
+     adWave); the other one goes grey */
+  cards.forEach(c => { c.disabled = true; if (c !== card) { c.classList.remove("sel"); c.classList.add("dim"); } });
+  adWave([card]);
+  setTimeout(() => { card.classList.remove("sel"); card.classList.add("correct"); }, 100);
+  document.getElementById("slWhy").innerHTML = "";
+  slMorph(st, last);
+  if (last) { if (it.ui.miss) SES.firstTry[it.uid] = false; learnResolve(it, true, "", null, false, ""); return; }
+  snd("rule-fill-step", () => sndTap(), "correct", [1, 1.06, 1.12, 1.19][Math.min(k, 3)]);   /* Brilliant's right answer, a step higher each step */
+  ansBuzz(true);
+  /* the bar takes an equal share of this step's part of the lesson for each step done (Duolingo's xm10.m50807b) */
+  const pct = Math.round(flowCurve(Math.min(1, (Math.min(SES.base, SES.got) + (k + 1) / it.steps.length) / Math.max(1, SES.base))) * 100);
+  document.querySelectorAll(".screen-session .progress > i").forEach(i => { i.style.width = pct + "%"; });
+  /* the next step comes once the card has landed (the wave: 650 ms), with this step's record, as Duolingo adds it on CONTINUE */
+  slLater(700, it, () => {
+    const row = document.querySelector(`.sl-done[data-i="${k}"]`); if (row) row.classList.add("in");
+    const room = document.getElementById("slRoom"); if (room) room.style.setProperty("--left", it.steps.length - 2 - k);
+    it.ui.k = k + 1; slAsk(it);
+  });
 }
 function learnResolve(it, ok, shown, card, pairs, why) {
   SES.locked = true;
@@ -5146,12 +5658,13 @@ function learnResolve(it, ok, shown, card, pairs, why) {
       SES.run = first && !(pairs && !ok) ? (SES.run || 0) + 1 : 0; SES.done++;
       if (!SES.run) fxPaintBar(0);   /* a right retry ends the run: its tag and the bar's colour go at once (QA, 2026-11-08) */
       const d = it.t === "bank" ? (it.q.difficulty || 2) : 0;
-      gain = !first || SES.replay ? 1 : d ? [0, 3, 5, 8][d] : 2;
+      gain = (!first || SES.replay ? 1 : d ? [0, 3, 5, 8][d] : 2) * (it.hard ? 2 : 1);   /* Duolingo weighs a hard challenge 2.0 */
       SES.gems += gain;
       SES.xp += !first || SES.replay ? 2 : d ? [0, 6, 10, 16][d] : 5;
     }
     paintProg(SES.idx + 1);
-    const head = pairs ? (ok ? "وصّلتها كلها!" : "وصّلتها — في المرة الجاية بدون غلط") : it.free ? (it.head || "صح!") : praiseFor(graded ? first : undefined);
+    const head = pairs && it.t === "touch" ? (ok ? "لمستها كلها صح!" : "لمستها — في المرة الجاية بدون غلط")
+      : pairs ? (ok ? "وصّلتها كلها!" : "وصّلتها — في المرة الجاية بدون غلط") : it.free ? (it.head || "صح!") : praiseFor(graded ? first : undefined);
     fb.className = "feedback good show has-crest"; fbClear();
     fb.innerHTML = `<svg class="fb-crest" viewBox="0 0 380 90" preserveAspectRatio="none" aria-hidden="true">
         <path class="fb-crest-fill"></path>
@@ -5160,10 +5673,14 @@ function learnResolve(it, ok, shown, card, pairs, why) {
         ${gain ? `<span class="fb-gain">${ico("gem", 15)} +${toAr(gain)}</span>` : ""}</div>
       ${it.ok ? `<div class="ln-fb-note">${learnFmt(it.ok)}</div>` : ""}
       <button class="btn" onclick="A.next()">متابعة</button>`;
-    answerFx(card, SES.run); ansBuzz(true);
+    /* a typed answer (and pairup's sum) plays Duolingo's typed answer, not a choice's jump (typedFx); the bar and the run go on */
+    if (card && (card.id === "lnIn" || card.id === "puSum") && !FX_NOSHINE) { answerFx(null, SES.run); typedFx(card, "tile");   /* the box too, at the line's motion and timing (the user, 2026-12-20: «make the under a questions … like in a line») */ }
+    else answerFx(card, SES.run);
+    ansBuzz(true);
   } else {
     snd("wrong-answer", () => sndBad());
     if (graded) { SES.run = 0; fxPaintBar(0); learnRequeue(it); paintProg(); loseHeart(); }
+    const calm = graded && SES.flow ? flowMiss(it) : "";
     const hLeft = SES.hearts;
     const heartLine = !graded || SES.safe ? ""
       : hLeft === 0 ? `<div class="fb-hearts out">${ico("heart", 15)} لم يتبقَّ لك قلوب</div>`
@@ -5175,6 +5692,7 @@ function learnResolve(it, ok, shown, card, pairs, why) {
       <div class="fb-correct">الصحيح: <b>${learnFmt(shown)}</b></div>
       ${why ? `<div class="ln-why">${learnFmt(why)}</div>` : ""}
       ${sol}
+      ${calm}
       ${graded && !it.again && SES.retried[it.uid] < 3 ? `<div class="ln-back">${typeof it.src === "function" ? "بيرجع لك آخر الدرس بأرقام جديدة" : "بيرجع لك آخر الدرس"}</div>` : ""}
       <button class="btn ${it.free ? "btn-blue" : "btn-red"}" onclick="A.next()">${graded && hLeft === 0 && !SES.safe ? "شوف النتيجة" : "فهمت"}</button>`;
     answerFxFail(card); ansBuzz(false);
@@ -5644,6 +6162,11 @@ A.debugLearnAnswer = function (right) {
     it.p.forEach((x, k) => { A.lPair("a", k); A.lPair("b", k); });
     return "pairs";
   }
+  if (it.t === "pairup") {
+    if (!right) { A.lPu(0); A.lPu(it.n.findIndex((v, j) => j && v + it.n[0] !== it.sum)); }
+    it.n.forEach((v, j) => { const w = it.n.findIndex((x, i) => i > j && x + v === it.sum); if (w > 0 && it.ui.done.indexOf(j) < 0) { A.lPu(j); A.lPu(w); } });
+    return "pairup";
+  }
   if (it.t === "pick") A.pick(right ? it._ch.indexOf(it.a) : (it._ch.indexOf(it.a) + 1) % it._ch.length);
   if (it.t === "tf") A.pick(it.a === right ? 0 : 1);
   if (it.t === "bank") A.pick(right ? it.q.answer : (it.q.answer + 1) % (it.q.format === "comparison" ? 4 : it.q.choices.length));
@@ -5655,6 +6178,20 @@ A.debugLearnAnswer = function (right) {
   }
   if (it.t === "order") { const seq = it.tiles.map((x, j) => j); if (!right) seq.reverse(); seq.forEach(k => A.lTile(k)); }
   if (it.t === "type") Array.from(right ? [].concat(it.a)[0] : "٩٩٩").forEach(c => A.lKey(c));
+  if (it.t === "multi") {
+    const want = it._ch.map((c, i) => it.a.indexOf(c) >= 0 ? i : -1).filter(i => i >= 0);
+    (right ? want : it._ch.map((c, i) => i).filter(i => want.indexOf(i) < 0).slice(0, want.length - 1).concat(want[0])).forEach(i => A.lMulti(i));
+  }
+  if (it.t === "steps") {
+    const st = it.steps[it.ui.k];
+    A.pick(it.ui.order.findIndex(i => right ? st.ch[i] === st.a : st.ch[i] !== st.a));
+  }
+  if (it.t === "touch") {
+    const r = it.rounds[it.ui.k];
+    if (!right) A.lTouch(r.e.findIndex((s, i) => tcTap(r, s) && i !== r.a));
+    A.lTouch(r.a);
+    return "touch";
+  }
   A.check();
   return it.t;
 };
@@ -5663,17 +6200,27 @@ A.debugLearnFinish = function (miss) {
   if (SES) SES.tSpent = 154;   // a real lesson's time, so the preview's time card reads like one
   while (SES && SES.mode === "learn" && n++ < 80) {
     const it = SES.queue[SES.idx];
-    if (it.t === "pairs") learnResolve(it, true, "", null, true);
+    if (it.t === "pairs" || it.t === "pairup" || it.t === "touch") learnResolve(it, true, "", null, true);
+    else if (it.t === "steps") learnResolve(it, true, "", null, false, "");
     else if (it.t !== "see") A.debugLearnAnswer(!(it.t !== "free" && m > 0 && m--));
     A.next();
+    /* the screens between questions, passed as a tap would pass them */
+    if (document.querySelector(".ln-gate")) A.flowGo();
   }
+};
+/* dev harness only (tools/studio.html's «الشاشة السابقة»): the screen before, dealt again unanswered (a win closes the session, so not from there) */
+A.debugLearnBack = function () {
+  if (!SES || SES.mode !== "learn" || !SES.queue.length) return "none";
+  const i = Math.max(0, Math.min(SES.idx, SES.queue.length) - 1), it = SES.queue[i];
+  if (it.src !== undefined) { const f = learnMake(it.src, it.tag); f.again = it.again; SES.queue[i] = f; }
+  SES.idx = i; SES.locked = false; SES.sel = null; renderSession(); return i;
 };
 A.debugLearnGo = function (pred) {                                  // dev harness only: jump to the first item that matches
   const i = SES ? SES.queue.findIndex(pred) : -1;
   if (i < 0) return "none";
   SES.idx = i; SES.locked = false; SES.sel = null; renderSession(); return i;
 };
-A.debugRun = function () { return SES ? (SES.run || 0) : 0; };                    // dev harness only
+A.debugRun = function (n) { if (SES && n != null) { SES.run = n; fxPaintBar(n); } return SES ? (SES.run || 0) : 0; };   // dev harness only: read the run, or set it
 A.debugRankUp = function (i) { showRankUp(i); };                    // dev harness only
 A.debugPool = function () {                                         // dev harness only
   const pool = [];
@@ -5711,11 +6258,19 @@ A.next = function () {
   if (placeNudgeDue()) placeNudge();   // offered over the next question, never in its way
   if (SES.mode === "learn") {
     const was = SES.queue[SES.idx];
-    if (was && (was.t === "see" || was.free || SES.lastOk)) SES.got++;
+    if (was && !was.helped && (was.t === "see" || was.free || SES.lastOk)) SES.got++;
+    if (SES.lastOk) SES.wrow = 0;
     SES.lastOk = false;
   }
   SES.idx++; SES.sel = null; SES.locked = false;
-  if (SES.mode === "learn") { SES.idx >= SES.queue.length ? lessonComplete() : renderSession(); return; }
+  if (SES.mode === "learn") {
+    if (SES.idx >= SES.queue.length) { lessonComplete(); return; }
+    /* «٥ على التوالي!» no longer stops the lesson on a white screen of its own (the user, 2026-12-07: «remove this»): the
+       bar's fire and its tag say it */
+    if (SES.flow) flowHard();
+    if (fixGate()) return;
+    renderSession(); return;
+  }
   if (SES.done >= SES.total || SES.idx >= SES.queue.length) {
     SES.mode === "place" ? placementComplete()
       : SES.mode === "review" ? reviewComplete()
@@ -5925,7 +6480,7 @@ function lessonComplete() {
   $app.innerHTML = `<div class="screen screen-full"><div class="complete win-scene wn" id="comp">
     <div class="wv-lc">
       <canvas id="wvRive" class="wv-rive" aria-hidden="true"></canvas>
-      <div class="wv-fh" aria-hidden="true"><div class="wv-fh-in">${mascot("celebrate", "wv-qd")}</div></div>
+      <div class="wv-fh" aria-hidden="true"><div class="wv-fh-in">${mascot("celebrate", "wv-qd")}<canvas class="wv-boy"></canvas></div></div>
       <h1 class="wn-title wv-title">${esc(lcTitle)}</h1>
       <p class="wv-sub">${esc(lcSub)}</p>
     </div>
@@ -6026,7 +6581,164 @@ function wvLoad(cv, g, txt, perfect) {
 function wvStop() {
   if (wvRun) { wvRun.timers.forEach(clearTimeout); wvRun.anims.forEach(a => { try { a.cancel(); } catch (e) {} }); wvRun = null; }
   if (wvRv) { try { wvRv.cleanup(); } catch (e) {} wvRv = null; }
+  if (wbBoy) { wbBoy.stop(); wbBoy = null; }
+  wbWant = false;
   if (wgRv) { try { wgRv.cleanup(); } catch (e) {} wgRv = null; }
+}
+/* The owner's own mascot, the boy, in Rive (assets/fx/mascot-boy.riv; the owner, 2026-12-10): artboard and state machine
+   «Mascot», 880 × 1300, contained and centred on a canvas of w × h CSS pixels drawn at up to twice the pixels. A file
+   whose view model has `nofx` has its confetti and sparkles switched off: the screens he plays on have none of their own.
+   His handle comes back at once: `ready(b)` runs once a frame has drawn him standing in Idle, the one state a reaction
+   starts from; `b.fire(name)` fires one of his view model's triggers; `b.play(name)` plays a reaction (below);
+   `b.moveTo(slot)` takes the same boy into another screen's slot; `b.stop()` cleans him up, even while he loads.
+   The win screen (`wbLoad`), the rule's card (js/law/law.js), the mock home and the first run play him (`boyIn`).
+   Never mirrored: his book is Arabic.
+   A reaction (welcome, strong, encourage, think, study, win) starts from Idle and walks back to it by itself: two state
+   changes, measured off build 12, the second 2.8–4s after the first. `reset` from Idle changes nothing, and from inside a
+   reaction it is back in Idle two changes and 30ms later, so a reaction still playing is reset first and the next one
+   fired once those two have come; a reaction is counted done by its second change, or after BOY_BACK at the most. */
+const BOY_RESET = 300, BOY_BACK = 8000;
+/* the owner's boy at half his frame rate for ms: every other frame is drawn and his clock still runs true (Rive's own draw
+   schedules the next frame, so each one is drawn here and its request cancelled). A moment that needs the whole frame on a slow
+   phone gets it; his Rive redraws every frame he moves, and on «جرّب» that halved the answer's frame rate (A.obTaste's note).
+   On a phone where one of his frames takes over 4ms to draw, he stands still until ms has passed (his slot still hops) */
+function boyHalf(b, ms) {
+  const rv = b && b.ready && b.rv;
+  if (!rv || b.half) return;
+  b.half = true;
+  const end = performance.now() + ms; let k = 0, cost = 0;
+  try { rv.stopRendering(); } catch (e) { b.half = false; return; }
+  const tick = () => {
+    if (b.dead || b.rv !== rv) { b.half = false; return; }
+    if (performance.now() >= end) { b.half = false; try { rv.startRendering(); } catch (e) {} return; }
+    if (k++ % 2 && cost <= 4) {
+      const t0 = performance.now();
+      try { rv.drawFrame(); rv.stopRendering(); } catch (e) {}
+      cost = Math.max(cost * .5, performance.now() - t0);
+    }
+    requestAnimationFrame(tick);
+  };
+  requestAnimationFrame(tick);
+}
+function boyRive(cv, w, h, ready) {
+  const b = { cv, rv: null, ready: false, dead: false, n: 0, waits: [], gen: 0, clips: 0, busy: false,
+    stop() { b.dead = true; b.ready = false; b.waits = []; if (b.rv) { try { b.rv.cleanup(); } catch (e) {} b.rv = null; } },
+    fire(n) { if (!b.ready) return; try { b.rv.viewModelInstance.trigger(n).trigger(); } catch (e) {} },
+    /* f(true) once k more of his states have changed, or f(false) after ms */
+    after(k, ms, f) {
+      let done = false;
+      const go = by => { if (done || b.dead) return; done = true; f(by); };
+      b.waits.push({ at: b.n + k, go: () => go(true) }); setTimeout(() => go(false), ms);
+    },
+    /* asked for twice in one frame (two screens drawn in a row), only the last is played: a trigger and a reset fired in
+       the same frame lose the reset. Under Rive's splash his clock stands still and a trigger fired after its first frames
+       is lost, so each is fired again until a state change shows it took (BOY_BACK at the most) */
+    play(n) {
+      b.want = n;
+      if (!b.ready || b.asked) return;
+      b.asked = true;
+      requestAnimationFrame(() => {
+        b.asked = false;
+        if (b.dead) return;
+        const g = ++b.gen, clip = b.want, until = performance.now() + BOY_BACK, live = () => g === b.gen;
+        const start = () => {
+          if (!live()) return;
+          b.fire(clip);
+          b.after(1, BOY_RESET, took => {
+            if (!live()) return;
+            if (took) { const c = ++b.clips; b.busy = true; b.after(1, BOY_BACK, () => { if (c === b.clips) b.busy = false; }); }
+            else if (performance.now() < until) start();
+          });
+        };
+        const reset = () => {
+          if (!live()) return;
+          b.fire("reset");
+          b.after(2, BOY_RESET, took => {
+            if (!live()) return;
+            if (took || !b.busy || performance.now() >= until) { b.busy = false; b.clips++; start(); } else reset();
+          });
+        };
+        if (b.busy) reset(); else start();
+      });
+    },
+    /* the canvas leaves one screen and stands in the next one's slot; Rive sizes a canvas that comes back on the page at the
+       phone's own pixel ratio, so a frame later it is sized again at the app's (twice at most), from its laid-out size,
+       not from a frame of its entrance */
+    moveTo(slot) {
+      const old = slot.querySelector("canvas");
+      if (old && old !== b.cv) old.replaceWith(b.cv);
+      if (b.ready) slot.classList.add("on");
+      requestAnimationFrame(() => requestAnimationFrame(() => {
+        const r = b.cv.getBoundingClientRect();
+        if (b.rv && b.cv.isConnected && r.width) b.rv.resizeDrawingSurfaceToCanvas(Math.min(2, window.devicePixelRatio || 1) * b.cv.clientWidth / r.width);
+      }));
+    } };
+  loadStreakLibs().then(() => {
+    if (b.dead || !cv.isConnected) return;
+    const dpr = Math.min(2, window.devicePixelRatio || 1);
+    cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr);
+    const rv = b.rv = new rive.Rive({
+      src: "assets/fx/mascot-boy.riv", canvas: cv, autoplay: true, autoBind: true, artboard: "Mascot", stateMachines: "Mascot",
+      layout: new rive.Layout({ fit: rive.Fit.Contain, alignment: rive.Alignment.Center }),
+      onLoad: () => {
+        if (b.rv !== rv) return;
+        try { const x = rv.viewModelInstance.boolean("nofx"); if (x) x.value = true; } catch (e) {}
+        rv.on(rive.EventType.StateChange, () => {
+          b.n++;
+          const due = b.waits.filter(x => b.n >= x.at);
+          b.waits = b.waits.filter(x => b.n < x.at);
+          due.forEach(x => x.go());
+        });
+        requestAnimationFrame(() => requestAnimationFrame(() => { if (b.rv !== rv) return; b.ready = true; ready(b); }));
+      }
+    });
+  }).catch(() => {});
+  return b;
+}
+/* the boy in فهيم's place on a screen (boySlot's markup): he plays the slot's clip once he has drawn, and again in each
+   next slot he is moved to (`b`, the first run's one boy). The screen's boys live while their canvas is on the page:
+   whatever replaces #app stops the rest, and the first run's boy once no screen of it is up (the owner, 2026-12-10:
+   the clips in فهيم's places; one boy through the first run, so his file and Rive's free-plan splash come once) */
+let BOYS = [], obBoy = null;
+function boyIn(slot, b) {
+  if (!slot || motionReduced()) return b || null;
+  if (b) b.moveTo(slot);
+  else {
+    const cv = slot.querySelector("canvas");
+    b = boyRive(cv, cv.clientWidth, cv.clientHeight, x => {
+      if (x.cv.isConnected) x.cv.parentElement.classList.add("on");
+      if (x.clip) x.play(x.clip);
+    });
+  }
+  b.clip = slot.dataset.clip;
+  if (b.ready) b.play(b.clip);
+  return b;
+}
+new MutationObserver(() => {
+  BOYS = BOYS.filter(b => b.cv.isConnected || (b.stop(), false));
+  if (obBoy && !$app.querySelector(".ob-screen")) { obBoy.stop(); obBoy = null; }
+}).observe($app, { childList: true });
+/* a first-run screen is up: the boy moves into its slot, or waits off it (his clip done) until a screen has one */
+function obBoyIn() {
+  const slot = $app.querySelector(".ob-screen .boy-rv");
+  if (slot) obBoy = boyIn(slot, obBoy);
+  else if (obBoy) obBoy.clip = null;
+}
+/* the win screen: the boy stands in فهيم's flying square, idles from the moment he loads, and plays his win once — the
+   crouch, the «قدرات» book in his hand, the jump, the proud hold, back to idle — when the flight lands and the hover starts
+   (`wbWin`), or as soon as he has drawn if that moment has passed (the owner, 2026-12-10: «add the first state you created
+   in the app»). فهيم's picture stays under him until he has drawn, and is all there is under reduced motion, offline or
+   when the file fails. */
+let wbBoy = null, wbWant = false;
+function wbLoad(cv, B) {
+  if (!cv || motionReduced()) return;
+  wbBoy = boyRive(cv, B, B, () => { cv.closest(".wv-fh").classList.add("boy"); if (wbWant) wbWin(); });
+}
+function wbWin() {
+  wbWant = true;
+  if (!wbBoy || !wbBoy.ready || wbBoy.won) return;
+  wbBoy.won = true;
+  wbBoy.fire("win");
 }
 /* «تقدّمك اليوم»'s gems are Duolingo's gem reveal (gems_reveal_v14.riv,
    assets/fx/gems.riv): a pile drops onto the card, cracks the floor and spills
@@ -6197,6 +6909,7 @@ function winPlay(v) {
   const g = wvGeo(host), B = WV_BOX * g.s, P = v.perfect ? WV_PATH_PERFECT : WV_PATH, END = P[P.length - 1][0], last = P[P.length - 1];
   box.style.height = g.h + "px"; cv.style.height = g.H + "px";
   fh.style.width = fh.style.height = B.toFixed(1) + "px";
+  wbLoad(q(".wv-boy"), B);
   title.style.top = g.y(721).toFixed(1) + "px"; title.style.fontSize = Math.max(24, 30 * g.s).toFixed(1) + "px";
   sub.style.top = g.y(764).toFixed(1) + "px"; sub.style.fontSize = Math.max(16, 20 * g.s).toFixed(1) + "px";
   const place = (u, y, w) => `translate(${(g.x(u) - B / 2).toFixed(1)}px, ${(g.y(y) - B / 2).toFixed(1)}px) scale(${(w / 378).toFixed(3)})`;
@@ -6216,6 +6929,7 @@ function winPlay(v) {
     fh.style.transform = place(last[1], last[2], last[3]); fh.style.opacity = 1;
     counts().forEach(f => f()); cards.forEach(c => { c.style.opacity = ""; });
     showCta(0);
+    wbWin();
   };
   fh.style.transform = place(P[0][1], P[0][2], P[0][3]);
   if (motionReduced()) { still(); return; }
@@ -6228,6 +6942,7 @@ function winPlay(v) {
   const hover = () => {
     run.anims.push(inner.animate([{ transform: "none" }, { transform: `translateY(${(10 * g.s).toFixed(1)}px)` }],
       { duration: 1000, easing: "ease-in-out", direction: "alternate", iterations: Infinity }));
+    wbWin();                                       // the flight has landed: the boy's win
   };
   /* the stat cards on the file's stats_db_trig (Duolingo's own file when it is ready, else the HTML copy) */
   const stats = skip => {
@@ -6838,7 +7553,7 @@ function renderMockHome() {
       <span class="mr-go" aria-hidden="true">${CHEV_SVG}</span>
     </button>` : ""}
     <div class="mock-hero-card">
-      <div class="mh-hero"><span class="mh-spot"></span>${mascot("strong", "mh-mascot")}</div>
+      <div class="mh-hero"><span class="mh-spot"></span>${boySlot("strong", "mh-mascot", "strong")}</div>
       <div class="mh-rules">
         <div class="mh-rule">${ico("guide", 20)} قسمان كمّيان × ${toAr(S.track === "lit" ? 15 : 24)} سؤالاً — بالتوزيع الرسمي للمواضيع</div>
         <div class="mh-rule">${ico("timer", 20)} ${toAr(25)} دقيقة لكل قسم بمؤقّت مستقل</div>
@@ -6852,6 +7567,8 @@ function renderMockHome() {
       <div class="tile">${ico("target", 26)}<div><div class="t-v">~${toAr(estOf(last))}</div><div class="t-l">آخر تقدير (من ١٠٠)</div></div></div>
     </div>` : `<div class="card mock-first-note">أول محاكاة لك ستحدد خط البداية — لا تقلق من النتيجة، المهم أن تعرف أين أنت الآن</div>`}
   </div></div>` + bottomnav("mock");
+  const boy = boyIn($app.querySelector(".mh-hero .boy-rv"));
+  if (boy) BOYS.push(boy);
 }
 
 A.startMock = function (replace) {
@@ -7864,16 +8581,21 @@ function rankUpLeague(tierIdx) {
   document.body.appendChild(veil);
   requestAnimationFrame(() => veil.classList.add("show"));
   const frame = veil.querySelector("iframe");
-  let started = false;
+  let started = false, goldRang = false;
   const timers = [];
   const onMsg = e => {
     if (e.source !== frame.contentWindow || !e.data) return;
     if (e.data.league === "ready" && !started) {
       started = true;
       frame.contentWindow.postMessage({ league: "play" }, "*");
-      /* its own beats (60 fps): the padlock springs at frame 146, the burst at 192, the name at 220 */
-      timers.push(setTimeout(() => { sndRankUnlock(); buzz(15); }, 2417));
-      timers.push(setTimeout(() => sndRankUp(), 3183));
+    }
+    /* the player's own beats, posted on its own clock (the user, 2026-12-20: «even this one its not consistant»): the padlock springs
+       (frame 146) with lb-unlock, whose hit is its first 30ms; lb-lockin-gold starts 27 frames before the burst, since its hit is .45s in
+       (it used to start on the burst and hit on the title); the burst (192) is felt */
+    if (e.data.league === "beat") {
+      if (e.data.beat === "break") { sndRankUnlock(); buzz(15); }
+      if (e.data.beat === "gold") { goldRang = !!SFX_BUF.lbGold; sfxPlay("lbGold", 1); }
+      if (e.data.beat === "burst") { if (!goldRang) beep([[659, .09], [784, .09], [1047, .1], [1319, .26]]); buzz(100); }
     }
     if (e.data.league === "tap" && e.data.done) A.closeRankUp();
   };
@@ -7952,8 +8674,9 @@ function loadStreakLibs() {
     const done = () => {
       if (--need) return;
       try { rive.RuntimeLoader.setWasmUrl("assets/streak/rive.wasm"); } catch (e) {}
-      /* the 2.47 runtime warns about the inputs and the stateMachines list our older files are driven by; they still work */
-      try { rive.Rive.suppressDeprecationWarnings = ["state-machines-param", "state-machine-inputs"]; } catch (e) {}
+      /* the 2.47 runtime warns about the inputs and the stateMachines list our older files are driven by, and about the
+         state changes the boy's clips are counted by (boyRive); they still work */
+      try { rive.Rive.suppressDeprecationWarnings = ["state-machines-param", "state-machine-inputs", "state-change-events"]; } catch (e) {}
       resolve();
     };
     const add = src => { const s = document.createElement("script"); s.src = src; s.onload = done; s.onerror = () => reject(new Error("load " + src)); document.head.appendChild(s); };
@@ -7976,7 +8699,7 @@ function warmStreak() {
     } catch (e) {}
   }).catch(() => { streakWarmed = false; });
   ["lcDone", "lcPerfect", "stat1", "stat2", "stat3"].forEach(sfxLoad);   // the win screen's sounds, so the first win is not silent
-  ["assets/streak/rive.wasm", "assets/streak/daycheck.json", "assets/fx/lesson-complete.riv", "assets/fonts/baloo-bhaijaan-2.ttf"]
+  ["assets/streak/rive.wasm", "assets/streak/daycheck.json", "assets/fx/lesson-complete.riv", "assets/fx/mascot-boy.riv", "assets/fonts/baloo-bhaijaan-2.ttf"]
     .forEach(u => { try { fetch(u).catch(() => {}); } catch (e) {} });   // warm the HTTP cache (wasm is the big one)
 }
 function streakDayLabel(c) {
@@ -7997,6 +8720,33 @@ A.winContinue = function () {
 /* frames before the flame's pop (STREAKFLAME.POP) that the number starts its roll, so
    it lands on the pop: the roll's curve has done 95% of its travel 20 frames in */
 const SK_ROLL_LEAD = 20;
+/* The screen's sounds land on what they belong to (the user, 2026-12-20: «its not consistent with movment», then of the fire «its
+   not match please make it match exactly», and of the coin «okay dont change it»). Brilliant's streak-celebration, measured every
+   10ms above 300 Hz, as a phone plays it: silent to .42s, notes climbing from .54s to 1.28s (250 Hz to 1.8 kHz, loudest at 1.1–1.4s),
+   fading to −34 dB by 1.8s, its hit at 1.815s (SK_HIT), sparkles at 1.87s and 2.00s, gone by 2.6s. It is the fire's wind-up and
+   burst: it starts on the flame's first frame, about .79s in, rising from silence as the coal lights (frame 21, SK_LIT), so its
+   notes climb under the coal's loop and the core's charge, its hit lands on the burst (frame 62), its sparkles on the flame's
+   overshoot and its wobble back, and it is over before the coin is tossed. Started .4s in, 100ms before the burst, its notes had
+   played over a flame already lit and its hit came 1.31s after the burst, with the coin in the air. The flame's frames follow the
+   clock unless a paint takes over 100ms, so SK_SYNC ms before the burst the file is checked against the flame's own frame rate
+   and, 20ms or more out, crossfaded onto it (skSync). The label, the tracker, the coin and the button follow the burst, never the
+   moment the runtimes happened to load; streak-charge swells into its hit at .45s, so it starts 150ms after the coin is tossed,
+   which is when it lands, 600ms in, with its bits and its buzz */
+const SK_HIT = 1.815, SK_LIT = 21, SK_SYNC = 100, SK_AFTER_POP = 370, SK_COIN_SND = 150, SK_COIN_LAND = 600;
+/* a started sound rising from silence to its gain in s seconds */
+function skRise(e, s) {
+  if (!e) return null;
+  try { e.g.gain.setValueAtTime(0, e.at); e.g.gain.linearRampToValueAtTime(e.gain, e.at + Math.max(.03, s)); } catch (x) {}
+  return e;
+}
+/* the fire's sound against the flame: want is where the file should be now, in seconds; 20ms or more out, it fades out in 30ms
+   while a copy started at the right place fades in */
+function skSync(e, want, play) {
+  const ac = e.g.context, t = ac.currentTime;
+  if (Math.abs(e.from + (t - e.at) - want) < .02) return;
+  try { e.g.gain.cancelScheduledValues(t); e.g.gain.setValueAtTime(e.g.gain.value, t); e.g.gain.linearRampToValueAtTime(0, t + .03); e.src.stop(t + .04); } catch (x) {}
+  skRise(play(want), .03);
+}
 function showStreakCelebration(count, onDone) {
   const todayIdx = new Date().getDay();
   const days = STREAK_WK.map((lbl, d) => {
@@ -8016,8 +8766,8 @@ function showStreakCelebration(count, onDone) {
   document.body.appendChild(veil);
   requestAnimationFrame(() => veil.classList.add("show"));
   const sub = veil.querySelector("#skSub"), cal = veil.querySelector("#skCal"), foot = veil.querySelector("#skFoot");
-  streakInst = { flame: null, checks: [], onDone, ran: false };
-  snd("streak-open", () => { sndWin && sndWin(); });
+  streakInst = { flame: null, checks: [], onDone, ran: false, popAt: 0, onPop: null };
+  const openSnd = (from, fb) => snd("streak-open", fb ? () => { sndWin && sndWin(); } : null, undefined, undefined, from);
   /* whatever the runtimes do, the way out must appear: if they have not loaded
      within a few seconds, show the copy, the tracker and the button as they are */
   /* The count used to be drawn by flame.riv's odometer artboard, whose digit
@@ -8039,11 +8789,21 @@ function showStreakCelebration(count, onDone) {
      the number rolls on the flame's own clock to land on the pop. Reduced motion draws
      the settled flame, still. */
   const SF = window.STREAKFLAME, fc = veil.querySelector("#skFlame");
-  if (SF && motionReduced()) SF.play(fc, { still: true });
-  else if (SF) {
-    let rolled = false;
-    streakInst.flame = SF.play(fc, { onFrame: f => { if (!rolled && f >= SF.POP - SK_ROLL_LEAD) { rolled = true; roll(); } } });
-  }
+  if (SF && !motionReduced()) {
+    let rolled = false, rang = false, synced = false, fire = null, f0 = 0, t0 = 0;
+    streakInst.flame = SF.play(fc, { onFrame: f => {
+      const now = performance.now(); if (!t0) { t0 = now; f0 = f; }
+      const per = f > f0 + 4 ? (now - t0) / (f - f0) : 1000 / 60;   /* ms a frame, as this phone draws it */
+      if (!rang) { rang = true; fire = skRise(openSnd(SK_HIT - (SF.POP - f) / 60), (SK_LIT - f) / 60); }   /* the flame counts 60 frames a second */
+      if (!synced && (SF.POP - f) * per <= SK_SYNC) {
+        synced = true;
+        const want = SK_HIT - (SF.POP - f) * per / 1000;
+        if (fire) skSync(fire, want, from => openSnd(from)); else openSnd(want, true);   /* not decoded at the start: the hit alone, or the old chime */
+      }
+      if (!rolled && f >= SF.POP - SK_ROLL_LEAD) { rolled = true; roll(); }
+      if (!streakInst.popAt && f >= SF.POP) { streakInst.popAt = performance.now(); if (streakInst.onPop) streakInst.onPop(); }
+    } });
+  } else { if (SF) SF.play(fc, { still: true }); openSnd(0, true); }
 
   function tryRun() {
     if (streakInst.ran) return;
@@ -8053,7 +8813,13 @@ function showStreakCelebration(count, onDone) {
        tracker slides up with its grey dots, and only once it has SETTLED do the checks
        pop in one after another — a pop under a half-faded row is a pop nobody sees,
        which is what used to happen. The button comes last. */
-    setTimeout(() => {
+    /* the rest follows the flame's burst, however long the runtimes took to load */
+    const afterPop = fn => {
+      if (!streakInst.flame) return setTimeout(fn, 1300);
+      if (streakInst.popAt) return setTimeout(fn, Math.max(0, streakInst.popAt + SK_AFTER_POP - performance.now()));
+      streakInst.onPop = () => setTimeout(fn, SK_AFTER_POP);
+    };
+    afterPop(() => {
       sub.classList.add("show");
       setTimeout(() => cal.classList.add("show"), 180);
       const n = streakInst.checks.length, ti = [...veil.querySelectorAll("[data-check]")].findIndex(el => el.hasAttribute("data-today"));
@@ -8062,7 +8828,7 @@ function showStreakCelebration(count, onDone) {
         a.goToAndPlay(0, true);
       }, 760 + i * 170));
       setTimeout(() => foot.classList.add("show"), 760 + Math.max(0, n - 1) * 170 + 520);
-    }, 1300);
+    });
   }
 
   loadStreakLibs().then(() => {
@@ -8096,8 +8862,8 @@ function skCoinFlip(veil) {
   if (!t || !c) return false;
   c.parentElement.classList.add("coin");
   t.fire();
-  snd("streak-coin", () => { cvTone(660, 0, .12, "triangle", .08); cvTone(990, 0, .2, "triangle", .07, .55); cvTone(1320, 0, .3, "sine", .06, .62); });
-  setTimeout(() => buzz(20), 600);
+  setTimeout(() => snd("streak-coin", () => { cvTone(660, 0, .12, "triangle", .08); cvTone(990, 0, .2, "triangle", .07, .55); cvTone(1320, 0, .3, "sine", .06, .62); }), SK_COIN_SND);
+  setTimeout(() => buzz(20), SK_COIN_LAND);
   return true;
 }
 A.closeStreak = function () {
@@ -9261,14 +10027,15 @@ function obReact(text) {
       { scaleX: 1, scaleY: 1, duration: .2, ease: "back.out(3)" }] });
   }
 }
-const obTop = (pose, text, more) => `<div class="obt">
+/* `clip`: the owner's boy stands there over فهيم's picture and plays it (boySlot, obBoyIn) */
+const obTop = (pose, text, more, clip) => `<div class="obt">
     <h1 class="obt-bubble ob-say">${sayHtml(text)}</h1>
-    ${mascot(pose, "obt-duo")}
+    ${clip ? boySlot(pose, "obt-duo", clip) : mascot(pose, "obt-duo")}
     ${more || ""}
   </div>`;
-const obSide = (pose, text, sub) => `<div class="obs">
+const obSide = (pose, text, sub, clip) => `<div class="obs">
     <div class="obs-say"><h1 class="obs-bubble ob-say">${sayHtml(text)}</h1>${sub ? `<p class="obs-sub">${sub}</p>` : ""}</div>
-    ${mascot(pose, "obs-duo")}
+    ${clip ? boySlot(pose, "obs-duo", clip) : mascot(pose, "obs-duo")}
   </div>`;
 function obOpt(field, v, inner, i) {
   const on = String(OB[field]) === String(v);
@@ -9278,7 +10045,7 @@ const obCta = v => `<button class="btn" id="obGo" onclick="A.obNext()" ${v == nu
 const OB_GO = `<button class="btn" onclick="A.obNext()">المتابعة</button>`;
 const OB_VIEW = {
   hello: () => ({ top: true, cta: OB_GO,
-    html: obTop("wave", "أهلاً! أنا *فهيم* — بعلّمك القسم الكمي بحيل تختصر عليك الوقت.") }),
+    html: obTop("wave", "أهلاً! أنا *فهيم* — بعلّمك القسم الكمي بحيل تختصر عليك الوقت.", "", "welcome") }),
   journey: () => {
     const n = OB.steps.filter(k => OB_ASKS[k]).length;
     return { top: true, cta: OB_GO, html: obTop("cheer", `بس *${qCount(n)} سريعة* ونبدأ!`) };
@@ -9300,7 +10067,7 @@ const OB_VIEW = {
     const done = OB.taste != null;
     sfxLoad("right");
     return { cta: tasteSheet(done),
-      html: `${obSide(done ? "cheer" : "encourage", done ? tasteSay() : "سؤال بأسلوب *القدرات* — خمّن بدون ما تحسب:")}
+      html: `${obSide(done ? "cheer" : "encourage", done ? tasteSay() : "سؤال بأسلوب *القدرات* — خمّن بدون ما تحسب:", "", "think")}
       <div class="ts${done ? " shown" : ""}">
         <div class="ts-cmp">
           <div class="cmp-box ts-box"><div class="cmp-t">القيمة الأولى</div><div class="cmp-v"><span class="ts-n">${toAr(done ? TASTE.b : TASTE.a)}</span><span class="ts-p">٪</span> من <span class="ts-n">${toAr(done ? TASTE.a : TASTE.b)}</span></div></div>
@@ -9312,7 +10079,7 @@ const OB_VIEW = {
       </div>` };
   },
   level: () => ({ cta: obCta(OB.level),
-    html: `${obSide("encourage", "كم تعرف عن القسم الكمي؟")}
+    html: `${obSide("encourage", "كم تعرف عن القسم الكمي؟", "", "encourage")}
       <div class="ob-list" role="radiogroup" aria-label="مستواك">${OB_LEVELS.map((o, i) =>
         obOpt("level", o.k, `${levelIcon(i)}<b class="ob-t">${o.t}</b>`, i)).join("")}</div>` }),
   /* Duolingo's goal rows, kept plain (2026-10-21: the user found the gem boxes
@@ -9322,7 +10089,7 @@ const OB_VIEW = {
      bigger pick sounds and feels bigger (obGoalFx); فهيم answers with
      encouragement only (goalSay). */
   goal: () => ({ cta: obCta(OB.goal),
-    html: `${obSide("encourage", "كم سؤال تبي تحل يومياً؟")}
+    html: `${obSide("encourage", "كم سؤال تبي تحل يومياً؟", "", "encourage")}
       <div class="ob-list gl-list" role="radiogroup" aria-label="هدفك اليومي">${GOALS.map((g, i) =>
         obOpt("goal", g, `${g === DAILY_GOAL ? `<span class="gl-badge">الأكثر اختياراً</span>` : ""}
           ${glTiles(g)}
@@ -9376,6 +10143,7 @@ function obFrame(html, cta, pct, back, cls, bar) {
   const stage = document.querySelector(".ob-stage");
   if (stage && !fxReduced()) stage.style.setProperty("--se", (SAY_AT + words * SAY_STEP + 150) / 1000 + "s");
   sayPlay();
+  obBoyIn();
 }
 /* haptics only when something arrives, never on a tap — Duolingo's own rule:
    his hello, the journey line, the splash before the first lesson (a drum-roll) */
@@ -9449,43 +10217,63 @@ const tasteSheet = done => `<div class="feedback good has-crest ts-fb${done ? " 
       <span class="ts-rl-c">اقلب الرقمين، والقيمة نفسها بالضبط</span></div></div>
     <button class="btn" onclick="A.obNext()"${done ? "" : ' tabindex="-1"'}>المتابعة</button>
   </div>${done ? "" : `<button class="btn ts-wait" id="obGo" disabled>اختر إجابة</button>`}<div class="storm" id="storm" aria-hidden="true"></div>`;
+/* «جرّب» is the first thing a new student answers, so it must not drop a frame (the user, 2026-12-20, on a phone: «little bit lag
+   on animation when I answer … make it run without any lag … this is the first screen so important screen»). A trace at four
+   times slower CPU found three hitches, each fixed without changing what is seen: the tap read the page's layout four times
+   between its own changes (now once, before any change, tasteSwap); the moment the answer lands did the jump, the sheet, his
+   words, the rule's letters and three layout reads in one frame (now: what it measures is read at the tap, the jump and the
+   sheet start in that frame and his words and the letters in the next, and the confetti canvas, the card's transform and his
+   cheering picture are made ready during the swap, when the main thread is idle); and the owner's boy redrew every frame
+   through it, which halved the frame rate (now he draws every other frame until the sheet has risen, boyHalf). */
 A.obTaste = function (i) {
   if (!OB || OB.taste != null || !document.querySelector(".ts")) return;
   OB.taste = i;
-  snd("taste-tap", () => sndTap()); buzz(12); sfxLoad("right");
-  const go = document.getElementById("obGo"); if (go) go.style.visibility = "hidden";   // «اختر إجابة» read wrong for the 1.5s swap after an answer was picked (the audit, 2026-10-28)
-  const opts = document.querySelectorAll(".ts-opt");
-  opts.forEach(b => { b.disabled = true; b.classList.toggle("sel", +b.dataset.v === i); });
+  const opts = document.querySelectorAll(".ts-opt"), ok = Array.from(opts).find(b => +b.dataset.v === 2);
   const ns = Array.from(document.querySelectorAll(".ts-n")), boxes = document.querySelectorAll(".ts-box"),
         eq = document.querySelector(".ts-eq"), wrap = document.querySelector(".ts");
+  /* read while the page is still as it was laid out: nothing has changed yet, so these cost no layout */
+  const row = document.querySelector(".ob-taste .obs"), fb = document.getElementById("fb");
+  const rowH = row ? row.getBoundingClientRect().height / fitZ(row) : 0, fbH = fb ? fb.getBoundingClientRect().height : 0;
+  const swap = !fxReduced() && ns.length === 2 ? tasteSwap(ns, boxes, eq, () => finish()) : null;
+  snd("taste-tap", () => sndTap()); buzz(12); sfxLoad("right");
+  const go = document.getElementById("obGo"); if (go) go.style.visibility = "hidden";   // «اختر إجابة» read wrong for the 1.5s swap after an answer was picked (the audit, 2026-10-28)
+  opts.forEach(b => { b.disabled = true; b.classList.toggle("sel", +b.dataset.v === i); });
+  boyHalf(obBoy, 3400);
+  /* the confetti's canvas is sized mid-swap, not in the frame the answer lands */
+  if (swap) setTimeout(() => { if (wrap.isConnected) fxCanvas(); }, 700);
+  const cheer = new Image(); cheer.src = "assets/mascot/qaddour-cheer.png"; if (cheer.decode) cheer.decode().catch(() => {});
   const finish = () => {
     if (!wrap.isConnected) return;   // left with the back arrow mid-swap: its reaction used to land in the hello bubble (the audit, 2026-10-28)
     opts.forEach(b => { const v = +b.dataset.v; b.classList.remove("sel"); b.classList.toggle("ok", v === 2); b.classList.toggle("dim", v === i && v !== 2); });
     wrap.classList.add("shown");
     /* his row keeps its height, so his shorter words never move what is under them */
-    const row = document.querySelector(".ob-taste .obs"); if (row) row.style.minHeight = (row.getBoundingClientRect().height / fitZ(row)).toFixed(2) + "px";
-    obReact(tasteSay());
-    const duo = document.querySelector(".obs-duo"); if (duo) duo.src = "assets/mascot/qaddour-cheer.png";
+    if (row && rowH) row.style.minHeight = rowH.toFixed(2) + "px";
     sfxPlay("right", 1, playCorrect); buzz(20);
-    const fb = document.getElementById("fb");
+    /* the lesson's confetti and the sheet's wave, called before the sheet shows so it stands in place: sliding under its wave,
+       the GPU stalled 74ms building that drawing the first time (traced 2026-12-21; the user: «dont … bring the lag again») */
+    if (window.gsap && fxOn()) answerFx(ok, 1, true);
     if (fb) {
-      fb.style.minHeight = fb.getBoundingClientRect().height.toFixed(2) + "px";
+      if (fbH) fb.style.minHeight = fbH.toFixed(2) + "px";
       fb.querySelector(".ts-verdict").textContent = TASTE_HEAD[i === 2 ? 0 : 1];
       const b = fb.querySelector(".btn"); if (b) b.removeAttribute("tabindex");
       if (window.gsap && fxOn()) fb.classList.add("fx-anim");
       fxDrawCrest(); fb.classList.add("show");
-      tasteRuleSwap(fb);
     }
-    const ok = Array.from(opts).find(b => +b.dataset.v === 2);
-    /* the lesson's card settles lifted off its base; here the cards sit in a tight grid and a lifted
-       card touched the one above it, so after its jump it comes back down to its place */
-    if (window.gsap && fxOn()) { answerFx(ok, 1); if (fxTl) fxTl.to(ok, { y: 0, duration: .24, ease: "power2.inOut" }, Object.values(FX_JUMP).reduce((a, b) => a + b, 0) + .15); }
+    /* the right answer plays the typed answers' jump (typedFx), the word tile's with its squash, the slab in the air, the band and
+       two sparkles, and lands in place (the user, 2026-12-21: «make the motion of new after page you create in inline and under
+       a question exactly here»); measured after every change above, so the frame lays out once */
+    typedFx(ok, "tile");
+    requestAnimationFrame(() => {
+      if (!wrap.isConnected) return;
+      if (fb) tasteRuleSwap(fb);   /* it reads the sheet's layout: before his words change the page */
+      obReact(tasteSay());
+      const duo = document.querySelector("img.obs-duo, .obs-duo > img"); if (duo) duo.src = cheer.src;
+    });
   };
-  if (fxReduced() || ns.length < 2) {
+  if (!swap) {
     if (ns.length === 2) { ns[0].textContent = toAr(TASTE.b); ns[1].textContent = toAr(TASTE.a); }
-    finish(); return;
+    finish();
   }
-  tasteSwap(ns, boxes, eq, finish);
 };
 /* the rule on the sheet says the swap the screen just played: its second side's two letters
    start in the first side's order and trade places, one over the top and one underneath, once the
@@ -9511,20 +10299,21 @@ function tasteRuleSwap(fb) {
    between the values pops out and a flat «=» draws itself in, bar by bar, the
    values turn green and hop. */
 function tasteSwap(ns, boxes, eq, finish) {
-  /* the two numbers are not the same width in this font: hold both at the wider so «٪» and «من» never move */
+  /* the two numbers are not the same width in this font: hold both at the wider so «٪» and «من» never move. Every read comes
+     before every change after the widths are set: one layout in all (four, before; A.obTaste's note). Held at one width and
+     centred, neither box moves when its digits change, so where each lands is where the other stood */
   const wd = Math.max(...ns.map(n => n.getBoundingClientRect().width));
   ns.forEach(n => { n.style.width = wd.toFixed(1) + "px"; n.style.textAlign = "center"; });
-  const r0 = ns.map(n => n.getBoundingClientRect());
+  const r0 = ns.map(n => n.getBoundingClientRect()), r1 = r0, at0 = ns.map(n => [n.offsetLeft, n.offsetTop]), z0 = ns.map(n => fitZ(n));
   ns[0].textContent = toAr(TASTE.b); ns[1].textContent = toAr(TASTE.a);
-  const r1 = ns.map(n => n.getBoundingClientRect());
   const T0 = 350, at = t => t / STAR_MS, io = p => p < .5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
   const fly = p => io(Math.min(1, Math.max(0, (p - 383) / (967 - 383))));
   ns.forEach((n, k) => {
-    const dx = (r0[1 - k].left - r1[k].left) / fitZ(n), H = k ? -2.3 : 4, lean = k ? 11 : -11;
+    const dx = (r0[1 - k].left - r1[k].left) / z0[k], H = k ? -2.3 : 4, lean = k ? 11 : -11;
     /* the copy that marks where it will land */
     const g = n.cloneNode(true);
     g.className = "ts-ghost";
-    g.style.left = n.offsetLeft + "px"; g.style.top = n.offsetTop + "px";
+    g.style.left = at0[k][0] + "px"; g.style.top = at0[k][1] + "px";
     n.parentNode.insertBefore(g, n);
     n.style.transformOrigin = "50% 100%";
     n.animate(STAR_FLIP.map(([t, dy, sx, sy, r]) => ({ offset: at(t), easing: "linear",
@@ -9551,6 +10340,7 @@ function tasteSwap(ns, boxes, eq, finish) {
       { transform: "scale(1.03,.96)", offset: .76 }, { transform: "none" }],
     { duration: 620, delay: T0 + 1260 + k * 60, easing: "ease-out" }));
   T([1660, () => { ns.forEach(n => { n.style.width = ""; n.style.textAlign = ""; }); finish(); }]);
+  return true;
 }
 A.obNext = function () {
   if (obLocked()) return;
@@ -9928,12 +10718,12 @@ function renderObSplash(kind) {
   if (OB) OB.dir = 1;
   const back = OB ? "A.placeIntroBack()" : "A.go('path')";
   if (kind === "find") {
-    obFrame(obTop("teach", "خلّنا نشوف وين مستواك!", `<div class="obt-chips"><span>كل الوحدات الأربع</span><span>قرابة ١٠ دقائق</span><span>بدون قلوب ولا وقت</span><span>«ما أعرف» أصدق من التخمين</span></div>`),
+    obFrame(obTop("teach", "خلّنا نشوف وين مستواك!", `<div class="obt-chips"><span>كل الوحدات الأربع</span><span>قرابة ١٠ دقائق</span><span>بدون قلوب ولا وقت</span><span>«ما أعرف» أصدق من التخمين</span></div>`, "study"),
       `<button class="btn" onclick="A.placeBegin()">ابدأ الاختبار</button><button class="login-skip" onclick="A.placeScratch()">ابدأ من الصفر بدالها</button>`,
       100, back, "ob-splash", false);
     return;
   }
-  obFrame(obTop("teach", "تمام! هذا أول درس لك — *٣ دقائق* بس."),
+  obFrame(obTop("teach", "تمام! هذا أول درس لك — *٣ دقائق* بس.", "", "study"),
     `<button class="btn" onclick="A.placeScratch()">يلا نبدأ</button>`, 100, back, "ob-splash", false);
   setTimeout(() => buzz(OB_BUZZ.splash), 300);
   sndWarm(["welcome-to-leagues"]);
@@ -10023,6 +10813,11 @@ document.addEventListener("keydown", e => {
   const answered = !!(fb && fb.classList.contains("show"));
 
   if (e.key === "Escape") { e.preventDefault(); A.quitSession(); return; }
+  /* a gate screen («خلّنا نصلّح اللي غلطت فيه») stands before its question: Enter goes on, and no key reaches the question behind it */
+  if (document.querySelector(".ln-gate")) {
+    if ((e.key === "Enter" || e.key === " ") && !(document.activeElement && document.activeElement.tagName === "BUTTON")) { e.preventDefault(); A.flowGo(); }
+    return;
+  }
 
   if (e.key === "Enter" || e.key === " ") {
     // a focused button handles its own activation - do not fight it

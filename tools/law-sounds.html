@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>صوت القوانين</title>
+<style>
+  @font-face { font-family: "Baloo Bhaijaan 2"; src: url("../qudrat/assets/baloo-bhaijaan-2.woff2") format("woff2"); font-weight: 400 800; }
+  :root { --ink: #4b4b4b; --gray: #777; --line: #e5e5e5; --blue: #1cb0f6; --blue-dk: #1899d6; --green: #58cc02; --green-dk: #58a700; --gold: #ffc800; --purple: #ce82ff; --purple-dk: #a568cc; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 600 16px/1.6 "Baloo Bhaijaan 2", system-ui, sans-serif; color: var(--ink); background: #f4f4f4; }
+  header { max-width: 1260px; margin: 0 auto; padding: 22px 24px 4px; }
+  h1 { margin: 0 0 4px; font-size: 27px; font-weight: 800; }
+  .lead { margin: 0; color: var(--gray); font-size: 15px; line-height: 1.7; max-width: 900px; }
+  .wrap { display: flex; gap: 22px; padding: 14px 24px 10px; align-items: flex-start; flex-wrap: wrap; justify-content: center; max-width: 1260px; margin: 0 auto; }
+  .col { width: 350px; display: flex; flex-direction: column; gap: 10px; }
+  .side { width: 420px; max-width: 100%; }
+  .tag { font-size: 19px; font-weight: 800; display: flex; align-items: center; gap: 8px; }
+  .tag i { width: 12px; height: 12px; border-radius: 50%; display: inline-block; }
+  .tag small { font-weight: 600; color: #888; font-size: 14px; }
+  .phone { width: 350px; height: 700px; border: 10px solid #222; border-radius: 38px; overflow: hidden; background: #fff; position: relative; }
+  .phone iframe { width: 390px; height: 780px; border: 0; transform: scale(.846); transform-origin: top right; position: absolute; top: 0; right: 0; }
+  .rules { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px; }
+  button { font: 800 14px/1.2 "Baloo Bhaijaan 2", system-ui, sans-serif; border-radius: 14px; border: 2px solid var(--line); border-bottom-width: 4px; background: #fff; color: var(--ink); padding: 9px 8px; cursor: pointer; }
+  button:active { transform: translateY(2px); border-bottom-width: 2px; }
+  button.on { background: var(--blue); border-color: var(--blue-dk); color: #fff; }
+  .auto { display: flex; align-items: center; gap: 8px; font-size: 14px; color: var(--gray); }
+  .auto input { width: 18px; height: 18px; accent-color: var(--green); }
+  .card { background: #fff; border: 2px solid var(--line); border-radius: 16px; padding: 12px 14px; margin-bottom: 12px; }
+  .card h2 { margin: 0 0 8px; font-size: 17px; }
+  ol { margin: 0; padding-inline-start: 22px; line-height: 1.75; font-size: 15px; }
+  .log { font-size: 13.5px; line-height: 1.65; max-height: 300px; overflow: auto; }
+  .log .row { display: grid; grid-template-columns: 42px 1fr auto; gap: 6px; border-bottom: 1px solid #f2f2f2; padding: 1px 0; }
+  .log .t { color: #aaa; direction: ltr; text-align: left; }
+  .log .on { color: var(--gray); white-space: nowrap; }
+  .log .ok { color: var(--green-dk); font-weight: 800; }
+  .log .far { color: #e5a000; font-weight: 800; }
+  .log .note { display: inline-block; min-width: 1.5em; text-align: center; border-radius: 6px; background: #ddf4ff; color: var(--blue-dk); font-weight: 800; margin-inline-start: 4px; }
+  .log .ans { background: #d7ffb8; color: var(--green-dk); }
+  .stat { font-size: 13px; color: var(--gray); margin-top: 6px; }
+  details { max-width: 1212px; margin: 6px auto 40px; background: #fff; border: 2px solid var(--line); border-radius: 16px; padding: 10px 16px; }
+  summary { font-weight: 800; font-size: 17px; cursor: pointer; }
+  .lads { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 10px; margin-top: 10px; }
+  .lad { border: 2px solid var(--line); border-radius: 14px; padding: 10px; display: flex; align-items: center; gap: 10px; }
+  .lad.picked { border-color: var(--green); background: #f3ffe9; }
+  .lad .n { flex: none; width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; background: var(--blue); color: #fff; font-weight: 800; }
+  .lad .nm { flex: 1; font-weight: 800; font-size: 15px; line-height: 1.3; }
+  .lad .nm small { display: block; font: 500 12px/1.4 ui-monospace, Consolas, monospace; color: var(--gray); direction: ltr; text-align: left; }
+</style>
+</head>
+<body>
+<header>
+  <h1>صوت القوانين</h1>
+  <p class="lead">جوالين، الاثنين التطبيق نفسه بحركته. اليمين هو صوت القوانين اليوم، واليسار «لحن القانون» اللي سوّيته. اضغط أي قانون تحت أي جوال، وتقدر تضغط «حفظته» وتجاوب بنفسك، أو خلّ «يجاوب لحاله» مفعّل. تحت كل جوال يطلع كل صوت اشتغل وعلى أي حركة جا، وكم مللي ثانية بينهم.</p>
+</header>
+<div class="wrap">
+  <div class="col" data-p="now">
+    <div class="tag"><i style="background:#afafaf"></i>الحين <small>جرس التلميح (٧)، مثل التطبيق اليوم</small></div>
+    <div class="phone"><iframe allow="autoplay" title="الحين"></iframe></div>
+    <div class="rules"><button data-r="tens">الأعداد المكمّلة</button><button data-r="ops">ترتيب العمليات</button><button data-r="last">آخر رقم</button></div>
+    <label class="auto"><input type="checkbox" checked> يضغط «حفظته» ويجاوب لحاله</label>
+    <div class="card"><div class="log">اضغط قانون.</div><div class="stat"></div></div>
+  </div>
+  <div class="col" data-p="song">
+    <div class="tag"><i style="background:#58cc02"></i>لحن القانون <small>الجديد</small></div>
+    <div class="phone"><iframe allow="autoplay" title="لحن القانون"></iframe></div>
+    <div class="rules"><button data-r="tens">الأعداد المكمّلة</button><button data-r="ops">ترتيب العمليات</button><button data-r="last">آخر رقم</button></div>
+    <label class="auto"><input type="checkbox" checked> يضغط «حفظته» ويجاوب لحاله</label>
+    <div class="card"><div class="log">اضغط قانون.</div><div class="stat"></div></div>
+  </div>
+  <div class="side">
+    <div class="card">
+      <h2>الحين (الجولة الرابعة)</h2>
+      <ol>
+        <li><b>لحن البطاقة الذهبية صار سريع مع اندفاعها.</b> في الجولة الثالثة وزّعت نغماته على الطيران كله، فصارت بطيئة كأنها تعلّق. الحين: <b>سحبة واضحة</b> لما تطير من الكلمة، وهي تنقلب ما فيه صوت، وأول ما يرجع وجهها و<b>تندفع للعنوان</b> يطلع اللحن كله بسرعة (نغمة كل ٦٩ مللي ثانية، أسرع من لحن بريليانت نفسه بمرة ونص)، و<b>أقوى نغمة لما توصل</b>، وبعدها لمعاته مع هزّة العنوان.</li>
+        <li><b>الخط الصغير تحت كل كلمة</b> رجع لصوته القديم (الطقّة اللي تطلع).</li>
+        <li><b>نغمات الخطوات أوطى</b> بـ٣ ديسيبل. الجواب الأخير ما تغيّر، فصار أعلى منها بوضوح.</li>
+      </ol>
+    </div>
+    <div class="card">
+      <h2>من قبل (الجولة الثانية)</h2>
+      <ol>
+        <li><b>الجواب الأخير صار أقوى صوت في البرهان.</b> قبل كان صوت الجواب الصح أوطى من نغمات البرهان نفسها، فالنهاية تطلع ضعيفة (هذا اللي حطيت عليه دايرة). الحين بنفس قوّته في الدروس، ويجي بعد آخر نغمة كأنه نهاية اللحن.</li>
+        <li><b>كل الأصوات على مقام واحد.</b> بريليانت كاتب أصواته أوطى من صوت جوابنا بثلاث أنصاف درجات، فرفعتها ثلاث أنصاف درجات، وصار كل شي يركب على الجواب.</li>
+        <li><b>الرقم وهو يدخل البطاقة</b> (ترتيب العمليات): طقّة صغيرة لما يستقر في صفّه، قبل النغمة اللي بعدها بشوي.</li>
+        <li>البرهان يعلى نغمة نغمة.</li>
+        <li>المربعات وهي تتبادل سحبة، والرسمة وهي تطلع نقرات خفيفة.</li>
+      </ol>
+    </div>
+    <div class="card">
+      <h2>الأرقام (مقاسة)</h2>
+      <ol>
+        <li>السحبة مع طيران البطاقة (١ م ث)، ونغمات اللحن الخمس في اندفاعها وآخرها مع وصولها، كل نغمة بفرق ٦ مللي ثانية أو أقل (في السجل تحت الجوال تطلع كل نغمة وحركتها).</li>
+        <li>نغمات الخطوات: أعلى نغمة صارت أوطى من الجواب الأخير بـ٤٫٤ ديسيبل، وكانت أوطى منه بـ١٫٤ بس.</li>
+        <li>طقّة الرقم: مع استقراره في الصف بالضبط (٠ إلى ١ م ث)، أربع مرات في ترتيب العمليات.</li>
+        <li>ما فيه صوتين على نفس الضربة، غير نقرات كلام فهيم الخفيفة.</li>
+        <li>التطبيق ما زال يشغّل «الحين» لين تقول لي تبي «لحن القانون».</li>
+      </ol>
+    </div>
+  </div>
+</div>
+<details>
+  <summary>السلالم السبعة اللي اخترت منها (اخترت ٧)</summary>
+  <div class="lads" id="lads"></div>
+</details>
+<script>
+(() => {
+  const ar = n => String(n).replace(/\d/g, d => '٠١٢٣٤٥٦٧٨٩'[d]);
+  const SONG_ST = [0, 3, 5, 10, 12];
+  const LADS = [['عدّاد «وصّل» من ١ إلى ٥', 'xp-tally-1 … 5'], ['عدّاد بنغمة واحدة تطلع', 'xp-tally-1'], ['زر التفعيل يطلع', 'toggle-on'], ['النقرة الخفيفة تطلع', 'lightweight-choice'],
+    ['زر المتابعة يطلع', 'continue'], ['إرسال الجواب يطلع', 'assessment-submit'], ['جرس التلميح يطلع', 'hint']];
+  document.getElementById('lads').innerHTML = LADS.map((l, i) => `<div class="lad${i === 6 ? ' picked' : ''}"><span class="n">${'١٢٣٤٥٦٧'[i]}</span><span class="nm">${l[0]}${i === 6 ? ' — اخترته' : ''}<small>${l[1]}</small></span></div>`).join('');
+
+  /* what a sound and a motion are called on the page */
+  const NAME = { 'bri/hint': 'جرس', correct: 'صوت الجواب الصح', 'bri/drag-started': 'سحبة', 'bri/drag-released': 'نزلة', 'bri/highlight-node': 'لمعة',
+    'bri/toggle-on': 'زر', 'bri/toggle-off': 'زر نازل', 'bri/lightweight-choice': 'نقرة', 'bri/incorrect': 'غلط', 'bri/assessment-click-option-1': 'طقّة',
+    'bri/router-koji-recommendation': 'لحن البطاقة' };
+  /* where a file's own hit is: the log reads it there, not where the file starts. «لحن القانون» plays the koji run a note a slice
+     (its notes at 24, 150, 275 and 397ms of the file, its accent at 525), each slice from 4ms before its note */
+  const KOJI = 'bri/router-koji-recommendation', KOJI_ON = [24, 150, 275, 397, 525];
+  const kojiNote = r => KOJI_ON.findIndex(o => o >= r.off * 1000 - .5);
+  const hitOf = r => r.f === KOJI ? (KOJI_ON[kojiNote(r)] - r.off * 1000) / r.rate : 0;
+  /* the flight's beats, read off the app's own keyframes (LAWCORE.NW_BEATS) */
+  const BEAT = { lift: 'البطاقة تطير', edge: 'البطاقة على حرفها', face: 'يرجع وجهها وتندفع', rush: 'تندفع للعنوان', land: 'البطاقة توصل' };
+  const MOVE = [[/nw-fly|nw-sheet/, 'البطاقة الذهبية تطير'], [/nw-c|nw-f|nw-b/, 'البطاقة الذهبية تنزل'], [/kb-u/, 'خط تحت كلمة'], [/kb-m|kb-w|kb-n/, 'كلمة القانون'],
+    [/kb-ch/, 'الخيارات'], [/lw-memo|btn/, 'الزر'], [/op4-r/, 'سطر البطاقة'], [/op4-v ans|op4-v.*ans/, 'الجواب'], [/op4-v/, 'الرقم يدخل صفّه'], [/res/, 'الناتج'], [/stage|cell «|SPAN|^o\b|sup/, 'الرسمة'],
+    [/cell on/, 'المربع يضوي'], [/p1|p2|n1|n2/, '١٠٠ تحت الزوج'], [/dcap/, 'الشرح'], [/band|mul/, 'الرسمة'], [/^d u|u1|u2/, 'الرقم يضوي'], [/s1|s2/, 'الخطوة'], [/pr/, 'الناتج']];
+  const moveName = m => { if (m.name) return m.name; const s = m.el + ' «' + m.txt; for (const [re, n] of MOVE) if (re.test(s)) return n + (m.txt && m.txt.length <= 6 ? ' «' + m.txt + '»' : ''); return m.txt ? '«' + m.txt.slice(0, 10) + '»' : 'حركة'; };
+
+  const P = {};
+  document.querySelectorAll('.col').forEach(col => {
+    const p = P[col.dataset.p] = { col, ph: col.querySelector('iframe'), log: col.querySelector('.log'), stat: col.querySelector('.stat'), auto: col.querySelector('input'), song: col.dataset.p === 'song', rows: [], moves: [] };
+    p.ph.addEventListener('load', () => setTimeout(() => hook(p), 200));
+    load(p);
+    col.querySelectorAll('button[data-r]').forEach(b => b.onclick = () => open(p, b.dataset.r, b));
+  });
+  function load(p) { p.ph.src = '../preview.html?' + (p.song ? 'lawsong=1&' : '') + 't=' + Date.now() + '#path'; }
+
+  /* every sound the phone starts (named by the file it was fetched from) and every motion it runs */
+  function hook(p) {
+    const w = p.ph.contentWindow; if (!w || w.__hooked) return; w.__hooked = true;
+    const of = w.fetch; w.fetch = function (u, o) { return of.call(w, u, o).then(r => {   /* called on the phone's window, so its paths are the phone's */ const ab = r.arrayBuffer.bind(r); r.arrayBuffer = () => ab().then(b => { b.__url = String(u); return b; }); return r; }); };
+    const sl = w.ArrayBuffer.prototype.slice; w.ArrayBuffer.prototype.slice = function () { const b = sl.apply(this, arguments); if (this.__url) b.__url = this.__url; return b; };
+    const dec = w.BaseAudioContext.prototype.decodeAudioData;
+    w.BaseAudioContext.prototype.decodeAudioData = function (ab, ok, bad) {
+      const url = ab && ab.__url, tag = b => { if (b) b.__url = url; return b; };
+      const r = dec.call(this, ab, b => { tag(b); if (ok) ok(b); }, bad); return r && r.then ? r.then(tag) : r;
+    };
+    const st = w.AudioBufferSourceNode.prototype.start;
+    w.AudioBufferSourceNode.prototype.start = function (when, off) {
+      if (p.t0) { const f = ((this.buffer && this.buffer.__url) || '').replace(/^.*\/sounds\//, '').replace(/\.mp3.*$/, ''); p.rows.push({ t: w.performance.now() - p.t0, f, rate: this.playbackRate.value, off: off || 0 }); show(p); }
+      return st.apply(this, arguments);
+    };
+    const an = w.Element.prototype.animate;
+    w.Element.prototype.animate = function (kf, o) {
+      const d = typeof o === 'number' ? { duration: o } : (o || {});
+      if (p.t0 && (d.duration || 0) >= 120) { const c = this.className && this.className.baseVal !== undefined ? this.className.baseVal : this.className, now = w.performance.now() - p.t0 + (d.delay || 0);
+        const B = /nw-fly/.test(String(c)) && w.LAWCORE && w.LAWCORE.NW_BEATS;
+        if (B) B.forEach(([b, k]) => p.moves.push({ t: now + b, name: BEAT[k] }));
+        else p.moves.push({ t: now, el: String(c || this.tagName), txt: (this.textContent || '').trim().slice(0, 14) }); }
+      return an.apply(this, arguments);
+    };
+    /* the rules' sounds loaded now, as a student's first tap anywhere in the app loads them long before a rule */
+    try { w.__QI.sndWarm(); w.LAWCORE.audio(); } catch (e) {}
+  }
+  function open(p, key, b) {
+    const w = p.ph.contentWindow; if (!w) return;
+    hook(p);
+    p.col.querySelectorAll('button[data-r]').forEach(x => x.classList.toggle('on', x === b));
+    try { w.document.querySelectorAll('.streak-veil').forEach(v => v.remove()); } catch (e) {}
+    /* the rules' own audio wakes on a touch in the phone; the press on this page lets it play */
+    try { w.dispatchEvent(new w.PointerEvent('pointerdown', { bubbles: true })); } catch (e) {}
+    p.rows = []; p.moves = []; p.t0 = w.performance.now(); p.run = (p.run || 0) + 1; show(p);
+    w.postMessage({ law: 'rule:' + key }, '*');
+    if (p.auto.checked) autoPlay(p, p.run);
+  }
+  /* «حفظته» once it shows, then the right word, as a student would, a moment after the choices appear */
+  async function autoPlay(p, run) {
+    const w = p.ph.contentWindow, d = () => w.document, wait = ms => new Promise(r => setTimeout(r, ms)), live = () => p.run === run;
+    for (let i = 0; i < 80 && live(); i++) { const b = [...d().querySelectorAll('button')].find(b => /حفظته/.test(b.textContent) && !b.disabled && b.offsetParent); if (b) { await wait(500); b.click(); break; } await wait(200); }
+    for (let i = 0; i < 60 && live(); i++) {
+      const k = d().querySelector('.k.ask'), c = k && k.querySelector('.kb-c'), right = c && c.dataset.w;
+      const b = right && [...d().querySelectorAll('.kb-ch')].find(b => b.textContent.trim() === right);
+      if (b) { await wait(900); if (live()) b.click(); break; }
+      await wait(200);
+    }
+  }
+  function show(p) {
+    if (!p.rows.length) { p.log.textContent = p.t0 ? 'ينتظر أول صوت…' : 'اضغط قانون.'; p.stat.textContent = ''; return; }
+    let typing = 0, prev = null, close = 0;
+    const html = p.rows.map(r => {
+      if (/lightweight-choice/.test(r.f) && r.rate >= 1.24 && r.rate <= 1.38) { typing++; return ''; }   /* فهيم's typing, counted not listed */
+      const at = r.t + hitOf(r);
+      const near = p.moves.reduce((b, m) => Math.abs(m.t - at) < Math.abs(b.t - at) ? m : b, { t: 1e9 });
+      const gap = Math.round(near.t - at), ok = Math.abs(gap) <= 40;
+      if (prev && r.t - prev < 40) close++; prev = r.t;
+      let nm = NAME[r.f] || r.f, tag = '';
+      if (r.f === 'bri/hint') { const st = 12 * Math.log2(r.rate); const n = p.song ? SONG_ST.findIndex(x => Math.abs(x - st) < .3) + 1 : Math.round(st / 2) + 1; tag = `<span class="note">${ar(n || '؟')}</span>`; }
+      if (r.f === 'correct') tag = '<span class="note ans">✓</span>';
+      if (r.f === KOJI) { const n = kojiNote(r); tag = `<span class="note">${n === 4 ? 'أقوى نغمة' : 'نغمة ' + ar(n + 1)}</span>`; }
+      return `<div class="row"><span class="t">${(r.t / 1000).toFixed(1)}</span><span>${nm}${tag}</span><span class="on">${near.t < 1e8 ? moveName(near) + ' ' : ''}<b class="${ok ? 'ok' : 'far'}">${near.t < 1e8 ? (gap >= 0 ? '+' : '−') + ar(Math.abs(gap)) : ''}</b></span></div>`;
+    }).join('');
+    p.log.innerHTML = html;
+    p.stat.innerHTML = `${ar(typing)} نقرة من كلام فهيم ما انكتبت هنا. ${close ? `<b style="color:#e5a000">${ar(close)} مرة صوتين بينهم أقل من ٤٠ م ث</b>` : 'ولا مرة صوتين على نفس الضربة.'}`;
+    p.log.scrollTop = p.log.scrollHeight;
+  }
+})();
+</script>
+</body>
+</html>

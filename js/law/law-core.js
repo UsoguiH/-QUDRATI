@@ -26,9 +26,53 @@
 
   /* ───── sounds ───── */
   const SB = 'assets/sounds/';
-  const FILES = { tap: SB + 'bri/lightweight-choice', click: SB + 'bri/assessment-click-option-1', hint: SB + 'bri/hint', on: SB + 'bri/toggle-on', off: SB + 'bri/toggle-off',
-    t1: SB + 'bri/xp-tally-1', t2: SB + 'bri/xp-tally-2', t3: SB + 'bri/xp-tally-3', t4: SB + 'bri/xp-tally-4', t5: SB + 'bri/xp-tally-5',
-    right: SB + 'correct', wrong: SB + 'bri/incorrect', start: SB + 'bri/start-lesson', drop: SB + 'bri/drag-released', done: SB + 'lesson-complete' };
+  /* The rules' sound is a ladder, as «وصّل» is (the user, 2026-12-20: «i want in laws the sound تدرج like pairs matching sound»,
+     after Brilliant's clicks, drop and shimmer: «this sounds is very bad»): every step of a proof, and every row of the order
+     card, is one step up (t1 … t5, then the same file a whole tone higher each time), and the proof's answer is the lesson's own
+     right answer, played once (proofCtl in law.js; the card stays quiet if the proof has just played it, `fc._hush`). Of the seven
+     ladders on tools/law-sounds.html the user picked ٧, Brilliant's hint bell, «a little bit quieter» (2026-12-20); preview.html?lawsnd=N
+     plays ladder N in the app. The others are brought to the loudness «وصّل» plays at */
+  const LADDERS = [
+    { files: ['xp-tally-1', 'xp-tally-2', 'xp-tally-3', 'xp-tally-4', 'xp-tally-5'], gain: 2.1 },
+    { files: ['xp-tally-1'], gain: 2.3 },
+    { files: ['toggle-on'], gain: 6.2 },
+    { files: ['lightweight-choice'], gain: 6.2 },
+    { files: ['continue'], gain: 6.8 },
+    { files: ['assessment-submit'], gain: 3.8 },
+    { files: ['hint'], gain: 4.6 },   /* 3 dB under «وصّل»'s loudness: «make it little bit quiter» */
+  ];
+  /* «لحن القانون» (2026-12-20; the owner: «make the sound of the laws very engaging … people gets excited on law page just from
+     sounds»), on preview.html?lawsong=1 until the owner picks it. Measured: our right answer is two notes in F♯ major (F♯6 1485 Hz,
+     then A♯6 1871 Hz), and Brilliant's hint bell is F, G♯, A♯ and D♯5, all in F♯ major too; the ladder's whole tones took its steps
+     2 to 4 out of that key (+2 brings G and C, +4 A, C, D and G), so the proof wandered off before the right answer closed it. The
+     bell stays wholly in the key only at +0, +3, +5, +10 and +12 semitones (SONG_ST: its D♯ climbs D♯ F♯ G♯ C♯ D♯, the pentatonic of
+     F♯), so every step is in the answer's key and the answer resolves the climb; each step is 6% louder than the one before. The card
+     hums the same notes softly as its terms are underlined, before the proof plays them aloud; what moves swishes (drag-started on
+     the flip, the card's flight) and the «قانون جديد» card lands on highlight-node, whose two blips (5ms, 80ms) meet its settle and
+     its lean back; the header's three taps under فهيم's first words are gone; a drawing rises on a soft tick a tile; a swish that
+     would land within 40ms of another sound is dropped, one sound a beat.
+     Round 2, the same day (the owner, on the order rule's last ٧: «this one last one sound please make it better … you are a better
+     sound designer than me … pick a new law sounds better than now»): Brilliant wrote its set in E♭ (its bell, its tallies, its
+     chords: D♯ F G G♯ A♯ C D) and our right answer is in G♭ (F♯ A♯), three semitones higher, so a Brilliant file played at
+     SONG_UP (2^(3/12)) is in the answer's key. The proof's answer was the quietest sound in it (our right answer at .34 to .45,
+     heard at −28 dB under bell steps at −24): it is now as loud as a lesson's right answer (.75, −21 dB, playCorrect), the climb's
+     last step (+10, C♯) resolving into its F♯; the «قانون جديد» card flies on the swish and lands on Brilliant's koji
+     recommendation run at SONG_UP (four notes, then its accent 530ms in, 446ms at that rate, and a fading twinkle), its accent
+     on the landing; a number that flies into the order card snaps in on assessment-click-option-1 tuned to C♯7 (its C♯7 −34
+     cents at 1.02).
+     Round 3 (2026-12-21, the owner: «the law sound for new law is nice but its not matching the motion», «make the small line …
+     sound like before», «make the sound of the law … when steps happen quiter»): the flight's koji run is played in slices
+     (NW_KOJI, beside nwFly, round 4); the terms' underline clicks as it did before
+     «لحن القانون» (kbIn); the steps are 3 dB quieter (SONG_GAIN: −25.3 LUFS at their loudest, 4.4 dB under the answer's −20.9) */
+  const SONG = (() => { try { return /(^|\/)preview\.html$/.test(location.pathname) && new URLSearchParams(location.search).get('lawsong') === '1'; } catch (e) { return false; } })();
+  const SONG_ST = [0, 3, 5, 10, 12], SONG_UP = Math.pow(2, 3 / 12), SONG_GAIN = .71;
+  const LAD = (() => { try { if (/(^|\/)preview\.html$/.test(location.pathname)) { const v = +new URLSearchParams(location.search).get('lawsnd'); if (v >= 1 && v <= LADDERS.length) return v - 1; } } catch (e) {} return 6; })();
+  const FILES = { tap: SB + 'bri/lightweight-choice', click: SB + 'bri/assessment-click-option-1', hint: SB + 'bri/highlight-node', on: SB + 'bri/toggle-on', off: SB + 'bri/toggle-off',
+    right: SB + 'correct', wrong: SB + 'bri/incorrect', start: SB + 'bri/start-lesson', drop: SB + 'bri/drag-released', done: SB + 'lesson-complete', sum: SB + 'bri/highlight-node',
+    ...(SONG ? { lift: SB + 'bri/drag-started', koji: SB + 'bri/router-koji-recommendation' } : {}) };   /* loaded only where «لحن القانون» plays */
+  LADDERS[LAD].files.forEach((f, i) => { FILES['L' + (i + 1)] = SB + 'bri/' + f; });
+  /* Brilliant made its drop and its shimmer 8–9 dB under its clicks: each is brought up to them */
+  const GAIN = { drop: 3.2, hint: 3.6, sum: 4.4, lift: 6 };   /* drag-started peaks at −41 dB: at .5 it sits where «جرّب»'s swap lift does */
   let ctx = null; const bufs = {};
   function audio() {
     if (ctx) return;
@@ -37,10 +81,25 @@
   }
   addEventListener('pointerdown', () => { audio(); if (ctx && ctx.state === 'suspended') ctx.resume(); }, true);
   let mute = false;
-  function snd(k, rate = 1, vol = .5) {
+  /* step n of the ladder: its own file while it has one, then its last a whole tone higher a step, an octave at most */
+  function ladder(n, vol = .42) {
+    const L = LADDERS[LAD], i = Math.min(Math.max(1, n | 0), L.files.length);
+    if (SONG && L.files.length === 1) { const j = Math.min(Math.max(1, n | 0), SONG_ST.length); return snd('L1', Math.pow(2, SONG_ST[j - 1] / 12), vol * L.gain * SONG_GAIN * (1 + .06 * (j - 1))); }
+    snd('L' + i, Math.pow(1.1225, Math.min(6, Math.max(0, n - i))), vol * L.gain);
+  }
+  let sndAt = -1e9;
+  function snd(k, rate = 1, vol = .5, from = 0, dur = 0) {
+    if (/^t[1-9]$/.test(k)) return ladder(+k.slice(1), vol);
     if (mute || !ctx || ctx.state !== 'running' || !bufs[k]) return;
+    const now = performance.now();
+    if (SONG && k === 'lift' && now - sndAt < 40) return;
+    if (k !== 'tap') sndAt = now;   /* a typing tap or a tile's tick never keeps a swish from its motion */
+    if (SONG && k === 'right') vol = .75;   /* a right answer here as loud as in a lesson (playCorrect) */
     const s = ctx.createBufferSource(), g = ctx.createGain();
-    s.buffer = bufs[k]; s.playbackRate.value = rate; g.gain.value = vol; s.connect(g); g.connect(ctx.destination); s.start();
+    s.buffer = bufs[k]; s.playbackRate.value = rate; g.gain.value = vol * (GAIN[k] || 1); s.connect(g); g.connect(ctx.destination);
+    /* a slice of a file (from, dur: seconds of the file) fades out over its last 20ms, so it ends without a click */
+    if (dur) { const e = ctx.currentTime + dur / rate; g.gain.setValueAtTime(g.gain.value, e - .02); g.gain.linearRampToValueAtTime(0, e); s.start(0, from, dur); }
+    else s.start(0, from);
   }
   /* a felt marker on a whiteboard: filtered noise that rises and falls with the strokes */
   function scratch(ms, vol = .05) {
@@ -103,12 +162,12 @@
       else { out.push(one(w)); i++; }
     }
     return out.join(' '); };
-  function sayInto(el, text, d0 = 250) {
+  function sayInto(el, text, d0 = 250, keep, step = 85) {
     el.innerHTML = wsplit(text.replace(/\*([^*]+)\*/g, (m, p) => p.split(' ').map(w => `*${w}*`).join(' ')));
     const ws = [...el.querySelectorAll('.w')];
-    anim(el.closest('.obs-bubble'), [{ opacity: 0, transform: 'scale(.1)' }, { opacity: 1, transform: 'none' }], { duration: 250, delay: d0 - 200 > 0 ? d0 - 200 : 0, easing: 'cubic-bezier(.4,0,.2,1)', fill: 'backwards' });
-    ws.forEach((w, i) => { anim(w, [{ opacity: 0, transform: 'translateY(6px)' }, { opacity: 1, transform: 'none' }], { duration: 200, delay: d0 + i * 85, fill: 'backwards' }); later(d0 + i * 85, () => snd('tap', 1.25 + (i % 3) * .06, .2)); });
-    return d0 + ws.length * 85;
+    if (!keep) anim(el.closest('.obs-bubble'), [{ opacity: 0, transform: 'scale(.1)' }, { opacity: 1, transform: 'none' }], { duration: 250, delay: d0 - 200 > 0 ? d0 - 200 : 0, easing: 'cubic-bezier(.4,0,.2,1)', fill: 'backwards' });
+    ws.forEach((w, i) => { anim(w, [{ opacity: 0, transform: 'translateY(6px)' }, { opacity: 1, transform: 'none' }], { duration: 200, delay: d0 + i * step, fill: 'backwards' }); later(d0 + i * step, () => snd('tap', 1.25 + (i % 3) * .06, .2)); });
+    return d0 + ws.length * step;
   }
 
   /* ───── the proofs (kept from round 3): a small example, its numbers handed to the formula ───── */
@@ -194,8 +253,8 @@
         anim(mul, RISE, { duration: 320 }); await c.wait(500);
         mul.classList.add('dim'); show(band); band.style.transformOrigin = 'top'; anim(band, [{ transform: 'scaleY(0)' }, { transform: 'none' }], { duration: 360, easing: 'ease-out' }); c.s('off', 1, .4);
         c.cap('العشرات ما تأثّر على آخر رقم'); await c.wait(650);
-        pulse(u1); c.val(1, '٧', u1); await c.wait(400);
-        pulse(u2); c.val(2, '٣', u2); await c.wait(520);
+        pulse(u1); c.s('t1', 1, .42); c.val(1, '٧', u1); await c.wait(400);
+        pulse(u2); c.s('t2', 1, .42); c.val(2, '٣', u2); await c.wait(520);
         pop(s1); c.s('t3', 1, .45); await c.wait(480);
         pop(s2); c.s('t4', 1, .45); await c.wait(460);
         c.cap('تأكيد: ٣٧ × ٢٣ = ٨٥١');
@@ -469,7 +528,8 @@
   const rel = (el, host) => { const a = el.getBoundingClientRect(), b = host.getBoundingClientRect(); return { l: a.left - b.left, r: a.right - b.left, t: a.top - b.top, b: a.bottom - b.top, w: a.width, h: a.height }; };
   const opTxt = p => p === '÷' ? '<i class="dv"></i>' : p;
   const at$ = ms => new Promise(res => later(ms, res));
-  const tick = slot => snd('click', slot === 0 ? 1.26 : slot === 1 ? 1 : 1.12, .42);
+  /* the proof has just played the answer: the card does not play it again */
+  const hushed = fc => !!(fc && fc._hush && Date.now() - fc._hush < 1600);
   const CARDS = {};
 
 
@@ -767,10 +827,10 @@
       anim(w, [{ transform: 'none' }, { transform: 'translateY(-115%)' }], { duration: 540, easing: XIO, fill: 'forwards' });
       anim(n, [{ transform: 'translateY(115%)' }, { transform: 'none' }], { duration: 580, delay: 60, easing: XIO, fill: 'both' });
       anim(c, [{ opacity: 0, transform: 'translate(-50%, -5px)' }, { opacity: 1, transform: 'translateX(-50%)' }], { duration: 420, delay: 420, easing: XO, fill: 'forwards' });
-      later(40, () => snd('tap', 1.5, .2)); later(420, () => { tick(slot); buzz(6); });
+      later(420, () => buzz(6));   /* the proof's own step is the sound of a number arriving (ladder) */
       if (slot !== 0) return;
       later(560, () => {
-        k.classList.add('ok'); snd('right', 1, .38); buzz(12);
+        k.classList.add('ok'); if (!hushed(fc)) snd('right', 1, .38); buzz(12);
         anim(m, [{ transform: 'none' }, { transform: 'scale(1.08)', offset: .4 }, { transform: 'none' }], { duration: 420, easing: 'cubic-bezier(.3,1.4,.5,1)' });
       });
       /* a long rule was shrunk to fit its words; once the answer is in, the numbers take less room, so the line grows back */
@@ -874,7 +934,7 @@
       { offset: o(499), transform: at(9, 3, 20), easing: 'cubic-bezier(.4,0,.2,1)' }, { offset: o(547), transform: at(1, 1, 2) }, { offset: 1, transform: at(0, 0, 0) }],
       { duration: T, delay: d, easing: 'cubic-bezier(.3,0,.2,1)', fill: 'backwards' });
     later(d + 120, () => ic.classList.add('swap')); later(d + 410, () => ic.classList.remove('swap'));
-    later(d, () => snd('tap', 1.5, .18)); later(d + 140, () => snd('tap', 1.3, .16)); later(d + 430, () => snd('tap', 1.6, .18));
+    if (!SONG) { later(d, () => snd('tap', 1.5, .18)); later(d + 140, () => snd('tap', 1.3, .16)); later(d + 430, () => snd('tap', 1.6, .18)); }
     /* the label's words slide in from the icon's side, 283ms in and 70ms apart (330ms, PathInterpolator .14, .76, 0, 1) */
     [...ic.parentNode.querySelectorAll('.nw-w')].forEach((w, i) => {
       later(d + 283 + i * 70, () => { w.style.opacity = 1; });
@@ -891,8 +951,8 @@
       { offset: o(300), transform: 'translateX(4px) rotate(20deg)', easing: 'cubic-bezier(.3,0,.2,1)' }, { offset: o(340), transform: 'translateX(1px) rotate(7deg)' },
       { offset: o(400), transform: 'rotate(-2.7deg)' }, { offset: o(460), transform: 'rotate(2.1deg)' }, { offset: 1, transform: 'none' }],
       { duration: T, easing: 'cubic-bezier(.3,0,.2,1)' });
-    snd('drop', 1.2, .35); buzz(10);
-    later(310, () => snd('tap', 1.7, .18));
+    if (!SONG) { snd('drop', 1.2, .35); later(310, () => snd('tap', 1.7, .18)); }   /* «لحن القانون»: the run nwFly started lands here */
+    buzz(10);
   }
   /* ── the flying card, drawn before it flies ──
      A look is drawn once as a picture of its face (nwFace: the look's colours, its sign, its shape), then the turn is drawn
@@ -1028,6 +1088,21 @@
     anim(c, c.__kf, o);
     const sh = c.querySelector('.nw-sheet'); if (sh) anim(sh, c.__sheet, o);
   }
+  /* «لحن القانون» on the flight. Measured frame by frame, the card rises and squashes (0 to 200ms), hangs while it turns over
+     (240 to 700ms, edge-on at 360), then rushes into the header (from NW_T1, 700ms, faster every frame: 3.5 to 17px a frame) and
+     lands (NW_LAND). Round 2 played the koji run whole with its accent on the landing: its notes came 110ms apart from 545ms,
+     while the card hung, and the swish on the takeoff, 11 dB under them, went unheard («nice but its not matching the motion»).
+     Round 3 put one note on each beat of the flight, 340ms apart, three times slower than the run («its like lagging or slow»).
+     Round 4: the takeoff swishes loud enough to hear (drag-started at 1, 6 dB under the notes), the turn is left to the eye, and
+     the run plays at speed through the rush only, its five notes (onsets in the file 24, 150, 275, 397, accent 525ms; a slice from
+     4ms before its note to 4ms before the next) evenly from the moment the card's face is back to its landing, 69ms apart, half
+     again the run's own pace, so it climbs as fast as the card flies in; the accent plays on whole, its next note (106ms) and
+     twinkles (231, 332ms) meeting the header's tuck (+120) and spring back (+300). NW_BEATS names the beats for a lab's log */
+  const NW_EDGE = (() => { const k = NW_SPIN.findIndex(p => p[1] >= 90), [t0, a0] = NW_SPIN[k - 1], [t1, a1] = NW_SPIN[k]; return Math.round(t0 + (t1 - t0) * (90 - a0) / (a1 - a0)); })();
+  const KOJI_ON = [.024, .150, .275, .397, .525];
+  const NW_RUSH = KOJI_ON.map((o, i) => Math.round(NW_T1 + i * (NW_LAND - NW_T1) / (KOJI_ON.length - 1)));
+  const NW_KOJI = NW_RUSH.map((at, i) => [at, KOJI_ON[i] - .004, i < KOJI_ON.length - 1 ? KOJI_ON[i + 1] - KOJI_ON[i] : 0]);
+  const NW_BEATS = [[0, 'lift'], [NW_EDGE, 'edge'], [NW_T1, 'face'], ...NW_RUSH.slice(1, -1).map(t => [t, 'rush']), [NW_LAND, 'land']];
   /* the flight from the new word to the header's icon */
   function nwFly(from, ic) {
     if (!from || !ic || !cur || reduce) { if (ic) nwHit(ic); return; }
@@ -1035,13 +1110,13 @@
     const S = [a.left + a.width / 2 - box.left, a.top + a.height / 2 - box.top], E = [z.left + z.width / 2 - box.left, z.top + z.height / 2 - box.top];
     const D = [E[0] - S[0], E[1] - S[1]], N = [D[1], -D[0]];
     const c = nwCard(S, D, N, NW_SP); cur.appendChild(c); nwGo(c);
-    snd('on', 1.25, .28);
-    later(330, () => snd('tap', 1.9, .14));
+    if (SONG) { snd('lift', 1, 1); NW_KOJI.forEach(([at, from, dur]) => later(at - Math.round(4 / SONG_UP), () => snd('koji', SONG_UP, .8, from, dur))); }
+    else { snd('on', 1.25, .28); later(330, () => snd('tap', 1.9, .14)); }
     later(NW_LAND, () => { c.remove(); nwHit(ic); });
   }
 
-  window.LAWCORE = { RULES, DIA, G, CARD: CARDS[13], kbWave, kbBack, kbIn, kbAsk, kbFit, stopA, XO, nwTag, nwShuffle, nwSprite, nwFly, nwHit, NW_LAND, NW_LES,
-    sayInto, snd, audio, buzz, anim, later, wipe, RISE, POP, PULSE, SHAKE, JUMP, jump, pulse, pop, fx, A, toAr, shuffle, pick, rnd, up, fit, flyFrom, show, at$, FH,
+  window.LAWCORE = { RULES, DIA, G, CARD: CARDS[13], kbWave, kbBack, kbIn, kbAsk, kbFit, stopA, XO, nwTag, nwShuffle, nwSprite, nwFly, nwHit, NW_LAND, NW_BEATS, NW_LES,
+    SONG, sayInto, snd, ladder, hushed, audio, buzz, anim, later, wipe, RISE, POP, PULSE, SHAKE, JUMP, jump, pulse, pop, fx, A, toAr, shuffle, pick, rnd, up, fit, flyFrom, show, at$, FH,
     setCur: el => { cur = el; }, setL: v => { L = v; }, setNW: v => { NW_SP = v; }, setReduce: v => { reduce = !!v; }, setMute: v => { mute = !!v; },
     run: () => ++RUN, alive: t => t === RUN, get reduce() { return reduce; },
     four, fr, gcd, NS, pts, scaleOf, XIO, SB };

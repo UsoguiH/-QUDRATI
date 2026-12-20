@@ -44,21 +44,201 @@ window.QLEARN = window.QLEARN || {};
   /* «كرة زرقاء واحدة»، «كرتان زرقاوان»، «٤ كرات زرقاء» */
   const balls = (n, one, two) => n === 1 ? `كرة ${one} واحدة` : n === 2 ? `كرتان ${two}` : `${"٠١٢٣٤٥٦٧٨٩"[n] || n} كرات ${one}`;
   const cnt = (R, n, pl, acc, gen) => { const m = n % 100; return `${R.ar(n)} ${m >= 3 && m <= 10 ? pl : m >= 11 ? acc : gen || acc}`; };
+  /* the Duolingo flow's draws (node 1, lessons 1 and 2); lesson 1's are small, every result in the head at a glance (the
+     user, 2026-12-05: «make numbers little bit easy») */
+  const opsSub = R => { const b = R.int(2, 4), c = R.int(2, 5); return [b * c + R.int(2, 9), b, c]; };
+  const opsPar = R => { const c = R.int(5, 9); return [R.int(2, 5), c, R.int(1, c - 2)]; };
+  const opsPow = R => { for (;;) { const a = R.int(2, 9), b = R.int(2, 3), c = R.int(2, 4); if (a !== b * b * c) return [a, b, c]; } };
+  /* a bracket with a power on it, small: b × (c − d)² with c − d of ٢ or ٣ (the user, 2026-12-20, on ٤ × (٦ − ٢): «add اس … make
+     it a little harder») */
+  const opsParPow = R => { const b = R.int(2, 5), k = R.int(2, 3), c = R.int(k + 2, 9); return [b, c, c - k]; };
+  const opsDiv = R => { for (;;) { const b = R.int(2, 4), c = R.int(2, 3); if (b !== c) return [b * c * R.int(2, 3), b, c]; } };
+  /* lesson 2's draws. `mate`: a number with a partner to s — to ١٠٠ two digits (٣٧)، to ١٠٠٠ a round ten (٦٤٠) — never
+     half of s, never ending in the ٠ that would leave nothing to pair */
+  const mate = (R, s) => { for (;;) { const v = s === 100 ? R.int(12, 88) : R.int(12, 88) * 10; if ((s === 100 ? v : v / 10) % 10 && v * 2 !== s) return v; } };
+  /* k numbers toward s, none another's partner, shuffled with their partners so no pair stands side by side */
+  const sumOf = (R, k, s) => { const f = [];
+    while (f.length < k) { const v = mate(R, s); if (f.every(x => x !== v && x !== s - v)) f.push(v); }
+    const all = f.concat(f.map(v => s - v)); let n = R.shuffle(all);
+    for (let t = 0; t < 60 && n.some((v, i) => i && v + n[i - 1] === s); t++) n = R.shuffle(all); return n; };
+  /* where a partner starts: its last digit that is not ٠ makes ١٠ with the partner's, the digit before it ٩
+     (٣٧ ← ٦٣ ، ٦٤٠ ← ٣٦٠ ، ٤٠ ← ٦٠) */
+  const PLACE = ["الآحاد", "العشرات", "المئات", "الآلاف"];
+  const startHint = (R, v) => { let p = 0, x = v; while (x % 10 === 0) { x /= 10; p++; }
+    return `ابدأ ب${PLACE[p]}: ${R.ar(x % 10)} يكمّله ${R.ar(10 - x % 10)} لـ١٠${x >= 10 ? ` ، و${PLACE[p + 1]} لـ٩` : ""}`; };
+  /* the pairs of a line of numbers that make s, in order of their first number (for the reveal, grpReveal in app.js) */
+  const pairsIn = (n, s) => { const out = [], used = new Set();
+    n.forEach((v, i) => { if (used.has(i)) return; const j = n.findIndex((w, k) => k !== i && !used.has(k) && v + w === s); used.add(i); used.add(j); out.push([i, j]); });
+    return out; };
+  const pairLine = (R, n, pairs) => pairs.map(([a, b]) => `(${R.ar(n[a])} + ${R.ar(n[b])})`).join(" + ");
+  /* «كم المجموع؟» on four numbers that make two pairs to s: the total and its two near misses, the slip's above it */
+  const grpSum = (R, s, ok) => {
+    const n = sumOf(R, 2, s), pairs = pairsIn(n, s), tot = 2 * s, d = s / 10;
+    const how = `${pairLine(R, n, pairs)} = ${R.ar(s)} + ${R.ar(s)} = ${R.ar(tot)}`;
+    return {
+      t: "pick", q: "كم المجموع؟", big: n.map(R.ar).join(" + "), grp: { pairs, sum: s },
+      ch: [tot - d, tot, tot + d].map(R.ar), a: R.ar(tot), keep: true,
+      why: { [R.ar(tot + d)]: `فخ! زوج من الأزواج طلع أكثر من ${R.ar(s)}. ابدأ بالأزواج: ${how}`, _: `ابدأ بالأزواج: ${how}` }, ok
+    };
+  };
+  /* Match to s: one round pair, one on a five, two «mates», none another's partner */
+  const matchTo = (R, s, ok) => { for (;;) {
+    const f = s === 100 ? [R.pick([15, 25, 35, 45]), R.pick([10, 20, 30, 40]), mate(R, 100), mate(R, 100)]
+      : [R.pick([150, 250, 350, 450]), R.pick([100, 200, 300, 400]), mate(R, 1000), mate(R, 1000)];
+    if (f.some((v, i) => f.some((w, j) => i !== j && (w === v || w + v === s)))) continue;
+    return { t: "pairs", q: `وصّل كل عددين مجموعهم ${R.ar(s)}`, p: f.map(v => [R.ar(v), R.ar(s - v)]), hint: f.map(v => startHint(R, v)), ok };
+  } };
 
   window.QLEARN["skills.bigsum"] = {
     lessons: [
       /* ---------------------------------------------------------------- 1 */
+      /* the order of operations opens the node, as it opens the book's chapter (the user, 2026-12-04: «make ترتيب العمليات
+         الحسابيه the first lesson»); «اجمعها أزواجاً» was first from 2026-10-30 until then */
+      {
+        id: "ops",
+        title: "مين يبدأ أول؟",
+        rules: [1],
+        /* The Duolingo flow (FLOW in app.js), rebuilt on Duolingo Math's own pattern as read from the decompiled app
+           (Duolingo Study/notes/deep-five-question-types.md, deep-lesson-algorithm.md, deep-lesson-psychology.md; the user,
+           2026-12-04: «study … the algorithm inside the code of duolingo … recreate the lesson again like duolingo flows», and
+           on the first version's keypad screens: «they must be just 1 only 1 … it make the users touch lot of buttons»).
+           After the rule's own screen, its «كمّل القانون» (`lawFill`), then the operation that goes first touched in the
+           line three times (`touch`), then results picked, each from two (the wrong one the slip itself), and ٥، ٣، ٢ three
+           ways matched to their results. Every answer is one or two taps, and every wrong one says where to start
+           («ابدأ بـ…»; the user, 2026-12-05: «every question he get wrong, you give him hint of what he should start with»).
+           The hard part, for a flawless run only (yr10's hard swap), is the worked problem in steps, then the lesson's one
+           keypad answer (one digit, `opt`); the exam's own question last. */
+        flow: true,
+        /* the rule's «كمّل القانون» straight after its card, and «المس العملية» after that (the user, 2026-12-05: «after the
+           law screen is the law and you should complete it, and second screen is the first screen»); «حطّ قوس يخلّي الناتج …»,
+           second until then, is gone («this second question i dont like it») */
+        lawFill: true,
+        items: [
+          {
+            t: "pick", free: true,
+            q: "كم الناتج؟",
+            big: "٢ + ٣ × ٤",
+            ch: ["٢٠", "١٤", "٢٤"], a: "١٤",
+            why: "ابدأ بالضرب: ٣ × ٤ أول، بعدين + ٢ — وليش؟ هذي القاعدة في الشاشة الجاية",
+            ok: "وأغلب الناس يقولون ٢٠! هذي القاعدة اللي أنقذتك:"
+          },
+          /* «وش يعني ٣²؟» stood here, the second screen a new student ever saw (the user, 2026-12-04: «this screen please
+             remove it»): a third-year student does not need a square explained, and the guess above promises the rule next */
+          {
+            t: "see", kick: "القاعدة",
+            h: "الضرب قبل الجمع — *إلا إذا فيه قوس*",
+            rows: ["٢ + *٣ × ٤*", "٢ + ١٢", "!١٤"],
+            rule: "*القوس* ← *الأس* ← *الضرب والقسمة* (بالترتيب من اليمين) ← *الجمع والطرح*",
+            num: {"q":"١٠ − (١ + ٢)² ÷ ٣","eq":"١٠ − ({٣})² ÷ ٣ = ١٠ − {٩} ÷ ٣ = ١٠ − {٣} = {٧}","lab":["القوس","الأس","الضرب والقسمة","الجمع والطرح"],"calc":[0,1,2,3],"more":["٦","١"]},
+          },
+          /* the second screen after the rule's two (version 4's «المسها» in tools/flow4): the rule used where it lives, three
+             taps on the operation that goes first */
+          R => {
+            const A = R.ar, [a, b, c] = opsSub(R), [p, q, r] = opsPar(R), [x, y, z] = opsPow(R);
+            return {
+              t: "touch", recall: true, q: "المس العملية اللي تبدأ فيها",
+              rounds: [
+                { e: [A(a), "−", A(b), "×", A(c)], a: 3, why: { 1: "ابدأ بالضرب — حتى لو الطرح مكتوب قبله" } },
+                { e: [A(p), "×", "(", A(q), "−", A(r), ")"], a: 4, why: { 1: "ابدأ بالقوس — الضرب ينتظر" } },
+                { e: [A(x), "+", A(y) + "²", "×", A(z)], a: 2, why: { 1: "ابدأ بالأس — الجمع آخر شي", 3: `ابدأ بالأس: ربّع الـ${A(y)} قبل الضرب` } }
+              ],
+              ok: "القوس ← الأس ← الضرب والقسمة ← الجمع والطرح"
+            };
+          },
+          /* 2. the bracket, with a power on it: the bracket, then its power, then the product (the wrong one multiplies first) */
+          R => {
+            const [b, c, d] = opsParPow(R), k = c - d, v = b * k * k, w = (b * k) * (b * k);
+            return {
+              t: "pick", q: "كم الناتج؟", big: `${R.ar(b)} × (${R.ar(c)} − ${R.ar(d)})²`,
+              ch: [R.ar(v), R.ar(w)], a: R.ar(v),
+              why: { [R.ar(w)]: `هذا لو ضربت قبل الأس. ابدأ بالقوس: ${R.ar(c)} − ${R.ar(d)} = ${R.ar(k)} ، بعدين الأس: ${R.ar(k)}² = ${R.ar(k * k)} ، بعدين × ${R.ar(b)}` },
+              ok: `${R.ar(c)} − ${R.ar(d)} = ${R.ar(k)} ، ${R.ar(k)}² = ${R.ar(k * k)} ، بعدين × ${R.ar(b)}`
+            };
+          },
+          /* the same three numbers three ways, matched to their results: the order alone changes the answer (the user,
+             2026-12-04, on tools/flow4's version 2: «i very love its idea that there are all the same numbers but they are very
+             very very different … add it to qudrati»; 2026-12-05: «matching always is 4 but just for me make it here just 3»,
+             on ٥، ٣، ٢ as that version has them: «like these numbers exactly»). A wrong pair says where its sum starts */
+          {
+            t: "pairs", q: "وصّل كل مسألة بناتجها", sub: "نفس الأرقام — والترتيب يغيّر الناتج",
+            p: [["٥ + ٣ × ٢", "١١"], ["(٥ + ٣) × ٢", "١٦"], ["٥ × (٣ + ٢)", "٢٥"]],
+            hint: ["ابدأ بالضرب: ٣ × ٢ أول", "ابدأ بالقوس: ٥ + ٣ أول", "ابدأ بالقوس: ٣ + ٢ أول"]
+          },
+          /* 3. the power, and only on its own number */
+          R => {
+            const [a, b, c] = opsPow(R), v = a + b * b * c, w = a + (b * c) * (b * c);
+            return {
+              t: "pick", q: "كم الناتج؟", big: `${R.ar(a)} + ${R.ar(b)}² × ${R.ar(c)}`,
+              ch: [R.ar(v), R.ar(w)], a: R.ar(v),
+              why: { [R.ar(w)]: `هذا لو ربّعت ${R.ar(b)} × ${R.ar(c)}. ابدأ بالأس، وهو للـ${R.ar(b)} بس: ${R.ar(b)}² = ${R.ar(b * b)} ، بعدين × ${R.ar(c)}` },
+              ok: `${R.ar(b)}² = ${R.ar(b * b)} ، بعدين × ${R.ar(c)} ، بعدين + ${R.ar(a)}`
+            };
+          },
+          /* 4. multiplication and division: the one on the right first */
+          R => {
+            const [a, b, c] = opsDiv(R), v = a / b * c, w = a / (b * c);
+            return {
+              t: "pick", q: "كم الناتج؟", big: `${R.ar(a)} ÷ ${R.ar(b)} × ${R.ar(c)}`,
+              ch: [R.ar(v), R.ar(w)], a: R.ar(v),
+              why: { [R.ar(w)]: `هذا لو ضربت أول. ابدأ من اليمين: ${R.ar(a)} ÷ ${R.ar(b)} = ${R.ar(a / b)} ، بعدين × ${R.ar(c)}` },
+              ok: `${R.ar(a)} ÷ ${R.ar(b)} = ${R.ar(a / b)} ، بعدين × ${R.ar(c)}`
+            };
+          },
+          /* «تدريب صعب»: the whole rule in one problem, one decision a step, each from two (the wrong one the slip) */
+          {
+            t: "steps", hard: true, q: "احسبها خطوة خطوة",
+            steps: [
+              /* a bracket is offered with its brackets (the user, 2026-12-04: «the 1+3 must be (1+3) with اقواس») */
+              { ask: "وش نحسب أول؟", ch: ["(٢ + ٣)", "٤ × ٢"], a: "(٢ + ٣)", tag: "القوس", line: "٢ + ٣ = ٥",
+                from: "١٢٠ − ٤ × [(٢ + ٣)]²", to: "١٢٠ − ٤ × [٥]²",
+                why: { "٤ × ٢": "ابدأ بالقوس — الضرب ينتظر" } },
+              { ask: "وبعد القوس؟", ch: ["٥²", "٤ × ٥"], a: "٥²", tag: "الأس", line: "٥² = ٢٥",
+                from: "١٢٠ − ٤ × [٥²]", to: "١٢٠ − ٤ × [٢٥]",
+                why: { "٤ × ٥": "ابدأ بالأس: ربّع الخمسة قبل الضرب" } },
+              { ask: "والحين؟", ch: ["٤ × ٢٥", "١٢٠ − ٤"], a: "٤ × ٢٥", tag: "الضرب", line: "٤ × ٢٥ = ١٠٠",
+                from: "١٢٠ − [٤ × ٢٥]", to: "١٢٠ − [١٠٠]",
+                why: { "١٢٠ − ٤": "ابدأ بالضرب، ولو الطرح مكتوب أول" } },
+              { ask: "والناتج؟", ch: ["٢٠", "٢٢٠"], a: "٢٠", tag: "الطرح", line: "١٢٠ − ١٠٠ = ٢٠",
+                from: "[١٢٠ − ١٠٠]", to: "[٢٠]",
+                why: { "٢٢٠": "هذا جمع، والمكتوب طرح: ١٢٠ − ١٠٠" } }
+            ]
+          },
+          /* the lesson's one keypad answer, one digit */
+          R => {
+            const p = R.int(1, 2), q = R.int(1, 2), sq = (p + q) * (p + q), ans = R.int(2, 9), x = 2 * sq + ans;
+            return {
+              t: "type", hard: true, opt: true, q: "اكتب الناتج", eq: `${R.ar(x)} − ٢ × (${R.ar(p)} + ${R.ar(q)})² = _`, a: R.ar(ans),
+              close: { [R.ar(x - 2 * (p + q))]: `نسيت الأس. ابدأ بالقوس ثم الأس: (${R.ar(p)} + ${R.ar(q)})² = ${R.ar(sq)}` },
+              why: `ابدأ بالقوس: ${R.ar(p + q)} ، بعدين الأس: ${R.ar(sq)} ، بعدين الضرب: ٢ × ${R.ar(sq)} = ${R.ar(2 * sq)} ، وآخر شي الطرح`
+            };
+          },
+          { t: "bank", id: "bigsum-01", why: "ابدأ بالقوس: ٧ − ٤ = ٣ ، بعدين الأس، بعدين الضرب والقسمة من اليمين، وآخر شي الجمع" }
+        ]
+      },
+
+      /* ---------------------------------------------------------------- 2 */
       {
         id: "tens",
         title: "اجمعها أزواجاً",
         rules: [3],
+        /* Rebuilt a fourth time on 2026-12-20 as a ladder (the user: «redesign it fully … it doesnt have leader effect and
+           student doesnt get the achivment effect … we want easy like duoilngo but make you learn»): every screen is one or two
+           taps, and each is the one before it a rung higher — the pair, the pairs inside a sum, the same with the thousands,
+           the exam's six numbers, ten numbers paired by hand. The guess (kept as it was), the rule and its «كمّل القانون», then Match to ١٠٠
+           straight after it («after law … its better to be pair matching»), a sum of four whose pairs light up once it is
+           answered (grpReveal), the same Match and the same sum to ١٠٠٠, the exam's comparison with six numbers that come out
+           equal («make it 6 numbers but in the end they are equals», on one line), ten numbers paired by hand inside the sum
+           (`pairup`) and the exam's own question, six numbers to ١٠٠٠. «اختر العدد اللي يخلّي المجموع ١٠٠», «المس شريك
+           العدد الأزرق» and the pairs made inside a sum are gone («hard to use»), with their code */
+        flow: true,
+        lawFill: true,
         items: [
           {
             t: "pick", free: true,
             q: "كم المجموع؟",
             big: "٣٧ + ٢٥ + ٦٣ + ٧٥",
             ch: ["١٩٠", "٢٠٠", "٢١٠"], a: "٢٠٠",
-            why: "فيه طريقة تخليها حساب ثانيتين. شوف الشاشة الجاية",
+            why: "ابدأ بالأزواج: ٣٧ + ٦٣ = ١٠٠ ، و٢٥ + ٧٥ = ١٠٠ — وليش؟ هذي القاعدة في الشاشة الجاية",
             ok: "حلّيتها! لكن فيه طريقة أسرع بكثير"
           },
           {
@@ -68,120 +248,41 @@ window.QLEARN = window.QLEARN || {};
             rule: "اجمع أولاً كل عددين *مجموعهما ١٠ أو ١٠٠ أو ١٠٠٠*",
             num: {"q":"٤٦ + ٣٨ + ٥٤ + ٦٢","eq":"٤٦ + {٥٤} + ٣٨ + {٦٢} = {٢٠٠}","lab":["يكمّل ٤٦","يكمّل ٣٨","المجموع"],"more":["٦٤","٥٢"]},
           },
+          /* rung 1, straight after the rule: Duolingo's Match, four pairs to ١٠٠ from the round ones up; a wrong pair says where it starts */
+          R => matchTo(R, 100, "كل عدد له شريك يكمّله — وهذي الحيلة كلها"),
+          /* rung 2: the pairs inside a sum; once answered they light up in their colours and add up under the line (the recall
+             that opens lesson 3). «أي زوج مجموعه ١٠٠؟» from two stood before it until 2026-12-20 (the user, on ٥١ + ٤٩: «its first
+             grade question not ثاني ثانوي question we say تدرج but not that easy») */
+          R => Object.assign(grpSum(R, 100, "زوجين، يعني ٢٠٠ — وما جمعت ولا رقم"), { recall: true }),
+          /* rung 3: the same Match, a zero more */
+          R => matchTo(R, 1000, "نفس الحيلة بالضبط — بس بالألوف"),
+          R => grpSum(R, 1000, "نفس الحيلة بالألوف — ٢٠٠٠ في ثانية"),
+          /* rung 4, the exam's comparison: six numbers, three pairs, and they come out equal to the other value */
           R => {
-            const x = R.int(12, 88), c = 100 - x;
+            const C = ["القيمة الأولى أكبر", "القيمة الثانية أكبر", "القيمتان متساويتان", "المعطيات غير كافية"];
+            const n = sumOf(R, 3, 100), pairs = pairsIn(n, 100), how = `${pairLine(R, n, pairs)} = ١٠٠ + ١٠٠ + ١٠٠ = ٣٠٠`;
             return {
-              t: "pick", q: `مين يكمّل *${R.ar(x)}* إلى ١٠٠؟`, recall: true,
-              ch: R.opts(c, [c + 10, c - 10, c + 1]), a: R.ar(c),
-              why: `${R.ar(x)} + ${R.ar(c)} = ١٠٠ بالضبط`,
-              ok: `${R.ar(x)} + ${R.ar(c)} = ١٠٠`
+              t: "pick", q: "قارن بين القيمتين:", cmp: [n.map(R.ar).join(" + "), "٣٠٠"], grp: { pairs, sum: 100 },
+              ch: C, a: C[2], keep: true,
+              why: { [C[3]]: `كل الأعداد معطاة، فالمعطيات كافية. ابدأ بالأزواج: ${how}`, _: `ابدأ بالأزواج: ${how}` },
+              ok: "٦ أعداد وطلعت ٣٠٠ بالضبط — وهذا سؤال قدرات"
             };
           },
-          {
-            t: "pairs", q: "وصّل كل عددين مجموعهما ١٠٠",
-            p: [["٢٥", "٧٥"], ["٤٠", "٦٠"], ["١٨", "٨٢"], ["٣٣", "٦٧"]]
-          },
-          R => {
-            const a = R.pick([850, 750, 920, 630]), b = R.pick([640, 360, 480, 270].filter(v => v !== 1000 - a));
-            return {
-              t: "fill", q: "كمّل الأزواج:",
-              eq: `(${R.ar(a)} + _) + (${R.ar(b)} + _) = ٢٠٠٠`,
-              tiles: [R.ar(1000 - a), R.ar(1000 - b), R.ar(1100 - a), R.ar(1100 - b)],
-              a: [R.ar(1000 - a), R.ar(1000 - b)],
-              why: `${R.ar(a)} يكمّله ${R.ar(1000 - a)} ، و${R.ar(b)} يكمّله ${R.ar(1000 - b)} — كل زوج ١٠٠٠`
-            };
-          },
-          R => {
-            const x = R.int(11, 49), y = R.int(51, 89);
-            return {
-              t: "tf", q: "صح ولا خطأ؟",
-              ...(R.pick([true, false])
-                ? { big: `${R.ar(x)} + ${R.ar(100 - x)} = ١٠٠`, a: true, ok: "أحسنت — هذا زوج يكمّل المئة", why: `${R.ar(x)} + ${R.ar(100 - x)} = ١٠٠ بالضبط — يكمّلون بعض` }
-                : { big: `${R.ar(y)} + ${R.ar(100 - y + 10)} = ١٠٠`, a: false, why: `${R.ar(y)} + ${R.ar(100 - y + 10)} = ${R.ar(110)}. اللي يكمّل ${R.ar(y)} هو ${R.ar(100 - y)}` })
-            };
-          },
-          R => {
-            /* two pairs or three, so the answer is not always the same number */
-            const k = R.pick([2, 3]), firsts = [];
-            while (firsts.length < k) { const v = R.int(12, 88); if (v !== 50 && firsts.every(f => f !== v && f !== 100 - v)) firsts.push(v); }
-            const xs = R.shuffle(firsts.concat(firsts.map(v => 100 - v)));
-            return {
-              t: "type", q: "اجمعها بالأزواج:",
-              big: plus(xs.map(R.ar)), a: R.ar(100 * k),
-              why: firsts.map(v => `(${R.ar(v)} + ${R.ar(100 - v)})`).join(" + ") + ` = ${R.ar(100 * k)}`
-            };
-          },
-          { t: "bank", id: "bigsum-03" }
-        ]
-      },
-
-      /* ---------------------------------------------------------------- 2 */
-      {
-        id: "ops",
-        title: "مين يبدأ أول؟",
-        rules: [1],
-        items: [
-          {
-            t: "pick", free: true,
-            q: "كم الناتج؟",
-            big: "٢ + ٣ × ٤",
-            ch: ["٢٠", "١٤", "٢٤"], a: "١٤",
-            why: "أغلب الناس يقولون ٢٠! لكن فيه قاعدة تحدد مين يبدأ — هذي هي الشاشة الجاية",
-            ok: "وأغلب الناس يقولون ٢٠! هذي القاعدة اللي أنقذتك:"
-          },
-          {
-            t: "pick", q: "وش يعني ٣²؟",
-            ch: ["٣ × ٣", "٣ × ٢", "٣ + ٣"], a: "٣ × ٣",
-            why: { "٣ × ٢": "الأس مو ضرب في ٢ — ٣² يعني ٣ مضروبة في نفسها = ٩", _: "٣² = ٣ × ٣ = ٩" },
-            ok: "٣² = ٣ × ٣ = ٩"
-          },
-          {
-            t: "see", kick: "القاعدة",
-            h: "الضرب قبل الجمع — *إلا إذا فيه قوس*",
-            rows: ["٢ + *٣ × ٤*", "٢ + ١٢", "!١٤"],
-            rule: "*القوس* ← *الأس* ← *الضرب والقسمة* (بالترتيب من اليمين) ← *الجمع والطرح*",
-            num: {"q":"١٠ − (١ + ٢)² ÷ ٣","eq":"١٠ − ({٣})² ÷ ٣ = ١٠ − {٩} ÷ ٣ = ١٠ − {٣} = {٧}","lab":["القوس","الأس","الضرب والقسمة","الجمع والطرح"],"calc":[0,1,2,3],"more":["٦","١"]},
-          },
-          R => {
-            const a = R.int(2, 9), b = R.int(2, 6), c = R.int(3, 7), s = a + b * c;
-            return {
-              t: "pick", q: "كم الناتج؟", recall: true,
-              big: `${R.ar(a)} + ${R.ar(b)} × ${R.ar(c)}`,
-              ch: R.opts(s, [(a + b) * c, a * b + c, s + 1]), a: R.ar(s),
-              why: {
-                [R.ar((a + b) * c)]: `جمعت أول! الضرب قبل الجمع: ${R.ar(b)} × ${R.ar(c)} = ${R.ar(b * c)} ، ثم + ${R.ar(a)}`,
-                _: `${R.ar(b)} × ${R.ar(c)} = ${R.ar(b * c)} ، ثم ${R.ar(a)} + ${R.ar(b * c)} = ${R.ar(s)}`
-              },
-              ok: `${R.ar(b)} × ${R.ar(c)} أول، ثم الجمع`
-            };
-          },
-          R => {
-            const a = R.int(2, 6), b = R.int(2, 5), c = R.int(2, 4);
-            return {
-              t: "type", q: "فيه قوس — اكتب الناتج:",
-              big: `(${R.ar(a)} + ${R.ar(b)}) × ${R.ar(c)}`, a: R.ar((a + b) * c),
-              why: `القوس أول: ${R.ar(a)} + ${R.ar(b)} = ${R.ar(a + b)} ، ثم × ${R.ar(c)} = ${R.ar((a + b) * c)}`
-            };
-          },
-          {
-            t: "pick", q: "وش *أول* خطوة؟",
-            big: "١٠ − (٢ + ٣)² ÷ ٥",
-            ch: ["٢ + ٣", "١٠ − ٢", "٣² ÷ ٥"], a: "٢ + ٣",
-            why: "القوس قبل كل شيء — حتى قبل الأس",
-            ok: "القوس أول، بعدين نربّعه"
-          },
-          {
-            t: "tf", q: "صح ولا خطأ؟",
-            big: "١٢ ÷ ٣ × ٢ = ٢", a: false,
-            why: "الضرب والقسمة نفس المرتبة، فنمشي بالترتيب: ١٢ ÷ ٣ = ٤ ، ثم ٤ × ٢ = ٨"
-          },
-          {
-            t: "fill", q: "كمّل الحل خطوة خطوة:",
-            eq: "٥ + ٢ × (٤ − ١)² ÷ ٣ = ٥ + ٢ × (_)² ÷ ٣ = ٥ + ٢ × _ ÷ ٣ = ٥ + _ = _",
-            tiles: ["٣", "٩", "٦", "١١", "١٨", "٢٣"], a: ["٣", "٩", "٦", "١١"],
-            why: "القوس والأس: (٤ − ١)² = ٩ ، ثم ٢ × ٩ ÷ ٣ = ٦ ، ثم ٥ + ٦ = ١١"
-          },
-          { t: "bank", id: "bigsum-01" }
+          /* rung 5, the exam's own shape: ten numbers, five pairs to ١٠٠٠, paired by hand inside the sum itself, Duolingo's Match
+             laid out as the equation, its «؟» counting up a thousand a pair (`pairup`; the user, 2026-12-20, on a ten-number question of
+             the computer exam: «make it touch two numbers until i pair all of them but make it like معادله … exactly like duoilngo
+             files»). The numbers are drawn fresh, never the exam's own. It replaced the keypad's «أكمل المعادلة» («delete this
+             question»), so this lesson has no keypad answer */
+          R => { for (;;) {
+            const f = [R.pick([10, 20, 30, 40]), R.pick([150, 250, 350, 450]), R.pick([100, 200, 300, 400]), mate(R, 1000), mate(R, 1000)];
+            if (f.some((v, i) => f.some((w, j) => i !== j && (w === v || w + v === 1000)))) continue;
+            const all = f.concat(f.map(v => 1000 - v)); let n = R.shuffle(all);
+            for (let t = 0; t < 80 && n.some((v, i) => i && v + n[i - 1] === 1000); t++) n = R.shuffle(all);
+            return { t: "pairup", hard: true, q: "ما قيمة المجموع؟", sub: "وصّل كل عددين مجموعهم ١٠٠٠", n, sum: 1000, hint: n.map(v => startHint(R, v)),
+              ok: "خمسة أزواج، يعني ٥٠٠٠ — وهذا سؤال قدرات بالضبط" };
+          } },
+          /* the top of the ladder: the exam's own question, six numbers to ١٠٠٠ */
+          { t: "bank", id: "bigsum-03", why: "ابدأ بالأزواج اللي تكمّل الألف: ٩٧٠ + ٣٠ ، ٨٥٠ + ١٥٠ ، ٦٤٠ + ٣٦٠" }
         ]
       },
 
@@ -210,13 +311,16 @@ window.QLEARN = window.QLEARN || {};
           },
           /* «ahead»: the rule with numbers in it is played before the worked example of «كمّل الخطوة», not after it
              (the user, 2026-11-16: «ذي مفروض تكون قبل موب بعد ما فيه مثال فعلي») */
+          /* it is the rule as its card draws it, the two numbers over the ٢, since it comes straight after the rule (the user,
+             2026-12-04, on «= _ × _» answered by the half: «ذي مفروض تكون على ٢ عشان نفس القانون وهي بعد القانون»); the
+             halving is the worked example's step, the screen after this one */
           R => {
             const n = R.pick([20, 30, 40, 50]), h = n / 2;
             return {
               t: "fill", q: "كمّل القانون بالأرقام:", recall: true, ahead: true,
-              eq: `١ + ٢ + … + ${R.ar(n)} = _ × _`,
-              tiles: [R.ar(h), R.ar(n + 1), R.ar(n), R.ar(n - 1)], a: [R.ar(h), R.ar(n + 1)],
-              why: `نصّ ${R.ar(n)} = ${R.ar(h)} ، واللي بعد ${R.ar(n)} = ${R.ar(n + 1)}`
+              eq: `١ + ٢ + … + ${R.ar(n)} = _ × _ ÷ ٢`, anyOrder: 2,
+              tiles: [R.ar(n), R.ar(n + 1), R.ar(h), R.ar(n - 1)], a: [R.ar(n), R.ar(n + 1)],
+              why: `آخر عدد ${R.ar(n)} ، واللي بعده ${R.ar(n + 1)} ، والقسمة على ٢ مكتوبة تحت الخط`
             };
           },
           R => {

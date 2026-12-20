@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>صوت الجواب الصح</title>
+<style>
+  @font-face { font-family: "Baloo Bhaijaan 2"; src: url("../qudrat/assets/baloo-bhaijaan-2.woff2") format("woff2"); font-weight: 400 800; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: "Baloo Bhaijaan 2", system-ui, sans-serif; background: #f4f4f4; color: #3c3c3c; }
+  header { max-width: 1240px; margin: 0 auto; padding: 20px 24px 4px; }
+  h1 { margin: 0 0 4px; font-size: 26px; }
+  .lead { margin: 0; color: #777; font-size: 15px; line-height: 1.7; }
+  .wrap { display: flex; gap: 22px; padding: 14px 24px 24px; align-items: flex-start; flex-wrap: wrap; justify-content: center; max-width: 1240px; margin: 0 auto; }
+  .col { width: 340px; display: flex; flex-direction: column; gap: 10px; }
+  .side { width: 400px; max-width: 100%; }
+  .tag { font-size: 18px; font-weight: 800; display: flex; align-items: center; gap: 8px; }
+  .tag i { width: 12px; height: 12px; border-radius: 50%; display: inline-block; }
+  .tag small { font-weight: 600; color: #888; font-size: 14px; }
+  .phone { width: 340px; height: 690px; border: 10px solid #222; border-radius: 38px; overflow: hidden; background: #fff; position: relative; }
+  .phone iframe { width: 390px; height: 792px; border: 0; transform: scale(.82); transform-origin: top right; position: absolute; top: 0; right: 0; }
+  .btns { display: flex; gap: 8px; }
+  button { font: inherit; font-weight: 700; font-size: 15px; padding: 10px 12px; border-radius: 14px; border: 2px solid #e5e5e5;
+    border-bottom-width: 4px; background: #fff; color: #3c3c3c; cursor: pointer; flex: 1; }
+  button.go { background: #58cc02; border-color: #46a302; color: #fff; }
+  button:active { border-bottom-width: 2px; transform: translateY(2px); }
+  .card { background: #fff; border: 2px solid #e5e5e5; border-radius: 16px; padding: 12px 14px; margin-bottom: 12px; }
+  .card h2 { margin: 0 0 8px; font-size: 17px; }
+  ol { margin: 0; padding-inline-start: 22px; line-height: 1.75; font-size: 15px; }
+  .log { font-size: 14px; line-height: 1.8; min-height: 26px; }
+  .log b { color: #1899d6; }
+  .jump { width: 100%; height: 150px; display: block; direction: ltr; background: #fafafa; border-radius: 10px; }
+  .key { font-size: 13px; color: #777; margin-top: 6px; line-height: 1.8; }
+  .key i { display: inline-block; width: 12px; height: 12px; border-radius: 50%; vertical-align: -1px; margin-inline: 4px 2px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>صوت الجواب الصح</h1>
+  <p class="lead">جاوب صح في أي جوال (أو اضغط «جاوب صح عني») وانتبه وين تجي النغمتين من قفزة الجواب. الصوت نفسه ما تغيّر، اللي يتغيّر متى يبدأ بس.</p>
+</header>
+<div class="wrap">
+  <div class="col">
+    <div class="tag"><i style="background:#afafaf"></i>الحين <small>مثل التطبيق اليوم</small></div>
+    <div class="phone"><iframe id="phN" allow="autoplay" title="الحين"></iframe></div>
+    <div class="btns"><button class="go" data-p="N" data-a="answer">جاوب صح عني</button><button data-p="N" data-a="next">سؤال ثاني</button></div>
+    <div class="card"><div class="log" id="logN">جاوب عشان تشوف الأرقام.</div></div>
+  </div>
+  <div class="col">
+    <div class="tag"><i style="background:#1cb0f6"></i>مع الضغطة <small>بدون السكتة اللي في أول الملف</small></div>
+    <div class="phone"><iframe id="phT" allow="autoplay" title="مع الضغطة"></iframe></div>
+    <div class="btns"><button class="go" data-p="T" data-a="answer">جاوب صح عني</button><button data-p="T" data-a="next">سؤال ثاني</button></div>
+    <div class="card"><div class="log" id="logT">جاوب عشان تشوف الأرقام.</div></div>
+  </div>
+  <div class="side">
+    <div class="card">
+      <h2>وش قصدي</h2>
+      <ol>
+        <li>صوتنا نغمتين تطلع وحدة فوق الثانية. أول الملف فيه <b>سكتة ٠٫٢ ثانية</b> قبل النغمة الأولى.</li>
+        <li>لما تضغط «تحقق» الجواب ينطّ على طول، يوصل فوق بعد <b>٩٠ مللي ثانية</b>، ويرجع ينزل بعد <b>٣٣٣</b>.</li>
+        <li><b>الحين:</b> النغمة الأولى تجي وهو فوق (+٢٠٥)، و<b>الثانية تجي مع نزوله بالضبط</b> (+٣٣٣).</li>
+        <li><b>مع الضغطة:</b> النغمة الأولى تجي مع ضغطتك وطلعة الجواب (+١٠)، بس الثانية تجي وهو معلّق فوق (+١٣٨)، والنزول يصير بدون صوت.</li>
+        <li>يعني الحين مو غلط: نزول الجواب عليه صوت. الفرق إن «مع الضغطة» يحسّسك إن التطبيق أسرع. القرار لأذنك.</li>
+      </ol>
+    </div>
+    <div class="card">
+      <h2>قفزة الجواب والنغمتين (مقاسة)</h2>
+      <svg class="jump" id="jump" viewBox="0 0 700 150" preserveAspectRatio="none"></svg>
+      <div class="key"><i style="background:#afafaf"></i>الحين <i style="background:#1cb0f6"></i>مع الضغطة (١ و٢ هي النغمتين). الخط هو ارتفاع الجواب، من الضغطة لين ٠٫٧ ثانية.</div>
+    </div>
+  </div>
+</div>
+<script>
+(function () {
+  const ar = n => String(n).replace(/\d/g, d => '٠١٢٣٤٥٦٧٨٩'[d]);
+  const LEN = 1.858, SKIP = .195, NOTES = [.205, .333];       /* correct.mp3: its length, where its silence ends, its two notes */
+  /* the answer card's height over its place after «تحقق», measured in preview.html#lesson (ms, px; up is negative) */
+  const Y = [[0, 0], [7, -13.4], [20, -27.3], [34, -29.6], [48, -34], [62, -36.7], [76, -37.9], [89, -38.4], [187, -38.3], [201, -38.1], [215, -37.4],
+    [229, -36.3], [242, -34.6], [256, -32.1], [270, -28.5], [284, -23.9], [298, -18], [312, -15.6], [326, -5.5], [340, 2.8], [353, -7.6], [367, -13.2],
+    [381, -15.1], [395, -14.9], [409, -13.3], [423, -11.7], [437, -11.2], [700, -11.2]];
+  (function drawJump() {
+    const y = v => 112 + v * 2.2, svg = document.getElementById('jump');
+    let h = `<line x1="0" x2="700" y1="${y(0)}" y2="${y(0)}" stroke="#e5e5e5" stroke-width="2"/>`;
+    h += `<polyline fill="none" stroke="#58cc02" stroke-width="4" stroke-linejoin="round" points="${Y.map(p => p[0] + ',' + y(p[1]).toFixed(1)).join(' ')}"/>`;
+    const mark = (ms, col, row, txt) => h += `<line x1="${ms}" x2="${ms}" y1="0" y2="150" stroke="${col}" stroke-width="3" stroke-dasharray="${row ? '6 4' : ''}"/>` +
+      `<text x="${ms + 5}" y="${row ? 34 : 16}" fill="${col}" font-size="18" font-weight="800" direction="rtl" text-anchor="start">${txt}</text>`;
+    NOTES.forEach((n, i) => mark(Math.round(n * 1000), '#8a8a8a', 0, ar(i + 1)));
+    NOTES.forEach((n, i) => mark(Math.round((n - SKIP) * 1000) + 10, '#1cb0f6', 1, ar(i + 1)));
+    h += `<text x="336" y="146" fill="#58a700" font-size="13" font-weight="800" text-anchor="middle" direction="rtl">النزول</text>`;
+    h += `<text x="90" y="146" fill="#58a700" font-size="13" font-weight="800" text-anchor="middle" direction="rtl">فوق</text>`;
+    svg.innerHTML = h;
+  })();
+
+  const P = { N: { ph: document.getElementById('phN'), log: 'logN' }, T: { ph: document.getElementById('phT'), log: 'logT', tap: true } };
+  function hook(p) {
+    const w = p.ph.contentWindow; if (!w || !w.AudioBufferSourceNode || w.__hooked) return; w.__hooked = true;
+    const orig = w.AudioBufferSourceNode.prototype.start;
+    w.AudioBufferSourceNode.prototype.start = function (when, off) {
+      const isOurs = this.buffer && Math.abs(this.buffer.duration - LEN) < .02 && !off;
+      if (isOurs) measure(p, w);
+      if (isOurs && p.tap) return orig.call(this, when || 0, SKIP);   /* «مع الضغطة»: past the file's silent first .195s */
+      return orig.apply(this, arguments);
+    };
+  }
+  /* where the two notes land against this jump, read off the answer card itself */
+  function measure(p, w) {
+    const t0 = w.performance.now(), card = w.document.querySelector('.choice.correct') || w.document.querySelector('.fx-gear, .choice');
+    if (!card) return;
+    const base = card.getBoundingClientRect().top, ys = [];
+    const tick = () => { const t = w.performance.now() - t0; ys.push([t, card.getBoundingClientRect().top - base]); if (t < 650) w.requestAnimationFrame(tick); else done(); };
+    w.requestAnimationFrame(tick);
+    function done() {
+      const top = Math.min(...ys.map(v => v[1])), up = ys.find(v => v[1] === top), land = ys.find(v => v[0] > up[0] + 60 && v[1] >= top * .05);
+      const shift = p.tap ? SKIP * 1000 : 0, n = NOTES.map(x => Math.round(x * 1000 - shift));
+      document.getElementById(p.log).innerHTML =
+        `الجواب يوصل فوق بعد <b>${ar(Math.round(up[0]))}</b> م ث وينزل بعد <b>${ar(land ? Math.round(land[0]) : '؟')}</b><br>` +
+        `النغمة الأولى بعد <b>${ar(n[0])}</b> م ث، والثانية بعد <b>${ar(n[1])}</b>` +
+        (land ? (Math.abs(n[1] - land[0]) <= 25 ? ' — <b style="color:#58a700">مع النزول</b>' : Math.abs(n[0]) <= 30 ? ' — الأولى <b style="color:#58a700">مع الضغطة</b>' : '') : '');
+    }
+  }
+  Object.values(P).forEach(p => {
+    p.ph.addEventListener('load', () => setTimeout(() => { hook(p); try { p.ph.contentWindow.__QI.sndWarm(); } catch (e) {} }, 300));
+    p.ph.src = '../preview.html?t=' + Date.now() + '#lesson';
+  });
+  document.querySelectorAll('button[data-p]').forEach(b => b.onclick = () => {
+    const p = P[b.dataset.p], w = p.ph.contentWindow; if (!w || !w.__QI) return;
+    hook(p);
+    const d = w.document, btn = re => [...d.querySelectorAll('.btn')].find(x => re.test(x.textContent) && !x.disabled);
+    if (b.dataset.a === 'next') { const c = btn(/متابعة/); if (c) c.click(); else { p.ph.src = '../preview.html?t=' + Date.now() + '#lesson'; } return; }
+    const go = btn(/متابعة/); if (go) { go.click(); setTimeout(() => answer(w), 500); } else answer(w);
+  });
+  function answer(w) {
+    const S = w.__QI.SES, q = S && S.queue && S.queue[S.idx], ch = w.document.querySelectorAll('.choice');
+    if (!q || !ch[q.answer]) return;
+    ch[q.answer].click();
+    setTimeout(() => { const c = [...w.document.querySelectorAll('.btn')].find(x => /تحقق/.test(x.textContent)); if (c) c.click(); }, 250);
+  }
+})();
+</script>
+</body>
+</html>

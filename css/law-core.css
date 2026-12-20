@@ -26,9 +26,9 @@
 .law .obt .obs-bubble::before { border-top-color: var(--line); border-inline-start-color: transparent; border-inline-end-color: transparent; }
 .law .obt .obs-bubble::after { border-top-color: var(--snow); border-inline-start-color: transparent; border-inline-end-color: transparent; margin-top: -3px; margin-inline-start: 0; }
 .law .obt-duo { width: min(230px, 60vw); height: auto; margin-top: 18px; }
-.law .dv { display: inline-block; position: relative; width: .62em; height: .62em; vertical-align: middle; margin: 0 .04em; }
-.law .dv::before { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: .11em; margin-top: -.055em; border-radius: .06em; background: currentColor; }
-.law .dv::after { content: ""; position: absolute; left: 50%; top: 0; width: .15em; height: .15em; margin-left: -.075em; border-radius: 50%; background: currentColor; box-shadow: 0 .47em 0 currentColor; }
+.law .dv, .lfo-fly .dv { display: inline-block; position: relative; width: .62em; height: .62em; vertical-align: middle; margin: 0 .04em; }
+.law .dv::before, .lfo-fly .dv::before { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: .11em; margin-top: -.055em; border-radius: .06em; background: currentColor; }
+.law .dv::after, .lfo-fly .dv::after { content: ""; position: absolute; left: 50%; top: 0; width: .15em; height: .15em; margin-left: -.075em; border-radius: 50%; background: currentColor; box-shadow: 0 .47em 0 currentColor; }
 .law .fr { display: inline-flex; flex-direction: column; align-items: center; vertical-align: middle; line-height: 1.02; font-size: .8em; margin: 0 .08em; }
 .law .fr b { display: block; font-weight: inherit; }
 .law .fr i { display: block; align-self: stretch; height: .11em; min-height: 2px; margin: .1em -.12em; border-radius: 2px; background: currentColor; }

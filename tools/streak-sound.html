@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>صوت شاشة الستريك</title>
+<style>
+  @font-face { font-family: "Baloo Bhaijaan 2"; src: url("../qudrat/assets/baloo-bhaijaan-2.woff2") format("woff2"); font-weight: 400 800; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: "Baloo Bhaijaan 2", system-ui, sans-serif; background: #f4f4f4; color: #3c3c3c; }
+  header { max-width: 1240px; margin: 0 auto; padding: 20px 24px 4px; }
+  h1 { margin: 0 0 4px; font-size: 26px; }
+  .lead { margin: 0; color: #777; font-size: 15px; line-height: 1.7; }
+  .wrap { display: flex; gap: 22px; padding: 14px 24px 24px; align-items: flex-start; flex-wrap: wrap; justify-content: center; max-width: 1240px; margin: 0 auto; }
+  .col { width: 340px; display: flex; flex-direction: column; gap: 10px; }
+  .side { width: 400px; max-width: 100%; }
+  .tag { font-size: 18px; font-weight: 800; display: flex; align-items: center; gap: 8px; }
+  .tag i { width: 12px; height: 12px; border-radius: 50%; display: inline-block; }
+  .phone { width: 340px; height: 690px; border: 10px solid #222; border-radius: 38px; overflow: hidden; background: #fff; position: relative; }
+  .phone iframe { width: 390px; height: 792px; border: 0; transform: scale(.82); transform-origin: top right; position: absolute; top: 0; right: 0; }
+  button { font: inherit; font-weight: 700; font-size: 16px; padding: 11px 16px; border-radius: 14px; border: 2px solid #e5e5e5;
+    border-bottom-width: 4px; background: #fff; color: #3c3c3c; cursor: pointer; width: 100%; }
+  button.go { background: #58cc02; border-color: #46a302; color: #fff; }
+  button:active { border-bottom-width: 2px; transform: translateY(2px); }
+  .card { background: #fff; border: 2px solid #e5e5e5; border-radius: 16px; padding: 12px 14px; margin-bottom: 12px; }
+  .card h2 { margin: 0 0 8px; font-size: 17px; }
+  ol { margin: 0; padding-inline-start: 22px; line-height: 1.75; font-size: 15px; }
+  code { direction: ltr; unicode-bidi: isolate; background: #f2f2f2; padding: 0 5px; border-radius: 5px; font-size: 13px; }
+  .log { font-size: 14px; line-height: 1.75; min-height: 26px; }
+  .log .row { display: flex; justify-content: space-between; gap: 8px; border-bottom: 1px solid #f0f0f0; }
+  .log .ok { color: #58a700; font-weight: 800; }
+  .log .bad { color: #ea2b2b; font-weight: 800; }
+  .log .mut { color: #999; }
+  /* the timeline: time runs left to right, as the waveform does */
+  .tl { direction: ltr; position: relative; height: 128px; background: #fafafa; border-radius: 10px; margin-top: 6px; font-size: 11.5px; overflow: hidden; }
+  .tl .lane { position: absolute; left: 0; right: 0; height: 22px; }
+  .tl .lane b { position: absolute; top: 0; height: 22px; border-radius: 6px; color: #fff; font-weight: 700; display: flex; align-items: center; justify-content: flex-end; padding: 0 6px; white-space: nowrap; overflow: hidden; direction: rtl; }
+  .tl .mark { position: absolute; top: 0; bottom: 0; width: 2px; background: #ff9600; }
+  .tl .mark span { position: absolute; top: 2px; left: 4px; color: #ff9600; font-weight: 800; white-space: nowrap; direction: rtl; }
+  .tl .dot { position: absolute; width: 12px; height: 12px; border-radius: 50%; margin-left: -6px; border: 2px solid #fff; }
+  .tl .ax { position: absolute; bottom: 2px; color: #aaa; transform: translateX(-50%); }
+  .wave canvas { width: 100%; height: 76px; display: block; background: #fafafa; border-radius: 10px; direction: ltr; }
+  .key { font-size: 13px; color: #777; margin-top: 6px; line-height: 1.8; }
+  .key i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; vertical-align: -1px; margin-inline: 4px 2px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>صوت النار في شاشة الستريك</h1>
+  <p class="lead">ارفع صوت جهازك واضغط «شغّل» تحت أي جوال، واحد بعد الثاني. الاثنين التطبيق نفسه. العملة ما تغيّرت، اللي تغيّر صوت النار بس.</p>
+</header>
+<div class="wrap">
+  <div class="col">
+    <div class="tag"><i style="background:#afafaf"></i>قبل</div>
+    <div class="phone"><iframe id="phB" allow="autoplay" title="قبل"></iframe></div>
+    <button data-p="B">شغّل «قبل»</button>
+    <div class="tl" id="tlB"></div>
+    <div class="card"><div class="log" id="logB">اضغط «شغّل».</div></div>
+  </div>
+  <div class="col">
+    <div class="tag"><i style="background:#58cc02"></i>بعد</div>
+    <div class="phone"><iframe id="phA" allow="autoplay" title="بعد"></iframe></div>
+    <button class="go" data-p="A">شغّل «بعد»</button>
+    <div class="tl" id="tlA"></div>
+    <div class="card"><div class="log" id="logA">اضغط «شغّل».</div></div>
+  </div>
+  <div class="side">
+    <div class="card">
+      <h2>وش تسمع</h2>
+      <ol>
+        <li>الصوت فيه نغمات تطلع وحدة فوق الثانية، وبعدها <b>ضربة</b> ولمعتين.</li>
+        <li><b>قبل:</b> الصوت كان يبدأ مع الانفجار، فالنغمات تطلع والنار خلصت، والضربة تجي بعد الانفجار بـ<b>١٫٣ ثانية</b> والعملة طايرة.</li>
+        <li><b>بعد:</b> الصوت يبدأ مع أول إطار للنار ويعلى مع الجمرة وهي تولّع. النغمات تطلع وهي تلفّ وتتشحن، و<b>الضربة على الانفجار</b>: بعده بـ<b>٢ مللي ثانية</b>.</li>
+        <li>اللمعة الأولى مع الشعلة وهي تكبر (+٥٧)، والثانية مع رجعة تمايلها (+١٨٧).</li>
+        <li>الصوت يخلص قبل ما تنرمي العملة. العملة وضربتها مثل ما هي: مع نزولها.</li>
+      </ol>
+    </div>
+    <div class="card wave">
+      <h2>الملف: <code>streak-celebration</code> <span id="d1" style="color:#999;font-size:14px"></span></h2>
+      <canvas id="w1"></canvas>
+      <div class="key"><i style="background:#afafaf"></i>من وين كان يبدأ (٠٫٤ ث) <i style="background:#58cc02"></i>من وين يبدأ الحين (٠٫٧٨ ث) <i style="background:#ff4b4b"></i>الضربة (١٫٨١٥ ث) <i style="background:#ffc800"></i>اللمعتين</div>
+    </div>
+    <div class="card">
+      <h2>جوال بطيء</h2>
+      <ol>
+        <li>على جوال أبطأ بستّ مرات: الضربة بعد الانفجار بـ<b>١ مللي ثانية</b>.</li>
+        <li>لو علّق الجوال ٣٠٠ مللي ثانية والنار شغّالة: التطبيق يتأكد قبل الانفجار بـ١٠٠ مللي ثانية ويعدّل مكان الصوت في جزئه الهادي، فالضربة تجي بعد الانفجار بـ<b>١٣ مللي ثانية</b>.</li>
+      </ol>
+    </div>
+  </div>
+</div>
+<script>
+(function () {
+  const ar = n => String(n).replace(/\d/g, d => '٠١٢٣٤٥٦٧٨٩'[d]);
+  const CEL = 2.985, COIN = 2.873;                 /* the two files' lengths, which name them in the log */
+  const HIT = 1.815, SPK = [1.87, 2.0];            /* streak-celebration: its hit and its sparkles, seconds into the file */
+  const COIN_HIT = .45;                            /* streak-charge's hit */
+  let ctx = null, buf = null;
+  const actx = () => (ctx || (ctx = new (window.AudioContext || window.webkitAudioContext)()));
+  fetch('../assets/sounds/bri/streak-celebration.mp3').then(r => r.arrayBuffer()).then(b => actx().decodeAudioData(b)).then(b => { buf = b; drawWave(); });
+
+  function drawWave() {
+    const cv = document.getElementById('w1'), W = cv.clientWidth * 2, H = cv.clientHeight * 2, g = cv.getContext('2d');
+    cv.width = W; cv.height = H; const d = buf.getChannelData(0), step = Math.max(1, Math.floor(d.length / W));
+    g.fillStyle = '#afafaf';
+    for (let x = 0; x < W; x++) { let m = 0; for (let i = x * step; i < (x + 1) * step && i < d.length; i++) m = Math.max(m, Math.abs(d[i])); const h = Math.max(1, m * H * .9); g.fillRect(x, (H - h) / 2, 1, h); }
+    const at = (s, c, w) => { g.fillStyle = c; g.fillRect(Math.round(s / buf.duration * W) - w / 2, 0, w, H); };
+    at(.4, '#8a8a8a', 4); at(.782, '#58cc02', 5); at(HIT, '#ff4b4b', 5); SPK.forEach(s => at(s, '#ffc800', 4));
+    document.getElementById('d1').textContent = ar(buf.duration.toFixed(2)) + ' ث';
+  }
+
+  /* the timeline, in ms from the screen opening, with the burst at 1033 (frame 62 of the flame) */
+  const MS = 3700, X = ms => (ms / MS * 100).toFixed(2) + '%';
+  function timeline(id, s) {
+    const lane = (top, a, b, col, txt) => `<div class="lane" style="top:${top}px"><b style="left:${X(a)};width:calc(${X(b)} - ${X(a)});background:${col}">${txt}</b></div>`;
+    const dot = (top, ms, col) => `<div class="dot" style="top:${top + 5}px;left:${X(ms)};background:${col}"></div>`;
+    let h = '';
+    h += lane(22, 50, 1017, '#ff9600', 'الجمرة تولّع وتلفّ') + lane(22, 1033, 1600, '#ff4b00', 'الشعلة');
+    if (s.coin) h += lane(22, s.coin, s.coin + 600, '#1cb0f6', 'العملة');
+    h += lane(56, s.start, Math.min(MS, s.start + (2.6 - s.from) * 1000), s.col, 'صوت النار');
+    h += dot(56, s.start + (HIT - s.from) * 1000, '#ff4b4b') + SPK.map(p => dot(56, s.start + (p - s.from) * 1000, '#ffc800')).join('');
+    if (s.coin) h += lane(90, s.coin + 150, s.coin + 150 + 1300, '#84d8ff', 'صوت العملة') + dot(90, s.coin + 150 + COIN_HIT * 1000, '#ff4b4b');
+    h += `<div class="mark" style="left:${X(1033)}"><span>الانفجار</span></div>`;
+    for (let t = 0; t <= 3500; t += 500) h += `<div class="ax" style="left:${X(t)}">${ar((t / 1000).toFixed(1))}</div>`;
+    document.getElementById(id).innerHTML = h;
+  }
+  timeline('tlB', { start: 933, from: .4, col: '#afafaf', coin: 2163 });
+  timeline('tlA', { start: 3, from: .782, col: '#58cc02', coin: 2163 });
+
+  /* each phone: every sound it starts, and where its hit lands against the flame's burst */
+  const P = { A: { ph: document.getElementById('phA'), log: 'logA' }, B: { ph: document.getElementById('phB'), log: 'logB', before: true } };
+  function hook(p) {
+    const w = p.ph.contentWindow; if (!w || !w.AudioBufferSourceNode || !w.STREAKFLAME || w.__hooked) return; w.__hooked = true;
+    const SF = w.STREAKFLAME, play = SF.play;
+    SF.play = (cv, o) => {
+      o = o || {}; const on = o.onFrame; let prev = null, t0 = 0, f0 = 0;
+      if (on) o.onFrame = f => { const t = w.performance.now(); if (!t0) { t0 = t; f0 = f; }
+        if (!p.burst && f >= SF.POP) { p.burst = prev ? prev.t + (t - prev.t) * (SF.POP - prev.f) / (f - prev.f) : t; show(p); }
+        /* «قبل» is the app's code until today, its own rule: the file .4s in, once the flame's frames say the burst is 100ms off */
+        const per = f > f0 + 4 ? (t - t0) / (f - f0) : 1000 / 60;
+        if (p.before && p.armed && !p.rang && (SF.POP - f) * per <= 100) { p.rang = true; p.own = true; try { w.__QI.snd('streak-open', null, undefined, undefined, .4); } catch (e) {} p.own = false; }
+        prev = { t, f }; on(f); };
+      return play(cv, o);
+    };
+    const orig = w.AudioBufferSourceNode.prototype.start;
+    w.AudioBufferSourceNode.prototype.start = function (when, off) {
+      const dur = this.buffer ? this.buffer.duration : 0, isCel = Math.abs(dur - CEL) < .02;
+      if (p.before && isCel && !p.own) return;           /* «قبل»: today's fire sound is not played; the old one above is */
+      if (p.armed) { p.rows.push({ t: w.performance.now(), dur, off: off || 0 }); show(p); }
+      return orig.apply(this, arguments);
+    };
+  }
+  function show(p) {
+    const el = document.getElementById(p.log);
+    if (!p.rows.length) { el.textContent = 'ما اشتغل شي بعد.'; return; }
+    const ms = v => (v >= 0 ? '+' : '−') + ar(Math.abs(Math.round(v)));
+    el.innerHTML = p.rows.slice().sort((a, b) => a.t - b.t).map(r => {
+      const cel = Math.abs(r.dur - CEL) < .02, coin = Math.abs(r.dur - COIN) < .02;
+      const name = cel ? 'صوت النار' : coin ? 'صوت العملة' : 'صوت ' + ar(r.dur.toFixed(2)) + ' ث';
+      let land = '<span class="mut">…</span>';
+      if (p.burst && cel) { const d = r.t + (HIT - r.off) * 1000 - p.burst; land = `<span class="${Math.abs(d) <= 20 ? 'ok' : 'bad'}">ضربته ${ms(d)} م ث من الانفجار</span>`; }
+      if (p.burst && coin) { const d = r.t + (COIN_HIT - r.off) * 1000 - p.burst; land = `<span class="mut">ضربتها ${ms(d)} م ث من الانفجار</span>`; }
+      return `<div class="row"><span>${name}${r.off ? ' (من ' + ar(r.off.toFixed(2)) + ' ث)' : ''}</span>${land}</div>`;
+    }).join('');
+  }
+  Object.values(P).forEach(p => {
+    p.rows = [];
+    /* every sound decoded and the coin's runtime loaded as the phone loads, as a lesson does before any streak screen, so the first press is the real one */
+    p.ph.addEventListener('load', () => setTimeout(() => { try { p.ph.contentWindow.__QI.warmStreak(); } catch (e) {} hook(p); }, 300));
+    p.ph.src = '../preview.html?t=' + Date.now() + '#path';
+  });
+  document.querySelectorAll('button[data-p]').forEach(b => b.onclick = () => {
+    const p = P[b.dataset.p], w = p.ph.contentWindow; if (!w || !w.A || !w.A.debugStreak) return;
+    Object.values(P).forEach(q => { try { q.ph.contentWindow.document.querySelectorAll('.streak-veil').forEach(v => v.remove()); } catch (e) {} });
+    hook(p); p.rows = []; p.burst = 0; p.rang = false; p.armed = true; show(p);
+    w.A.debugStreak(7);
+  });
+})();
+</script>
+</body>
+</html>

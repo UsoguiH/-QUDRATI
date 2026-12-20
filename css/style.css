@@ -2938,6 +2938,10 @@ sub.pw { vertical-align: -.3em; }
 .ch-spk.k1 { top: 8px; left: 11px; }
 .ch-spk.k2 { top: 10px; right: 13px; }
 .ch-spk.k3 { bottom: 11px; right: 62px; }
+/* a typed answer while it plays Duolingo's typed answer (typedFx in app.js): over the slab, its band under its digits */
+.td-go { z-index: 1; }
+/* its sparkles under its digits, as its band is: in a narrow tile they sat on the number and cut it */
+.td-go > .ad-sp { z-index: -1; }
 
 /* the liquid crest on the lip of the correct-answer sheet — the sheet's own
    top edge becomes the wave, so the rounded corners come off while it is up */
@@ -4245,7 +4249,10 @@ body:has(.ask-veil, .method-veil, .chest-veil, .streak-veil, .lesson-pop-veil, .
    ------------------------------------------------------------
    One flat PNG per emotional state plus a small motion layer. Not Rive, not
    Lottie, not a layered SVG rig — the states are art, and only the entrance
-   is animated.
+   is animated. The exceptions are where the owner's boy plays in Rive over
+   the picture (the owner's asks, 2026-12-10): the win screen (`.wv-boy`),
+   «قانون جديد»'s card (`.obs-rv`), the mock home and the first run
+   (`.boy-rv`).
 
    HE CAN NEVER BE MIRRORED. `transform: scaleX(-1)` reverses the قدرات on his
    book, and reversed Arabic is not a stylistic choice, it is a typo the whole
@@ -4261,6 +4268,14 @@ body:has(.ask-veil, .method-veil, .chest-veil, .streak-veil, .lesson-pop-veil, .
 .mascot.bob      { animation: mascotBob 2.4s ease-in-out infinite; }
 .mascot.bob-fast { animation: mascotBob .9s ease-in-out infinite; }   /* urgency = tempo, not new art */
 .mascot.shake    { animation: mascotShake .4s ease; }
+/* the boy's slot (boySlot): the placement's class sets its height, the slot keeps the picture's square, and the boy stands
+   contained in it over the picture, which stays until he has drawn */
+.boy-rv { position: relative; display: block; aspect-ratio: 1; }
+.boy-rv > img, .boy-rv > canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.boy-rv > img { object-fit: contain; }
+.boy-rv > canvas { opacity: 0; }
+.boy-rv.on > canvas { opacity: 1; }
+.boy-rv.on > img { visibility: hidden; }
 
 @keyframes mascotPop {
   from { transform: translateY(14px) scale(.72); opacity: 0; }
@@ -4414,6 +4429,8 @@ body:has(.ask-veil, .method-veil, .chest-veil, .streak-veil, .lesson-pop-veil, .
 .ln-tag.recall { background: var(--blue-light); color: var(--blue-dk); }
 .ln-tag img { display: block; }
 .ln-q { font-size: 22px; font-weight: 700; line-height: 1.5; color: var(--ink); margin: 0 0 14px; text-wrap: pretty; }
+.ln-q.has-sub { margin-bottom: 2px; }
+.ln-sub { font-size: 16px; font-weight: 700; line-height: 1.5; color: var(--gray); margin: 0 0 14px; }
 .ln-hl { font-weight: 800; color: var(--blue-dk); background: var(--blue-light); border-radius: 8px; padding: 0 6px; }
 .ln-big {
   font-size: 28px; font-weight: 800; line-height: 1.5; text-align: center; color: var(--ink);
@@ -4509,6 +4526,7 @@ body:has(.ask-veil, .method-veil, .chest-veil, .streak-veil, .lesson-pop-veil, .
 .ln-choices.ch-grid.n3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 @media (max-width: 340px) { .ln-choices.ch-grid.n3 .choice { font-size: 16px; padding-inline: 4px; } }
 .screen-session .ln-choices.ch-grid .choice { justify-content: center; text-align: center; font-size: 25px; font-weight: 700; min-height: 68px; }
+.screen-session .ln-choices.ch-grid.ch-cmp .choice { font-size: 17px; min-height: 58px; padding-inline: 8px; line-height: 1.35; }
 .screen-session .ln-choices .choice .ch-txt { line-height: 1.4; }
 .screen-session .ln-tf .choice { flex-direction: column; gap: 4px; min-height: 92px; font-size: 21px; }
 .tf-ico {
@@ -4687,7 +4705,8 @@ body:has(.ask-veil, .method-veil, .chest-veil, .streak-veil, .lesson-pop-veil, .
   font: inherit; font-size: 25px; font-weight: 700; color: var(--ink);
 }
 .ln-key:active { transform: translateY(2px); border-bottom-width: 2px; }
-.ln-key.del { color: var(--gray); font-size: 21px; }
+.ln-key.del { display: grid; place-items: center; color: var(--gray-icon); font-size: 21px; }
+.ln-key.del .ln-del { width: 30px; height: 26px; display: block; }
 /* a short phone (320×568) fits the whole keypad above the bar */
 @media (max-height: 640px) {
   .ln-pad { gap: 6px; margin-top: 8px; }
@@ -4709,6 +4728,23 @@ body:has(.ask-veil, .method-veil, .chest-veil, .streak-veil, .lesson-pop-veil, .
 .ln-pr.bad { background: var(--red-bg); border-color: var(--red); color: var(--red-dk2); }
 .ln-pr.gone { background: #fff; border-color: var(--line); color: var(--line); }
 .ln-pr.gone .ln-hl { background: transparent; color: var(--line); }
+/* «ما قيمة المجموع؟» with ten numbers (pairup, A.lPu): the sum as written, the numbers as Match tiles, «= ؟» counting up under it */
+.pu-eq { margin-top: 18px; display: flex; flex-direction: column; align-items: center; gap: 14px; }
+.pu-row { display: flex; align-items: center; justify-content: center; gap: 4px; }
+.pu-row.pu-end { gap: 8px; margin-top: 12px; }
+.ln-area .ln-pr.pu-n, .fl-big .ln-area .ln-pr.pu-n { min-height: 0; min-width: 2.25em; padding: .4em .26em .34em; border-radius: 14px;
+  font-size: min(24px, 5.7vw); font-weight: 800; line-height: 1.2; transform-origin: 50% 100%; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+.pu-op { flex: none; font-size: min(24px, 5.7vw); font-weight: 800; color: var(--gray-icon); line-height: 1; }
+.pu-sum { display: inline-grid; place-items: center; min-width: 3.3em; padding: .26em .5em .22em; border-radius: 12px; border: 2px dashed var(--gray-icon);
+  font-size: min(28px, 6.8vw); font-weight: 800; line-height: 1.2; color: var(--gray-icon); transition: background-color .12s, border-color .12s, color .12s; }
+.pu-sum.on { border-style: solid; border-bottom-width: 4px; border-color: var(--blue-border); background: var(--blue-light); color: var(--blue-dk); }
+.pu-sum.ok { border-style: solid; border-bottom-width: 4px; border-color: var(--green); background: var(--green-bg); color: var(--green-dk); }
+@media (max-height: 600px) {
+  .pu-eq { margin-top: 6px; gap: 8px; }
+  .pu-row.pu-end { margin-top: 4px; }
+  .ln-area .ln-pr.pu-n, .fl-big .ln-area .ln-pr.pu-n { padding: .26em .22em .2em; border-radius: 12px; }
+  .pu-sum { padding: .16em .5em .12em; }
+}
 
 /* the sheet's teaching lines */
 .ln-fb-note { font-size: 15.5px; font-weight: 700; color: var(--green-dk); line-height: 1.6; margin: -4px 0 4px; }
@@ -4734,6 +4770,13 @@ body:has(.ask-veil, .method-veil, .chest-veil, .streak-veil, .lesson-pop-veil, .
 :root[data-motion="reduced"] .ln-kick, :root[data-motion="reduced"] .ln-tag, :root[data-motion="reduced"] .ln-blank.filled,
 :root[data-motion="reduced"] .ln-line .ln-tile, :root[data-motion="reduced"] .win-steps i,
 :root[data-motion="reduced"] .ln-pr.bad, :root[data-motion="reduced"] .ln-caret { animation: none; }
+/* four pairs on a short phone (lesson 1's «نفس الأرقام» match) read at full size rather than zoomed to 80% */
+@media (max-height: 600px) {
+  .ln-pairs { gap: 10px; margin-top: 8px; }
+  .ln-col { gap: 8px; }
+  .ln-pr { min-height: 50px; padding: 6px 8px; }
+  .ln-sub { margin-bottom: 6px; font-size: 15px; }
+}
 
 /* «كم تعرف عن القسم الكمي؟» — three cards, one pick, then المتابعة */
 .lv-screen { justify-content: flex-start; padding-top: 56px; }
@@ -5460,8 +5503,12 @@ body:has(.ask-veil, .method-veil, .chest-veil, .streak-veil, .lesson-pop-veil, .
 .wv-rive { position: absolute; left: 0; top: 0; width: 100%; height: 100%; display: block; opacity: 0; }
 .wn.rv-on .wv-rive { opacity: 1; }
 .wv-fh { position: absolute; left: 0; top: 0; transform-origin: 50% 50%; z-index: 1; will-change: transform; pointer-events: none; }
-.wv-fh-in { width: 100%; height: 100%; }
+.wv-fh-in { position: relative; width: 100%; height: 100%; }
 .wv-qd { width: 100%; height: 100%; }
+/* the owner's boy in Rive (wbLoad) over فهيم's picture, which stays until he has drawn */
+.wv-boy { position: absolute; inset: 0; width: 100%; height: 100%; display: block; opacity: 0; }
+.wv-fh.boy .wv-boy { opacity: 1; }
+.wv-fh.boy .wv-qd { visibility: hidden; }
 .complete h1.wv-title, .wv-sub { position: absolute; left: 16px; right: 16px; margin: 0; translate: 0 -50%; text-align: center; }
 .complete h1.wv-title { font-size: 30px; line-height: 1.15; font-weight: 800; letter-spacing: 0; color: var(--gold); text-shadow: none; }
 .wv-sub { font-size: 19px; font-weight: 700; line-height: 1.35; color: var(--gray); text-wrap: balance; }
@@ -5728,6 +5775,266 @@ html:has(.fail-scene), body:has(.fail-scene) { overflow-x: clip; }
 .screen-session:has(.rf-chk):has(.feedback.good.show) .q-area > #rfHint { visibility: hidden; }
 @media (max-height: 700px) { .screen-session:has(.rf-chk):has(.feedback.good.show) .q-area > .rf-q { visibility: hidden; } }
 
+/* ---------- the Duolingo flow (FLOW in app.js: node 1, lessons 1 and 2) ---------- */
+/* the level over a step, as Duolingo's badges: «مفهوم جديد» purple, an easier step blue */
+.ln-tag.fresh { background: var(--purple-tint); color: var(--purple-dk); }
+.ln-tag.easier { background: var(--blue-light); color: var(--blue-dk); }
+/* «خطأ سابق» as a badge (2026-12-07; our own drawing and motion, timed by eye on Duolingo's question
+   badge): the disc pops from a third of its size past full and back, its sign turns in (the mistakes' arrow on the gate
+   screen's own spin, lgSpinIn), the word rises beside it */
+.ln-tag.qb { background: none; padding: 0; gap: 9px; font-size: 18px; letter-spacing: 0; animation: qbWord .33s cubic-bezier(.4, 0, .2, 1) .05s backwards; }
+.ln-tag.qb.again { color: var(--orange); }
+.qb-ic { width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; flex: none; color: #fff; animation: qbPop .46s linear backwards; }
+.qb.again .qb-ic { background: var(--orange); }
+.qb-gl { display: grid; place-items: center; }
+.qb.again .qb-gl { animation: lgSpinIn .9s cubic-bezier(.3, 1.25, .5, 1) .04s backwards; }
+.qb-gl svg { width: 19px; height: 19px; display: block; }
+@keyframes qbPop { 0% { transform: scale(.35); opacity: .35; } 26% { transform: scale(1.12); opacity: 1; } 62% { transform: scale(.94); } 100% { transform: none; } }
+@keyframes qbWord { from { opacity: 0; translate: 0 8px; } }
+:root[data-motion="reduced"] .qb-ic, :root[data-motion="reduced"] .qb-gl { animation: none; }
+.ln-area .choice sup.pw, .ln-big sup.pw { font-size: .6em; }
+
+/* one blank inside the line, as wide as its answer (Duolingo's TypeFill `blankElement`) */
+.ln-eqline { white-space: nowrap; }
+.ln-slot {
+  display: inline-flex; align-items: center; justify-content: center; vertical-align: middle;
+  min-width: calc(var(--ch, 2) * .62em + 18px); height: 1.5em; margin: 0 .1em; padding: 0 8px;
+  border: 2px dashed var(--gray-icon); border-radius: 12px; background: var(--surface-hover);
+  color: var(--blue-dk); line-height: 1; transition: border-color .15s, background-color .15s, color .15s;
+}
+.ln-slot.live { border-style: solid; border-color: var(--blue-border); background: var(--blue-light); }
+.ln-slot .ln-caret { height: .9em; }
+.ln-slot.right { border-style: solid; border-color: var(--green-pale); background: var(--green-bg); color: var(--green-dk); }
+.ln-slot.wrong { border-style: solid; border-color: var(--red); background: var(--red-bg); color: var(--red-dk2); }
+.ln-slot.close, .ln-area .choice.close { border-color: var(--blue); background: var(--blue-light); color: var(--blue-dk); }
+
+/* «اختر الاثنين»: a tick box in each card's corner */
+.screen-session .ln-choices.ln-multi .choice { font-size: 21px; padding-top: 24px; }
+.mc-box {
+  position: absolute; top: 8px; inset-inline-start: 8px; z-index: 2; width: 20px; height: 20px; border-radius: 6px;
+  display: grid; place-items: center; border: 2px solid var(--line); background: #fff; color: #fff;
+  transition: background-color .12s, border-color .12s;
+}
+.mc-box svg { width: 14px; height: 14px; opacity: 0; }
+.ln-multi .choice.sel .mc-box { background: var(--blue); border-color: var(--blue); }
+.ln-multi .choice.correct .mc-box { background: var(--green); border-color: var(--green); }
+.ln-multi .choice.wrong .mc-box { background: var(--red); border-color: var(--red); }
+.ln-multi .choice.sel .mc-box svg, .ln-multi .choice.correct .mc-box svg, .ln-multi .choice.wrong .mc-box svg { opacity: 1; }
+
+/* the pairs made inside the sum: a number, then its partner; each pair keeps its own colour and writes its sum under the line */
+/* lesson 2's sums whose pairs light up once answered (grpReveal): each number keeps its padding from the start */
+.gp { display: inline-block; padding: 0 6px; border-radius: 10px; transition: background-color .2s, color .2s; }
+.gp-w { display: inline-block; white-space: nowrap; }
+.gp-op { display: inline-block; margin-inline: 5px; }
+.gp.on.c1 { background: var(--green-bg); color: var(--green-dk); }
+.gp.on.c2 { background: var(--blue-light); color: var(--blue-dk); }
+.gp.on.c3 { background: var(--purple-tint); color: var(--purple-dk); }
+.ln-big.gp-line { letter-spacing: 0; }
+/* the sum stays on one line, sized by the phone's width: four numbers of two digits, or of three (the thousands) a size down */
+.screen-session.fl-big .ln-area .ln-big.gp-line { white-space: nowrap; font-size: min(32px, 8.2vw); }
+.screen-session.fl-big .ln-area .ln-big.gp-line.gp-3 { font-size: min(30px, 7vw); }
+.gp-3 .gp { padding: 0 4px; }
+.gp-made { display: flex; justify-content: center; align-items: center; gap: 6px; min-height: 36px; margin: -8px 0 10px; }
+.gp-chip { padding: 2px 12px; border-radius: 999px; font-size: 19px; font-weight: 800; animation: slIn .4s cubic-bezier(.4, 0, .2, 1) backwards; }
+.gp-chip.c1 { background: var(--green-bg); color: var(--green-dk); }
+.gp-chip.c2 { background: var(--blue-light); color: var(--blue-dk); }
+.gp-chip.c3 { background: var(--purple-tint); color: var(--purple-dk); }
+.gp-plus { font-size: 20px; font-weight: 800; color: var(--gray); animation: slIn .4s cubic-bezier(.4, 0, .2, 1) backwards; }
+.gp-plus.gp-eq { color: var(--ink); margin-inline-start: 2px; }
+.gp-plus.gp-eq b { color: var(--green-dk); }
+/* six numbers against one: the first value takes the room it needs and breaks into two even lines */
+/* six numbers against one: the boxes stand one over the other so the sum stays on one line (the user, 2026-12-20, on it broken in
+   two rows: «dont make it two rows») */
+.cmp-wrap.cmp-long { flex-direction: column; gap: 16px; margin-top: 14px; }
+.cmp-wrap.cmp-long .cmp-box { position: relative; padding: 10px 10px 6px; }
+/* each box names itself on its top border, so the names cost no height */
+.cmp-wrap.cmp-long .cmp-t { position: absolute; top: -10px; inset-inline-start: 12px; margin: 0; padding: 0 6px; background: #fff; line-height: 18px; }
+.cmp-wrap.cmp-long .cmp-v { white-space: nowrap; line-height: 1.45; font-size: min(22px, 5.6vw); }
+.cmp-wrap.cmp-long .gp { padding: 0 4px; }
+.cmp-wrap .cmp-v.gp-tot { color: var(--green-dk); transition: color .2s; }
+.cmp-wrap.cmp-long .gp-op { margin-inline: 3px; }
+
+/* «المس العملية اللي تبدأ فيها» (`touch`): the line's signs are the buttons, a dash a round over it; a wrong tap (or a wrong
+   pair in a «وصّل» with hints) says where to start on the red line under it (`.tc-why`) */
+.tc-dots { display: flex; justify-content: center; gap: 6px; margin: 0 0 8px; }
+.tc-dots i { width: 26px; height: 6px; border-radius: 3px; background: var(--line); transition: background-color .25s; }
+.tc-dots i.on { background: var(--green); }
+.tc-expr { display: flex; flex-wrap: nowrap; justify-content: center; align-items: center; gap: 6px; padding: 18px 10px; font-size: 30px; font-weight: 800; white-space: nowrap; }
+.tc-expr.in { animation: slRise .3s cubic-bezier(.14, .76, 0, 1); }
+.tc-t { color: var(--ink); }
+.tc-t.br { color: var(--gray); font-weight: 700; }
+/* «المس شريك العدد الأزرق»: the numbers are the chips, in ink; the one whose partner is asked is blue and still. Its hint
+   takes two lines, and their room (and the box's 10px above and below) is kept from the start, so a miss never re-fits it */
+/* the Duolingo flow's lessons at Duolingo Math's size (the user, 2026-12-05, on «المس شريك العدد الأزرق»: «make the UI here
+   bigger like duomath … it is very very small»): the line, the numbers to touch and pair, the Match tiles and the answer cards */
+/* the steps line and the keypad line keep their size: the steps fill their screen, and the keypad takes the room */
+.fl-big .ln-big:not(.sl-expr):not(.ln-eqline) { font-size: 32px; padding: 20px 12px; }
+.fl-big .ln-big.fs-m:not(.sl-expr):not(.ln-eqline) { font-size: 27px; }
+.fl-big .ln-big.fs-s:not(.sl-expr):not(.ln-eqline) { font-size: 22px; }
+.fl-big .tc-expr { padding: 22px 8px; }
+.fl-big .ln-pairs { gap: 14px; }
+.fl-big .ln-col { gap: 12px; }
+.fl-big .ln-pr { min-height: 64px; border-radius: 16px; font-size: 24px; font-weight: 800; }
+.screen-session.fl-big .ln-choices.ch-grid .choice { min-height: 84px; font-size: 30px; }
+.screen-session.fl-big .ln-choices.ch-grid.n2 .choice { min-height: 96px; }
+.screen-session.fl-big .ln-choices.ch-grid.ch-cmp .choice { min-height: 64px; font-size: 18px; }
+/* the steps' two answers keep the regular card: the finished steps above them need the room */
+.screen-session.fl-big .lt-steps .ln-choices.ch-grid.ch-grid .choice { min-height: 68px; font-size: 25px; }
+@media (max-height: 600px) { .screen-session.fl-big .lt-steps .ln-choices.ch-grid.ch-grid .choice { min-height: 56px; font-size: 22px; } }
+/* Duolingo Math's answer tiles (the user, 2026-12-19: «make new version with duoilngo math big buttons»), read from its own
+   files: ProductSelectView lays short answers in one row, each weight(1) and aspectRatio(1), spacedBy 12; each card is
+   MathClickableCard (OutlineButton: border 2, lip 4, Snow face, Swan lip, corner 16, padding 16). So: squares in one
+   row, two, three or four of them, the number in the middle. Two would be 170px squares on a phone; they stop at 150 */
+.screen-session.fl-big .ln-choices.ch-grid.dm-sq { --sq: 150px; gap: 12px; justify-content: center; grid-template-columns: repeat(2, minmax(0, var(--sq))); }
+.screen-session.fl-big .ln-choices.ch-grid.dm-sq.n3 { grid-template-columns: repeat(3, minmax(0, var(--sq))); }
+.screen-session.fl-big .ln-choices.ch-grid.dm-sq.n4 { grid-template-columns: repeat(4, minmax(0, var(--sq))); }
+.screen-session.fl-big .ln-choices.ch-grid.dm-sq .choice { aspect-ratio: 1; min-height: 0; padding: 16px 6px; border-radius: 16px; font-size: 32px; justify-content: center; }
+.screen-session.fl-big .ln-choices.ch-grid.dm-sq.n4 .choice { padding-inline: 4px; font-size: 27px; }
+@media (max-height: 660px) { .screen-session.fl-big .ln-choices.ch-grid.dm-sq { --sq: 128px; } .screen-session.fl-big .ln-choices.ch-grid.dm-sq .choice { font-size: 29px; } }
+@media (max-height: 600px) { .screen-session.fl-big .ln-choices.ch-grid.dm-sq { --sq: 104px; gap: 10px; } .screen-session.fl-big .ln-choices.ch-grid.dm-sq .choice { padding-block: 10px; font-size: 26px; } }
+@media (max-height: 660px) {
+  .fl-big .ln-big:not(.sl-expr):not(.ln-eqline) { font-size: 29px; padding: 16px 10px; }
+  .fl-big .ln-pr { min-height: 56px; }
+  .fl-big .ln-col { gap: 10px; }
+  .screen-session.fl-big .ln-choices.ch-grid .choice { min-height: 70px; font-size: 28px; }
+  .screen-session.fl-big .ln-choices.ch-grid.n2 .choice { min-height: 84px; }
+}
+@media (max-height: 600px) {
+  .fl-big .ln-big:not(.sl-expr):not(.ln-eqline) { font-size: 26px; padding: 12px 8px; }
+  .fl-big .tc-expr { padding: 16px 8px; }
+  .fl-big .ln-pairs { gap: 10px; }
+  .fl-big .ln-col { gap: 8px; }
+  .fl-big .ln-pr { min-height: 48px; }
+  .fl-big .ln-big.ln-eqline { padding: 8px; font-size: 24px; }
+  .screen-session.fl-big .ln-choices.ch-grid .choice { min-height: 60px; font-size: 26px; }
+  .screen-session.fl-big .ln-choices.ch-grid.n2 .choice { min-height: 70px; }
+  .screen-session.fl-big .ln-choices.ch-grid.ch-cmp .choice { min-height: 50px; font-size: 16px; }
+}
+.tc-op {
+  position: relative; min-width: 46px; padding: 2px 8px 1px; border-radius: 12px;
+  background: #fff; border: 2px solid var(--line); border-bottom-width: 4px;
+  font: inherit; font-size: 28px; font-weight: 800; color: var(--blue-dk); line-height: 1.25; cursor: pointer;
+  transition: background-color .12s, border-color .12s, color .12s;
+}
+.tc-op:active:not(:disabled) { transform: translateY(2px); border-bottom-width: 2px; margin-top: 2px; }
+.tc-op.bad { background: var(--red-bg); border-color: var(--red); color: var(--red-dk2); }
+.tc-op.ok { background: var(--green-bg); border-color: var(--green-pale); color: var(--green-dk); }
+.tc-op:disabled { cursor: default; }
+/* a power: its number in ink and its small «٢» raised over it, the «٢» the button (the user: the boxed «٤²» read badly) */
+.tc-pw { display: inline-flex; align-items: flex-start; gap: 1px; }
+.tc-exp { min-width: 28px; margin-top: -5px; padding: 0 5px; border-radius: 9px; font-size: 17px; line-height: 1.3; }
+.tc-why { display: flex; justify-content: center; align-items: flex-start; gap: 8px; min-height: 24px; margin-top: 8px; font-size: 15px; font-weight: 700; line-height: 1.5; color: var(--red-dk2); }
+.tc-why:empty { visibility: hidden; }
+.tc-why.go { animation: slRise .26s cubic-bezier(.14, .76, 0, 1); }
+.ln-pairs + .tc-why { margin-top: 12px; }
+/* four pairs on a phone under 720px tall: shorter tiles, a step each time the phone is, so the Match is drawn at its size and
+   not zoomed down (lesson 2 has two) */
+@media (max-height: 720px) { .fl-big .ln-col:has(> :nth-child(4)) { gap: 10px; } .fl-big .ln-col:has(> :nth-child(4)) .ln-pr { min-height: 58px; } }
+@media (max-height: 660px) { .fl-big .ln-col:has(> :nth-child(4)) { gap: 8px; } .fl-big .ln-col:has(> :nth-child(4)) .ln-pr { min-height: 50px; } }
+@media (max-height: 600px) { .fl-big .ln-col:has(> :nth-child(4)) { gap: 6px; } .fl-big .ln-col:has(> :nth-child(4)) .ln-pr { min-height: 40px; padding-block: 4px; font-size: 22px; line-height: 1.2; } }
+/* the six-number comparison on a short phone: its value in tighter lines and its four answers shorter, so it is not zoomed down */
+@media (max-height: 660px) { .cmp-wrap.cmp-long { margin-bottom: 8px; } .cmp-wrap.cmp-long .cmp-v { line-height: 1.3; } .screen-session.fl-big .ln-choices.ch-grid.ch-cmp .choice { min-height: 48px; padding-block: 6px; line-height: 1.3; } }
+@media (max-height: 600px) { .cmp-wrap.cmp-long { gap: 12px; margin: 8px 0 4px; } .cmp-wrap.cmp-long .cmp-box { padding: 7px 8px 3px; } .cmp-wrap.cmp-long .cmp-v { font-size: 17px; line-height: 1.3; } .screen-session.fl-big .ln-choices.ch-grid.ch-cmp .choice { min-height: 36px; padding-block: 3px; } .gp-made { min-height: 30px; margin: -6px 0 6px; } .gp-chip { font-size: 17px; } }
+html[data-motion="reduced"] .tc-expr.in, html[data-motion="reduced"] .tc-why.go { animation: none; }
+
+/* the multi-step: Duolingo's MultiStepChallenge (fragment_math_multi_step.xml). A finished step is its InteractiveStepItem —
+   a green disc with its number in white, then its line, never dimmed — at three quarters of Duolingo's 32 / 20 so the
+   problem stays on one screen; it comes in as Duolingo's does, a fade and a scale from .9 in 500ms (aro.java). The part a
+   step works is its own span, its chip a spread shadow, so cutting the line into parts never moves a letter */
+.ln-area.lt-steps { justify-content: flex-start; --sl-row: 31px; --sl-dot: 22px; }
+.ln-area.lt-steps > .ln-q { margin-bottom: 8px; }
+.sl-expr { position: relative; white-space: nowrap; margin-bottom: 8px; padding: 14px 10px; font-size: 27px; }
+.sl-seg { position: relative; display: inline-block; white-space: pre; }   /* above the value's green, so a «²» beside it is never covered */
+.sl-ghost { position: absolute; display: inline-block; white-space: pre; pointer-events: none; transform-origin: 50% 50%; }
+.sl-part {
+  display: inline-block; position: relative; vertical-align: baseline; border-radius: 6px; background: transparent;
+  box-shadow: 0 0 0 5px transparent, 0 2.5px 0 5px transparent; transition: background-color .4s cubic-bezier(.22, 1, .36, 1), box-shadow .4s cubic-bezier(.22, 1, .36, 1), color .4s cubic-bezier(.22, 1, .36, 1);
+}
+.sl-part.new { background: var(--green-bg); color: var(--green-dk); box-shadow: 0 0 0 5px var(--green-bg), 0 0 0 5px transparent; }
+.sl-hist { display: grid; margin: 0 0 6px; padding: 0 2px; }
+/* the steps done read as a stepper (the user, 2026-12-04, on the numbered discs: «change the UI of this»): a green dot with a
+   tick for each, joined by a line down to the step being asked, whose ring carries its number; each step named in a green pill */
+.sl-done { position: relative; display: none; align-items: center; gap: 9px; height: var(--sl-row); font-size: 16px; font-weight: 800; color: var(--ink); }
+.sl-done.in { display: flex; animation: slIn .5s cubic-bezier(.4, 0, .2, 1) backwards; }
+.sl-done.in::after { content: ""; position: absolute; inset-inline-start: calc(var(--sl-dot) / 2 - 1px); top: calc(50% + var(--sl-dot) / 2);
+  width: 2px; height: calc(var(--sl-row) - var(--sl-dot) + 4px); border-radius: 1px; background: var(--green-pale); transform-origin: top;
+  animation: slLine .3s .18s ease-out backwards; }
+.sl-tag { flex: none; padding: 1px 9px; border-radius: 999px; background: var(--green-bg); color: var(--green-dk); font-size: 13px; font-weight: 800; line-height: 1.6; }
+.sl-done .sl-ln { letter-spacing: .3px; color: var(--ink); }
+.sl-num { flex: none; display: grid; place-items: center; width: var(--sl-dot); height: var(--sl-dot); border-radius: 50%; background: var(--green); color: var(--snow); }
+.sl-num svg { width: 62%; height: 62%; }
+.sl-done.in .sl-num { animation: slDot .42s cubic-bezier(.3, 1.6, .5, 1) backwards; }
+@keyframes slDot { 0% { transform: scale(.3); } 100% { transform: none; } }
+@keyframes slLine { 0% { transform: scaleY(0); } 100% { transform: none; } }
+.sl-room { flex: none; height: calc(var(--left, 0) * var(--sl-row)); }
+.sl-ask { display: flex; align-items: center; gap: 9px; margin: 0 0 10px; padding-inline-start: 2px; font-size: 19px; font-weight: 800; color: var(--ink); }
+.sl-n { flex: none; display: grid; place-items: center; width: var(--sl-dot); height: var(--sl-dot); border-radius: 50%; background: var(--snow);
+  box-shadow: inset 0 0 0 2.5px var(--blue); color: var(--blue-dk); font-size: 12px; font-weight: 800; line-height: 1; }
+.sl-step.in { animation: slRise .26s cubic-bezier(.14, .76, 0, 1) backwards; }
+.lt-steps .ln-choices.ch-grid { gap: 12px; }
+.lt-steps .ln-choices .choice { min-height: 58px; font-size: 21px; }
+.lt-steps .ln-choices .choice.sl-gone { opacity: .45; }
+.sl-why { display: flex; align-items: flex-start; gap: 8px; min-height: 24px; margin-top: 8px; font-size: 15px; font-weight: 700; line-height: 1.5; color: var(--red-dk2); }
+.sl-why:empty { visibility: hidden; }
+.sl-why.go { animation: slRise .26s cubic-bezier(.14, .76, 0, 1); }
+.sl-x { flex: none; display: grid; place-items: center; width: 22px; height: 22px; margin-top: 1px; border-radius: 50%; background: var(--red-bg); color: var(--red-dk2); font-size: 12px; font-weight: 800; }
+@keyframes slIn { 0% { opacity: 0; scale: .9; } 100% { opacity: 1; scale: 1; } }
+@keyframes slRise { 0% { opacity: 0; translate: 0 8px; } 100% { opacity: 1; translate: 0 0; } }
+/* a short phone: the records sit closer and the problem's line is lower, so the step reads at full size */
+@media (max-height: 700px) {
+  .ln-area.lt-steps { --sl-row: 26px; --sl-dot: 20px; }
+  .ln-area.lt-steps > .ln-tag { margin-bottom: 6px; }
+  .sl-expr { padding: 9px 8px; font-size: 25px; margin-bottom: 6px; }
+  .sl-done { font-size: 15px; }
+  .sl-ask { margin-bottom: 8px; font-size: 18px; }
+  .lt-steps .ln-choices .choice { min-height: 50px; padding-top: 8px; padding-bottom: 8px; }
+  .sl-why { min-height: 20px; margin-top: 6px; font-size: 14px; }
+}
+/* shorter still, the ask over the steps gives way: each step says what it asks */
+@media (max-height: 600px) {
+  .ln-area.lt-steps > .ln-q { display: none; }
+  .ln-area.lt-steps { --sl-row: 23px; --sl-dot: 18px; padding-top: 6px; }
+  .sl-expr { padding: 7px 8px; font-size: 23px; }
+  .sl-done { font-size: 14px; gap: 7px; }
+  .sl-tag { font-size: 12px; padding: 0 7px; }
+  .sl-ask { margin-bottom: 6px; font-size: 17px; }
+  .sl-n { font-size: 11px; }
+  .lt-steps .ln-choices .choice { min-height: 46px; font-size: 19px; }
+}
+
+/* a gate screen before a question: «خلّنا نصلّح اللي غلطت فيه» (fixGate) */
+.ln-area.lt-gate { justify-content: center; }
+.ln-gate { text-align: center; padding: 0 12px 40px; }
+.lg-badge {
+  width: 92px; height: 92px; margin: 0 auto 16px; border-radius: 28px; display: grid; place-items: center;
+  background: var(--orange-bg); color: var(--orange); box-shadow: 0 5px 0 #FFD9A8;
+  animation: lgPop .5s cubic-bezier(.3, 1.6, .5, 1) backwards;
+}
+.lg-badge svg { width: 50px; height: 50px; }
+/* the mistakes' gate: an orange tile whose arrow turns in on a spring, then makes one smooth turn every 2.8s (transform only) */
+.lg-spin { display: grid; place-items: center; animation: lgSpinIn .9s cubic-bezier(.3, 1.25, .5, 1) .12s backwards, lgSpin 2.8s cubic-bezier(.65, 0, .35, 1) 1.6s infinite; }
+@keyframes lgSpinIn { 0% { transform: rotate(-300deg) scale(.4); opacity: 0; } 40% { opacity: 1; } 100% { transform: none; } }
+@keyframes lgSpin { 0%, 55% { transform: rotate(0); } 100% { transform: rotate(360deg); } }
+.lg-h { margin: 0 0 8px; font-size: 26px; font-weight: 800; line-height: 1.35; color: var(--ink); animation: fadeUp .3s ease .22s backwards; }
+.lg-sub { margin: 0; font-size: 16px; font-weight: 700; color: var(--gray); animation: fadeUp .3s ease .3s backwards; }
+@keyframes lgPop { 0% { scale: .4; opacity: 0; } 60% { scale: 1.12; opacity: 1; } 100% { scale: 1; } }
+/* the third miss of a lesson, once */
+.ln-calm { margin: 6px 0 0; font-size: 14.5px; font-weight: 700; color: var(--ink); opacity: .85; }
+/* «مفهوم جديد»: the rule as one sentence with one blank (Duolingo's headband), over its worked example (the shirt), whose
+   line is set quieter so the sentence leads */
+.ln-say { margin: 2px 0 14px; font-size: 22px; font-weight: 800; line-height: 1.7; color: var(--ink); text-align: right; }
+.ln-say .ln-slot { height: 1.45em; min-width: calc(var(--ch, 2) * .72em + 22px); vertical-align: -.3em; }
+.ln-area > .ln-say + .ln-big { font-size: 21px; color: var(--gray); padding-top: 12px; padding-bottom: 12px; }
+@media (max-height: 600px) {
+  .ln-say { font-size: 19px; line-height: 1.55; margin-bottom: 8px; }
+  .ln-area > .ln-say + .ln-big { font-size: 18px; padding-top: 8px; padding-bottom: 8px; }
+}
+
+html[data-motion="reduced"] .sl-done.in, html[data-motion="reduced"] .sl-done.in::after, html[data-motion="reduced"] .sl-done.in .sl-num, html[data-motion="reduced"] .sl-step.in, html[data-motion="reduced"] .sl-why.go,
+html[data-motion="reduced"] .gp-chip, html[data-motion="reduced"] .gp-plus, html[data-motion="reduced"] .lg-badge,
+html[data-motion="reduced"] .lg-h, html[data-motion="reduced"] .lg-sub, html[data-motion="reduced"] .lg-spin { animation: none; }
+html[data-motion="reduced"] .sl-part { transition: none; }
+
 /* the sign-in steps on a short phone: فهيم and the gaps give way first, so the fields read at full size */
 @media (max-height: 700px) {
   .si-fh, .si-fh-img { height: 104px; }
@@ -5748,6 +6055,13 @@ html:has(.fail-scene), body:has(.fail-scene) { overflow-x: clip; }
   .si-squares { margin-top: 10px; }
   .si-sq { width: 62px; height: 54px; }
   .si-terms { margin-top: 10px; font-size: 12.5px; }
+}
+/* a short lesson's answer cards two by two on a short phone: a size down, so a «تدريب صعب» question with four answers keeps
+   its full size above the green sheet (it was fitted to 84% at 320 × 568) */
+@media (max-height: 600px) {
+  .screen-session .ln-choices.ch-grid { gap: 8px; }
+  .screen-session .ln-choices.ch-grid .choice { min-height: 56px; font-size: 22px; }
+  .screen-session .ln-choices.ch-grid.ch-cmp .choice { min-height: 50px; font-size: 16px; }
 }
 /* the chest's gems flying home to the stat bar (gemFly) */
 .gem-fly { position: fixed; inset: 0; z-index: 10001; pointer-events: none; }

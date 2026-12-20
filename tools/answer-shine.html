@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Answer shine: try before and after</title>
+<style>
+  @font-face { font-family: "Baloo Bhaijaan 2"; src: url("../qudrat/assets/baloo-bhaijaan-2.woff2") format("woff2"); font-weight: 400 800; }
+  :root { --ink: #3c3c3c; --line: #e5e5e5; --gray: #777; --blue: #1cb0f6; --blue-dk: #1899d6; --green: #58cc02; --green-dk: #46a302; --red: #ea2b2b; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 15px/1.5 system-ui, "Segoe UI", "Baloo Bhaijaan 2", sans-serif; color: var(--ink); background: #f3f3f3; }
+  main { max-width: 1040px; margin: 0 auto; padding: 22px 16px 60px; }
+  h1 { font-size: 24px; margin: 0 0 4px; }
+  .lede { color: var(--gray); margin: 0 0 16px; max-width: 820px; }
+  .bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 14px; }
+  .bar .lab { font-weight: 700; color: var(--gray); margin-inline-end: 4px; }
+  button { font: 700 14px/1.2 system-ui, "Segoe UI", "Baloo Bhaijaan 2", sans-serif; border-radius: 12px; border: 2px solid var(--line); border-bottom-width: 4px; background: #fff; color: var(--ink); padding: 8px 12px; cursor: pointer; }
+  button:active { transform: translateY(2px); border-bottom-width: 2px; }
+  button.on { background: var(--blue); border-color: var(--blue-dk); color: #fff; }
+  button.go { background: var(--green); border-color: var(--green-dk); color: #fff; }
+  button:disabled { opacity: .45; cursor: default; }
+  .ar { font-family: "Baloo Bhaijaan 2", system-ui, sans-serif; }
+  .how { background: #fff; border: 2px solid var(--line); border-radius: 14px; padding: 10px 14px; margin-bottom: 16px; }
+  .how b { color: var(--blue-dk); }
+  .phones { display: flex; gap: 28px; justify-content: center; flex-wrap: wrap; }
+  .col { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+  .tag { font-weight: 800; font-size: 15px; padding: 4px 16px; border-radius: 10px; }
+  .tag.b { background: #ffdfe0; color: var(--red); }
+  .tag.a { background: #d7ffb8; color: var(--green-dk); }
+  .phone { width: 407px; height: 707px; border: 10px solid #222; border-radius: 36px; overflow: hidden; background: #fff; box-shadow: 0 10px 30px rgba(0,0,0,.12); }
+  .phone iframe { width: 387px; height: 687px; border: 0; display: block; }
+  .row { display: flex; gap: 8px; }
+  details { margin-top: 30px; background: #fff; border: 2px solid var(--line); border-radius: 14px; padding: 10px 14px; }
+  summary { font-weight: 700; cursor: pointer; }
+  .strip { overflow-x: auto; margin: 8px 0 4px; border: 1px solid var(--line); border-radius: 8px; }
+  .strip img { display: block; max-width: none; }
+  .sl { font-size: 13px; color: var(--gray); margin-top: 12px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Answer shine: try it yourself</h1>
+  <p class="lede">Both phones run the real app. <b>Before</b> plays the answer as it was (no band of light, no sparkles, and it stays lifted over its line);
+    <b>After</b> plays it with today's fix. Pick a question, then answer it in each phone with your own taps, or press a button to answer for you.</p>
+
+  <div class="bar"><span class="lab">Question:</span>
+    <button data-case="slot" class="on ar">اكتب الناتج (in a line)</button>
+    <button data-case="box" class="ar">اكتب الناتج (under a question)</button>
+    <button data-case="steps" class="ar">احسبها خطوة خطوة</button>
+  </div>
+  <div class="bar"><span class="lab">Controls:</span>
+    <button id="both" class="go">Answer both at once</button>
+    <button id="reload">Start the question again</button>
+    <button id="slow">Slow motion: off</button>
+  </div>
+  <div class="how" id="how"></div>
+
+  <div class="phones">
+    <div class="col"><span class="tag b">Before</span><div class="phone"><iframe id="pb" title="before"></iframe></div>
+      <div class="row"><button data-ans="pb">Answer it for me</button></div></div>
+    <div class="col"><span class="tag a">After</span><div class="phone"><iframe id="pa" title="after"></iframe></div>
+      <div class="row"><button data-ans="pa">Answer it for me</button></div></div>
+  </div>
+
+  <details>
+    <summary>The same moments filmed frame by frame</summary>
+    <div class="sl">Typed answer in a line (slowed to a fifth): before, then after</div>
+    <div class="strip"><img src="answer-shine/slot-before.png" alt=""></div><div class="strip"><img src="answer-shine/slot-after.png" alt=""></div>
+    <div class="sl">Typed answer under a question (slowed to a fifth)</div>
+    <div class="strip"><img src="answer-shine/box-before.png" alt=""></div><div class="strip"><img src="answer-shine/box-after.png" alt=""></div>
+    <div class="sl">Last value of «احسبها خطوة خطوة» (slowed to a fifth)</div>
+    <div class="strip"><img src="answer-shine/steps-before.png" alt=""></div><div class="strip"><img src="answer-shine/steps-after.png" alt=""></div>
+  </details>
+</main>
+<script>
+(() => {
+  const CASES = {
+    slot: { hash: 'learn-skills.bigsum-1', go: x => x && x.t === 'type', slow: true,
+      how: 'Type the answer on the keypad, then press <b class="ar">تحقق</b>. Watch the answer inside the line. Before: it hops and stays up above the line. After: the word-tile jump from the Duolingo files, with its squash and stretch, a grey shadow only in the air, the band and two sparkles, landing back in the line.' },
+    box: { hash: 'learn-skills.bigsum-7', go: x => x && x.t === 'type' && !x.eq, slow: true,
+      how: 'Type the answer on the keypad, then press <b class="ar">تحقق</b>. Watch the green answer box. Before: it jumps and stays up. After: the same word-tile jump as in a line, with its squash and stretch, a grey shadow only in the air, the band and two sparkles, landing back in its place.' },
+    steps: { hash: 'learn-skills.bigsum-1', go: x => x && x.t === 'steps', slow: true, last: true,
+      how: 'Answer each step (pick, then <b class="ar">تحقق</b>). The fix is on the <b>last</b> step: its value in the line plays the word-tile jump with its squash, band and sparkles, and lands back. «Answer it for me» plays all the steps.' },
+  };
+  let cur = 'slot', slow = false;
+  const pb = document.getElementById('pb'), pa = document.getElementById('pa');
+  const wait = ms => new Promise(r => setTimeout(r, ms));
+  const win = f => f.contentWindow;
+
+  function load(f, before) {
+    const C = CASES[cur];
+    return new Promise(res => {
+      f.onload = async () => {
+        await wait(1300);
+        const w = win(f);
+        try { if (slow && C.slow && w.A && w.A.fxSlow) w.A.fxSlow(.3); } catch (e) {}
+        try { if (C.go && w.A && w.A.debugLearnGo) w.A.debugLearnGo(C.go); } catch (e) {}
+        res();
+      };
+      f.src = `../preview.html?${before ? 'noshine=1&' : ''}t=${Date.now()}#${C.hash}`;
+    });
+  }
+  function loadBoth() {
+    document.getElementById('how').innerHTML = CASES[cur].how;
+    document.getElementById('slow').disabled = !CASES[cur].slow;
+    return Promise.all([load(pb, true), load(pa, false)]);
+  }
+  async function answer(f) {
+    const w = win(f), A = w.A; if (!A) return;
+    if (cur === 'taste') { const b = w.document.querySelector('.ts-opt[data-v="2"]'); if (b && !b.disabled) b.click(); return; }
+    const it = A.debugCurrent && A.debugCurrent(); if (!it) return;
+    if (cur === 'steps') {
+      for (let k = 0; k < 8; k++) {
+        const c = A.debugCurrent(); if (!c || c.t !== 'steps' || c.ui.k >= c.steps.length) break;
+        const at = c.ui.k; A.debugLearnAnswer(true);   /* picks the right step and judges it */
+        if (at >= c.steps.length - 1) break;            /* that was the last step */
+        await wait(slow ? 3800 : 1500);
+      }
+      return;
+    }
+    A.debugLearnAnswer(true);
+  }
+
+  document.querySelectorAll('[data-case]').forEach(b => b.onclick = () => {
+    cur = b.dataset.case; document.querySelectorAll('[data-case]').forEach(x => x.classList.toggle('on', x === b));
+    if (!CASES[cur].slow) { slow = false; document.getElementById('slow').textContent = 'Slow motion: off'; document.getElementById('slow').classList.remove('on'); }
+    loadBoth();
+  });
+  document.querySelectorAll('[data-ans]').forEach(b => b.onclick = () => answer(document.getElementById(b.dataset.ans)));
+  document.getElementById('both').onclick = () => { answer(pb); answer(pa); };
+  document.getElementById('reload').onclick = loadBoth;
+  document.getElementById('slow').onclick = e => {
+    slow = !slow; e.target.textContent = 'Slow motion: ' + (slow ? 'on' : 'off'); e.target.classList.toggle('on', slow); loadBoth();
+  };
+  loadBoth();
+})();
+</script>
+</body>
+</html>
