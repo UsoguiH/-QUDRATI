@@ -691,10 +691,16 @@ function mascot(state, cls) {
   if (!MASCOT_STATES[state]) return "";
   return `<img class="mascot ${cls || ""}" src="assets/mascot/qaddour-${state}.png" alt="" aria-hidden="true">`;
 }
+/* the owner's boy in Rive is off until every animation is finished, and فهيم's pictures stand where he played, as before he came
+   (the user, 2026-12-21: «remove any rive or any mascots new animation make it like preivous version we will deploy every animation
+   when we finish every aniamtion»); BOY_ON brings him back on every screen at once */
+const BOY_ON = false;
+/* whether a screen drawn now has him (js/law/law.js asks too) */
+function boyOn() { return BOY_ON && !motionReduced(); }
 /* where the owner's boy stands in فهيم's place and plays `clip` (boyIn): the slot keeps the picture's square and the
    picture stays in it until he has drawn; under reduced motion it is the picture alone */
 function boySlot(state, cls, clip) {
-  if (motionReduced()) return mascot(state, cls);
+  if (!boyOn()) return mascot(state, cls);
   return `<span class="${cls} boy-rv" data-clip="${clip}" aria-hidden="true">${mascot(state)}<canvas></canvas></span>`;
 }
 
@@ -6480,7 +6486,7 @@ function lessonComplete() {
   $app.innerHTML = `<div class="screen screen-full"><div class="complete win-scene wn" id="comp">
     <div class="wv-lc">
       <canvas id="wvRive" class="wv-rive" aria-hidden="true"></canvas>
-      <div class="wv-fh" aria-hidden="true"><div class="wv-fh-in">${mascot("celebrate", "wv-qd")}<canvas class="wv-boy"></canvas></div></div>
+      <div class="wv-fh" aria-hidden="true"><div class="wv-fh-in">${mascot("celebrate", "wv-qd")}${BOY_ON ? `<canvas class="wv-boy"></canvas>` : ""}</div></div>
       <h1 class="wn-title wv-title">${esc(lcTitle)}</h1>
       <p class="wv-sub">${esc(lcSub)}</p>
     </div>
@@ -8699,7 +8705,7 @@ function warmStreak() {
     } catch (e) {}
   }).catch(() => { streakWarmed = false; });
   ["lcDone", "lcPerfect", "stat1", "stat2", "stat3"].forEach(sfxLoad);   // the win screen's sounds, so the first win is not silent
-  ["assets/streak/rive.wasm", "assets/streak/daycheck.json", "assets/fx/lesson-complete.riv", "assets/fx/mascot-boy.riv", "assets/fonts/baloo-bhaijaan-2.ttf"]
+  ["assets/streak/rive.wasm", "assets/streak/daycheck.json", "assets/fx/lesson-complete.riv", ...(BOY_ON ? ["assets/fx/mascot-boy.riv"] : []), "assets/fonts/baloo-bhaijaan-2.ttf"]
     .forEach(u => { try { fetch(u).catch(() => {}); } catch (e) {} });   // warm the HTTP cache (wasm is the big one)
 }
 function streakDayLabel(c) {
@@ -10256,7 +10262,9 @@ A.obTaste = function (i) {
       if (fbH) fb.style.minHeight = fbH.toFixed(2) + "px";
       fb.querySelector(".ts-verdict").textContent = TASTE_HEAD[i === 2 ? 0 : 1];
       const b = fb.querySelector(".btn"); if (b) b.removeAttribute("tabindex");
-      if (window.gsap && fxOn()) fb.classList.add("fx-anim");
+      /* it stands in place, so it takes a tap from its first frame (`up`): `fx-anim` alone left «المتابعة» dead, since only the
+         slide it no longer plays gave it `up` (the user, 2026-12-21: «i cant click المتابعه») */
+      if (window.gsap && fxOn()) fb.classList.add("fx-anim", "up");
       fxDrawCrest(); fb.classList.add("show");
     }
     /* the right answer plays the typed answers' jump (typedFx), the word tile's with its squash, the slab in the air, the band and

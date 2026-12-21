@@ -375,7 +375,7 @@
       ${topHtml(call('sesPct') || 0, S.safe, S.hearts, 'A.quitSession()')}
       <div class="lw-area">
         ${review ? revTag() : c.nwTag(R)}
-        ${obs('teach', !review && !call('motionReduced'))}
+        ${obs('teach', !review && !!call('boyOn'))}
         <div class="lw-fc" id="fc">${op4 ? c.OPS4.html(R) : c.CARD.html(R)}</div>
         <div class="lw-pk" id="lwPk"></div>
         <div class="stage" id="stage" title="أعد الرسم"></div><p class="dcap" id="dcap"></p>
