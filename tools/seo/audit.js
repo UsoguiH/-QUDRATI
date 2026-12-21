@@ -654,12 +654,19 @@ function robotsAllowed(rb, agent, urlPath) {
 
 /* ---------- JSON-LD ---------- */
 const typesOf = n => [].concat(n["@type"] || []);
+/* a typed node found inside another typed node's property (a publisher's parentOrganization, a
+   Dataset's DataDownload), not at the top of a block or in its @graph */
+const NESTED_LD = new WeakSet();
 function ldNodes(data) {
   const out = [];
-  (function rec(v) {
-    if (Array.isArray(v)) return v.forEach(rec);
-    if (v && typeof v === "object") { if (v["@type"]) out.push(v); for (const k of Object.keys(v)) if (k !== "@context") rec(v[k]); }
-  })(data);
+  (function rec(v, inNode) {
+    if (Array.isArray(v)) return v.forEach(x => rec(x, inNode));
+    if (v && typeof v === "object") {
+      const typed = !!v["@type"];
+      if (typed) { out.push(v); if (inNode) NESTED_LD.add(v); }
+      for (const k of Object.keys(v)) if (k !== "@context") rec(v[k], inNode || (typed && k !== "@graph"));
+    }
+  })(data, false);
   return out;
 }
 /* every string a JSON-LD block says, for the text checks (counts, claims, «·»). Only the keywords
@@ -1448,7 +1455,11 @@ function checkJsonLd(pg) {
       }
       if (!ONCE.has("faq")) { ONCE.add("faq"); add("info", "faq-rich-result", where, "FAQPage: Google retired the FAQ rich result for every site on 2026-05-07 (developers.google.com/search/updates, 2026-05-08: «This feature will no longer appear in Google Search starting May 7, 2026»; its documentation was removed); the markup gets nothing in Google Search and is kept only as valid schema.org that Bing and answer engines can read, so it must still match the visible Q&A word for word"); }
     }
-    if (T.includes("Organization") || T.includes("EducationalOrganization")) {
+    if ((T.includes("Organization") || T.includes("EducationalOrganization")) && NESTED_LD.has(n) && !has(n, "@id")) {
+      /* an organization named inside another, as the site's parentOrganization «تحقق» (2026-12-11, no
+         website given): schema.org needs only its name, and Google's url and logo are for the site's own */
+      miss(["name"], "warn");
+    } else if (T.includes("Organization") || T.includes("EducationalOrganization")) {
       miss(["name", "url"], "warn"); miss(["logo"], "info", "Google: recommended for the logo in results");
       if (!has(n, "sameAs")) NO_SAMEAS.add(shortUrl(where));
     }
@@ -1541,8 +1552,31 @@ function vercelHas(rule, req) {
   };
   return (rule.has || []).every(test) && !(rule.missing || []).some(test);
 }
+/* vercel.json in the legacy «routes» form (2026-12-10; since 2026-12-15 "/" is index.html, the game,
+   "/welcome" is served from home.html and "/app" redirects to "/"): each route's src is a
+   regex; a status with a Location ends it as a redirect, headers with continue add and go on,
+   a dest ends it as a rewrite */
+function vercelRoutesSim(vj, reqPath, req) {
+  let redirect = null, dest = null;
+  const headers = {}, hits = {};
+  for (const r of vj.routes) {
+    if (r.handle) continue;
+    let re; try { re = new RegExp(r.src); } catch (e) { continue; }
+    const m = re.exec(reqPath); if (!m || !vercelHas(r, req)) continue;
+    const loc = r.headers && (r.headers.Location || r.headers.location);
+    if (r.status && /^30[1278]$/.test(String(r.status)) && loc) {
+      redirect = { to: loc.replace(/\$(\d+)/g, (x, n) => m[Number(n)] == null ? "" : m[Number(n)]), status: r.status, rule: r.src };
+      break;
+    }
+    for (const [k0, v] of Object.entries(r.headers || {})) { const k = k0.toLowerCase(); headers[k] = v; (hits[k] = hits[k] || []).push(r.src + " → " + v); }
+    if (r.dest) { dest = r.dest; break; }
+    if (!r.continue) break;
+  }
+  return { redirect, headers, hits, dest };
+}
 function vercelSim(vj, reqPath, req = {}) {
   req = { host: "learnqudrati.com", ...req };
+  if (Array.isArray(vj.routes)) return vercelRoutesSim(vj, reqPath, req);
   const sub = (dest, m, names) => dest.replace(/\$(\d+)/g, (x, n) => m[Number(n)] == null ? "" : m[Number(n)]).replace(/:(\w+)\*?/g, (x, n) => { const k = names.indexOf(n); return k < 0 ? x : m[k + 1] == null ? "" : m[k + 1]; });
   let redirect = null;
   for (const r of vj.redirects || []) {
@@ -2829,7 +2863,7 @@ function dataHash() {
       else if (title.length > 60) add("info", "title-long", w, `title is ${title.length} chars; Google may cut it near 600 px`, title);
       if (!/قدراتي|Qudrati/.test(title)) add("warn", "title-brand", w, "title does not carry the brand «قدراتي»", title);
       if (!/القدرات|قدرات/.test(title.replace(/قدراتي/g, "")) && !/(about|privacy|terms|contact)/i.test(w) && !m.ld.flatMap(ldNodes).some(n => typesOf(n).some(t => /AboutPage|ContactPage/.test(t)))) add("warn", "title-topic", w, "title has no «القدرات» beside the topic (without it Google reads «الكمي» / «قانون» as other subjects — keyword research 2026-10-31)", title);
-      if (!titles.has(title)) titles.set(title, []); titles.get(title).push(w);
+      if (pg.indexable !== false) { if (!titles.has(title)) titles.set(title, []); titles.get(title).push(w); }
     }
     if (m.desc.length !== 1) add(m.desc.length ? "warn" : "error", "description", w, `${m.desc.length} meta descriptions`);
     const d = m.desc[0] || "";
@@ -3165,7 +3199,8 @@ function dataHash() {
       if (!pg.visibleDate && nodes.some(n => typesOf(n).some(t => /Article|BlogPosting/.test(t)))) add("info", "date-visible", s.loc, "Article with no visible <time> «آخر تحديث» (answer engines prefer a dated page)");
     }
     if (localRun) {
-      const rel = decodeURIComponent(new URL(s.loc).pathname).replace(/^\//, "") || "index.html";
+      let rel = decodeURIComponent(new URL(s.loc).pathname).replace(/^\//, "") || "index.html";
+      if (rel === "welcome") rel = "home.html";   // vercel.json serves the front page at /welcome; "/" is index.html, the game
       const file = path.join(ROOT, rel.endsWith("/") ? rel + "index.html" : rel);
       if (!fs.existsSync(file)) { add("error", "sitemap-file", s.loc, "no file on disk for this sitemap URL", rel); continue; }
       const dirty = gitDirty(file); const cd = dirty ? fs.statSync(file).mtime.toISOString().slice(0, 10) : gitDate(file);
@@ -3180,7 +3215,7 @@ function dataHash() {
     (function rec(dir, rel) { for (const e of fs.readdirSync(dir, { withFileTypes: true })) { if (e.isDirectory()) { if (!skipDirs.has(e.name)) rec(path.join(dir, e.name), rel + e.name + "/"); } else if (/\.html$/.test(e.name)) files.push(rel + e.name); } })(ROOT, "");
     for (const f of files) {
       const u = BASE + "/" + f.split("/").map(encodeURIComponent).join("/");
-      if (smSet.has(u) || f === "index.html" || (/\/index\.html$/.test(f) && smSet.has(BASE + "/" + f.replace(/index\.html$/, "")))) continue;
+      if (smSet.has(u) || f === "index.html" || f === "home.html" || (/\/index\.html$/.test(f) && smSet.has(BASE + "/" + f.replace(/index\.html$/, "")))) continue;
       const src = fs.readFileSync(path.join(ROOT, f), "utf8");
       const noidx = /<meta[^>]+name=["']robots["'][^>]+noindex/i.test(src) || /<meta[^>]+content=["'][^"']*noindex[^>]+name=["']robots/i.test(src);
       const dis = !robotsAllowed(ROBOTS, "Googlebot", "/" + f).allow;
@@ -3406,6 +3441,11 @@ function dataHash() {
   /* opportunities */
   const opp = {};
   const LESSON_PAGE = new Map(); // lesson key -> its own indexable page (by its structured data or H1)
+  /* a rule's own page (/qudrat/rules/<slug>.html, tools/rule_pages.js): «lesson:n» -> its paths. It is
+     about that one rule, so it is a home for the rule's query as the lesson page is, and it names the
+     rule though its heading is the searched name («قانون المصافحات») rather than the data's («عدد المصافحات») */
+  const RULE_PAGES = new Map();
+  try { for (const [slug, rp] of Object.entries(require(path.join(ROOT, "tools", "rule_pages.js")))) { RULE_PAGES.set(rp.key, (RULE_PAGES.get(rp.key) || []).concat("/qudrat/rules/" + slug + ".html")); } } catch (e) { if (e.code !== "MODULE_NOT_FOUND") throw e; }
   /* a rule's name with its running number dropped: «السرعة المتوسطة (١)» and a heading
      «السرعة المتوسطة (٢)» name the same rule */
   const unNum = s => skel(norm(s).replace(/\(\s*[0-9٠-٩]+\s*\)/g, " "));
@@ -3478,7 +3518,8 @@ function dataHash() {
       /* a heading that names the rule; on a hub query (titleHas: «قوانين القدرات») a table row whose
          first cell names it counts the same, since a hub lists its rules as rows */
       const rowHeads = p => all(p.rRoot || p.root, n => n.tag === "tr").map(tr => { const c = all(tr, x => x.tag === "th" || x.tag === "td")[0]; return c ? unNum(textOf(c)) : ""; });
-      const headed = p => ruleNames.some(rn => headsOf(p).some(h => h.includes(rn)) || (!!e.titleHas && rowHeads(p).some(h => h.includes(rn))));
+      const ownPages = rq ? RULE_PAGES.get(rq.lesson + ":" + rq.n) || [] : [];
+      const headed = p => ownPages.includes(shortUrl(p.url)) || ruleNames.some(rn => headsOf(p).some(h => h.includes(rn)) || (!!e.titleHas && rowHeads(p).some(h => h.includes(rn))));
       /* the page an engine should pick: a heading naming the rule first, then the most query
          words in its title and H1, then a dedicated page over the all-rules hub */
       const qWords = norm(q.query).split(/\s+/).filter(x => x.length > 2 && !/^(قدرات|القدرات|اختبار|في|من|مع)$/.test(x));
@@ -3490,7 +3531,7 @@ function dataHash() {
       /* a query about one rule is meant for that rule's lesson page; ai-queries.json names it
          (`page`), and a `page` that is not the lesson's own page is a stale row */
       const lessonPg = rq && !e.titleHas ? LESSON_PAGE.get(rq.lesson) : null;
-      if (lessonPg && q.page && q.page !== shortUrl(lessonPg.url) && !q.pageWhy) add("warn", "ai-query-page-lesson", "tools/seo/ai-queries.json", `${q.id}: \`page\` is ${q.page}, but the rule ${rq.lesson} #${rq.n} «${rq.pName}» is taught on ${shortUrl(lessonPg.url)}; point the query at its lesson page (or say why not)`);
+      if (lessonPg && q.page && q.page !== shortUrl(lessonPg.url) && !ownPages.includes(q.page) && !q.pageWhy) add("warn", "ai-query-page-lesson", "tools/seo/ai-queries.json", `${q.id}: \`page\` is ${q.page}, but the rule ${rq.lesson} #${rq.n} «${rq.pName}» is taught on ${shortUrl(lessonPg.url)}; point the query at its lesson page (or say why not)`);
       const intended = q.page || (lessonPg ? shortUrl(lessonPg.url) : null);
       if (rq && !e.titleHas && !intended) add("warn", "ai-query-page-lesson", "tools/seo/ai-queries.json", `${q.id}: the rule's lesson ${rq.lesson} has no page of its own, so no page is meant to answer «${q.query}»`);
       if (intended) { // the page we mean to answer it

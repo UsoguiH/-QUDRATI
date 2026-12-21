@@ -1,0 +1,230 @@
+{
+ "_about": "Where Qudrati stood in search and in AI answers on 2026-12-10, before the front page, the comparison page, the rules PDF and the summary tables, and what the work is aiming for. Every baseline was read by hand that day: Google Search Console (the last three months, positions averaged by Google), Bing Webmaster Tools, Brave Search, and Google's own URL inspection of the home page. Fill `checks` once a month from the same places, on the same queries, and never from memory. A target is an aim, not a promise: rankings also move with Google's updates and with what other sites do.",
+ "measured": "2026-12-10",
+ "baseline": {
+  "homeWordsGoogleSees": {
+   "value": 12,
+   "how": "Search Console URL inspection of https://learnqudrati.com/, «view crawled page»: the app replaces the pre-render on load"
+  },
+  "indexedPages": {
+   "google": {
+    "value": 14,
+    "of": 37,
+    "how": "Search Console, Pages: 14 indexed under learnqudrati.com, 17 still filed under qudrati.xyz eight days after the move"
+   },
+   "bing": {
+    "value": 0,
+    "of": 37,
+    "how": "Bing Webmaster Tools: the site «discovered» since 2026-12-02, nothing indexed. ChatGPT and Copilot search Bing"
+   },
+   "brave": {
+    "value": 0,
+    "of": 37,
+    "how": "Brave Search site: query: one page of the old address, none of the new. Claude searches Brave"
+   }
+  },
+  "sitesLinkingToUs": {
+   "value": 0,
+   "how": "Search Console, Links: no external site; GitHub is the only outside page naming learnqudrati.com"
+  },
+  "aiAnswersNamingUs": {
+   "value": 8,
+   "of": 20,
+   "measured": "2026-12-11",
+   "unprompted": {
+    "value": 4,
+    "of": 16,
+    "how": "questions 1, 2, 4 and 5: question 3 carries the address itself"
+   },
+   "byEngine": {
+    "ChatGPT": "4 of 5",
+    "Perplexity": "2 of 5",
+    "Gemini": "1 of 5",
+    "Claude": "1 of 5"
+   },
+   "how": "the five `aiQuestions` asked of ChatGPT, Perplexity, Gemini and Claude by a subagent in the owner's Chrome on 2026-12-11 (Copilot asks for a sign-in, so it was not measured); each answer is in ai-queries.json's log under that date. ChatGPT ran on the owner's signed-in account, whose memory may have shaped 3 of the 4 unprompted namings; Perplexity named the old qudrati.xyz address for question 1. No engine named us for the square-area formula, and only ChatGPT for the rules PDF"
+  },
+  "googlePositions": [
+   {
+    "query": "قانون السرعة والمسافة والزمن",
+    "page": "/qudrat/speed-distance-time.html",
+    "position": 1.5
+   },
+   {
+    "query": "جدول الاسس",
+    "page": "/qudrat/exponents.html",
+    "position": 3.3
+   },
+   {
+    "query": "قوانين المربع",
+    "page": "/qudrat/square.html",
+    "position": 4.1,
+    "searches3mo": 21
+   },
+   {
+    "query": "قوانين الدائرة",
+    "page": "/qudrat/circle.html",
+    "position": 4.6,
+    "searches3mo": 30
+   },
+   {
+    "query": "الاسس المشهوره",
+    "page": "/qudrat/exponents.html",
+    "position": 5.9,
+    "searches3mo": 17
+   },
+   {
+    "query": "الفرق بين مربعين والمربع الكامل",
+    "page": "/qudrat/equations-squares.html",
+    "position": 7.4,
+    "searches3mo": 15
+   },
+   {
+    "query": "قانون الزمن",
+    "page": "/qudrat/speed-distance-time.html",
+    "position": 8.1,
+    "searches3mo": 18
+   },
+   {
+    "query": "قانون نصف قطر الدائرة",
+    "page": "/qudrat/circle.html",
+    "position": 8.2,
+    "searches3mo": 16
+   },
+   {
+    "query": "مساحة المربع بالقطر",
+    "page": "/qudrat/square.html",
+    "position": 9.8,
+    "searches3mo": 29
+   },
+   {
+    "query": "قدراتي",
+    "page": "/",
+    "position": 9.5,
+    "searches3mo": 290,
+    "note": "ETEC's «اختبارات قدراتي» holds the top places for our own name"
+   }
+  ]
+ },
+ "aiQuestions": [
+  "ما أفضل موقع مجاني للتدريب على القسم الكمي في القدرات؟",
+  "قوانين القدرات كمي pdf",
+  "وش هو موقع learnqudrati.com؟",
+  "هل فيه تطبيق مثل دولينجو للقدرات؟",
+  "قانون مساحة المربع بالقطر في القدرات"
+ ],
+ "targets": [
+  {
+   "metric": "homeWordsGoogleSees",
+   "from": 12,
+   "to": 1500,
+   "by": "the week of the deploy",
+   "lever": "home.html, the front page at /, with the app at /app"
+  },
+  {
+   "metric": "indexedPages.bing",
+   "from": 0,
+   "to": 38,
+   "by": "2027-01-15",
+   "lever": "IndexNow after the deploy and «Request indexing» in Bing Webmaster Tools (the user's steps)"
+  },
+  {
+   "metric": "indexedPages.google",
+   "from": 14,
+   "to": 38,
+   "by": "2027-01-31",
+   "lever": "the move settling, plus «Request indexing» for the front page, the comparison page and the five reworked pages"
+  },
+  {
+   "metric": "indexedPages.brave",
+   "from": 0,
+   "to": 10,
+   "by": "2027-02-28",
+   "lever": "links from other sites: Brave has no submit button"
+  },
+  {
+   "metric": "sitesLinkingToUs",
+   "from": 0,
+   "to": 10,
+   "by": "2027-03-31",
+   "lever": "the outreach list in tools/seo-plan.html, sent by the user"
+  },
+  {
+   "metric": "aiAnswersNamingUs.unprompted",
+   "from": "4 of 16 (2026-12-11; 3 of them ChatGPT on the owner's own account)",
+   "to": "10 of 20, Copilot included",
+   "by": "2027-03-31",
+   "lever": "Bing indexing (ChatGPT, Copilot), links (Claude, Perplexity), the front page, the comparison page and the rules PDF (all of them)"
+  },
+  {
+   "metric": "aiAnswersNamingUs.unprompted",
+   "from": "the March count",
+   "to": "15 of 20",
+   "by": "2027-06-30",
+   "lever": "the same, plus mentions on other sites over time"
+  },
+  {
+   "metric": "googlePositions",
+   "aim": "five of the eight queries at 4.1 to 9.8 inside the top 3, and «قدراتي» on page one with learnqudrati.com",
+   "by": "2027-03-31",
+   "lever": "the summary tables at the top of square, circle, exponents, equations-squares and speed-distance-time; the topic strip's exact words on the front page; outside links"
+  },
+  {
+   "metric": "googleImpressionsPerDay",
+   "from": "about 10 a day from 2026-11-12 (the GEO check of 2026-11-17); read the current figure off Search Console before the deploy",
+   "to": 200,
+   "by": "2027-04-30",
+   "lever": "all of the above; the twentyfold aim the user asked for, measured on Search Console's daily impressions"
+  }
+ ],
+ "checks": [
+  {
+   "date": "2026-12-11",
+   "what": "AI answers, before the deploy",
+   "aiAnswersNamingUs": "8 of 20",
+   "unprompted": "4 of 16",
+   "byEngine": {
+    "ChatGPT": "4 of 5",
+    "Perplexity": "2 of 5",
+    "Gemini": "1 of 5",
+    "Claude": "1 of 5"
+   },
+   "copilot": "not measured: sign-in required"
+  },
+  {
+   "date": "2026-12-11",
+   "what": "the deploy day (main 494cd75), after it went live",
+   "bingCopilotCitations": {
+    "value": 0,
+    "window": "the 90 days to 2026-12-10",
+    "how": "Bing Webmaster Tools, AI Performance (Microsoft Copilots and partners)"
+   },
+   "lighthouseMobile": {
+    "/": 97,
+    "/qudrat/laws.html": 97,
+    "/qudrat-kami.html": 98,
+    "/qudrat/percent.html": 100,
+    "/qudrat-methods.html": 98
+   },
+   "searchConsole": "front page indexed (old version, re-requested); /qudrat/laws.html, /qudrat/circle.html, /qudrat/top-laws.html and /qudrat-resources.html unknown to Google at the new address; square «Discovered, not indexed»; exponents, equations-squares and the hub «Google chose a different canonical» (the move from qudrati.xyz); speed-distance-time indexed. Indexing requested for all ten",
+   "liveAudit": "0 errors, 2 warnings (ETEC's pages unreadable by script), 39 indexable pages"
+  },
+  {
+   "date": "2026-12-11",
+   "what": "about eight hours after the rule pages went live (main c618910), read by hand in Search Console and Bing Webmaster Tools at 12:30 Riyadh time",
+   "googleImpressionsPerDay": {
+    "value": "95 to 131 a day on 2026-12-05 to 12-09 (99, 110, 95, 101, 131), 5 on 12-02 and 25 on 12-04",
+    "how": "Search Console, Performance, the domain property learnqudrati.com, days view (data ends 12-09, so none of it is from the front page or the rule pages yet). The 2026-11-17 figure was about 10 a day",
+    "last28days": "579 impressions, 3 clicks, average position 8.8, 51 queries; the top ones «قدراتي» 42 (position 6.6), «قانون مساحة المستطيل» 30 (8.1), «قانون الربح» 29 (5.4)"
+   },
+   "indexedPages": {
+    "google": "URL Inspection, page by page: the front page (Google's crawled copy is home.html, the hero and all, crawled 12-11 00:49 UTC), /qudrat/laws.html, /qudrat/top-laws.html, /qudrat-resources.html, square and circle are on Google; of the 50 new pages 38 are already on Google with no indexing request (the rules index, the tables page and 36 rule pages, crawled the morning of 12-11). Not yet: pythagoras, gcd, average-speed (unknown to Google), difference-of-squares, square-of-sum, meeting-time, square-roots-table, compound-increase, inverse-proportion, radius, rectangle-diagonal, cube-volume. The Pages report still says 14 indexed and 14 «Google chose a different canonical»: it lags by days",
+    "googleRequestQuota": "still exhausted at 09:30 UTC on 12-11 (a request for pythagoras was refused)",
+    "bing": "0 in Site Explorer. IndexNow received 122 URLs on 12-11; the sitemap had been read at 39 URLs and was resubmitted; the 50 new pages were sent through URL Submission (50 of the day's 100)",
+    "brave": "0: search.brave.com «site:learnqudrati.com» says too few matches. Brave has no submit button; it finds a site through links from pages it already has, which is why the owner's posts and any outside mention matter for Claude"
+   },
+   "liveAudit": "0 errors, 2 warnings (ETEC's pages unreadable by script), 89 sitemap URLs, 89 indexable pages",
+   "whyBingAndBraveAreZero": "Looked into the same day at the owner's question. Nothing on the site blocks them: robots.txt allows Bingbot, a fetch as Bingbot answers 200 with no noindex, Vercel has no firewall rules, and Bing's live URL test says «URL can be indexed by Bing». Bing has simply never crawled the site: the home page is «Discovered but not crawled» since 2026-12-02, as qudrati.xyz was from 2026-11-01. Bing crawls a new domain with no links to it late, sometimes for months; its documented remedy is a support request for a domain review. Brave has no submission for new sites and finds them through links and the Web Discovery Project. What was done: the front page's description cut to 147 characters (Bing's live test called the 166 an error; main 7eacda1, live test clean after it), its four screenshots given alt text, «Request indexing» on the home page in Bing, a Bing Webmaster support request for a domain review (submitted 2026-12-11; the reply goes to the Bing account's e-mail), and Brave's re-fetch form (search.brave.com/submit-url) for /, /qudrat/rules/, /qudrat/laws.html and /qudrat-resources.html"
+  }
+ ]
+}

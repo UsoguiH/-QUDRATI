@@ -186,189 +186,449 @@
    "at": "2026-11-17T11:26:42.373Z"
   },
   "https://learnqudrati.com/": {
-   "lastmod": "2026-12-02",
-   "hash": "fb8ea5c54d517ab2",
-   "at": "2026-12-10T19:32:49.956Z"
+   "lastmod": "2026-12-11",
+   "hash": "2822dd13d6a8d395",
+   "at": "2026-12-11T01:49:00.557Z"
   },
   "https://learnqudrati.com/qudrat-kami.html": {
-   "lastmod": "2026-12-02",
-   "hash": "0dfe10887654207b",
-   "at": "2026-12-10T19:32:49.956Z"
+   "lastmod": "2026-12-10",
+   "hash": "96a3c2465906892a",
+   "at": "2026-12-11T00:45:19.064Z"
   },
   "https://learnqudrati.com/qudrat-score.html": {
-   "lastmod": "2026-12-02",
-   "hash": "e1f13941c325ec77",
-   "at": "2026-12-10T19:32:49.956Z"
+   "lastmod": "2026-12-10",
+   "hash": "f32eb5c123a52d8a",
+   "at": "2026-12-11T00:45:19.064Z"
   },
   "https://learnqudrati.com/qudrat/": {
-   "lastmod": "2026-12-02",
-   "hash": "3bc455a3f35e61e9",
-   "at": "2026-12-10T19:32:49.956Z"
+   "lastmod": "2026-12-11",
+   "hash": "eb3770fac2ef5d2a",
+   "at": "2026-12-11T01:49:00.557Z"
   },
   "https://learnqudrati.com/qudrat/laws.html": {
-   "lastmod": "2026-12-02",
-   "hash": "527d5888e91f95b7",
-   "at": "2026-12-10T19:32:49.956Z"
+   "lastmod": "2026-12-11",
+   "hash": "f238f5d05ac96127",
+   "at": "2026-12-11T01:49:00.557Z"
+  },
+  "https://learnqudrati.com/qudrat/top-laws.html": {
+   "lastmod": "2026-12-11",
+   "hash": "11acbec26197e884",
+   "at": "2026-12-11T01:49:00.557Z"
   },
   "https://learnqudrati.com/qudrat-methods.html": {
-   "lastmod": "2026-12-02",
-   "hash": "b48efcd91fd1ce61",
-   "at": "2026-12-10T19:32:49.956Z"
+   "lastmod": "2026-12-11",
+   "hash": "c1628ae755f3c27e",
+   "at": "2026-12-11T01:49:00.557Z"
   },
   "https://learnqudrati.com/qudrat/comparisons.html": {
-   "lastmod": "2026-12-02",
-   "hash": "996b0632aa6cc700",
-   "at": "2026-12-10T19:32:49.956Z"
+   "lastmod": "2026-12-11",
+   "hash": "30a26fb98b04282f",
+   "at": "2026-12-11T01:49:00.557Z"
   },
   "https://learnqudrati.com/qudrat-mock-test.html": {
-   "lastmod": "2026-12-02",
-   "hash": "a19668e8c25e1e19",
-   "at": "2026-12-10T19:32:49.956Z"
+   "lastmod": "2026-12-10",
+   "hash": "4ecf24377346f20d",
+   "at": "2026-12-11T00:45:19.064Z"
+  },
+  "https://learnqudrati.com/qudrat-resources.html": {
+   "lastmod": "2026-12-10",
+   "hash": "120d4cd677c39d8a",
+   "at": "2026-12-11T01:49:00.557Z"
   },
   "https://learnqudrati.com/about.html": {
-   "lastmod": "2026-12-02",
-   "hash": "733e57cfa95779ed",
-   "at": "2026-12-10T19:32:49.956Z"
+   "lastmod": "2026-12-10",
+   "hash": "692f3ffb0f9d4cd6",
+   "at": "2026-12-11T00:45:19.064Z"
   },
   "https://learnqudrati.com/privacy.html": {
-   "lastmod": "2026-12-02",
-   "hash": "6ee85c29face9f59",
-   "at": "2026-12-10T19:32:49.956Z"
+   "lastmod": "2026-12-10",
+   "hash": "9dfe68e1fc79f034",
+   "at": "2026-12-11T00:45:19.064Z"
   },
   "https://learnqudrati.com/terms.html": {
-   "lastmod": "2026-12-02",
-   "hash": "135bdef30c74f5f2",
-   "at": "2026-12-10T19:32:49.956Z"
+   "lastmod": "2026-12-10",
+   "hash": "63d6798b67add573",
+   "at": "2026-12-11T00:45:19.064Z"
   },
   "https://learnqudrati.com/qudrat/big-numbers.html": {
-   "lastmod": "2026-12-02",
-   "hash": "7d424e6a1f12e32e",
-   "at": "2026-12-10T19:32:49.956Z"
+   "lastmod": "2026-12-11",
+   "hash": "c24bb73f154182ef",
+   "at": "2026-12-11T01:49:00.557Z"
   },
   "https://learnqudrati.com/qudrat/key-laws.html": {
-   "lastmod": "2026-12-02",
-   "hash": "6cd09a11394470ce",
-   "at": "2026-12-10T19:32:49.956Z"
+   "lastmod": "2026-12-11",
+   "hash": "104cbd01c0f97861",
+   "at": "2026-12-11T01:49:00.557Z"
   },
   "https://learnqudrati.com/qudrat/probability-statistics.html": {
-   "lastmod": "2026-12-02",
-   "hash": "a3b76bac25d0ae9f",
-   "at": "2026-12-10T19:32:49.956Z"
+   "lastmod": "2026-12-11",
+   "hash": "e2fc60629eb78225",
+   "at": "2026-12-11T01:49:00.557Z"
   },
   "https://learnqudrati.com/qudrat/fastest-methods.html": {
-   "lastmod": "2026-12-02",
-   "hash": "28b7cf73dd844ff6",
-   "at": "2026-12-10T19:32:49.956Z"
+   "lastmod": "2026-12-11",
+   "hash": "20baca0821e5cfc8",
+   "at": "2026-12-11T01:49:00.557Z"
   },
   "https://learnqudrati.com/qudrat/patterns-cycles.html": {
-   "lastmod": "2026-12-02",
-   "hash": "e14974cfc7fece8e",
-   "at": "2026-12-10T19:32:49.956Z"
+   "lastmod": "2026-12-11",
+   "hash": "5f6d2390558c1b1a",
+   "at": "2026-12-11T01:49:00.557Z"
   },
   "https://learnqudrati.com/qudrat/divisibility-simplify.html": {
-   "lastmod": "2026-12-02",
-   "hash": "ab4bfe0230d3f6dc",
-   "at": "2026-12-10T19:32:49.956Z"
+   "lastmod": "2026-12-11",
+   "hash": "b0ed12fab7d754df",
+   "at": "2026-12-11T01:49:00.557Z"
   },
   "https://learnqudrati.com/qudrat/equations-squares.html": {
-   "lastmod": "2026-12-02",
-   "hash": "a77ad5ee4812cf0d",
-   "at": "2026-12-10T19:32:49.956Z"
+   "lastmod": "2026-12-11",
+   "hash": "54072c3bcee9a046",
+   "at": "2026-12-11T01:49:00.557Z"
   },
   "https://learnqudrati.com/qudrat/lcm-gcd.html": {
-   "lastmod": "2026-12-02",
-   "hash": "60ae18345dee9d92",
-   "at": "2026-12-10T19:32:49.956Z"
+   "lastmod": "2026-12-11",
+   "hash": "dd013ffef1b5f6c8",
+   "at": "2026-12-11T01:49:00.557Z"
   },
   "https://learnqudrati.com/qudrat/decimals.html": {
-   "lastmod": "2026-12-02",
-   "hash": "eea983c48ca911da",
-   "at": "2026-12-10T19:32:49.956Z"
+   "lastmod": "2026-12-11",
+   "hash": "882738e6eb46a05c",
+   "at": "2026-12-11T01:49:00.557Z"
   },
   "https://learnqudrati.com/qudrat/fractions.html": {
-   "lastmod": "2026-12-02",
-   "hash": "2ca8f3c400983b00",
-   "at": "2026-12-10T19:32:49.956Z"
+   "lastmod": "2026-12-11",
+   "hash": "969c3500da0b8c3b",
+   "at": "2026-12-11T01:49:00.557Z"
   },
   "https://learnqudrati.com/qudrat/square-roots.html": {
-   "lastmod": "2026-12-02",
-   "hash": "021cebb348985027",
-   "at": "2026-12-10T19:32:49.956Z"
+   "lastmod": "2026-12-11",
+   "hash": "d5b1dcd7cac16419",
+   "at": "2026-12-11T01:49:00.557Z"
   },
   "https://learnqudrati.com/qudrat/exponents.html": {
-   "lastmod": "2026-12-02",
-   "hash": "dd55f632d8af90d6",
-   "at": "2026-12-10T19:32:49.956Z"
+   "lastmod": "2026-12-11",
+   "hash": "935b92228e10aef0",
+   "at": "2026-12-11T01:49:00.557Z"
   },
   "https://learnqudrati.com/qudrat/speed-distance-time.html": {
-   "lastmod": "2026-12-02",
-   "hash": "93bbe198a4982111",
-   "at": "2026-12-10T19:32:49.956Z"
+   "lastmod": "2026-12-11",
+   "hash": "be736dc699d29a4f",
+   "at": "2026-12-11T01:49:00.557Z"
   },
   "https://learnqudrati.com/qudrat/percent.html": {
-   "lastmod": "2026-12-02",
-   "hash": "e918e980f204feed",
-   "at": "2026-12-10T19:32:49.956Z"
+   "lastmod": "2026-12-11",
+   "hash": "e05a28c24b39b7cd",
+   "at": "2026-12-11T01:49:00.557Z"
   },
   "https://learnqudrati.com/qudrat/profit-loss.html": {
-   "lastmod": "2026-12-02",
-   "hash": "3fa341d4081f49ad",
-   "at": "2026-12-10T19:32:49.956Z"
+   "lastmod": "2026-12-11",
+   "hash": "74c24f9c97956fa8",
+   "at": "2026-12-11T01:49:00.557Z"
   },
   "https://learnqudrati.com/qudrat/proportion.html": {
-   "lastmod": "2026-12-02",
-   "hash": "48c08b6f3185df47",
-   "at": "2026-12-10T19:32:49.956Z"
+   "lastmod": "2026-12-11",
+   "hash": "00b89e0cf9dfea53",
+   "at": "2026-12-11T01:49:00.557Z"
   },
   "https://learnqudrati.com/qudrat/arithmetic-mean.html": {
-   "lastmod": "2026-12-02",
-   "hash": "10ba6470e469c68a",
-   "at": "2026-12-10T19:32:49.956Z"
+   "lastmod": "2026-12-11",
+   "hash": "c43090a9b5c244a6",
+   "at": "2026-12-11T01:49:00.557Z"
   },
   "https://learnqudrati.com/qudrat/angles-polygons.html": {
-   "lastmod": "2026-12-02",
-   "hash": "49cc5c3457040b37",
-   "at": "2026-12-10T19:32:49.956Z"
+   "lastmod": "2026-12-11",
+   "hash": "4feb6910898cee20",
+   "at": "2026-12-11T01:49:00.557Z"
   },
   "https://learnqudrati.com/qudrat/triangle.html": {
-   "lastmod": "2026-12-02",
-   "hash": "579860e11f4a001a",
-   "at": "2026-12-10T19:32:49.956Z"
+   "lastmod": "2026-12-11",
+   "hash": "2434d1f311303152",
+   "at": "2026-12-11T01:49:00.557Z"
   },
   "https://learnqudrati.com/qudrat/rectangle.html": {
-   "lastmod": "2026-12-02",
-   "hash": "113e4c8134517695",
-   "at": "2026-12-10T19:32:49.956Z"
+   "lastmod": "2026-12-11",
+   "hash": "6fd82137afa6b7a5",
+   "at": "2026-12-11T01:49:00.557Z"
   },
   "https://learnqudrati.com/qudrat/square.html": {
-   "lastmod": "2026-12-02",
-   "hash": "1b43787ae1a6d1e1",
-   "at": "2026-12-10T19:32:49.956Z"
+   "lastmod": "2026-12-11",
+   "hash": "d3285b9f6b79ad0a",
+   "at": "2026-12-11T01:49:00.557Z"
   },
   "https://learnqudrati.com/qudrat/quadrilaterals.html": {
-   "lastmod": "2026-12-02",
-   "hash": "a4ed80a183f1e251",
-   "at": "2026-12-10T19:32:49.956Z"
+   "lastmod": "2026-12-11",
+   "hash": "d62b560d1693c114",
+   "at": "2026-12-11T01:49:00.557Z"
   },
   "https://learnqudrati.com/qudrat/shaded-areas.html": {
-   "lastmod": "2026-12-02",
-   "hash": "21d5126dce3ffedb",
-   "at": "2026-12-10T19:32:49.956Z"
+   "lastmod": "2026-12-11",
+   "hash": "7596cf99a846eed4",
+   "at": "2026-12-11T01:49:00.557Z"
   },
   "https://learnqudrati.com/qudrat/circle.html": {
-   "lastmod": "2026-12-02",
-   "hash": "8060c5b191c71c78",
-   "at": "2026-12-10T19:32:49.956Z"
+   "lastmod": "2026-12-11",
+   "hash": "1508c98350ab1eeb",
+   "at": "2026-12-11T01:49:00.557Z"
   },
   "https://learnqudrati.com/qudrat/parallel-lines.html": {
-   "lastmod": "2026-12-02",
-   "hash": "95e5fef12819fc40",
-   "at": "2026-12-10T19:32:49.956Z"
+   "lastmod": "2026-12-11",
+   "hash": "447637eb22cfb28d",
+   "at": "2026-12-11T01:49:00.557Z"
   },
   "https://learnqudrati.com/qudrat/solids.html": {
-   "lastmod": "2026-12-02",
-   "hash": "960a0271b681bd36",
-   "at": "2026-12-10T19:32:49.956Z"
+   "lastmod": "2026-12-11",
+   "hash": "3b765cd24561ef4c",
+   "at": "2026-12-11T01:49:00.557Z"
+  },
+  "https://learnqudrati.com/qudrat/rules/arc-length.html": {
+   "lastmod": "2026-12-11",
+   "hash": "fc59d0ffdcb03dd0",
+   "at": "2026-12-11T01:49:00.557Z"
+  },
+  "https://learnqudrati.com/qudrat/rules/arithmetic-mean-formula.html": {
+   "lastmod": "2026-12-11",
+   "hash": "24756d47a5bcd2e4",
+   "at": "2026-12-11T01:49:00.557Z"
+  },
+  "https://learnqudrati.com/qudrat/rules/average-speed.html": {
+   "lastmod": "2026-12-11",
+   "hash": "bc8130206987194f",
+   "at": "2026-12-11T01:49:00.557Z"
+  },
+  "https://learnqudrati.com/qudrat/rules/catch-up-time.html": {
+   "lastmod": "2026-12-11",
+   "hash": "46bf6fc36bc1fc46",
+   "at": "2026-12-11T01:49:00.557Z"
+  },
+  "https://learnqudrati.com/qudrat/rules/circle-area.html": {
+   "lastmod": "2026-12-11",
+   "hash": "43748b20e4efdf3c",
+   "at": "2026-12-11T01:49:00.557Z"
+  },
+  "https://learnqudrati.com/qudrat/rules/circumference.html": {
+   "lastmod": "2026-12-11",
+   "hash": "297307d9ba39961c",
+   "at": "2026-12-11T01:49:00.557Z"
+  },
+  "https://learnqudrati.com/qudrat/rules/clock-angle.html": {
+   "lastmod": "2026-12-11",
+   "hash": "6f5c17a5ebe98dd4",
+   "at": "2026-12-11T01:49:00.557Z"
+  },
+  "https://learnqudrati.com/qudrat/rules/compound-increase.html": {
+   "lastmod": "2026-12-11",
+   "hash": "809e4b33106a3540",
+   "at": "2026-12-11T01:49:00.557Z"
+  },
+  "https://learnqudrati.com/qudrat/rules/cube-volume.html": {
+   "lastmod": "2026-12-11",
+   "hash": "4d84380cb89b1727",
+   "at": "2026-12-11T01:49:00.557Z"
+  },
+  "https://learnqudrati.com/qudrat/rules/cylinder-volume.html": {
+   "lastmod": "2026-12-11",
+   "hash": "9def1cdbfa2cda40",
+   "at": "2026-12-11T01:49:00.557Z"
+  },
+  "https://learnqudrati.com/qudrat/rules/difference-of-squares.html": {
+   "lastmod": "2026-12-11",
+   "hash": "a6748382206bd403",
+   "at": "2026-12-11T01:49:00.557Z"
+  },
+  "https://learnqudrati.com/qudrat/rules/direct-proportion.html": {
+   "lastmod": "2026-12-11",
+   "hash": "d79b069da5ae9c96",
+   "at": "2026-12-11T01:49:00.557Z"
+  },
+  "https://learnqudrati.com/qudrat/rules/distance-speed-time.html": {
+   "lastmod": "2026-12-11",
+   "hash": "15fa11acfd1ba113",
+   "at": "2026-12-11T01:49:00.557Z"
+  },
+  "https://learnqudrati.com/qudrat/rules/exponent-rules.html": {
+   "lastmod": "2026-12-11",
+   "hash": "ae9951de78bacb86",
+   "at": "2026-12-11T01:49:00.557Z"
+  },
+  "https://learnqudrati.com/qudrat/rules/gcd.html": {
+   "lastmod": "2026-12-11",
+   "hash": "e548127765a094e1",
+   "at": "2026-12-11T01:49:00.557Z"
+  },
+  "https://learnqudrati.com/qudrat/rules/handshakes.html": {
+   "lastmod": "2026-12-11",
+   "hash": "296fa4ae0b6fc15c",
+   "at": "2026-12-11T01:49:00.557Z"
+  },
+  "https://learnqudrati.com/qudrat/rules/increase-then-decrease.html": {
+   "lastmod": "2026-12-11",
+   "hash": "8e7ab322283a7b17",
+   "at": "2026-12-11T01:49:00.557Z"
+  },
+  "https://learnqudrati.com/qudrat/rules/": {
+   "lastmod": "2026-12-11",
+   "hash": "8fd36eec281dcc69",
+   "at": "2026-12-11T01:49:00.557Z"
+  },
+  "https://learnqudrati.com/qudrat/rules/inverse-proportion.html": {
+   "lastmod": "2026-12-11",
+   "hash": "3d56068bc8321b40",
+   "at": "2026-12-11T01:49:00.557Z"
+  },
+  "https://learnqudrati.com/qudrat/rules/joint-work.html": {
+   "lastmod": "2026-12-11",
+   "hash": "dfd5d1d5bf771538",
+   "at": "2026-12-11T01:49:00.557Z"
+  },
+  "https://learnqudrati.com/qudrat/rules/lcm.html": {
+   "lastmod": "2026-12-11",
+   "hash": "88e861ad74eb8a8e",
+   "at": "2026-12-11T01:49:00.557Z"
+  },
+  "https://learnqudrati.com/qudrat/rules/matches.html": {
+   "lastmod": "2026-12-11",
+   "hash": "bdab46160b6c4f02",
+   "at": "2026-12-11T01:49:00.557Z"
+  },
+  "https://learnqudrati.com/qudrat/rules/median.html": {
+   "lastmod": "2026-12-11",
+   "hash": "a6bfde7f7b6a6a99",
+   "at": "2026-12-11T01:49:00.557Z"
+  },
+  "https://learnqudrati.com/qudrat/rules/meeting-time.html": {
+   "lastmod": "2026-12-11",
+   "hash": "94d7e65fe12c0aa5",
+   "at": "2026-12-11T01:49:00.557Z"
+  },
+  "https://learnqudrati.com/qudrat/rules/new-mean.html": {
+   "lastmod": "2026-12-11",
+   "hash": "3cd4192c89eb72f3",
+   "at": "2026-12-11T01:49:00.557Z"
+  },
+  "https://learnqudrati.com/qudrat/rules/order-of-operations.html": {
+   "lastmod": "2026-12-11",
+   "hash": "bad8bc51c20af8ba",
+   "at": "2026-12-11T01:49:00.557Z"
+  },
+  "https://learnqudrati.com/qudrat/rules/percent-formula.html": {
+   "lastmod": "2026-12-11",
+   "hash": "3354dc1985a6cf3b",
+   "at": "2026-12-11T01:49:00.557Z"
+  },
+  "https://learnqudrati.com/qudrat/rules/percent-increase.html": {
+   "lastmod": "2026-12-11",
+   "hash": "31047ce12185ea5c",
+   "at": "2026-12-11T01:49:00.557Z"
+  },
+  "https://learnqudrati.com/qudrat/rules/percent-of-number.html": {
+   "lastmod": "2026-12-11",
+   "hash": "32e84c3f1721eee0",
+   "at": "2026-12-11T01:49:00.557Z"
+  },
+  "https://learnqudrati.com/qudrat/rules/percent-table.html": {
+   "lastmod": "2026-12-11",
+   "hash": "8d1b4eeda8c5e728",
+   "at": "2026-12-11T01:49:00.557Z"
+  },
+  "https://learnqudrati.com/qudrat/rules/polygon-angles.html": {
+   "lastmod": "2026-12-11",
+   "hash": "3e1e2f135e1c3edd",
+   "at": "2026-12-11T01:49:00.557Z"
+  },
+  "https://learnqudrati.com/qudrat/rules/powers-table.html": {
+   "lastmod": "2026-12-11",
+   "hash": "b43148037fbcf5e6",
+   "at": "2026-12-11T01:49:00.557Z"
+  },
+  "https://learnqudrati.com/qudrat/rules/probability.html": {
+   "lastmod": "2026-12-11",
+   "hash": "3e0fc04be672d418",
+   "at": "2026-12-11T01:49:00.557Z"
+  },
+  "https://learnqudrati.com/qudrat/rules/profit-formula.html": {
+   "lastmod": "2026-12-11",
+   "hash": "7554ebd47e1134d3",
+   "at": "2026-12-11T01:49:00.557Z"
+  },
+  "https://learnqudrati.com/qudrat/rules/pythagoras.html": {
+   "lastmod": "2026-12-11",
+   "hash": "faf6c79e79ce05d2",
+   "at": "2026-12-11T01:49:00.557Z"
+  },
+  "https://learnqudrati.com/qudrat/rules/pythagorean-triples.html": {
+   "lastmod": "2026-12-11",
+   "hash": "5c164383e63ca0c0",
+   "at": "2026-12-11T01:49:00.557Z"
+  },
+  "https://learnqudrati.com/qudrat/rules/radius.html": {
+   "lastmod": "2026-12-11",
+   "hash": "6f9eb647693cfc32",
+   "at": "2026-12-11T01:49:00.557Z"
+  },
+  "https://learnqudrati.com/qudrat/rules/rectangle-area.html": {
+   "lastmod": "2026-12-11",
+   "hash": "1f94a850645818f5",
+   "at": "2026-12-11T01:49:00.557Z"
+  },
+  "https://learnqudrati.com/qudrat/rules/rectangle-diagonal.html": {
+   "lastmod": "2026-12-11",
+   "hash": "aedd48b1c79e786c",
+   "at": "2026-12-11T01:49:00.557Z"
+  },
+  "https://learnqudrati.com/qudrat/rules/sector-area.html": {
+   "lastmod": "2026-12-11",
+   "hash": "8dc0678b7d45184e",
+   "at": "2026-12-11T01:49:00.557Z"
+  },
+  "https://learnqudrati.com/qudrat/rules/simplify-roots.html": {
+   "lastmod": "2026-12-11",
+   "hash": "b7c7586e7243e68c",
+   "at": "2026-12-11T01:49:00.557Z"
+  },
+  "https://learnqudrati.com/qudrat/rules/square-area-diagonal.html": {
+   "lastmod": "2026-12-11",
+   "hash": "488261624a34b95f",
+   "at": "2026-12-11T01:49:00.557Z"
+  },
+  "https://learnqudrati.com/qudrat/rules/square-area.html": {
+   "lastmod": "2026-12-11",
+   "hash": "28e306cccb4ca0d3",
+   "at": "2026-12-11T01:49:00.557Z"
+  },
+  "https://learnqudrati.com/qudrat/rules/square-diagonal.html": {
+   "lastmod": "2026-12-11",
+   "hash": "75281ac39e46f7bf",
+   "at": "2026-12-11T01:49:00.557Z"
+  },
+  "https://learnqudrati.com/qudrat/rules/square-of-sum.html": {
+   "lastmod": "2026-12-11",
+   "hash": "979424bb8ae1959a",
+   "at": "2026-12-11T01:49:00.557Z"
+  },
+  "https://learnqudrati.com/qudrat/rules/square-roots-table.html": {
+   "lastmod": "2026-12-11",
+   "hash": "733c181756a527a4",
+   "at": "2026-12-11T01:49:00.557Z"
+  },
+  "https://learnqudrati.com/qudrat/rules/sum-1-to-n.html": {
+   "lastmod": "2026-12-11",
+   "hash": "81e823249e560b9c",
+   "at": "2026-12-11T01:49:00.557Z"
+  },
+  "https://learnqudrati.com/qudrat/rules/triangle-30-60.html": {
+   "lastmod": "2026-12-11",
+   "hash": "52c7f1e4909a8861",
+   "at": "2026-12-11T01:49:00.557Z"
+  },
+  "https://learnqudrati.com/qudrat/rules/triangle-area.html": {
+   "lastmod": "2026-12-11",
+   "hash": "16a43c84f5fc6e04",
+   "at": "2026-12-11T01:49:00.557Z"
+  },
+  "https://learnqudrati.com/qudrat/tables.html": {
+   "lastmod": "2026-12-11",
+   "hash": "db74d95f605d3284",
+   "at": "2026-12-11T01:49:00.557Z"
   }
  },
  "log": [
@@ -394,10 +654,17 @@
    "skipped": 0
   },
   {
-   "at": "2026-12-10T19:32:49.956Z",
+   "at": "2026-12-11T00:45:19.064Z",
    "endpoint": "https://api.indexnow.org/indexnow",
-   "status": 202,
-   "urls": 37,
+   "status": 200,
+   "urls": 39,
+   "skipped": 0
+  },
+  {
+   "at": "2026-12-11T01:49:00.557Z",
+   "endpoint": "https://api.indexnow.org/indexnow",
+   "status": 200,
+   "urls": 83,
    "skipped": 0
   }
  ]

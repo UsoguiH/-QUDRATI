@@ -311,3 +311,4 @@ td .cond { font-weight: 700; color: var(--gray); }
   th, td { border-color: #999; padding: 4pt 6pt; }
   thead th { background: #eee !important; color: #000; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 }
+.rk{color:var(--gray);margin-inline-end:6px}

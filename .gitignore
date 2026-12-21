@@ -49,3 +49,10 @@ assets/mascot/edits/
 /MASCOTS.PNG
 /5 Style Mascots.png
 /5 STYLE MASCOTS 2.png
+
+# the front page's hero video is part of the site
+!assets/landing/*.mp4
+
+# Thmanyah's fonts (the welcome page's, 2026-12-15): their licence forbids uploading or hosting the files, so the
+# site carries them packaged inside assets/landing/type.css (tools/landing/type_css.js) and the files stay here
+assets/landing/fonts/

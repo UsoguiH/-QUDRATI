@@ -1,0 +1,1924 @@
+{
+ "_about": "Every bank question tagged with the rules its worked solution applies (`rules`, by «unit.lesson:n» as in js/data) and the one it mainly tests (`main`, null when no rule in the list fits). `why` quotes the solution's step. Ordinary arithmetic is not tagged unless the question tests it. Tagged on 2026-12-11 by four agents reading each question beside all 403 rules, one unit each, and checked by tools/build_lesson_pages.js, which counts them for qudrat/top-laws.html and stops when a question or a rule changes. Tag a new question before building.",
+ "counted": "2026-12-11",
+ "questions": {
+  "bigsum-01": {
+   "rules": [
+    "skills.bigsum:1"
+   ],
+   "main": "skills.bigsum:1",
+   "why": "أولاً القوس والأسس: (٧ − ٤)² = ٣² = ٩"
+  },
+  "bigsum-02": {
+   "rules": [
+    "skills.bigsum:2"
+   ],
+   "main": "skills.bigsum:2",
+   "why": "المجموع = ٤٥ × ٦ = ٢٧٠"
+  },
+  "bigsum-03": {
+   "rules": [
+    "skills.bigsum:3"
+   ],
+   "main": "skills.bigsum:3",
+   "why": "نجمع كل عددين مجموعهما ١٠٠٠"
+  },
+  "bigsum-04": {
+   "rules": [
+    "skills.bigsum:5"
+   ],
+   "main": "skills.bigsum:5",
+   "why": "المجموع = س(س+١) ÷ ٢ = (٦٠ × ٦١) ÷ ٢ = ٣٦٦٠ ÷ ٢ = ١٨٣٠"
+  },
+  "bigsum-05": {
+   "rules": [
+    "skills.bigsum:6"
+   ],
+   "main": "skills.bigsum:6",
+   "why": "المجموع = س(س+٢) ÷ ٤ = (٤٠ × ٤٢) ÷ ٤ = ١٦٨٠ ÷ ٤ = ٤٢٠"
+  },
+  "bigsum-06": {
+   "rules": [
+    "skills.bigsum:7",
+    "skills.bigsum:8"
+   ],
+   "main": "skills.bigsum:7",
+   "why": "المجموع = ن² = ٢١² = ٤٤١"
+  },
+  "bigsum-07": {
+   "rules": [
+    "skills.bigsum:4",
+    "skills.bigsum:5"
+   ],
+   "main": "skills.bigsum:4",
+   "why": "المقدار = ١٥ × (١ + ٢ + ٣ + ......... + ١٠)"
+  },
+  "bigsum-08": {
+   "rules": [
+    "skills.bigsum:10"
+   ],
+   "main": "skills.bigsum:10",
+   "why": "نضرب الآحاد فقط"
+  },
+  "bigsum-09": {
+   "rules": [
+    "skills.bigsum:13"
+   ],
+   "main": "skills.bigsum:13",
+   "why": "الزيادة في الأولى أكبر ← القيمة الأولى أكبر"
+  },
+  "bigsum-10": {
+   "rules": [
+    "skills.bigsum:7",
+    "skills.bigsum:8",
+    "skills.bigsum:6"
+   ],
+   "main": "skills.bigsum:7",
+   "why": "عددهم ن = (٩٩ + ١) ÷ ٢ = ٥٠ ← المجموع = ٥٠² = ٢٥٠٠"
+  },
+  "keylaws-01": {
+   "rules": [
+    "skills.keylaws:1"
+   ],
+   "main": "skills.keylaws:1",
+   "why": "العدد = ٥٩ − ٧ − ١ = ٥١"
+  },
+  "keylaws-02": {
+   "rules": [
+    "skills.keylaws:3"
+   ],
+   "main": "skills.keylaws:3",
+   "why": "عدد الأعداد الزوجية = (٦٢ − ١٠) ÷ ٢ + ١ = ٢٦ + ١ = ٢٧"
+  },
+  "keylaws-03": {
+   "rules": [
+    "skills.keylaws:6"
+   ],
+   "main": "skills.keylaws:6",
+   "why": "عدد المباريات = [(٩ × ٨) ÷ ٢] × ٢ = ٣٦ × ٢ = ٧٢ مباراة"
+  },
+  "keylaws-04": {
+   "rules": [
+    "skills.keylaws:9"
+   ],
+   "main": "skills.keylaws:9",
+   "why": "عدد المصافحات = (١٢ × ١١) ÷ ٢ = ١٣٢ ÷ ٢ = ٦٦"
+  },
+  "keylaws-05": {
+   "rules": [
+    "skills.keylaws:8"
+   ],
+   "main": "skills.keylaws:8",
+   "why": "عدد الهدايا = س × (س − ١) = ١٥ × ١٤ = ٢١٠ هدية"
+  },
+  "keylaws-06": {
+   "rules": [
+    "skills.keylaws:14"
+   ],
+   "main": "skills.keylaws:14",
+   "why": "وحيث وُضعت علامة في البداية نزيد ١"
+  },
+  "keylaws-07": {
+   "rules": [
+    "skills.keylaws:12"
+   ],
+   "main": "skills.keylaws:12",
+   "why": "عدد المثلثات = ن(ن − ١) ÷ ٢ = (٦ × ٥) ÷ ٢ = ١٥ مثلثاً"
+  },
+  "keylaws-08": {
+   "rules": [
+    "skills.keylaws:13"
+   ],
+   "main": "skills.keylaws:13",
+   "why": "١ ÷ الزمن المطلوب = ١/٤ + ١/٦"
+  },
+  "keylaws-09": {
+   "rules": [
+    "skills.keylaws:16"
+   ],
+   "main": "skills.keylaws:16",
+   "why": "الزاوية = | عدد الساعات × ٣٠ − عدد الدقائق × ١١/٢ |"
+  },
+  "keylaws-10": {
+   "rules": [
+    "skills.keylaws:19"
+   ],
+   "main": "skills.keylaws:19",
+   "why": "زمن التساوي = ١٤٠ ÷ ٤ = ٣٥ يوماً"
+  },
+  "probstats-01": {
+   "rules": [
+    "skills.probstats:3"
+   ],
+   "main": "skills.probstats:3",
+   "why": "الاحتمال = ٣/١٢ = ١/٤"
+  },
+  "probstats-02": {
+   "rules": [
+    "skills.probstats:3"
+   ],
+   "main": "skills.probstats:3",
+   "why": "الاحتمال = ٢/٦ = ١/٣"
+  },
+  "probstats-03": {
+   "rules": [
+    "skills.probstats:6",
+    "skills.probstats:3"
+   ],
+   "main": "skills.probstats:3",
+   "why": "الاحتمال = ٤/٣٦ = ١/٩"
+  },
+  "probstats-04": {
+   "rules": [
+    "skills.probstats:7"
+   ],
+   "main": "skills.probstats:7",
+   "why": "بمبدأ العد نضرب عدد طرق كل اختيار على حدة"
+  },
+  "probstats-05": {
+   "rules": [
+    "skills.probstats:9"
+   ],
+   "main": "skills.probstats:9",
+   "why": "الخانة الثانية: ٤ احتمالات (بعد استبعاد المستخدم)"
+  },
+  "probstats-06": {
+   "rules": [
+    "skills.probstats:11"
+   ],
+   "main": "skills.probstats:11",
+   "why": "عددها ٧ (فردي) فالوسيط هو القيمة الرابعة = ٨"
+  },
+  "probstats-07": {
+   "rules": [
+    "skills.probstats:13",
+    "skills.probstats:12"
+   ],
+   "main": "skills.probstats:13",
+   "why": "المدى = أكبر قيمة − أصغر قيمة = ١٣ − ٤ = ٩"
+  },
+  "probstats-08": {
+   "rules": [
+    "skills.probstats:10",
+    "ratios.mean:2"
+   ],
+   "main": "skills.probstats:10",
+   "why": "الوسط = المجموع ÷ العدد ← المجموع = ١٤ × ٥ = ٧٠"
+  },
+  "probstats-09": {
+   "rules": [
+    "skills.probstats:14"
+   ],
+   "main": "skills.probstats:14",
+   "why": "الترتيب غير هام ← توافيق"
+  },
+  "probstats-10": {
+   "rules": [
+    "skills.probstats:3",
+    "skills.probstats:5"
+   ],
+   "main": "skills.probstats:3",
+   "why": "الاحتمال = ٣/٤ ← القيمتان متساويتان"
+  },
+  "fastest-01": {
+   "rules": [
+    "skills.fastest:1"
+   ],
+   "main": "skills.fastest:1",
+   "why": "نجرب الخيارات: لو الكتاب بـ ١٥ ريالاً تكون الحقيبة ٤٥ ريالاً"
+  },
+  "fastest-02": {
+   "rules": [
+    "skills.fastest:1"
+   ],
+   "main": "skills.fastest:1",
+   "why": "بتجربة الخيارات: لو العدد ٨ ← ٣ × ٨ + ٧ = ٢٤ + ٧ = ٣١ ✔"
+  },
+  "fastest-03": {
+   "rules": [
+    "skills.fastest:2"
+   ],
+   "main": "skills.fastest:2",
+   "why": "بتجربة الخيارات من الأكبر"
+  },
+  "fastest-04": {
+   "rules": [
+    "skills.fastest:1"
+   ],
+   "main": "skills.fastest:1",
+   "why": "لو س = ٨ ← ٦٤ − ٨ = ٥٦ حل صحيح"
+  },
+  "fastest-05": {
+   "rules": [
+    "skills.fastest:5",
+    "skills.fastest:3"
+   ],
+   "main": "skills.fastest:5",
+   "why": "البسط = البسط ← إذن المقام = المقام"
+  },
+  "fastest-06": {
+   "rules": [
+    "skills.fastest:7"
+   ],
+   "main": "skills.fastest:7",
+   "why": "نرسم: ماجد ↑ ١٤ ↓ سعد ، وسعد ↑ ٩ ↓ خالد"
+  },
+  "fastest-07": {
+   "rules": [
+    "skills.fastest:8"
+   ],
+   "main": "skills.fastest:8",
+   "why": "نستبدل المتغيرات بأرقام تحقق الشروط"
+  },
+  "fastest-08": {
+   "rules": [
+    "skills.fastest:8"
+   ],
+   "main": "skills.fastest:8",
+   "why": "نستبدل المتغيرات بأعداد صحيحة متتالية"
+  },
+  "fastest-09": {
+   "rules": [
+    "skills.fastest:8"
+   ],
+   "main": "skills.fastest:8",
+   "why": "نستبدل ن بعدد زوجي، مثلاً ن = ٢ ، ونعوض في الخيارات"
+  },
+  "cycles-01": {
+   "rules": [
+    "skills.cycles:1",
+    "skills.cycles:2"
+   ],
+   "main": "skills.cycles:1",
+   "why": "نقسم ١٠٠ على ٧ : ١٠٠ = ١٤ × ٧ + ٢ ، أي الباقي ٢"
+  },
+  "cycles-02": {
+   "rules": [
+    "skills.cycles:1",
+    "skills.cycles:2"
+   ],
+   "main": "skills.cycles:1",
+   "why": "نقسم ٥٠ على ٧ : ٥٠ = ٧ × ٧ + ١ ، أي الباقي ١"
+  },
+  "cycles-03": {
+   "rules": [
+    "skills.cycles:3",
+    "skills.cycles:1",
+    "skills.cycles:2"
+   ],
+   "main": "skills.cycles:3",
+   "why": "السنة الميلادية = ٣٦٥ يوماً"
+  },
+  "cycles-04": {
+   "rules": [
+    "skills.cycles:4"
+   ],
+   "main": "skills.cycles:4",
+   "why": "الساعة دورية كل ٢٤ ساعة"
+  },
+  "cycles-05": {
+   "rules": [
+    "skills.cycles:6"
+   ],
+   "main": "skills.cycles:6",
+   "why": "١٧ ÷ ٤ = ٤ والباقي ١ ← نأخذ آحاد ٧¹"
+  },
+  "cycles-06": {
+   "rules": [
+    "skills.cycles:8"
+   ],
+   "main": "skills.cycles:8",
+   "why": "الأعداد تزيد ومتقاربة ← نفكر في الجمع"
+  },
+  "cycles-07": {
+   "rules": [
+    "skills.cycles:8"
+   ],
+   "main": "skills.cycles:8",
+   "why": "الأعداد تزيد ومتباعدة ← نفكر في الضرب"
+  },
+  "cycles-08": {
+   "rules": [
+    "skills.cycles:9"
+   ],
+   "main": "skills.cycles:9",
+   "why": "النمط يزيد وينقص فنفصله إلى نمطين"
+  },
+  "cycles-09": {
+   "rules": [
+    "skills.cycles:11"
+   ],
+   "main": "skills.cycles:11",
+   "why": "قيمة الحد = أ١ + (ن − ١) × د"
+  },
+  "cycles-10": {
+   "rules": [
+    "skills.cycles:12"
+   ],
+   "main": "skills.cycles:12",
+   "why": "حاصل ضرب عددَي القاعدة ÷ ٢ = العدد عند الرأس"
+  },
+  "simplify-01": {
+   "rules": [
+    "skills.simplify:1"
+   ],
+   "main": "skills.simplify:1",
+   "why": "٨٤٨ = ٨٠٠ + ٤٨"
+  },
+  "simplify-02": {
+   "rules": [
+    "skills.simplify:4",
+    "skills.simplify:10"
+   ],
+   "main": "skills.simplify:4",
+   "why": "٢٤٦ ← ٢+٤+٦ = ١٢ ← يقبل القسمة على ٣ فقط ✔"
+  },
+  "simplify-03": {
+   "rules": [
+    "skills.simplify:8"
+   ],
+   "main": "skills.simplify:8",
+   "why": "العدد بدون آحاده = ٤٣ ، ضعف الآحاد = ٢×٦ = ١٢"
+  },
+  "simplify-04": {
+   "rules": [
+    "skills.simplify:5"
+   ],
+   "main": "skills.simplify:5",
+   "why": "قابلية القسمة على ٤ تعتمد على العدد المكوّن من الآحاد والعشرات فقط"
+  },
+  "simplify-05": {
+   "rules": [
+    "skills.simplify:17"
+   ],
+   "main": "skills.simplify:17",
+   "why": "المقسوم = الناتج × المقسوم عليه + الباقي ← ٣٠×٨ + ٧ = ٢٤٧ ✔"
+  },
+  "simplify-06": {
+   "rules": [
+    "skills.simplify:17"
+   ],
+   "main": "skills.simplify:17",
+   "why": "المقسوم = ٤٣ × ٩ + ٥"
+  },
+  "simplify-07": {
+   "rules": [
+    "skills.simplify:18"
+   ],
+   "main": "skills.simplify:18",
+   "why": "قاعدة «عدد داخل عدد»: نقسم على ١٠٠ ونأخذ العدد الصحيح فقط."
+  },
+  "simplify-08": {
+   "rules": [
+    "skills.simplify:15",
+    "skills.simplify:14"
+   ],
+   "main": "skills.simplify:15",
+   "why": "٩١ فهو من الفخاخ الشهيرة لأن ٩١ = ٧ × ١٣ ← ليس أوليّاً."
+  },
+  "simplify-09": {
+   "rules": [
+    "skills.simplify:24"
+   ],
+   "main": "skills.simplify:24",
+   "why": "للتحويل من كيلومتر إلى ميل نضرب في ٠٫٦٢"
+  },
+  "simplify-10": {
+   "rules": [
+    "skills.simplify:12",
+    "skills.lcmgcd:2"
+   ],
+   "main": "skills.simplify:12",
+   "why": "فإنه يقبل القسمة على المضاعف المشترك الأصغر لهما."
+  },
+  "equations-01": {
+   "rules": [],
+   "main": null,
+   "why": ""
+  },
+  "equations-02": {
+   "rules": [
+    "skills.equations:3",
+    "skills.equations:2"
+   ],
+   "main": "skills.equations:3",
+   "why": "الطرف الأيمن يطابق الطرف الأيسر تماماً ← فهي متطابقة"
+  },
+  "equations-03": {
+   "rules": [
+    "skills.equations:5"
+   ],
+   "main": "skills.equations:5",
+   "why": "الميل = معامل س ÷ معامل ص"
+  },
+  "equations-04": {
+   "rules": [
+    "skills.equations:7"
+   ],
+   "main": "skills.equations:7",
+   "why": "الميل = فرق الصادات ÷ فرق السينات"
+  },
+  "equations-05": {
+   "rules": [
+    "skills.equations:13"
+   ],
+   "main": "skills.equations:13",
+   "why": "نعكس اتجاه المتباينة لأن المقسوم عليه سالب"
+  },
+  "equations-06": {
+   "rules": [
+    "skills.equations:9"
+   ],
+   "main": "skills.equations:9",
+   "why": "(س + ص)² = س² + ٢ س ص + ص²"
+  },
+  "equations-07": {
+   "rules": [
+    "skills.equations:12"
+   ],
+   "main": "skills.equations:12",
+   "why": "(١٠٥)² − (٩٥)² = (١٠٥ − ٩٥)(١٠٥ + ٩٥)"
+  },
+  "equations-08": {
+   "rules": [
+    "skills.equations:12"
+   ],
+   "main": "skills.equations:12",
+   "why": "س² − ص² = (س − ص)(س + ص)"
+  },
+  "equations-09": {
+   "rules": [
+    "skills.equations:10",
+    "skills.equations:11"
+   ],
+   "main": "skills.equations:11",
+   "why": "وحيث إن س ، ص موجبان فإن ٢ س ص عدد موجب مطروح"
+  },
+  "equations-10": {
+   "rules": [
+    "skills.fastest:10"
+   ],
+   "main": "skills.fastest:10",
+   "why": "لذلك المعطيات غير كافية"
+  },
+  "lcmgcd-01": {
+   "rules": [
+    "skills.lcmgcd:2"
+   ],
+   "main": "skills.lcmgcd:2",
+   "why": "نأخذ المشترك بأكبر أُسّ وغير المشترك: ٢³ × ٣ = ٨ × ٣ = ٢٤"
+  },
+  "lcmgcd-02": {
+   "rules": [
+    "skills.lcmgcd:5"
+   ],
+   "main": "skills.lcmgcd:5",
+   "why": "نأخذ المشترك فقط بأقلّ أُسّ: ٢¹ × ٣¹ = ٦"
+  },
+  "lcmgcd-03": {
+   "rules": [
+    "skills.lcmgcd:3",
+    "skills.lcmgcd:2"
+   ],
+   "main": "skills.lcmgcd:3",
+   "why": "كلمة «يومضان معاً» تدلّ على المضاعف المشترك الأصغر."
+  },
+  "lcmgcd-04": {
+   "rules": [
+    "skills.lcmgcd:6",
+    "skills.lcmgcd:5"
+   ],
+   "main": "skills.lcmgcd:6",
+   "why": "كلمة «أكبر طول لضلع» تدلّ على القاسم المشترك الأكبر."
+  },
+  "lcmgcd-05": {
+   "rules": [
+    "skills.lcmgcd:1",
+    "skills.lcmgcd:2"
+   ],
+   "main": "skills.lcmgcd:1",
+   "why": "لاحظ أن ١٢٠ يقبل القسمة عليها جميعاً لكنه ليس أصغر عدد."
+  },
+  "lcmgcd-06": {
+   "rules": [
+    "skills.lcmgcd:6",
+    "skills.lcmgcd:5"
+   ],
+   "main": "skills.lcmgcd:6",
+   "why": "«أكبر عدد … بالتساوي دون باقٍ» ← القاسم المشترك الأكبر."
+  },
+  "lcmgcd-07": {
+   "rules": [
+    "skills.lcmgcd:7",
+    "skills.lcmgcd:2"
+   ],
+   "main": "skills.lcmgcd:7",
+   "why": "عدد مرات الانطلاق معاً = ٣٠٠ ÷ ٧٥ = ٤ مرات"
+  },
+  "lcmgcd-08": {
+   "rules": [
+    "skills.lcmgcd:1",
+    "skills.lcmgcd:2",
+    "skills.simplify:17"
+   ],
+   "main": "skills.lcmgcd:1",
+   "why": "نبحث أولاً عن أصغر عدد يقبل القسمة على الثلاثة بدون باقٍ، وهو م.م.أ"
+  },
+  "decimals-01": {
+   "rules": [
+    "numbers.decimals:2",
+    "numbers.decimals:1"
+   ],
+   "main": "numbers.decimals:2",
+   "why": "نوزن العلامات أولاً: ١٫٨ = ١٫٨٠"
+  },
+  "decimals-02": {
+   "rules": [
+    "numbers.decimals:3"
+   ],
+   "main": "numbers.decimals:3",
+   "why": "فنعوّض عن العلامة بصفرين في العدد الصحيح"
+  },
+  "decimals-03": {
+   "rules": [
+    "numbers.decimals:4"
+   ],
+   "main": "numbers.decimals:4",
+   "why": "نضرب بدون علامات: ٢ × ٤ × ٥ = ٤٠"
+  },
+  "decimals-04": {
+   "rules": [
+    "numbers.decimals:4"
+   ],
+   "main": "numbers.decimals:4",
+   "why": "عدد الأرقام بعد العلامات = ١ + ١ + ١ = ٣ أرقام"
+  },
+  "decimals-05": {
+   "rules": [
+    "numbers.decimals:6"
+   ],
+   "main": "numbers.decimals:6",
+   "why": "نوزن العلامات في البسط والمقام: ٠٫٠٦٠ ÷ ٠٫٠٠٢"
+  },
+  "decimals-06": {
+   "rules": [
+    "numbers.decimals:8"
+   ],
+   "main": "numbers.decimals:8",
+   "why": "نحرّك العلامة جهة اليمين بعدد أصفار قوة العشرة"
+  },
+  "decimals-07": {
+   "rules": [
+    "numbers.decimals:10"
+   ],
+   "main": "numbers.decimals:10",
+   "why": "نوزن العلامات: القيمة الأولى ٠٫٣٠٩ والقيمة الثانية ٠٫٣١٠"
+  },
+  "decimals-08": {
+   "rules": [
+    "numbers.decimals:4"
+   ],
+   "main": "numbers.decimals:4",
+   "why": "نضرب بدون علامات ٥ × ٤ × ١ = ٢٠"
+  },
+  "decimals-09": {
+   "rules": [
+    "numbers.decimals:1",
+    "numbers.decimals:2"
+   ],
+   "main": "numbers.decimals:1",
+   "why": "نضع الأعداد فوق بعضها بحيث تقع العلامات تحت بعضها ونجمع رأسياً"
+  },
+  "decimals-10": {
+   "rules": [
+    "numbers.decimals:6"
+   ],
+   "main": "numbers.decimals:6",
+   "why": "نوزن العلامات ونحذفها: ٤٥٠٠ ÷ ٧٥"
+  },
+  "fractions-01": {
+   "rules": [
+    "numbers.fractions:1"
+   ],
+   "main": "numbers.fractions:1",
+   "why": "المقامات موحّدة، فنجمع البسط فقط والمقام كما هو"
+  },
+  "fractions-02": {
+   "rules": [
+    "numbers.fractions:2"
+   ],
+   "main": "numbers.fractions:2",
+   "why": "البسط = (٣ × ٥) − (٢ × ٤) = ١٥ − ٨ = ٧"
+  },
+  "fractions-03": {
+   "rules": [
+    "numbers.fractions:5"
+   ],
+   "main": "numbers.fractions:5",
+   "why": "(٤ × ٧ + ٢) ÷ ٧ = (٢٨ + ٢) ÷ ٧ = ٣٠/٧"
+  },
+  "fractions-04": {
+   "rules": [
+    "numbers.fractions:7",
+    "numbers.fractions:6"
+   ],
+   "main": "numbers.fractions:7",
+   "why": "نقلب الكسر الذي بعد علامة القسمة ونحوّلها إلى ضرب"
+  },
+  "fractions-05": {
+   "rules": [
+    "numbers.fractions:8"
+   ],
+   "main": "numbers.fractions:8",
+   "why": "بسط الأولى × مقام الثانية = ٥ × ٥ = ٢٥ ← تُنسب للقيمة الأولى"
+  },
+  "fractions-06": {
+   "rules": [
+    "numbers.fractions:7",
+    "numbers.fractions:4"
+   ],
+   "main": "numbers.fractions:7",
+   "why": "ثم نقلب الكسر الذي بعد علامة القسمة"
+  },
+  "fractions-07": {
+   "rules": [
+    "numbers.fractions:14",
+    "numbers.fractions:12",
+    "skills.fastest:8"
+   ],
+   "main": "numbers.fractions:14",
+   "why": "ومقلوب العدد المحصور بين صفر و١ أكبر من ١ ← ١/س > ١ > س"
+  },
+  "fractions-08": {
+   "rules": [
+    "numbers.fractions:18",
+    "numbers.fractions:17",
+    "skills.fastest:10"
+   ],
+   "main": "numbers.fractions:18",
+   "why": "ولم يُذكر إن كانا موجبين أو سالبين ← المعطيات غير كافية"
+  },
+  "fractions-09": {
+   "rules": [
+    "numbers.fractions:19",
+    "numbers.fractions:20",
+    "numbers.fractions:6"
+   ],
+   "main": "numbers.fractions:19",
+   "why": "بعد إنفاق الثلث يتبقّى: ١ − ١/٣ = ٢/٣ من المبلغ"
+  },
+  "fractions-10": {
+   "rules": [
+    "numbers.fractions:20",
+    "numbers.fractions:2"
+   ],
+   "main": "numbers.fractions:20",
+   "why": "إذاً ٥/١٢ من السعة = ٢٥ لتراً"
+  },
+  "roots-01": {
+   "rules": [
+    "numbers.roots:14",
+    "numbers.roots:2",
+    "numbers.powers:1"
+   ],
+   "main": "numbers.roots:14",
+   "why": "⁵√٣٢ = ⁵√(٢⁵) = ٢"
+  },
+  "roots-02": {
+   "rules": [
+    "numbers.roots:4"
+   ],
+   "main": "numbers.roots:4",
+   "why": "√٧٥ = √٢٥ × √٣ = ٥√٣"
+  },
+  "roots-03": {
+   "rules": [
+    "numbers.roots:5"
+   ],
+   "main": "numbers.roots:5",
+   "why": "الجذور متشابهة (كلها √٧) فنجمع المعاملات فقط"
+  },
+  "roots-04": {
+   "rules": [
+    "numbers.roots:7",
+    "numbers.roots:4",
+    "skills.bigsum:2"
+   ],
+   "main": "numbers.roots:7",
+   "why": "بقانون التكرارات: ٤٩ + ٤٩ + ٤٩ + ٤٩ = ٤ × ٤٩"
+  },
+  "roots-05": {
+   "rules": [
+    "numbers.roots:10"
+   ],
+   "main": "numbers.roots:10",
+   "why": "نضرب البسط والمقام في √٣ للتخلص من الجذر في المقام"
+  },
+  "roots-06": {
+   "rules": [
+    "numbers.roots:9",
+    "skills.equations:12"
+   ],
+   "main": "numbers.roots:9",
+   "why": "√١١ × √١١ − √٣ × √٣ = ١١ − ٣ = ٨"
+  },
+  "roots-07": {
+   "rules": [
+    "numbers.roots:11"
+   ],
+   "main": "numbers.roots:11",
+   "why": "عدد الأرقام بعد العلامة = ٤ ، ونصفها = ٢ ⇐ نضع الفاصلة بعد رقمين"
+  },
+  "roots-08": {
+   "rules": [
+    "numbers.roots:1"
+   ],
+   "main": "numbers.roots:1",
+   "why": "√٢٥ = ٥ وحيث إن ٢٤ < ٢٥ فإن √٢٤ < ٥"
+  },
+  "roots-09": {
+   "rules": [
+    "numbers.roots:6",
+    "numbers.roots:4",
+    "numbers.roots:5"
+   ],
+   "main": "numbers.roots:6",
+   "why": "نبسّط كل جذر:"
+  },
+  "roots-10": {
+   "rules": [
+    "numbers.roots:13"
+   ],
+   "main": "numbers.roots:13",
+   "why": "الجذر موجود وحده في طرف، نربّع الطرفين"
+  },
+  "powers-01": {
+   "rules": [
+    "numbers.powers:3",
+    "numbers.powers:1"
+   ],
+   "main": "numbers.powers:3",
+   "why": "الأساس = الأساس ⇐ الأس = الأس ⇐ س = ٦"
+  },
+  "powers-02": {
+   "rules": [
+    "numbers.powers:10",
+    "numbers.powers:9"
+   ],
+   "main": "numbers.powers:10",
+   "why": "عند الضرب نجمع الأسس وعند القسمة نطرحها"
+  },
+  "powers-03": {
+   "rules": [
+    "numbers.powers:5"
+   ],
+   "main": "numbers.powers:5",
+   "why": "الأس = الأس ولكن الأساس ≠ الأساس (٧ ≠ ٤)"
+  },
+  "powers-04": {
+   "rules": [
+    "numbers.powers:13",
+    "numbers.powers:9",
+    "skills.bigsum:2"
+   ],
+   "main": "numbers.powers:13",
+   "why": "بقانون التكرارات: المجموع = أحدهم × عدد مرات التكرار"
+  },
+  "powers-05": {
+   "rules": [
+    "numbers.powers:16"
+   ],
+   "main": "numbers.powers:16",
+   "why": "الأس السالب يعني قلب الكسر مع تحويل الأس إلى موجب"
+  },
+  "powers-06": {
+   "rules": [
+    "numbers.powers:14"
+   ],
+   "main": "numbers.powers:14",
+   "why": "نأخذ العامل المشترك وهو أصغر أس ٢⁷"
+  },
+  "powers-07": {
+   "rules": [
+    "numbers.powers:15",
+    "skills.fastest:11"
+   ],
+   "main": "numbers.powers:15",
+   "why": "القيمة الأولى: الأس زوجي والعدد سالب ⇐ الناتج موجب"
+  },
+  "powers-08": {
+   "rules": [
+    "numbers.powers:17",
+    "numbers.powers:7",
+    "numbers.powers:1"
+   ],
+   "main": "numbers.powers:17",
+   "why": "نجعل الأساسات متساوية بردّها إلى الأساس ٢"
+  },
+  "powers-09": {
+   "rules": [
+    "numbers.powers:7",
+    "numbers.powers:17",
+    "numbers.powers:1"
+   ],
+   "main": "numbers.powers:7",
+   "why": "القيمة الأولى = (٦²)³⁰ = ٦^(٢×٣٠) = ٦⁶⁰"
+  },
+  "powers-10": {
+   "rules": [
+    "numbers.powers:8"
+   ],
+   "main": "numbers.powers:8",
+   "why": "فنحسب أس الأساس أولاً:"
+  },
+  "speed-01": {
+   "rules": [
+    "numbers.speed:2"
+   ],
+   "main": "numbers.speed:2",
+   "why": "السرعة = المسافة ÷ الزمن = ٤٨٠ ÷ ٦ = ٨٠ كم/س"
+  },
+  "speed-02": {
+   "rules": [
+    "numbers.speed:4",
+    "numbers.speed:3",
+    "skills.simplify:21"
+   ],
+   "main": "numbers.speed:4",
+   "why": "نضرب في ٦٠ لتحويلها لدقائق: ١/٣ × ٦٠ = ٢٠ دقيقة"
+  },
+  "speed-03": {
+   "rules": [
+    "numbers.speed:3",
+    "numbers.speed:4",
+    "skills.simplify:21"
+   ],
+   "main": "numbers.speed:3",
+   "why": "الزمن = ١٥٠ ÷ ٦٠ = ٢٫٥ ساعة أي ساعتان ونصف"
+  },
+  "speed-04": {
+   "rules": [
+    "numbers.speed:7",
+    "numbers.speed:3"
+   ],
+   "main": "numbers.speed:7",
+   "why": "في الاتجاهين المتعاكسين نجمع السرعات:"
+  },
+  "speed-05": {
+   "rules": [
+    "numbers.speed:8",
+    "numbers.speed:1"
+   ],
+   "main": "numbers.speed:8",
+   "why": "في نفس الاتجاه نطرح السرعات:"
+  },
+  "speed-06": {
+   "rules": [
+    "numbers.speed:10",
+    "numbers.speed:12"
+   ],
+   "main": "numbers.speed:10",
+   "why": "زمن الالحاق = (سرعة الجسم الأول × الفارق الزمني) ÷ فرق السرعتين"
+  },
+  "speed-07": {
+   "rules": [
+    "numbers.speed:14",
+    "numbers.speed:15"
+   ],
+   "main": "numbers.speed:14",
+   "why": "السرعة المتوسطة = (ضرب السرعتين ÷ مجموع السرعتين) × ٢"
+  },
+  "speed-08": {
+   "rules": [
+    "numbers.speed:16",
+    "geometry.circle:2",
+    "numbers.speed:5",
+    "skills.simplify:19"
+   ],
+   "main": "numbers.speed:16",
+   "why": "المسافة = عدد اللفات × المحيط = ١٠ × ٣١٤ = ٣١٤٠ سم"
+  },
+  "speed-09": {
+   "rules": [
+    "numbers.speed:4",
+    "numbers.speed:3",
+    "skills.simplify:21"
+   ],
+   "main": "numbers.speed:4",
+   "why": "القيمة الثانية: ٢٫٥ × ٦٠ = ١٥٠ ثانية"
+  },
+  "speed-10": {
+   "rules": [
+    "numbers.speed:4",
+    "skills.simplify:21"
+   ],
+   "main": "numbers.speed:4",
+   "why": "زمن الاستراحات = ٣ × ٢٠ = ٦٠ دقيقة = ساعة واحدة"
+  },
+  "percent-01": {
+   "rules": [
+    "ratios.percent:4"
+   ],
+   "main": "ratios.percent:4",
+   "why": "من النسب المشهورة ١/٨ = ١٢٫٥٪"
+  },
+  "percent-02": {
+   "rules": [
+    "ratios.percent:5"
+   ],
+   "main": "ratios.percent:5",
+   "why": "(١٥ ÷ ١٠٠) × ٣٤٠ = ٥١"
+  },
+  "percent-03": {
+   "rules": [
+    "ratios.percent:6"
+   ],
+   "main": "ratios.percent:6",
+   "why": "العدد = (١٠٠ ÷ ٤٠) × ٧٢ = ٢٫٥ × ٧٢ = ١٨٠"
+  },
+  "percent-04": {
+   "rules": [
+    "ratios.percent:2"
+   ],
+   "main": "ratios.percent:2",
+   "why": "النسبة = (٩ ÷ ٤٥) × ١٠٠ = (١/٥) × ١٠٠ = ٢٠٪"
+  },
+  "percent-05": {
+   "rules": [
+    "ratios.percent:11",
+    "ratios.percent:2",
+    "skills.simplify:19"
+   ],
+   "main": "ratios.percent:11",
+   "why": "نوحّد الوحدات: ٢ متر = ٢٠٠ سم"
+  },
+  "percent-06": {
+   "rules": [
+    "ratios.percent:7",
+    "ratios.percent:5"
+   ],
+   "main": "ratios.percent:7",
+   "why": "بخاصية التبادل: أ٪ من ب = ب٪ من أ"
+  },
+  "percent-07": {
+   "rules": [
+    "ratios.percent:8"
+   ],
+   "main": "ratios.percent:8",
+   "why": "س ÷ ص = ٦٠ ÷ ٣٠ = ٢"
+  },
+  "percent-08": {
+   "rules": [
+    "ratios.percent:5"
+   ],
+   "main": "ratios.percent:5",
+   "why": "٤٠٪ من ٢٥٠ = ١٠٠"
+  },
+  "percent-09": {
+   "rules": [
+    "ratios.percent:9",
+    "ratios.percent:5"
+   ],
+   "main": "ratios.percent:9",
+   "why": "نسبة الإناث = ١٠٠٪ − ٥٥٪ = ٤٥٪"
+  },
+  "percent-10": {
+   "rules": [
+    "ratios.percent:9",
+    "ratios.percent:5"
+   ],
+   "main": "ratios.percent:9",
+   "why": "نسبة البرتقال = ١٠٠٪ − (٣٥٪ + ٢٥٪) = ٤٠٪"
+  },
+  "profit-01": {
+   "rules": [
+    "ratios.profit:1",
+    "ratios.profit:3"
+   ],
+   "main": "ratios.profit:1",
+   "why": "النسبة = (٢٠ ÷ ٨٠) × ١٠٠ = ٢٥٪"
+  },
+  "profit-02": {
+   "rules": [
+    "ratios.profit:2",
+    "ratios.profit:3"
+   ],
+   "main": "ratios.profit:2",
+   "why": "النسبة = (٩٠ ÷ ٦٠٠) × ١٠٠ = ١٥٪"
+  },
+  "profit-03": {
+   "rules": [
+    "ratios.profit:6",
+    "ratios.profit:4"
+   ],
+   "main": "ratios.profit:6",
+   "why": "س = (٢٥٠٠ × ١٢٠) ÷ ١٠٠ = ٣٠٠٠ ريال"
+  },
+  "profit-04": {
+   "rules": [
+    "ratios.profit:5",
+    "ratios.profit:12"
+   ],
+   "main": "ratios.profit:5",
+   "why": "البيع ٤٨٠ ↔ ١٠٠٪ − ٢٠٪ = ٨٠٪"
+  },
+  "profit-05": {
+   "rules": [
+    "ratios.profit:8"
+   ],
+   "main": "ratios.profit:8",
+   "why": "(٢٠ + ١٠) + (٢٠ × ١٠ ÷ ١٠٠) = ٣٠ + ٢ = ٣٢٪"
+  },
+  "profit-06": {
+   "rules": [
+    "ratios.profit:9"
+   ],
+   "main": "ratios.profit:9",
+   "why": "(٢٠ + ٢٥) − (٢٠ × ٢٥ ÷ ١٠٠) = ٤٥ − ٥ = ٤٠٪"
+  },
+  "profit-07": {
+   "rules": [
+    "ratios.profit:10"
+   ],
+   "main": "ratios.profit:10",
+   "why": "(٣٠ − ٣٠) − (٣٠ × ٣٠ ÷ ١٠٠) = صفر − ٩ = −٩"
+  },
+  "profit-08": {
+   "rules": [
+    "ratios.profit:9",
+    "ratios.percent:5"
+   ],
+   "main": "ratios.profit:9",
+   "why": "التخفيض المركب = (١٠ + ٢٠) − (١٠ × ٢٠ ÷ ١٠٠) = ٣٠ − ٢ = ٢٨٪"
+  },
+  "profit-09": {
+   "rules": [
+    "ratios.profit:11"
+   ],
+   "main": "ratios.profit:11",
+   "why": "نعتبر سعر كل سلعة ١٠٠٪"
+  },
+  "profit-10": {
+   "rules": [
+    "ratios.profit:4",
+    "ratios.profit:6"
+   ],
+   "main": "ratios.profit:4",
+   "why": "الشراء ↔ ١٠٠٪ و البيع ٩٢٠ ↔ ١١٥٪"
+  },
+  "proportion-01": {
+   "rules": [
+    "ratios.proportion:1"
+   ],
+   "main": "ratios.proportion:1",
+   "why": "س = (٤٥ × ١٢) ÷ ٣ = ٥٤٠ ÷ ٣ = ١٨٠ علبة"
+  },
+  "proportion-02": {
+   "rules": [
+    "ratios.proportion:2"
+   ],
+   "main": "ratios.proportion:2",
+   "why": "س = (٣٠ × ٧) ÷ ١ = ٢١٠ سم"
+  },
+  "proportion-03": {
+   "rules": [
+    "ratios.proportion:3"
+   ],
+   "main": "ratios.proportion:3",
+   "why": "نضرب في نفس الصف: س = (٦ × ١٠) ÷ ٤ = ٦٠ ÷ ٤ = ١٥ ساعة"
+  },
+  "proportion-04": {
+   "rules": [
+    "ratios.proportion:3"
+   ],
+   "main": "ratios.proportion:3",
+   "why": "س = (٢٥ × ١٢) ÷ ٣٠ = ٣٠٠ ÷ ٣٠ = ١٠ أيام"
+  },
+  "proportion-05": {
+   "rules": [
+    "ratios.proportion:7",
+    "ratios.proportion:6"
+   ],
+   "main": "ratios.proportion:7",
+   "why": "قيمة الجزء = ٦٣٠ ÷ ٩ = ٧٠"
+  },
+  "proportion-06": {
+   "rules": [
+    "ratios.proportion:7",
+    "ratios.proportion:6"
+   ],
+   "main": "ratios.proportion:7",
+   "why": "الفاسد يمثّل جزأين، فقيمة الجزء = ٢٤ ÷ ٢ = ١٢"
+  },
+  "proportion-07": {
+   "rules": [
+    "ratios.proportion:5"
+   ],
+   "main": "ratios.proportion:5",
+   "why": "٨ × ٦ × س = ٥ × ٩ × ٢٤٠"
+  },
+  "proportion-08": {
+   "rules": [
+    "ratios.proportion:8",
+    "ratios.proportion:6",
+    "ratios.proportion:7"
+   ],
+   "main": "ratios.proportion:8",
+   "why": "قيمة الجزء = ٢٠٠ ÷ ٥ = ٤٠"
+  },
+  "proportion-09": {
+   "rules": [
+    "ratios.proportion:10",
+    "ratios.percent:1"
+   ],
+   "main": "ratios.proportion:10",
+   "why": "خالد هو «الكوبري» بين سامي وماجد"
+  },
+  "proportion-10": {
+   "rules": [
+    "ratios.proportion:2"
+   ],
+   "main": "ratios.proportion:2",
+   "why": "س = (٥ × ٧) ÷ ١ = ٣٥ ريالاً"
+  },
+  "mean-01": {
+   "rules": [
+    "ratios.mean:2"
+   ],
+   "main": "ratios.mean:2",
+   "why": "المجموع = الوسط × العدد = ٧٥ × ٦ = ٤٥٠ درجة"
+  },
+  "mean-02": {
+   "rules": [
+    "ratios.mean:2"
+   ],
+   "main": "ratios.mean:2",
+   "why": "العدد = ٧٢٠ ÷ ٦٠ = ١٢ شخصاً"
+  },
+  "mean-03": {
+   "rules": [
+    "ratios.mean:8"
+   ],
+   "main": "ratios.mean:8",
+   "why": "الوسط = (الأول + الأخير) ÷ ٢"
+  },
+  "mean-04": {
+   "rules": [
+    "ratios.mean:7",
+    "ratios.mean:2"
+   ],
+   "main": "ratios.mean:7",
+   "why": "الفرق بين المجموعين = العدد المضاف = ١٢٠ − ٩٠ = ٣٠"
+  },
+  "mean-05": {
+   "rules": [
+    "ratios.mean:3"
+   ],
+   "main": "ratios.mean:3",
+   "why": "الوسط الجديد = الوسط القديم + (مقدار الزيادة ÷ عددهم)"
+  },
+  "mean-06": {
+   "rules": [
+    "ratios.mean:4"
+   ],
+   "main": "ratios.mean:4",
+   "why": "الوسط الجديد = ٦٤ − (٧٥ ÷ ٢٥) = ٦٤ − ٣ = ٦١"
+  },
+  "mean-07": {
+   "rules": [
+    "ratios.mean:8",
+    "ratios.mean:1"
+   ],
+   "main": "ratios.mean:8",
+   "why": "فإن الوسط هو العدد الأوسط (الرابع)"
+  },
+  "mean-08": {
+   "rules": [
+    "ratios.mean:6",
+    "ratios.mean:2"
+   ],
+   "main": "ratios.mean:6",
+   "why": "المجموع قبل الحذف = المجموع بعد الحذف + القيمة المحذوفة"
+  },
+  "mean-09": {
+   "rules": [
+    "ratios.mean:8"
+   ],
+   "main": "ratios.mean:8",
+   "why": "فالوسط = العدد الأوسط = ١٤"
+  },
+  "angles-01": {
+   "rules": [
+    "geometry.angles:2"
+   ],
+   "main": "geometry.angles:2",
+   "why": "مربع الضلع الكبير = ١٦٩ ، ومجموع مربّعي الآخرين = ٢٥ + ١٤٤ = ١٦٩"
+  },
+  "angles-02": {
+   "rules": [
+    "geometry.angles:23"
+   ],
+   "main": "geometry.angles:23",
+   "why": "مج = (ن − ٢) × ١٨٠ = (٩ − ٢) × ١٨٠"
+  },
+  "angles-03": {
+   "rules": [
+    "geometry.angles:25"
+   ],
+   "main": "geometry.angles:25",
+   "why": "الزاوية الخارجية للمضلّع المنتظم = ٣٦٠ ÷ ن"
+  },
+  "angles-04": {
+   "rules": [
+    "geometry.angles:10"
+   ],
+   "main": "geometry.angles:10",
+   "why": "المتتامّتان: مجموعهما ٩٠°"
+  },
+  "angles-05": {
+   "rules": [
+    "geometry.angles:15"
+   ],
+   "main": "geometry.angles:15",
+   "why": "الزاوية الخارجية = مجموع الزاويتين الداخليتين البعيدتين عنها"
+  },
+  "angles-06": {
+   "rules": [
+    "geometry.angles:6",
+    "geometry.angles:8"
+   ],
+   "main": "geometry.angles:8",
+   "why": "قياس الزاوية المحيطية = ½ × قياس القوس المقابل = ½ × ٨٠ = ٤٠°"
+  },
+  "angles-07": {
+   "rules": [
+    "geometry.angles:5"
+   ],
+   "main": "geometry.angles:5",
+   "why": "طول القوس = (س ÷ ٣٦٠) × ٢ ط نق"
+  },
+  "angles-08": {
+   "rules": [
+    "geometry.angles:13",
+    "geometry.triangle:18"
+   ],
+   "main": "geometry.angles:13",
+   "why": "س ص = ½ ب جـ (نظرية القطعة المتوسّطة)"
+  },
+  "angles-09": {
+   "rules": [
+    "geometry.angles:12"
+   ],
+   "main": "geometry.angles:12",
+   "why": "من نظرية منصّف الزاوية: ب د ÷ د جـ = أ ب ÷ أ جـ"
+  },
+  "angles-10": {
+   "rules": [
+    "geometry.angles:18"
+   ],
+   "main": "geometry.angles:18",
+   "why": "في الرباعي الدائري: مجموع كل زاويتين متقابلتين = ١٨٠°"
+  },
+  "triangle-01": {
+   "rules": [
+    "geometry.triangle:1"
+   ],
+   "main": "geometry.triangle:1",
+   "why": "نطبّق متباينة المثلث (مجموع الأصغرين > الأكبر)"
+  },
+  "triangle-02": {
+   "rules": [
+    "geometry.triangle:3"
+   ],
+   "main": "geometry.triangle:3",
+   "why": "أ جـ = √(٩² + ١٢²) = √(٨١ + ١٤٤) = √٢٢٥ = ١٥ سم"
+  },
+  "triangle-03": {
+   "rules": [
+    "geometry.triangle:4"
+   ],
+   "main": "geometry.triangle:4",
+   "why": "الارتفاع = √(٢٥² − ٧²) = √(٦٢٥ − ٤٩) = √٥٧٦ = ٢٤ متراً"
+  },
+  "triangle-04": {
+   "rules": [
+    "geometry.triangle:7",
+    "geometry.triangle:8"
+   ],
+   "main": "geometry.triangle:8",
+   "why": "ب جـ = √٣ × المقابل لـ ٣٠ = ٨√٣ سم"
+  },
+  "triangle-05": {
+   "rules": [
+    "geometry.triangle:9"
+   ],
+   "main": "geometry.triangle:9",
+   "why": "الضلع = (١ ÷ √٢) × ١٠√٢ = ١٠ سم"
+  },
+  "triangle-06": {
+   "rules": [
+    "geometry.triangle:15"
+   ],
+   "main": "geometry.triangle:15",
+   "why": "٢ × المساحة = القاعدة × الارتفاع"
+  },
+  "triangle-07": {
+   "rules": [
+    "geometry.triangle:16"
+   ],
+   "main": "geometry.triangle:16",
+   "why": "مساحة المثلث المتطابق الأضلاع = (√٣ ÷ ٤) × (طول الضلع)²"
+  },
+  "triangle-08": {
+   "rules": [
+    "geometry.triangle:18"
+   ],
+   "main": "geometry.triangle:18",
+   "why": "المحيط = مجموع الأضلاع:"
+  },
+  "triangle-09": {
+   "rules": [
+    "geometry.triangle:13",
+    "geometry.triangle:18"
+   ],
+   "main": "geometry.triangle:13",
+   "why": "(لأن نسبة المحيطين = نسبة الأضلاع المتناظرة نفسها.)"
+  },
+  "triangle-10": {
+   "rules": [
+    "geometry.triangle:19"
+   ],
+   "main": "geometry.triangle:19",
+   "why": "مساحة الأول ÷ مساحة الثاني = ١٢ ÷ ٨ = ٣ ÷ ٢ = ١٫٥"
+  },
+  "rectangle-01": {
+   "rules": [
+    "geometry.rectangle:2"
+   ],
+   "main": "geometry.rectangle:2",
+   "why": "المحيط = ٢ (الطول + العرض) = ٢ × (١٤ + ٩) = ٢ × ٢٣ = ٤٦ سم"
+  },
+  "rectangle-02": {
+   "rules": [
+    "geometry.rectangle:3",
+    "geometry.rectangle:1"
+   ],
+   "main": "geometry.rectangle:3",
+   "why": "½ المحيط = الطول + العرض ⟵ ٢٤ = ١٥ + العرض ⟵ العرض = ٩ سم"
+  },
+  "rectangle-03": {
+   "rules": [
+    "geometry.rectangle:5"
+   ],
+   "main": "geometry.rectangle:5",
+   "why": "القطر = √(٩² + ١٢²) = √(٨١ + ١٤٤) = √٢٢٥ = ١٥ سم"
+  },
+  "rectangle-04": {
+   "rules": [
+    "geometry.rectangle:1"
+   ],
+   "main": "geometry.rectangle:1",
+   "why": "مساحة الأرضية = ٦ × ٤٫٥ = ٢٧ م²"
+  },
+  "rectangle-05": {
+   "rules": [
+    "geometry.rectangle:8",
+    "geometry.rectangle:3"
+   ],
+   "main": "geometry.rectangle:8",
+   "why": "نبحث عن عددين مجموعهما ٣٠ وحاصل ضربهما ٢٠٠"
+  },
+  "rectangle-06": {
+   "rules": [
+    "geometry.rectangle:7",
+    "skills.fastest:1"
+   ],
+   "main": "geometry.rectangle:7",
+   "why": "الطول = المساحة ÷ العرض، فنبحث في الخيارات"
+  },
+  "rectangle-07": {
+   "rules": [
+    "geometry.rectangle:10"
+   ],
+   "main": "geometry.rectangle:10",
+   "why": "المحيط = ٢ × (١٣ + ٩) = ٢ × ٢٢ = ٤٤ سم"
+  },
+  "rectangle-08": {
+   "rules": [
+    "geometry.rectangle:1",
+    "geometry.triangle:14"
+   ],
+   "main": "geometry.triangle:14",
+   "why": "مساحة المثلث = ½ × ١٦ × ٦ = ٤٨ سم²"
+  },
+  "rectangle-09": {
+   "rules": [
+    "geometry.rectangle:3",
+    "geometry.rectangle:1"
+   ],
+   "main": "geometry.rectangle:3",
+   "why": "½ المحيط = الطول + العرض = ١٨ ، والفرق بينهما = ٤"
+  },
+  "square-01": {
+   "rules": [
+    "geometry.square:3",
+    "geometry.square:1"
+   ],
+   "main": "geometry.square:3",
+   "why": "طول الضلع = المحيط ÷ ٤ = ٣٦ ÷ ٤ = ٩ سم"
+  },
+  "square-02": {
+   "rules": [
+    "geometry.square:1",
+    "geometry.square:4"
+   ],
+   "main": "geometry.square:4",
+   "why": "القطر = الضلع × √٢ = ١٢√٢ سم"
+  },
+  "square-03": {
+   "rules": [
+    "geometry.square:11",
+    "geometry.rectangle:2"
+   ],
+   "main": "geometry.square:11",
+   "why": "المحيط = ٢ × (٦ ضلع + ضلع) = ١٤ ضلع"
+  },
+  "square-04": {
+   "rules": [
+    "geometry.square:13",
+    "geometry.square:1"
+   ],
+   "main": "geometry.square:13",
+   "why": "نسبة الزيادة = (١٢٥ ÷ ١٠٠) × ١٠٠ = ١٢٥٪"
+  },
+  "square-05": {
+   "rules": [
+    "geometry.square:12",
+    "geometry.rectangle:1",
+    "geometry.square:1",
+    "skills.simplify:19"
+   ],
+   "main": "geometry.square:12",
+   "why": "عدد البلاطات = ١٢ ÷ ¼ = ١٢ × ٤ = ٤٨ بلاطة"
+  },
+  "square-06": {
+   "rules": [
+    "geometry.square:6"
+   ],
+   "main": "geometry.square:6",
+   "why": "القطر ينصّف زاوية الرأس ← س = ٩٠ ÷ ٢ = ٤٥°"
+  },
+  "square-07": {
+   "rules": [
+    "geometry.square:3",
+    "geometry.rectangle:2"
+   ],
+   "main": "geometry.square:3",
+   "why": "محيط المربع = ٤ × ٦ = ٢٤ سم"
+  },
+  "square-08": {
+   "rules": [
+    "geometry.square:8",
+    "geometry.square:1"
+   ],
+   "main": "geometry.square:8",
+   "why": "المثلث قاعدته ضلع المربع ورأسه على الضلع المقابل ← مساحته = ½ مساحة المربع"
+  },
+  "square-09": {
+   "rules": [
+    "geometry.square:10",
+    "geometry.shaded:9",
+    "geometry.square:1"
+   ],
+   "main": "geometry.square:10",
+   "why": "محيط الشكل = عدد الأضلاع الخارجية × الضلع = ١٦ × ٤ = ٦٤ سم"
+  },
+  "square-10": {
+   "rules": [
+    "geometry.square:3"
+   ],
+   "main": "geometry.square:3",
+   "why": "محيط الأرض = ٤ × ٣٢ = ١٢٨ متراً"
+  },
+  "quads-01": {
+   "rules": [
+    "geometry.quads:1"
+   ],
+   "main": "geometry.quads:1",
+   "why": "مساحة المعين = ½ × ق١ × ق٢ = ½ × ١٠ × ١٢ = ٦٠ سم²"
+  },
+  "quads-02": {
+   "rules": [
+    "geometry.quads:7"
+   ],
+   "main": "geometry.quads:7",
+   "why": "مساحة المتوازي = القاعدة × الارتفاع = ٩ × ٦ = ٥٤ سم²"
+  },
+  "quads-03": {
+   "rules": [
+    "geometry.quads:10"
+   ],
+   "main": "geometry.quads:10",
+   "why": "المساحة = ((٧ + ١١) ÷ ٢) × ٦ = (١٨ ÷ ٢) × ٦ = ٩ × ٦ = ٥٤ سم²"
+  },
+  "quads-04": {
+   "rules": [
+    "geometry.quads:1"
+   ],
+   "main": "geometry.quads:1",
+   "why": "½ × ١٤ × ق٢ = ٨٤ ← ٧ × ق٢ = ٨٤"
+  },
+  "quads-05": {
+   "rules": [
+    "geometry.quads:9"
+   ],
+   "main": "geometry.quads:9",
+   "why": "الزاويتان أ ، ب متجاورتان في المتوازي ← مجموعهما = ١٨٠°"
+  },
+  "quads-06": {
+   "rules": [
+    "geometry.quads:3",
+    "geometry.quads:4"
+   ],
+   "main": "geometry.quads:4",
+   "why": "في المثلث القائم: (١٣)² = (٥)² + (نصف القطر الآخر)²"
+  },
+  "quads-07": {
+   "rules": [
+    "geometry.quads:14"
+   ],
+   "main": "geometry.quads:14",
+   "why": "مجموع زوايا الشكل الرباعي = ٣٦٠°"
+  },
+  "quads-08": {
+   "rules": [
+    "geometry.quads:10"
+   ],
+   "main": "geometry.quads:10",
+   "why": "((ق + ١٤) ÷ ٢) × ٨ = ٩٦"
+  },
+  "quads-09": {
+   "rules": [
+    "geometry.quads:4",
+    "geometry.quads:2",
+    "geometry.square:1",
+    "geometry.square:3"
+   ],
+   "main": "geometry.quads:4",
+   "why": "نصفا القطرين = ٨ و ٦ ← الضلع = √(٦٤ + ٣٦) = √١٠٠ = ١٠ سم"
+  },
+  "quads-10": {
+   "rules": [
+    "geometry.quads:15",
+    "geometry.quads:7",
+    "geometry.rectangle:1"
+   ],
+   "main": "geometry.quads:15",
+   "why": "مساحة المتوازي = ٨ × الارتفاع < ٨ × ٥ = ٤٠"
+  },
+  "shaded-01": {
+   "rules": [
+    "geometry.shaded:2",
+    "geometry.square:1"
+   ],
+   "main": "geometry.shaded:2",
+   "why": "مربع المنتصفات = ½ المربع الكبير = ½ × ١٤٤ = ٧٢ سم²"
+  },
+  "shaded-02": {
+   "rules": [
+    "geometry.shaded:3"
+   ],
+   "main": "geometry.shaded:3",
+   "why": "مثلث المنتصفات = ¼ مساحة المثلث الكبير"
+  },
+  "shaded-03": {
+   "rules": [
+    "geometry.shaded:5",
+    "geometry.rectangle:1"
+   ],
+   "main": "geometry.shaded:5",
+   "why": "القطر يقسم المستطيل إلى مثلثين متساويين ← المظلل = ٦٠ ÷ ٢ = ٣٠ سم²"
+  },
+  "shaded-04": {
+   "rules": [
+    "geometry.shaded:7",
+    "geometry.square:1"
+   ],
+   "main": "geometry.shaded:7",
+   "why": "المظلل = ٨١ − ٢٥ = ٥٦ سم²"
+  },
+  "shaded-05": {
+   "rules": [
+    "geometry.shaded:8"
+   ],
+   "main": "geometry.shaded:8",
+   "why": "النسبة = عدد المظلل ÷ عدد الكل = ٦ ÷ ١٦"
+  },
+  "shaded-06": {
+   "rules": [
+    "geometry.shaded:1",
+    "geometry.shaded:4",
+    "geometry.rectangle:1"
+   ],
+   "main": "geometry.shaded:1",
+   "why": "المظلل = ٩٦ − ٣٠ = ٦٦ سم²"
+  },
+  "shaded-07": {
+   "rules": [
+    "geometry.shaded:1",
+    "geometry.shaded:11"
+   ],
+   "main": "geometry.shaded:1",
+   "why": "المظلل = ٦٠ − ٢٤ = ٣٦ سم²"
+  },
+  "shaded-08": {
+   "rules": [
+    "numbers.fractions:19",
+    "geometry.square:1"
+   ],
+   "main": "numbers.fractions:19",
+   "why": "غير المظلل = ١ − ¾ = ¼ من المربع"
+  },
+  "shaded-09": {
+   "rules": [
+    "geometry.shaded:10"
+   ],
+   "main": "geometry.shaded:10",
+   "why": "المستطيل = ١٨ × ⁸⁄₃ = ٤٨ سم²"
+  },
+  "shaded-10": {
+   "rules": [
+    "geometry.shaded:6"
+   ],
+   "main": "geometry.shaded:6",
+   "why": "المثلث قاعدته ضلع المستطيل ورأسه على الضلع المقابل ← مساحته = ½ مساحة المستطيل"
+  },
+  "circle-01": {
+   "rules": [
+    "geometry.circle:2"
+   ],
+   "main": "geometry.circle:2",
+   "why": "محيط الدائرة = ٢ ط نق = ٢ × ط × ٧ = ١٤ ط سم"
+  },
+  "circle-02": {
+   "rules": [
+    "geometry.circle:1",
+    "geometry.circle:2"
+   ],
+   "main": "geometry.circle:1",
+   "why": "ط نق² = ٣٦ ط ← نق² = ٣٦ ← نق = ٦ سم"
+  },
+  "circle-03": {
+   "rules": [
+    "geometry.circle:5"
+   ],
+   "main": "geometry.circle:5",
+   "why": "المربع مرسوم داخل الدائرة ← قطر المربع = قطر الدائرة = ١٢ سم"
+  },
+  "circle-04": {
+   "rules": [
+    "geometry.circle:9",
+    "geometry.circle:10",
+    "geometry.circle:1"
+   ],
+   "main": "geometry.circle:9",
+   "why": "مساحة القطاع = ⅙ × ٣٦ ط = ٦ ط سم²"
+  },
+  "circle-05": {
+   "rules": [
+    "geometry.circle:8",
+    "geometry.circle:1",
+    "geometry.square:1"
+   ],
+   "main": "geometry.circle:8",
+   "why": "أكبر دائرة داخل المربع ← قطرها = ضلع المربع = ١٠ سم"
+  },
+  "circle-06": {
+   "rules": [
+    "geometry.circle:16"
+   ],
+   "main": "geometry.circle:16",
+   "why": "بقاعدة الـ ٤ دوائر المتماسة: مساحة المظلل = نق² (٤ − ط)"
+  },
+  "circle-07": {
+   "rules": [
+    "geometry.circle:13",
+    "geometry.circle:1"
+   ],
+   "main": "geometry.circle:13",
+   "why": "مساحة الحلقة = ٤٩ ط − ١٦ ط = ٣٣ ط سم²"
+  },
+  "circle-08": {
+   "rules": [
+    "geometry.circle:22",
+    "geometry.circle:1"
+   ],
+   "main": "geometry.circle:22",
+   "why": "وبمقارنتها بـ س² + ص² = نق² نجد أن نق² = ٢٥"
+  },
+  "circle-09": {
+   "rules": [
+    "geometry.circle:4",
+    "geometry.triangle:3",
+    "geometry.circle:2"
+   ],
+   "main": "geometry.circle:4",
+   "why": "لأن أ ب قطر فإن الزاوية عند ج قائمة = ٩٠°"
+  },
+  "circle-10": {
+   "rules": [
+    "geometry.circle:23",
+    "geometry.circle:24"
+   ],
+   "main": "geometry.circle:23",
+   "why": "عند تساوي المحيطات يكون الأقرب إلى الدائرة أكبر مساحة"
+  },
+  "parallel-01": {
+   "rules": [
+    "geometry.parallel:3"
+   ],
+   "main": "geometry.parallel:3",
+   "why": "الزاويتان في وضع تحالف ← مجموعهما = ١٨٠°"
+  },
+  "parallel-02": {
+   "rules": [
+    "geometry.parallel:1"
+   ],
+   "main": "geometry.parallel:1",
+   "why": "الزوايا في وضع التبادل متساوية"
+  },
+  "parallel-03": {
+   "rules": [
+    "geometry.parallel:8"
+   ],
+   "main": "geometry.parallel:8",
+   "why": "الزاوية الخارجة عن المثلث = مجموع الزاويتين الداخليتين البعيدتين"
+  },
+  "parallel-04": {
+   "rules": [
+    "geometry.parallel:4"
+   ],
+   "main": "geometry.parallel:4",
+   "why": "بقاعدة التوازي بحرف M: س = زاوية ١ + زاوية ٢"
+  },
+  "parallel-05": {
+   "rules": [
+    "geometry.parallel:4"
+   ],
+   "main": "geometry.parallel:4",
+   "why": "بقاعدة حرف M: س = الزاوية العليا + الزاوية السفلى"
+  },
+  "parallel-06": {
+   "rules": [
+    "geometry.parallel:9",
+    "geometry.parallel:7",
+    "geometry.parallel:2"
+   ],
+   "main": "geometry.parallel:9",
+   "why": "فزاويتا القاعدة متساويتان ← كل منهما = ١٤٠ ÷ ٢ = ٧٠°"
+  },
+  "parallel-07": {
+   "rules": [
+    "geometry.parallel:3"
+   ],
+   "main": "geometry.parallel:3",
+   "why": "الزاويتان أ ، د في وضع تحالف ← مجموعهما = ١٨٠°"
+  },
+  "parallel-08": {
+   "rules": [
+    "geometry.parallel:1"
+   ],
+   "main": "geometry.parallel:1",
+   "why": "س = ٣٥° بالتبادل الخارجي"
+  },
+  "parallel-09": {
+   "rules": [
+    "geometry.parallel:11",
+    "geometry.parallel:3"
+   ],
+   "main": "geometry.parallel:11",
+   "why": "هذا لا يحدّد أيهما أكبر (قد تكون ٩٠ و ٩٠ ، أو ١٢٠ و ٦٠)"
+  },
+  "parallel-10": {
+   "rules": [
+    "geometry.parallel:2"
+   ],
+   "main": "geometry.parallel:2",
+   "why": "الزوايا في وضع التناظر بين مستقيمين متوازيين متساوية دائماً"
+  },
+  "solids-01": {
+   "rules": [
+    "geometry.solids:2"
+   ],
+   "main": "geometry.solids:2",
+   "why": "الحجم = الطول × العرض × الارتفاع = ٧ × ٤ × ٣ = ٨٤ سم³"
+  },
+  "solids-02": {
+   "rules": [
+    "geometry.solids:7"
+   ],
+   "main": "geometry.solids:7",
+   "why": "مساحة السطح = ٦ × (طول الحرف)² = ٦ × ٥ × ٥ = ١٥٠ سم²"
+  },
+  "solids-03": {
+   "rules": [
+    "geometry.solids:12"
+   ],
+   "main": "geometry.solids:12",
+   "why": "حجم الأسطوانة = ط نق² × ع = ط × ٥ × ٥ × ٤ = ١٠٠ ط سم³"
+  },
+  "solids-04": {
+   "rules": [
+    "geometry.solids:4"
+   ],
+   "main": "geometry.solids:4",
+   "why": "المساحة الكلية = ٢ × (٢٠ + ١٠ + ٨) = ٢ × ٣٨ = ٧٦ م²"
+  },
+  "solids-05": {
+   "rules": [
+    "geometry.solids:13"
+   ],
+   "main": "geometry.solids:13",
+   "why": "المساحة الجانبية = محيط القاعدة × الارتفاع = ٢ ط نق × ع"
+  },
+  "solids-06": {
+   "rules": [
+    "geometry.solids:16",
+    "geometry.solids:2",
+    "geometry.solids:15"
+   ],
+   "main": "geometry.solids:16",
+   "why": "الزمن = ١٢٠٠٠ ÷ ٤٠٠ = ٣٠ دقيقة"
+  },
+  "solids-07": {
+   "rules": [
+    "geometry.solids:7",
+    "geometry.solids:6"
+   ],
+   "main": "geometry.solids:7",
+   "why": "٦ × (الحرف)² = ٢١٦ ← (الحرف)² = ٢١٦ ÷ ٦ = ٣٦"
+  },
+  "solids-08": {
+   "rules": [
+    "geometry.solids:17"
+   ],
+   "main": "geometry.solids:17",
+   "why": "العدد = ٤ × ٣ × ٢ = ٢٤ مكعباً"
+  },
+  "solids-09": {
+   "rules": [
+    "geometry.solids:10",
+    "geometry.solids:6"
+   ],
+   "main": "geometry.solids:10",
+   "why": "وجه المكعب مربع، وقطر المربع = الضلع × √٢"
+  },
+  "solids-10": {
+   "rules": [
+    "geometry.solids:6"
+   ],
+   "main": "geometry.solids:6",
+   "why": "القيمة الأولى = ٤ × ٤ × ٤ = ٦٤ سم³"
+  }
+ }
+}

@@ -1,0 +1,6 @@
+/* markdiamond — the owner's own «قدراتي» (2026-12-16: «make this one our logo for everything»), traced from their picture: its letters in its charcoal and its six diamonds in its own green, gold and blue from the first frame, and the title keeps them */
+.qs-bg { background: #FFFFFF; }
+.qs-l { fill: #3A3A38; }
+.qs-word > g:nth-of-type(1), .qs-word > g:nth-of-type(2) { fill: #7AC029; }
+.qs-word > g:nth-of-type(3), .qs-word > g:nth-of-type(4) { fill: #FEBB22; }
+.qs-word > g:nth-of-type(5), .qs-word > g:nth-of-type(6) { fill: #13A1E1; }

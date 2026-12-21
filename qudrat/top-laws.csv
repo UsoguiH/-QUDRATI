@@ -1,0 +1,247 @@
+﻿rank,rule,formula,page,questions_using,questions_testing,questions_from_other_lessons
+1,مساحة المربع,مساحة المربع = طول الضلع × نفسه,https://learnqudrati.com/qudrat/square.html#r-aeffaf,11,0,5
+2,مساحة المستطيل,المساحة = الطول × العرض,https://learnqudrati.com/qudrat/rectangle.html#rectangle-area,8,1,4
+3,الجزء من الكل,لحساب النسبة من العدد اضرب النسبة في العدد الكلي: ٢٠٪ من ٢٥٠ = (٢٠/١٠٠) × ٢٥٠ = ٥٠,https://learnqudrati.com/qudrat/percent.html#percent-of,6,2,1
+3,تعيين م.م.أ,نحلّل الأعداد إلى عواملها الأولية ثم نأخذ المشترك بأكبر أُسّ + غير المشترك,https://learnqudrati.com/qudrat/lcm-gcd.html#lcm,6,1,1
+5,المجموع والعدد,المجموع = الوسط × العدد ، والعدد = المجموع ÷ الوسط,https://learnqudrati.com/qudrat/arithmetic-mean.html#r-3df315,5,2,1
+5,مساحة الدائرة,مساحة الدائرة = ط × نق²,https://learnqudrati.com/qudrat/circle.html#circle-area,5,1,0
+7,الاحتمال,الاحتمال = عدد نواتج الحدث ÷ عدد النواتج كلها,https://learnqudrati.com/qudrat/probability-statistics.html#probability,4,4,0
+7,تجربة الخيارات — النوع الأول,اصنع معادلة من معطيات التمرين ثم جرّب الخيارات عليها,https://learnqudrati.com/qudrat/fastest-methods.html#try-the-choices,4,3,1
+7,استبدال المتغيرات بأرقام,استبدل المتغيرات بأرقام بشرط المحافظة على شروط التمرين المعطاة,https://learnqudrati.com/qudrat/fastest-methods.html#plug-in-numbers,4,3,1
+7,تحويلات الزمن,ساعة ×٦٠← دقيقة ×٦٠← ثانية,https://learnqudrati.com/qudrat/divisibility-simplify.html#r-907ce7,4,3,0
+7,محيط المربع,محيط المربع = مجموع أطوال أضلاعه = ٤ × الضلع,https://learnqudrati.com/qudrat/square.html#square-perimeter,4,3,1
+7,الزمن,الزمن = المسافة ÷ السرعة,https://learnqudrati.com/qudrat/speed-distance-time.html#r-459bc0,4,1,0
+7,محيط الدائرة,محيط الدائرة = ٢ ط نق = ط × القطر,https://learnqudrati.com/qudrat/circle.html#circumference,4,1,1
+7,جدول الأسس المشهورة,٢²=٤ ، ٢³=٨ ، ٢⁴=١٦ ، ٢⁵=٣٢ ، ٢⁶=٦٤ ، ٢⁷=١٢٨ ، ٢⁸=٢٥٦ ، ٢¹⁰=١٠٢٤ ؛ ٣²=٩ ، ٣³=٢٧ ، ٣⁴=٨١ ، ٣⁵=٢٤٣ ؛ ٤²=١٦ ، ٤³=٦٤ ؛ ٥²=٢٥ ، ٥³=١٢٥ ، ٥⁴=٦٢٥ ، ٥⁵=٣١٢٥ ؛ ٦²=٣٦ ، ٦³=٢١٦ ؛ ٧²=٤٩ ، ٧³=٣٤٣ ؛ ٨²=٦٤ ؛ ٩²=٨١ ، ٩³=٧٢٩,https://learnqudrati.com/qudrat/exponents.html#powers-table,4,0,1
+15,ضرب الأعداد العشرية,نضرب بدون علامات ثم نعدّ مجموع الأرقام الواقعة بعد العلامات ونضع الفاصلة بعدها في الناتج,https://learnqudrati.com/qudrat/decimals.html#multiply-decimals,3,3,0
+15,الوسط الحسابي للأعداد المرتّبة بثبات,الوسط = (الأول + الأخير) ÷ ٢ = العدد الأوسط,https://learnqudrati.com/qudrat/arithmetic-mean.html#r-a548ba,3,3,0
+15,دوري الأيام,اقسم عدد الأيام على ٧ وخذ الباقي وعُدَّ منه,https://learnqudrati.com/qudrat/patterns-cycles.html#day-cycle,3,2,0
+15,باقي القسمة,المقسوم = الناتج × المقسوم عليه + الباقي,https://learnqudrati.com/qudrat/divisibility-simplify.html#remainder,3,2,1
+15,الفرق بين مربعين,س² − ص² = (س − ص)(س + ص),https://learnqudrati.com/qudrat/equations-squares.html#difference-of-squares,3,2,1
+15,أجزاء النسب — الخطوة الثانية,قيمة الجزء = المجموع الكلي ÷ مجموع الأجزاء ثم نصيب كل طرف = قيمة الجزء × عدد أجزائه,https://learnqudrati.com/qudrat/proportion.html#r-68a524,3,2,0
+15,نصف المحيط,١/٢ المحيط = الطول + العرض,https://learnqudrati.com/qudrat/rectangle.html#r-c090d2,3,2,0
+15,مساحة شبه المنحرف,المساحة = (مجموع القاعدتين المتوازيتين ÷ ٢) × الارتفاع,https://learnqudrati.com/qudrat/quadrilaterals.html#trapezoid-area,3,2,0
+15,الزوايا في وضع التحالف,ق(٤) + ق(٥) = ١٨٠ ، ق(٣) + ق(٦) = ١٨٠ ، ق(١) + ق(٨) = ١٨٠ ، ق(٢) + ق(٧) = ١٨٠,https://learnqudrati.com/qudrat/parallel-lines.html#co-interior-angles,3,2,0
+15,جمع الأعداد المكررة,المجموع = أحد الأعداد × عدد مرات التكرار,https://learnqudrati.com/qudrat/big-numbers.html#r-ef5296,3,1,2
+15,تعيين ق.م.أ,نحلّل الأعداد إلى عواملها الأولية ثم نأخذ المشترك فقط بأقلّ أُسّ,https://learnqudrati.com/qudrat/lcm-gcd.html#gcd,3,1,0
+15,تبسيط الجذر,√(أ×ب) = √أ × √ب — نكتب العدد كحاصل ضرب عددين أحدهما له جذر: √١٢=√(٤×٣)=٢√٣ ، √٤٨=√(١٦×٣)=٤√٣,https://learnqudrati.com/qudrat/square-roots.html#simplify-root,3,1,0
+15,محيط المثلث,المحيط = مجموع أطوال أضلاعه,https://learnqudrati.com/qudrat/triangle.html#r-1e9c31,3,1,1
+15,محيط المستطيل,المحيط = مجموع أطوال أضلاعه = ٢ س + ٢ ص,https://learnqudrati.com/qudrat/rectangle.html#rectangle-perimeter,3,1,2
+15,حجم المكعب,الحجم = (طول الحرف)³,https://learnqudrati.com/qudrat/solids.html#cube-volume,3,1,0
+15,اتجاه العد في الأيام,كلمة «بعد» ← ابدأ العد من اليوم التالي ، كلمة «قبل» ← ابدأ العد من اليوم السابق وإلى الخلف ، «تبدأ من» أو «تنتهي عند» ← ابدأ العد من نفس اليوم المذكور,https://learnqudrati.com/qudrat/patterns-cycles.html#r-76563e,3,0,0
+15,تحويلات الطول,كم ×١٠٠٠← م ×١٠٠← سم ×١٠← مم,https://learnqudrati.com/qudrat/divisibility-simplify.html#r-e6d8c3,3,0,2
+15,أجزاء النسب — الخطوة الأولى,مجموع الأجزاء = أ + ب + جـ,https://learnqudrati.com/qudrat/proportion.html#ratio-parts,3,0,0
+33,جمع الأعداد الفردية ابتداءً من ١,المجموع = ن² حيث ن = عددهم,https://learnqudrati.com/qudrat/big-numbers.html#sum-of-odds,2,2,0
+33,كيف تعرف عملية النمط العددي,تزيد ومتقاربة ← جمع ، تزيد ومتباعدة ← ضرب ، تنقص ومتقاربة ← طرح ، تنقص ومتباعدة ← قسمة,https://learnqudrati.com/qudrat/patterns-cycles.html#r-8c5d71,2,2,0
+33,تعريف المضاعف المشترك الأصغر,أصغر عدد يقبل القسمة على هذه الأعداد جميعها بدون باقٍ,https://learnqudrati.com/qudrat/lcm-gcd.html#r-32653b,2,2,0
+33,كلمات دالّة على ق.م.أ,ما أكبر عدد – أكبر طول ممكن – أكبر ضلع – توزيع بالتساوي دون باقٍ,https://learnqudrati.com/qudrat/lcm-gcd.html#r-97b5ea,2,2,0
+33,قسمة الأعداد العشرية,نوزن العلامات في البسط والمقام بإضافة أصفار، ثم نحذف العلامات من الطرفين ونقسم عادي,https://learnqudrati.com/qudrat/decimals.html#divide-decimals,2,2,0
+33,قسمة الكسور,أ/ب ÷ ج/د = أ/ب × د/ج (نقلب الكسر الذي بعد علامة القسمة),https://learnqudrati.com/qudrat/fractions.html#divide-fractions,2,2,0
+33,المتبقّي من الكسر,المتبقّي من الكسر أ/ب هو (ب − أ)/ب,https://learnqudrati.com/qudrat/fractions.html#r-5d2fa6,2,2,1
+33,النسبة المئوية للجزء المتبقي,نسبة الباقي = ١٠٠٪ − مجموع النسب المعطاة,https://learnqudrati.com/qudrat/percent.html#r-d0c34d,2,2,0
+33,النسبة المئوية للزيادة,النسبة المئوية للزيادة = (مقدار الزيادة ÷ الأصلي) × ١٠٠,https://learnqudrati.com/qudrat/profit-loss.html#percent-increase,2,2,0
+33,التخفيض المركب (نقصان),انخفضت بنسبة س ثم انخفضت بنسبة ص ⇐ مقدار الانخفاض = (مجموع النسبتين) − (ضربهم ÷ ١٠٠) ٪,https://learnqudrati.com/qudrat/profit-loss.html#r-53ddbd,2,2,0
+33,تمارين التحويلات,نكتب الوحدة المعلومة في صف والمطلوبة في صف آخر ثم س = (الوحدة المكافئة × العدد) ÷ ١,https://learnqudrati.com/qudrat/proportion.html#r-00b265,2,2,0
+33,التناسب العكسي,علاقة بين كميتين زيادة إحداهما تؤدي إلى نقص الأخرى (والعكس)، و س = (أ × ب) ÷ جـ — أي الضرب في نفس الصف ثم القسمة,https://learnqudrati.com/qudrat/proportion.html#inverse-proportion,2,2,0
+33,الزاوية الخارجية عن المثلث,الخارجية = مجموع الزاويتين الداخليتين البعيدتين,https://learnqudrati.com/qudrat/angles-polygons.html#triangle-exterior-angle,2,2,0
+33,المثلث داخل الرباعي,في المربع والمستطيل والمعين والمتوازي: إذا رُسم مثلث قاعدته أحد الأضلاع ورأسه على الضلع المقابل فإن مساحة المثلث = ١/٢ مساحة الرباعي,https://learnqudrati.com/qudrat/square.html#r-825dd7,2,2,0
+33,مساحة المعين,مساحة المعين = ١/٢ × حاصل ضرب القطرين,https://learnqudrati.com/qudrat/quadrilaterals.html#rhombus-area,2,2,0
+33,ضلع المعين من القطرين,(الضلع)² = (١/٢ ق₁)² + (١/٢ ق₂)² — فيثاغورس,https://learnqudrati.com/qudrat/quadrilaterals.html#r-15199d,2,2,0
+33,قانون المساحة المظللة,المساحة المظللة = جمع أو طرح مساحات أشكال معروفة ذات قوانين,https://learnqudrati.com/qudrat/shaded-areas.html#shaded-area,2,2,0
+33,الزوايا في وضع التبادل,ق(٣) = ق(٥) ، ق(٤) = ق(٦) ، ق(١) = ق(٧) ، ق(٢) = ق(٨) — متساوية,https://learnqudrati.com/qudrat/parallel-lines.html#alternate-angles,2,2,0
+33,القاطع المكسور (التوازي بحرف M),إذا كان ل₁ // ل₂ فإن: قياس س = قياس زاوية ١ + قياس زاوية ٢,https://learnqudrati.com/qudrat/parallel-lines.html#bent-transversal,2,2,0
+33,مساحة سطح المكعب (الكلية),مساحة السطح = ٦ × (طول الحرف)²,https://learnqudrati.com/qudrat/solids.html#cube-surface,2,2,0
+33,جمع الأعداد المتتالية من ١ إلى س,المجموع = س(س+١) ÷ ٢,https://learnqudrati.com/qudrat/big-numbers.html#sum-1-to-n,2,1,0
+33,جمع الأعداد الزوجية من ٢ إلى س (س زوجي),المجموع = س(س+٢) ÷ ٤,https://learnqudrati.com/qudrat/big-numbers.html#r-4bc8de,2,1,0
+33,الوسط الحسابي,الوسط = مجموع البيانات ÷ عددهم,https://learnqudrati.com/qudrat/probability-statistics.html#r-9a20a9,2,1,0
+33,حكم «المعطيات غير كافية»,إذا أعطى تعويضان مختلفان نتيجتين مختلفتين ← المعطيات غير كافية,https://learnqudrati.com/qudrat/fastest-methods.html#insufficient-data,2,1,2
+33,الجمع/الطرح بالطريقة الرأسية,نضع الأعداد فوق بعضها بشرط أن تقع العلامات العشرية تحت بعضها ثم نجمع رأسياً,https://learnqudrati.com/qudrat/decimals.html#r-84cb56,2,1,0
+33,الجمع/الطرح بالطريقة الأفقية,نساوي عدد الأرقام بعد العلامة بإضافة أصفار على اليمين ثم نجمع كل رقم مع مقابله,https://learnqudrati.com/qudrat/decimals.html#r-09ad1d,2,1,0
+33,جمع/طرح كسور مختلفة المقامات,أ/ب ± ج/د = (أ×د ± ج×ب) ÷ (ب×د) (المقص),https://learnqudrati.com/qudrat/fractions.html#add-fractions,2,1,0
+33,لفظ «من» في المسائل,«من» تعني عملية ضرب,https://learnqudrati.com/qudrat/fractions.html#r-0f3cf0,2,1,0
+33,جمع وطرح الجذور المتشابهة,أ√س + ب√س − ج√س = (أ+ب−ج)√س مثال: ٣√٢+٥√٢−٢√٢=٦√٢,https://learnqudrati.com/qudrat/square-roots.html#r-c92253,2,1,0
+33,العدد المرفوع لأكثر من أس,(أ^م)^ن = أ^(م×ن) مثال: (٢³)⁴ = ٢¹²,https://learnqudrati.com/qudrat/exponents.html#r-af4274,2,1,0
+33,المقارنة بين الأسس الكبيرة,ثلاث طرق: ١) تصغير الأسس بقسمتها على أكبر قاسم ٢) جعل الأساسات متساوية ٣) حذف المتشابهات من طرفي المقارنة,https://learnqudrati.com/qudrat/exponents.html#r-e73b99,2,1,0
+33,النسبة المئوية,النسبة المئوية = (الجزء ÷ الكل) × ١٠٠,https://learnqudrati.com/qudrat/percent.html#r-d29986,2,1,0
+33,السعر الأصلي عند البيع بمكسب,جدول ضرب تبادلي: سعر الشراء (الأصلي) ↔ ١٠٠٪ و سعر البيع ↔ ١٠٠٪ + نسبة المكسب,https://learnqudrati.com/qudrat/profit-loss.html#original-price,2,1,0
+33,سعر البيع مباشرة,سعر البيع = (سعر الشراء × (١٠٠ + نسبة الربح)) ÷ ١٠٠,https://learnqudrati.com/qudrat/profit-loss.html#r-540db6,2,1,0
+33,فيثاغورس — إيجاد الوتر,ربّع ربّع و اجمع ثم خذ الجذر: الوتر = √(أ² + ب²),https://learnqudrati.com/qudrat/triangle.html#pythagoras,2,1,1
+33,مساحة المثلث,المساحة = ١/٢ × القاعدة × الارتفاع,https://learnqudrati.com/qudrat/triangle.html#triangle-area,2,1,1
+33,مساحة متوازي الأضلاع,مساحة المتوازي = القاعدة × الارتفاع,https://learnqudrati.com/qudrat/quadrilaterals.html#parallelogram-area,2,1,0
+33,الزوايا في وضع التناظر,ق(١) = ق(٥) ، ق(٤) = ق(٨) ، ق(٢) = ق(٦) ، ق(٣) = ق(٧) — متساوية,https://learnqudrati.com/qudrat/parallel-lines.html#r-9824c7,2,1,0
+33,حجم متوازي المستطيلات,الحجم = الطول × العرض × الارتفاع,https://learnqudrati.com/qudrat/solids.html#cuboid-volume,2,1,0
+33,عدد الأعداد الفردية من ١ إلى آخر عدد فردي ل,ن = (ل + ١) ÷ ٢,https://learnqudrati.com/qudrat/big-numbers.html#r-6caaaa,2,0,0
+33,ضرب الكسور,أ/ب × ج/د = (أ×ج)/(ب×د) مع الاختصار التبادلي أولاً,https://learnqudrati.com/qudrat/fractions.html#r-f61d40,2,0,0
+33,ضرب الأساسات المتشابهة,أ^م × أ^ن = أ^(م+ن) مثال: ٤³ × ٤⁵ = ٤⁸ ، ٨١ × ٣⁵ = ٣⁴ × ٣⁵ = ٣⁹,https://learnqudrati.com/qudrat/exponents.html#multiply-powers,2,0,0
+33,مقدار الزيادة/النقص,مقدار الزيادة = الجديد − الأصلي و مقدار النقص = الأصلي − الجديد,https://learnqudrati.com/qudrat/profit-loss.html#r-63dc41,2,0,0
+76,ترتيب العمليات الحسابية,الأقواس والأسس ← الضرب والقسمة (من اليمين إلى اليسار) ← الجمع والطرح,https://learnqudrati.com/qudrat/big-numbers.html#order-of-operations,1,1,0
+76,جمع الأعداد اثنين ـ اثنين,اجمع كل عددين يعطي مجموعهما ١٠ أو ١٠٠ أو ١٠٠٠,https://learnqudrati.com/qudrat/big-numbers.html#r-1b55ce,1,1,0
+76,جمع الأعداد بالعامل المشترك,أ×ك + ب×ك + جـ×ك = ك × (أ + ب + جـ),https://learnqudrati.com/qudrat/big-numbers.html#r-38cd5c,1,1,0
+76,ضرب الأعداد الكبيرة,آحاد الناتج = ناتج ضرب آحاد الأعداد,https://learnqudrati.com/qudrat/big-numbers.html#r-fda5ed,1,1,0
+76,من الأكبر عند الضرب,قارن مقدار الزيادة في كل قيمة عن الأخرى؛ الزيادة الأكبر تعني القيمة الأكبر,https://learnqudrati.com/qudrat/big-numbers.html#r-ad1b7d,1,1,0
+76,عدد الأعداد المحصورة بين س و ص,العدد = ص − س − ١,https://learnqudrati.com/qudrat/key-laws.html#numbers-between,1,1,0
+76,عدد الأعداد الزوجية,العدد = (آخر عدد زوجي − أول عدد زوجي) ÷ ٢ + ١,https://learnqudrati.com/qudrat/key-laws.html#r-4c7788,1,1,0
+76,عدد المباريات,عدد المباريات = [س(س−١) ÷ ٢] × عدد المواجهات,https://learnqudrati.com/qudrat/key-laws.html#matches,1,1,0
+76,عدد الهدايا,عدد الهدايا = س × (س − ١),https://learnqudrati.com/qudrat/key-laws.html#gifts,1,1,0
+76,عدد المصافحات,عدد المصافحات = س(س − ١) ÷ ٢,https://learnqudrati.com/qudrat/key-laws.html#handshakes,1,1,0
+76,عدد المثلثات المشتركة في رأس واحدة,العدد = ن(ن − ١) ÷ ٢ حيث ن = عدد الأضلاع المشتركة في الرأس,https://learnqudrati.com/qudrat/key-laws.html#count-triangles,1,1,0
+76,زمن العمل المشترك,١ ÷ الزمن المطلوب = ١ ÷ زمن الأول + ١ ÷ زمن الثاني (وتُطرح الحنفية المُفرِّغة),https://learnqudrati.com/qudrat/key-laws.html#joint-work,1,1,0
+76,عدد الأعمدة والأشجار والعلامات,العدد = المسافة الكلية ÷ المسافة البينية ثم + ١ إذا وُضعت علامة في البداية,https://learnqudrati.com/qudrat/key-laws.html#r-b0f286,1,1,0
+76,الزاوية بين عقربَي الساعة,الزاوية = | عدد الساعات × ٣٠ − عدد الدقائق × ١١/٢ |,https://learnqudrati.com/qudrat/key-laws.html#clock-angle,1,1,0
+76,زمن تساوي الأجور/المبالغ,زمن التساوي = فرق المبالغ ÷ فرق الزيادات,https://learnqudrati.com/qudrat/key-laws.html#r-896c36,1,1,0
+76,مبدأ العد,عدد طرق الاختيار = حاصل ضرب عدد طرق كل اختيار على حدة,https://learnqudrati.com/qudrat/probability-statistics.html#counting-principle,1,1,0
+76,العد دون تكرار,عدد الطرق = ك × (ك−١) × (ك−٢) ...,https://learnqudrati.com/qudrat/probability-statistics.html#r-6fd256,1,1,0
+76,الوسيط,القيمة التي تتوسط البيانات بعد ترتيبها تصاعدياً أو تنازلياً,https://learnqudrati.com/qudrat/probability-statistics.html#r-b9755e,1,1,0
+76,المدى,المدى = أكبر قيمة − أصغر قيمة,https://learnqudrati.com/qudrat/probability-statistics.html#r-54212c,1,1,0
+76,التوافيق,اختيار عشوائي والترتيب غير هام ، مثال: ⁵ق₃ = (٥×٤×٣) ÷ (١×٢×٣) = ١٠,https://learnqudrati.com/qudrat/probability-statistics.html#combinations,1,1,0
+76,تجربة الخيارات — النوع الثاني,تخمين ذكي: ابحث عن العدد الذي يحقق شرط التمرين,https://learnqudrati.com/qudrat/fastest-methods.html#r-9c0469,1,1,0
+76,تساوي البسط,إذا كان البسط = البسط فإن المقام = المقام,https://learnqudrati.com/qudrat/fastest-methods.html#r-2c20b7,1,1,0
+76,الرسم لحل تمرين الكلمة وعكسها,ارسم سهماً بين كل اسمين ودوّن مقدار الفرق,https://learnqudrati.com/qudrat/fastest-methods.html#r-3b4ac1,1,1,0
+76,أطوال السنوات,السنة الهجرية = ٣٥٥ يوماً = ٥٠ أسبوعاً ، السنة الميلادية = ٣٦٥ يوماً = ٥٢ أسبوعاً ، إذا لم يُذكر اسم السنة فهي هجرية,https://learnqudrati.com/qudrat/patterns-cycles.html#r-661055,1,1,0
+76,دوري الساعات,الساعة دورية كل ٢٤ و ٤٨ و ٧٢ ساعة ← اقسم على ٢٤ وخذ الباقي,https://learnqudrati.com/qudrat/patterns-cycles.html#r-1d129b,1,1,0
+76,آحاد الأسس,آحاد الأسس دورية (غالباً كل ٤): اقسم الأس على طول الدورة وخذ الباقي ، مثال: ٣¹=٣ ، ٣²=٩ ، ٣³=٢٧ ، ٣⁴=٨١ ثم تتكرر,https://learnqudrati.com/qudrat/patterns-cycles.html#units-digit-powers,1,1,0
+76,نمط يزيد وينقص,افصل النمط إلى نمطين: حدود المواقع الفردية ونمط حدود المواقع الزوجية,https://learnqudrati.com/qudrat/patterns-cycles.html#r-efc959,1,1,0
+76,المتتابعة الحسابية,قيمة الحد = أ₁ + (ن − ١) × د حيث أ₁ الحد الأول ون رقم الحد ود أساس المتتابعة,https://learnqudrati.com/qudrat/patterns-cycles.html#arithmetic-sequence,1,1,0
+76,أنماط الأشكال (مثلث/دائرة),حاصل ضرب العددين في القاعدة ÷ ٢ = العدد عند الرأس,https://learnqudrati.com/qudrat/patterns-cycles.html#r-b4005e,1,1,0
+76,التفكيك عند القسمة,٦١٢÷٣ = (٦٠٠+١٢)÷٣ = ٢٠٠+٤ = ٢٠٤,https://learnqudrati.com/qudrat/divisibility-simplify.html#r-e7139d,1,1,0
+76,قابلية القسمة على ٣,مجموع أرقام العدد يقبل القسمة على ٣,https://learnqudrati.com/qudrat/divisibility-simplify.html#divisible-by-3,1,1,0
+76,قابلية القسمة على ٤,العدد المكوّن من الآحاد والعشرات يقبل القسمة على ٤,https://learnqudrati.com/qudrat/divisibility-simplify.html#r-4d0327,1,1,0
+76,قابلية القسمة على ٧,(العدد بدون آحاده) − ٢×الآحاد = عدد يقبل القسمة على ٧,https://learnqudrati.com/qudrat/divisibility-simplify.html#divisible-by-7,1,1,0
+76,قابلية القسمة على عددين معاً,إذا قبل العدد القسمة على أ و ب فإنه يقبل القسمة على م.م.أ لهما,https://learnqudrati.com/qudrat/divisibility-simplify.html#r-50ff63,1,1,0
+76,غير أوليّات مشهورة,٩١=٧×١٣ ، ٥١=٣×١٧ ، ١١١ ، ١١٠١ ، ١١١١ غير أولية,https://learnqudrati.com/qudrat/divisibility-simplify.html#r-9428fb,1,1,0
+76,عدد داخل عدد,كم عدد س داخل ص = ص ÷ س ونأخذ العدد الصحيح من الناتج فقط,https://learnqudrati.com/qudrat/divisibility-simplify.html#r-a67307,1,1,0
+76,الميل والكيلومتر,١ ميل = ١٫٦ كم و ١ كم = ٠٫٦٢ ميل,https://learnqudrati.com/qudrat/divisibility-simplify.html#r-1ae4ed,1,1,0
+76,تعريف المتطابقة,علاقة بين طرفين متطابقين ← عدد لا نهائي من الحلول,https://learnqudrati.com/qudrat/equations-squares.html#r-07d559,1,1,0
+76,ميل الخط المستقيم من معادلته,في الصورة أ ص = ب س + ج : الميل = ب÷أ = معامل س ÷ معامل ص,https://learnqudrati.com/qudrat/equations-squares.html#r-f1f3c5,1,1,0
+76,الميل بنقطتين,الميل = فرق الصادات ÷ فرق السينات = (ص₂−ص₁)÷(س₂−س₁),https://learnqudrati.com/qudrat/equations-squares.html#slope-two-points,1,1,0
+76,مربع مجموع,(س + ص)² = س² + ٢ س ص + ص²,https://learnqudrati.com/qudrat/equations-squares.html#square-of-sum,1,1,0
+76,مقارنة مربع المجموع ومربع الفرق بمجموع المربعين,س ، ص موجبان ← (س+ص)² أكبر من س²+ص² و (س−ص)² أصغر من س²+ص²,https://learnqudrati.com/qudrat/equations-squares.html#r-34a917,1,1,0
+76,اتجاه المتباينة,عند ضرب أو قسمة طرفي المتباينة على عدد سالب نعكس اتجاهها,https://learnqudrati.com/qudrat/equations-squares.html#r-352da3,1,1,0
+76,كلمات دالّة على م.م.أ,يلتقيان – أصغر عدد – أقل ما يمكن – في نفس الوقت,https://learnqudrati.com/qudrat/lcm-gcd.html#r-723f41,1,1,0
+76,عدد مرات الالتقاء,عدد مرات الالتقاء = المدة الكلية ÷ م.م.أ,https://learnqudrati.com/qudrat/lcm-gcd.html#meeting-times,1,1,0
+76,طرح عشري من عدد صحيح,نحذف العلامة ونعوّض عنها أصفاراً في العدد الصحيح ونطرح ثم نعيد العلامة كما هي,https://learnqudrati.com/qudrat/decimals.html#r-994cd5,1,1,0
+76,الضرب في قوى ١٠,نحرّك العلامة جهة اليمين عدداً من المنازل يساوي عدد أصفار قوة العشرة,https://learnqudrati.com/qudrat/decimals.html#r-ae735e,1,1,0
+76,المقارنة بين عددين عشريين,نوزن العلامات أولاً (نساوي عدد الأرقام بعد الفاصلة) ثم نحذف العلامات ثم نقارن,https://learnqudrati.com/qudrat/decimals.html#compare-decimals,1,1,0
+76,جمع/طرح كسور موحّدة المقامات,أ/م ± ب/م = (أ ± ب)/م,https://learnqudrati.com/qudrat/fractions.html#r-deb3a8,1,1,0
+76,تبسيط العدد الكسري,ص أ/ب = (ص×ب + أ) ÷ ب,https://learnqudrati.com/qudrat/fractions.html#r-770bfa,1,1,0
+76,المقارنة بين كسرين (المقص),أ/ب مقابل ج/د : قارن (أ×د) مع (ج×ب) والناتج يُنسب للكسر الذي ضُرب بسطه,https://learnqudrati.com/qudrat/fractions.html#compare-fractions,1,1,0
+76,مقلوب العدد بين صفر و١ أكبر من ١,إذا كان صفر < س < ١ فإن ١/س > ١ (المقلوب أكبر من الأصل),https://learnqudrati.com/qudrat/fractions.html#r-c63b84,1,1,0
+76,مقارنة س وص تحتاج معرفة الإشارة,لا يمكن المقارنة إلا بمعرفة الإشارة: إذا كانا موجبين فـ س > ص ، وإذا كانا سالبين فـ ص > س,https://learnqudrati.com/qudrat/fractions.html#r-53c60c,1,1,0
+76,الجذور التربيعية المشهورة,√١=١ ، √٤=٢ ، √٩=٣ ، √١٦=٤ ، √٢٥=٥ ، √٣٦=٦ ، √٤٩=٧ ، √٦٤=٨ ، √٨١=٩ ، √١٠٠=١٠ ، √١٢١=١١ ، √١٤٤=١٢ ، √١٦٩=١٣ ، √١٩٦=١٤ ، √٢٢٥=١٥,https://learnqudrati.com/qudrat/square-roots.html#square-roots-table,1,1,0
+76,جمع الجذور المختلفة,نبسّطها أولاً لتصبح متشابهة ثم نجمع: ٣√١٢+٧√٣ = ٦√٣+٧√٣ = ١٣√٣,https://learnqudrati.com/qudrat/square-roots.html#r-72656b,1,1,0
+76,قانون التكرارات تحت الجذر,√(أ+أ+…+أ) [ن مرة] = √(ن×أ) مثال: √(٨١+٨١+٨١+٨١)=√(٤×٨١)=٢×٩=١٨,https://learnqudrati.com/qudrat/square-roots.html#r-fb69cb,1,1,0
+76,فرق بين مربعين جذري,(√أ + √ب)(√أ − √ب) = أ − ب مثال: (√٥+√٢)(√٥−√٢)=٥−٢=٣,https://learnqudrati.com/qudrat/square-roots.html#r-9c9226,1,1,0
+76,قسمة الجذور (تنسيب المقام),نضرب البسط والمقام في المرافق: ٥/√١٠ = (٥√١٠)/١٠ = √١٠/٢ ، ٦/(√٢−١) = (٦(√٢+١))/(٢−١) = ٦√٢+٦,https://learnqudrati.com/qudrat/square-roots.html#r-56dff2,1,1,0
+76,الجذر التربيعي للعدد العشري,نحذف الفاصلة ونوجد الجذر ثم نضع الفاصلة بعد نصف عدد الأرقام التي بعد العلامة: √٠٫٠٠١٦ = ٠٫٠٤,https://learnqudrati.com/qudrat/square-roots.html#r-c9e305,1,1,0
+76,معادلات تحتوي جذوراً,نجعل الجذر في طرف وحده ثم نربّع الطرفين (أو نكعّب للتكعيبي),https://learnqudrati.com/qudrat/square-roots.html#r-eb364b,1,1,0
+76,الجذر النوني,ⁿ√(س^م) = س^(م÷ن) ؛ الأس ١/٢ يعني الجذر التربيعي والأس ١/٣ يعني التكعيبي وهكذا: ⁵√٣٢ = ⁵√(٢⁵) = ٢,https://learnqudrati.com/qudrat/square-roots.html#r-d88fc5,1,1,0
+76,تساوي الأساسات,إذا كان الأساس = الأساس فإن الأس = الأس: ٢^س = ٢⁵ ⇐ س = ٥,https://learnqudrati.com/qudrat/exponents.html#r-eacad1,1,1,0
+76,أسّان متساويان وأساسان مختلفان,إذا كان الأس = الأس و الأساس ≠ الأساس فإن الأس = صفر: ٣^(س+٢) = ٥^(س+٢) ⇐ س+٢ = صفر ⇐ س = −٢,https://learnqudrati.com/qudrat/exponents.html#r-8123d0,1,1,0
+76,العدد المرفوع لأسّ الأسّ,أ^(ب^ج) نحسب أس الأساس أولاً: ٢^(٢³) ⇒ أولاً ٢³=٨ ثم ٢⁸=٢٥٦,https://learnqudrati.com/qudrat/exponents.html#r-fadff5,1,1,0
+76,قسمة الأساسات المتشابهة,أ^م ÷ أ^ن = أ^(م−ن) مثال: ٤⁷ ÷ ٤⁵ = ٤² = ١٦ ، ٢¹⁰ ÷ ٢⁵ = ٢⁵,https://learnqudrati.com/qudrat/exponents.html#r-bac271,1,1,0
+76,قانون التكرارات في الأسس,أ^ن + أ^ن + … + أ^ن (ك مرة) = أ^ن × ك مثال: ٤⁶+٤⁶+٤⁶+٤⁶ = ٤⁶×٤ = ٤⁷,https://learnqudrati.com/qudrat/exponents.html#r-98284e,1,1,0
+76,جمع وطرح الأساسات المتشابهة,نأخذ العامل المشترك (أصغر أس) أو نحسب كل قيمة على حدة: ٣⁶+٣⁴ = ٣⁴(٣²+١) = ٨١×١٠ = ٨١٠ ، ٢⁵+٢³ = ٣٢+٨ = ٤٠,https://learnqudrati.com/qudrat/exponents.html#r-021a12,1,1,0
+76,الأس الزوجي والفردي,الأس الزوجي للعدد السالب يعطي ناتجاً موجباً: (−٢)⁴ = ١٦ ؛ الأس الفردي يعطي ناتجاً سالباً: (−٢)³ = −٨,https://learnqudrati.com/qudrat/exponents.html#r-92c703,1,1,0
+76,الأس السالب,أ^(−ن) = ١ ÷ أ^ن و (أ/ب)^(−ن) = (ب/أ)^ن مثال: ٢^(−٥) = ١/٣٢ ، (٣/٥)^(−٢) = (٥/٣)² = ٢٥/٩,https://learnqudrati.com/qudrat/exponents.html#negative-exponent,1,1,0
+76,السرعة,السرعة = المسافة ÷ الزمن,https://learnqudrati.com/qudrat/speed-distance-time.html#r-1bcf7e,1,1,0
+76,اتجاهان متعاكسان,نجمع السرعات و نجمع المسافات,https://learnqudrati.com/qudrat/speed-distance-time.html#opposite-directions,1,1,0
+76,نفس الاتجاه,نطرح السرعات و نطرح المسافات,https://learnqudrati.com/qudrat/speed-distance-time.html#r-86520f,1,1,0
+76,زمن اللحاق بفارق زمني,زمن اللحاق = (سرعة الجسم الأول × الفارق الزمني بينهما) ÷ فرق السرعتين,https://learnqudrati.com/qudrat/speed-distance-time.html#catch-up-time,1,1,0
+76,السرعة المتوسطة للذهاب والعودة,السرعة المتوسطة = (ضرب السرعتين ÷ مجموع السرعتين) × ٢,https://learnqudrati.com/qudrat/speed-distance-time.html#average-speed-round-trip,1,1,0
+76,مسافة العجلة,المسافة المقطوعة = عدد اللفات × ٢ ط نق حيث نق نصف قطر العجلة (٢ط نق = ط × القطر),https://learnqudrati.com/qudrat/speed-distance-time.html#r-f537f9,1,1,0
+76,النسب المئوية المشهورة,٣/٤=٠٫٧٥=٧٥٪ ، ١/٢=٠٫٥=٥٠٪ ، ١/٤=٠٫٢٥=٢٥٪ ، ١/٥=٠٫٢=٢٠٪ ، ١/٦=٠٫١٦٦…=١٦ و٢/٣٪ ، ١/٨=٠٫١٢٥=١٢٫٥٪ ، ١/١٦=٠٫٠٦٢٥=٦٫٢٥٪ ، ١/٣=٠٫٣٣٣…=٣٣ و١/٣٪ ، ٢/٣=٠٫٦٦٦…=٦٦ و٢/٣٪,https://learnqudrati.com/qudrat/percent.html#percent-table,1,1,0
+76,الكل من الجزء,لحساب العدد الكلي من النسبة اضرب مقلوب النسبة في الجزء: العدد الذي ٢٠٪ منه ٢٥٠ = (١٠٠/٢٠) × ٢٥٠ = ١٢٥٠,https://learnqudrati.com/qudrat/percent.html#whole-from-part,1,1,0
+76,خاصية التبادل,أ٪ من ب = ب٪ من أ مثال: ٣٥٪ من ١٢٥ = ١٢٥٪ من ٣٥,https://learnqudrati.com/qudrat/percent.html#r-e75b4e,1,1,0
+76,التناسب بين مجهولين,إذا كان أ٪ من س = ب٪ من ص فإن س ÷ ص = ب ÷ أ (نقلب النسبتين),https://learnqudrati.com/qudrat/percent.html#r-6fb7c5,1,1,0
+76,توحيد الوحدات قبل النسبة,لا بد أن تكون الكميتان بنفس الوحدة: ١ سم من ٢ متر = ١/٢٠٠ = ٠٫٥٪,https://learnqudrati.com/qudrat/percent.html#r-d9b5d6,1,1,0
+76,النسبة المئوية للنقص,النسبة المئوية للنقص = (مقدار النقص ÷ الأصلي) × ١٠٠,https://learnqudrati.com/qudrat/profit-loss.html#r-487a0b,1,1,0
+76,السعر الأصلي عند البيع بخسارة,جدول ضرب تبادلي: سعر الشراء (الأصلي) ↔ ١٠٠٪ و سعر البيع ↔ ١٠٠٪ − نسبة التخفيض,https://learnqudrati.com/qudrat/profit-loss.html#r-d7dd08,1,1,0
+76,الربح المركب (زيادتان),زادت بنسبة س ثم زادت بنسبة ص ⇐ مقدار الزيادة = (مجموع النسبتين) + (ضربهم ÷ ١٠٠) ٪,https://learnqudrati.com/qudrat/profit-loss.html#compound-increase,1,1,0
+76,زيادة ثم نقص (أو العكس),مقدار الزيادة أو النقص = (الزيادة − التخفيض) − (ضربهم ÷ ١٠٠) ٪ ؛ إذا كان الناتج موجباً فهو زيادة وإذا كان سالباً فهو نقص,https://learnqudrati.com/qudrat/profit-loss.html#increase-then-decrease,1,1,0
+76,طريقة النسب المئوية للمشتريات المتعددة,نعتبر سعر كل سلعة ١٠٠٪ ثم نجمع ما يدفعه المشتري كنسب: خصم ٣٠٪ على سلعتين ⇐ ٧٠٪ + ٧٠٪ = ١٤٠٪,https://learnqudrati.com/qudrat/profit-loss.html#r-2eac46,1,1,0
+76,التناسب الطردي,إذا كان أ ↔ ب و جـ ↔ س فإن س = (ب × جـ) ÷ أ (ضرب تبادلي قطري),https://learnqudrati.com/qudrat/proportion.html#direct-proportion,1,1,0
+76,الضرب التبادلي (٣ كميات),س × ك₂ × ز₂ = أ × ك₁ × ز₁ مع وضع المُنتَج في منتصف النسب,https://learnqudrati.com/qudrat/proportion.html#r-0994d8,1,1,0
+76,قيمة الجزء من الفرق بين نصيبين,قيمة الجزء = الفرق المعطى ÷ فرق الأجزاء,https://learnqudrati.com/qudrat/proportion.html#r-79eef7,1,1,0
+76,طريقة «الكوبري»,نُعوّض عن الطرف المشترك بين النسبتين برقم يقبل القسمة على المقامين (مثل ٦ أو ١٢),https://learnqudrati.com/qudrat/proportion.html#r-7d0048,1,1,0
+76,تغيّر المجموع والعدد ثابت (زيادة),الوسط الجديد = الوسط القديم + (مقدار الزيادة ÷ عددهم),https://learnqudrati.com/qudrat/arithmetic-mean.html#r-8cadc1,1,1,0
+76,تغيّر المجموع والعدد ثابت (نقص),الوسط الجديد = الوسط القديم − (مقدار النقص ÷ عددهم),https://learnqudrati.com/qudrat/arithmetic-mean.html#r-618d03,1,1,0
+76,تغيّر العدد والمجموع معاً (الأخطر),المجموع قبل = المجموع بعد + القيمة المحذوفة ، أو − القيمة المضافة,https://learnqudrati.com/qudrat/arithmetic-mean.html#count-and-sum-change,1,1,0
+76,القيمة المحذوفة أو المضافة,الفرق بين المجموعين = القيمة المحذوفة أو المضافة,https://learnqudrati.com/qudrat/arithmetic-mean.html#added-removed-value,1,1,0
+76,تصنيف المثلث من الأضلاع,نُربّع الأضلاع الثلاثة: قائم إذا مربع الضلع الكبير = مجموع مربّعي الآخرين ، منفرج إذا > ، حاد إذا <,https://learnqudrati.com/qudrat/angles-polygons.html#r-812758,1,1,0
+76,طول القوس,طول القوس أب = (س ÷ ٣٦٠) × ٢ ط نق حيث ٢ط نق محيط الدائرة,https://learnqudrati.com/qudrat/angles-polygons.html#arc-length,1,1,0
+76,الزاوية المحيطية,قياس الزاوية المحيطية = ١/٢ × قياس القوس المقابل لها,https://learnqudrati.com/qudrat/angles-polygons.html#r-88b08a,1,1,0
+76,الزاويتان المتتامّتان,أ + ب = ٩٠°,https://learnqudrati.com/qudrat/angles-polygons.html#r-9ea0d9,1,1,0
+76,نظرية منصّف الزاوية,منصّف الزاوية يقسم الضلع المقابل بنسبة الضلعين الآخرين: س ÷ ص = أجـ ÷ أب,https://learnqudrati.com/qudrat/angles-polygons.html#r-f488f1,1,1,0
+76,نظرية القطعة المتوسّطة,إذا كان س منتصف أب و ص منتصف أجـ فإن س ص // ب جـ و س ص = ١/٢ ب جـ (والعكس صحيح),https://learnqudrati.com/qudrat/angles-polygons.html#r-15480c,1,1,0
+76,الرباعي الدائري,شكل رباعي رؤوسه على الدائرة، و مجموع كل زاويتين متقابلتين = ١٨٠°,https://learnqudrati.com/qudrat/angles-polygons.html#r-b29fff,1,1,0
+76,مجموع زوايا المضلّع الداخلية,مج = (ن − ٢) × ١٨٠ حيث ن عدد الأضلاع,https://learnqudrati.com/qudrat/angles-polygons.html#polygon-angle-sum,1,1,0
+76,زاوية المضلّع المنتظم الخارجية,= ٣٦٠ ÷ ن (ومنها ن = ٣٦٠ ÷ الزاوية الخارجية),https://learnqudrati.com/qudrat/angles-polygons.html#regular-polygon-exterior,1,1,0
+76,متباينة المثلث,مجموع أي ضلعين في مثلث > الضلع الثالث,https://learnqudrati.com/qudrat/triangle.html#r-95e63b,1,1,0
+76,فيثاغورس — إيجاد ضلع قائمة,ربّع ربّع و اطرح ثم خذ الجذر: الضلع = √(الوتر² − الضلع الآخر²),https://learnqudrati.com/qudrat/triangle.html#r-88fb61,1,1,0
+76,المثلث ٣٠–٦٠ — المقابل لـ ٦٠,المقابل لـ ٦٠ = (√٣ ÷ ٢) × الوتر وأيضاً = √٣ × المقابل لـ ٣٠,https://learnqudrati.com/qudrat/triangle.html#r-86eb6f,1,1,0
+76,المثلث ٤٥–٤٥,مثلث قائم متطابق الضلعين زاويتاه الحادّتان ٤٥° ، و المقابل لـ ٤٥ = (١ ÷ √٢) × الوتر (أي الوتر = الضلع × √٢),https://learnqudrati.com/qudrat/triangle.html#r-f1b499,1,1,0
+76,ناتج التشابه,أب ÷ أد = بجـ ÷ ده = أجـ ÷ أه,https://learnqudrati.com/qudrat/triangle.html#r-f9f963,1,1,0
+76,العلاقة العكسية للمساحة,٢ × مساحة المثلث = القاعدة × الارتفاع,https://learnqudrati.com/qudrat/triangle.html#r-6c5756,1,1,0
+76,مساحة المثلث المتطابق الأضلاع,المساحة = (√٣ ÷ ٤) × (طول الضلع)²,https://learnqudrati.com/qudrat/triangle.html#r-d94cf3,1,1,0
+76,المثلثات بين مستقيمين متوازيين,مثلثات رؤوسها على أحد المتوازيين وقواعدها على الآخر: النسبة بين مساحتيهما = النسبة بين طولَي قاعدتيهما,https://learnqudrati.com/qudrat/triangle.html#r-0e7a72,1,1,0
+76,طول القطر,القطر = √(الطول² + العرض²) (فيثاغورس),https://learnqudrati.com/qudrat/rectangle.html#rectangle-diagonal,1,1,0
+76,إيجاد بُعد مجهول,الطول = المساحة ÷ العرض و العرض = المساحة ÷ الطول,https://learnqudrati.com/qudrat/rectangle.html#r-e4b58b,1,1,0
+76,المساحة والمحيط معاً,نبحث عن عددين مجموعهما = ١/٢ المحيط و حاصل ضربهما = المساحة,https://learnqudrati.com/qudrat/rectangle.html#r-0b9168,1,1,0
+76,تمرين السلّم,محيط الشكل السلّمي (الدرَجي) قائم الزوايا = ٢ × (س + ص) أي ضِعف مجموع الضلعين المتجاورين,https://learnqudrati.com/qudrat/rectangle.html#r-8abff8,1,1,0
+76,قطر المربع,القطر = الضلع × √٢ و الضلع = القطر ÷ √٢,https://learnqudrati.com/qudrat/square.html#square-diagonal,1,1,0
+76,خواص قطري المربع,القطران متساويان ، متعامدان ، ينصف كل منهما الآخر ، وينصفان زوايا الرأس (٩٠ → ٤٥ + ٤٥),https://learnqudrati.com/qudrat/square.html#r-e9b8b1,1,1,0
+76,محيط الشكل المركّب,محيط الشكل = مجموع أطوال أضلاعه الخارجية فقط = عدد الأضلاع الخارجية × طول ضلع المربع الصغير,https://learnqudrati.com/qudrat/square.html#r-8c854e,1,1,0
+76,صف من المربعات,محيط مستطيل مكوّن من ن مربعاً متطابقاً في صف = (٢ن + ٢) × طول الضلع,https://learnqudrati.com/qudrat/square.html#r-856809,1,1,0
+76,عدد البلاط,عدد البلاطات = مساحة الغرفة ÷ مساحة البلاطة الواحدة,https://learnqudrati.com/qudrat/square.html#r-86c48c,1,1,0
+76,زوايا المتوازي,مجموع كل زاويتين متجاورتين = ١٨٠° و كل زاويتين متقابلتين متساويتان,https://learnqudrati.com/qudrat/quadrilaterals.html#r-6bb1be,1,1,0
+76,مجموع زوايا الرباعي,مجموع زوايا أي شكل رباعي = ٣٦٠°,https://learnqudrati.com/qudrat/quadrilaterals.html#r-2d8f89,1,1,0
+76,مستطيل ومتوازي بنفس المعطيات,إذا كان للمستطيل والمتوازي نفس القاعدة ونفس طول الضلع المائل فإن مساحة المستطيل > مساحة المتوازي,https://learnqudrati.com/qudrat/quadrilaterals.html#r-be56fc,1,1,0
+76,مربع المنتصفات,مساحة المربع المرسوم من منتصفات أضلاع مربع = ١/٢ مساحة المربع الكبير,https://learnqudrati.com/qudrat/shaded-areas.html#midpoint-square,1,1,0
+76,مثلث المنتصفات,مساحة المثلث المرسوم من منتصفات أضلاع مثلث متطابق الأضلاع = ١/٤ مساحة المثلث الكبير,https://learnqudrati.com/qudrat/shaded-areas.html#r-cb1baf,1,1,0
+76,قطر المستطيل,قطر المستطيل يقسمه إلى مثلثين متساويي المساحة ⇐ المظلل = ١/٢ المستطيل,https://learnqudrati.com/qudrat/shaded-areas.html#r-3f6df1,1,1,0
+76,الشكل المفرَّغ,المظلل = مساحة الشكل الخارجي − مساحة الشكل المقتطَع,https://learnqudrati.com/qudrat/shaded-areas.html#r-4c46aa,1,1,0
+76,نسبة المظلل بالعدّ,النسبة = عدد الأجزاء المظللة ÷ عدد الأجزاء الكلية,https://learnqudrati.com/qudrat/shaded-areas.html#r-84a2f9,1,1,0
+76,العكس (من المظلل إلى الكل),المساحة الكلية = المساحة المظللة ÷ نسبة المظلل,https://learnqudrati.com/qudrat/shaded-areas.html#r-1ce8f1,1,1,0
+76,الزاوية المرسومة على القطر,إذا رُسم مثلث في نصف الدائرة قاعدته القطر فإن الزاوية المرسومة على الدائرة = ٩٠°,https://learnqudrati.com/qudrat/circle.html#r-2dfb93,1,1,0
+76,مربع داخل دائرة,قطر المربع = قطر الدائرة ، مساحة المربع = ١/٢ × (القطر)²,https://learnqudrati.com/qudrat/circle.html#r-c3f36d,1,1,0
+76,أكبر دائرة داخل مربع,قطر الدائرة = طول ضلع المربع ، المظلل = مساحة المربع − مساحة الدائرة,https://learnqudrati.com/qudrat/circle.html#r-f97b12,1,1,0
+76,مساحة القطاع,مساحة القطاع = (زاوية القطاع ÷ ٣٦٠) × ط نق²,https://learnqudrati.com/qudrat/circle.html#sector-area,1,1,0
+76,الحلقة (دائرتان متحدتا المركز),مساحة الحلقة = ط (نق الكبيرة² − نق الصغيرة²),https://learnqudrati.com/qudrat/circle.html#r-3b37f3,1,1,0
+76,٤ دوائر متماسة,محيط المظلل = ٢ ط نق ، مساحة المظلل = نق² (٤ − ط),https://learnqudrati.com/qudrat/circle.html#r-843023,1,1,0
+76,معادلة الدائرة,س² + ص² = نق² (مركزها نقطة الأصل),https://learnqudrati.com/qudrat/circle.html#r-4165b8,1,1,0
+76,الخارجي هو الأكبر,عند تساوي المحيطات: الأقرب إلى الدائرة أكبر مساحة والترتيب: دائرة > مربع > مستطيل / مثلث / شبه منحرف,https://learnqudrati.com/qudrat/circle.html#r-a2a5be,1,1,0
+76,المثلث المتطابق الضلعين,زاويتا القاعدة متساويتان,https://learnqudrati.com/qudrat/parallel-lines.html#r-5c8544,1,1,0
+76,مصيدة التحالف,إذا علمت أن س + ص = ١٨٠ فقط، فلا يمكن معرفة أيهما أكبر ← الإجابة «المعطيات غير كافية»,https://learnqudrati.com/qudrat/parallel-lines.html#r-6f793a,1,1,0
+76,المساحة الكلية لمتوازي المستطيلات,الكلية = ٢ × (طول×عرض + طول×ارتفاع + عرض×ارتفاع),https://learnqudrati.com/qudrat/solids.html#r-830449,1,1,0
+76,قطر وجه المكعب,قطر الوجه = طول الحرف × √٢ (لأن الوجه مربع),https://learnqudrati.com/qudrat/solids.html#r-b2f900,1,1,0
+76,حجم الأسطوانة,الحجم = مساحة القاعدة × الارتفاع = ط نق² × ع,https://learnqudrati.com/qudrat/solids.html#cylinder-volume,1,1,0
+76,المساحة الجانبية للأسطوانة,الجانبية = محيط القاعدة × الارتفاع = ٢ ط نق × ع,https://learnqudrati.com/qudrat/solids.html#r-d478c7,1,1,0
+76,زمن الملء أو التفريغ,الزمن = الحجم ÷ معدل التدفق,https://learnqudrati.com/qudrat/solids.html#r-779214,1,1,0
+76,عدد المكعبات داخل مجسم,العدد = (الطول ÷ الحرف) × (العرض ÷ الحرف) × (الارتفاع ÷ الحرف) مع أخذ الجزء الصحيح لكل بُعد,https://learnqudrati.com/qudrat/solids.html#r-496fa4,1,1,0
+76,فضاءات العينة الشهيرة,عملة = ٢ ، عملتان = ٤ ، ٣ عملات = ٨ ، نرد = ٦ ، نردان = ٣٦ ، عملة ونرد = ١٢,https://learnqudrati.com/qudrat/probability-statistics.html#sample-spaces,1,0,0
+76,تمثيل الشبكة,عدد الفضاء عند تكرار التجربة = عدد نقاط تقاطع الشبكة,https://learnqudrati.com/qudrat/probability-statistics.html#r-02bda4,1,0,0
+76,المنوال,القيمة الأكثر تكراراً في البيانات,https://learnqudrati.com/qudrat/probability-statistics.html#r-3052c3,1,0,0
+76,التجربة لحل المعادلات,عوّض بكل خيار حتى يتساوى الطرف الأيمن مع الأيسر,https://learnqudrati.com/qudrat/fastest-methods.html#r-b2764e,1,0,0
+76,خواص الأسس الزوجية,الأس الزوجي يجعل الناتج صفراً أو موجباً مهما كانت قيمة الأساس,https://learnqudrati.com/qudrat/fastest-methods.html#even-powers,1,0,1
+76,قابلية القسمة على ٩,مجموع أرقام العدد يقبل القسمة على ٩,https://learnqudrati.com/qudrat/divisibility-simplify.html#r-c0eccf,1,0,0
+76,أوليّات مشهورة في الاختبار,٨٣ ، ٨٩ ، ٩٧ ، ١٠١ أعداد أولية,https://learnqudrati.com/qudrat/divisibility-simplify.html#r-9a7258,1,0,0
+76,عدد حلول المعادلة,الدرجة الأولى ← حلٌّ واحد ، الدرجة الثانية ← حلّان,https://learnqudrati.com/qudrat/equations-squares.html#r-2d604d,1,0,0
+76,مربع فرق,(س − ص)² = س² − ٢ س ص + ص²,https://learnqudrati.com/qudrat/equations-squares.html#r-7f165d,1,0,0
+76,جمع/طرح عدد صحيح مع كسر,نعتبر مقام العدد الصحيح ١ ثم نوحّد بالمقص,https://learnqudrati.com/qudrat/fractions.html#r-7875ea,1,0,0
+76,الأُسّ يصغّر العدد بين صفر و١,إذا كان صفر < س < ١ فإن س² < س (كلما زاد الأُسّ صغرت القيمة),https://learnqudrati.com/qudrat/fractions.html#r-375b3b,1,0,0
+76,نسبة متغيّرين من معادلة,إذا كان ٣ س = ٤ ص فإن س/ص = ٤/٣,https://learnqudrati.com/qudrat/fractions.html#r-d0d9c6,1,0,0
+76,الجذور التكعيبية المشهورة,∛١=١ ، ∛٨=٢ ، ∛٢٧=٣ ، ∛٦٤=٤ ، ∛١٢٥=٥ ، ∛٢١٦=٦ ، ∛٣٤٣=٧ ، ∛٥١٢=٨ ، ∛٧٢٩=٩ ، ∛١٠٠٠=١٠,https://learnqudrati.com/qudrat/square-roots.html#cube-roots-table,1,0,0
+76,مثلث «فَزَع»,ف = ز × ع (المسافة = الزمن × السرعة) ؛ ف في الأعلى و ز ، ع في الأسفل,https://learnqudrati.com/qudrat/speed-distance-time.html#distance-speed-time,1,0,0
+76,زمن اللحاق وزمن الحركة من البداية,زمن اللحاق هو زمن حركة الجسم الثاني وليس زمن بداية الحركة ؛ و زمن الحركة من البداية = زمن اللحاق + الفارق الزمني,https://learnqudrati.com/qudrat/speed-distance-time.html#r-79f976,1,0,0
+76,السرعة المتوسطة والوسط الحسابي للسرعتين,في الذهاب والعودة على المسافة نفسها بسرعتين مختلفتين: السرعة المتوسطة < الوسط الحسابي للسرعتين,https://learnqudrati.com/qudrat/speed-distance-time.html#r-a93981,1,0,0
+76,نسبة أ إلى ب,تُكتب أ : ب أو أ/ب ثم نبسّط المقدار,https://learnqudrati.com/qudrat/percent.html#r-d6fa97,1,0,1
+76,نسبة الربح والخسارة من سعر الشراء,النسبة المئوية للربح أو الخسارة تُنسب دائماً إلى الأصلي (سعر الشراء) ما لم يُذكر غير ذلك,https://learnqudrati.com/qudrat/profit-loss.html#r-0b8a64,1,0,0
+76,قياس القوس,قياس القوس أب = قياس الزاوية المركزية س,https://learnqudrati.com/qudrat/angles-polygons.html#r-8b64c5,1,0,0
+76,المثلث ٣٠–٦٠ — المقابل لـ ٣٠,المقابل لـ ٣٠ = ١/٢ × الوتر,https://learnqudrati.com/qudrat/triangle.html#triangle-30-60,1,0,0
+76,محيط المعين,محيط المعين = مجموع أطوال أضلاعه = ٤ × الضلع,https://learnqudrati.com/qudrat/quadrilaterals.html#r-92272a,1,0,0
+76,قطرا المعين,القطران متعامدان ، وينصّف كل منهما الآخر,https://learnqudrati.com/qudrat/quadrilaterals.html#r-19578c,1,0,0
+76,مساحة الجزء الواحد,مساحة الجزء الواحد = المساحة الكلية ÷ عدد الأجزاء المتطابقة,https://learnqudrati.com/qudrat/shaded-areas.html#r-95c042,1,0,1
+76,كسور القطاع الشهيرة,١٨٠ → ١/٢ ، ١٢٠ → ١/٣ ، ٩٠ → ١/٤ ، ٦٠ → ١/٦ ، ٤٥ → ١/٨ ، ٣٠ → ١/١٢,https://learnqudrati.com/qudrat/circle.html#sector-fractions,1,0,0
+76,تمرين السلك,سلك قُسم إلى قسمين متساويين وصُنع من كلٍّ شكل ⇐ طبّق قاعدة الخارجي هو الأكبر,https://learnqudrati.com/qudrat/circle.html#r-17e63c,1,0,0
+76,مجموع زوايا المثلث,مجموع زوايا المثلث = ١٨٠°,https://learnqudrati.com/qudrat/parallel-lines.html#r-e405b1,1,0,0
+76,تحويل الوحدات,١ م³ = ١٠٠٠ لتر و ١ لتر = ١٠٠٠ سم³,https://learnqudrati.com/qudrat/solids.html#r-d37715,1,0,0

@@ -27,6 +27,7 @@ const MIME = {
   ".png": "image/png",
   ".jpg": "image/jpeg",
   ".webp": "image/webp",
+  ".mp4": "video/mp4",
   ".ico": "image/x-icon",
   ".mp3": "audio/mpeg",
   ".wav": "audio/wav",
@@ -38,6 +39,9 @@ const MIME = {
 
 http.createServer((req, res) => {
   let rel = decodeURIComponent(req.url.split("?")[0].split("#")[0]);
+  // as vercel.json routes it: the game at "/", the front page at "/welcome", "/app" sent to "/"
+  if (rel === "/app" || rel === "/app/") { res.writeHead(308, { Location: "/" + (req.url.split("?")[1] ? "?" + req.url.split("?")[1] : "") }); res.end(); return; }
+  if (rel === "/welcome") rel = "/home.html";
   if (rel.endsWith("/")) rel += "index.html";
   const file = path.join(ROOT, path.normalize(rel));
 
@@ -66,6 +70,7 @@ http.createServer((req, res) => {
   console.log("  قدراتي — dev server running");
   console.log("");
   console.log("  app             http://localhost:" + PORT + "/");
+  console.log("  front page      http://localhost:" + PORT + "/welcome");
   console.log("  mobile preview  http://localhost:" + PORT + "/mobile.html");
   console.log("  screen harness  http://localhost:" + PORT + "/preview.html#path");
   if (lan) console.log("  on your phone   http://" + lan.address + ":" + PORT + "/   (same Wi-Fi)");
