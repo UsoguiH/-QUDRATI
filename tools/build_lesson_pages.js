@@ -982,6 +982,7 @@ ${json}
 const SITE_LINKS = [
   ["/", "قدراتي — العب وتدرّب على القسم الكمي"],
   ["/welcome", "تعرّف على قدراتي"],
+  ["/qudrat/tasis.html", "تأسيس القدرات كمي من الصفر: خطة مجانية"],
   ["/qudrat/", "دروس القسم الكمي في القدرات"],
   ["/qudrat/laws.html", "قوانين القدرات كمي"],
   ["/qudrat/top-laws.html", "أهم قوانين القدرات كمي: الأكثر تكراراً"],
@@ -1302,7 +1303,7 @@ ${crumbHtml(trail)}
   <p class="lead"><a href="#${head1.id}">${T(lawOf)}</a> في القدرات: ${T(line1)}.${O1.ex !== false && exampleOf(head1) ? ` مثال: ${T(exampleOf(head1))}` : ""}</p>
   <p>في هذه الصفحة ${nRules(l.rules.length)} من درس «${esc(l.title)}» في قدراتي، كل قانون تحت عنوانه بصيغته ومتى تستخدمه، ${toAr(nCards)} منها بالشرح والمثال، ثم ${nQsA(l.practice.length, "asl")} بأسلوب الاختبار مع الحل خطوة بخطوة.</p>
   <p class="note"><span class="lab">هدف الدرس:</span> ${T(l.goal)}</p>
-${l.sum ? sumTable(l) : ""}  <nav class="toc" aria-label="في هذه الصفحة"><ul>
+${tasisLine(l)}${l.sum ? sumTable(l) : ""}  <nav class="toc" aria-label="في هذه الصفحة"><ul>
 ${toc.map(([id, t]) => `    <li><a href="#${id}">${t}</a></li>`).join("\n")}
   </ul></nav>
 ${ctaIn(`تدرّب على ${esc(l.t)} بأسئلة بأسلوب الاختبار في لعبة قدراتي — مجاناً وبدون تسجيل.`)}
@@ -1386,6 +1387,7 @@ ${crumbHtml(trail)}
   <p>تغطي الدروس الحساب والجبر والهندسة والإحصاء كما رتّبها قدراتي، ولا يوجد بعد درس مستقل لتفسير البيانات والرسوم البيانية (<a href="/qudrat-kami.html#content">ما يغطيه قدراتي من مفاهيم الدليل الرسمي</a>). وللتدرّب بمؤقّت: <a href="/qudrat-mock-test.html">اختبار قدرات كمي تجريبي مجاني</a>.</p>
   <nav class="toc" aria-label="الوحدات"><ul>
 ${units.map(u => `    <li><a href="#${u.key}">${esc(u.title)}</a></li>`).join("\n")}
+    <li><a href="/qudrat/tasis.html">تأسيس القدرات من الصفر</a></li>
     <li><a href="/qudrat/laws.html">ورقة القوانين</a></li>
     <li><a href="/qudrat/top-laws.html">أهم القوانين: الأكثر تكراراً</a></li>
     <li><a href="/qudrat/rules/">القوانين بالتفصيل: صفحة لكل قانون</a></li>
@@ -2054,6 +2056,242 @@ ${foot("/qudrat/tables.html", dates.modified)}
 `;
 }
 
+/* ------------------------------------------------------------------ تأسيس القدرات */
+/* «تأسيس القدرات» (2026-12-24): the page for the search the owner wants first, «تأسيس القدرات»,
+   and its family as Google Saudi showed them that day: «تأسيس قدرات كمي»، «… مجاني»، «… PDF»،
+   «أفضل دورة تأسيس قدرات», and its own questions «كيف أبدأ تأسيس قدرات؟» and «هل توجد دورة تأسيس
+   قدرات مجانية؟». Every lesson of the bank sits in exactly one stage of TASIS_STAGES, in the order a
+   student starts from zero; the 30-day plan is cut from those lessons by their rule counts
+   (`tasisPlan`); the self-check's twelve questions are new, since no bank question is shown on two
+   pages, and each one's `ok` recomputes its answer and its wrong choices. */
+const TASIS_URL = SITE + "/qudrat/tasis.html";
+/* each lesson page says which stage of the foundation it is, and links it */
+const tasisLine = l => { const i = TASIS_STAGES.findIndex(s => s.keys.includes(l.key)); if (i < 0) throw new Error(`${l.key}: in no stage of TASIS_STAGES`);
+  return `  <p class="note">هذا الدرس في <a href="/qudrat/tasis.html#${TASIS_STAGES[i].id}">المرحلة ${toAr(i + 1)} من تأسيس القدرات كمي</a>: ${esc(TASIS_STAGES[i].t)}.</p>
+`; };
+const TASIS_STAGES = [
+  { id: "stage-1", t: "الحساب الذي يقوم عليه كل شيء", keys: ["bigsum", "fractions", "decimals", "powers", "roots", "simplify", "lcmgcd"],
+    why: "هنا تُبنى سرعتك: الضرب في رأسك، وترتيب العمليات، والكسور والأعداد العشرية، والأسس والجذور، وقابلية القسمة. كل مرحلة بعدها تحتاجها، والآلة الحاسبة ممنوعة في الاختبار." },
+  { id: "stage-2", t: "النسبة والتناسب والنسبة المئوية", keys: ["percent", "profit", "proportion", "speed"],
+    why: "أكثر المسائل اللفظية في الكمي من هنا: النسبة المئوية، والربح والخسارة، والتناسب الطردي والعكسي، والسرعة والمسافة والزمن. وكلها تقف على الكسور التي أتقنتها في المرحلة الأولى." },
+  { id: "stage-3", t: "الجبر وطرق الحل السريعة", keys: ["equations", "fastest"],
+    why: "المعادلة البسيطة والمربع الكامل والفرق بين مربعين، ثم الطرق التي تختصر الوقت: تجربة الخيارات، والتعويض بأرقام سهلة." },
+  { id: "stage-4", t: "الهندسة", keys: ["angles", "parallel", "triangle", "rectangle", "square", "quads", "circle", "shaded", "solids"],
+    why: "الزوايا أولاً لأن المثلث والأشكال الرباعية والدائرة تقوم عليها، ثم المساحات المظللة، ثم المجسمات في آخرها." },
+  { id: "stage-5", t: "العدّ والإحصاء والأنماط", keys: ["keylaws", "probstats", "mean", "cycles"],
+    why: "قوانين تحفظها وتطبّقها مباشرة: المصافحات والمباريات وزاوية الساعة، والاحتمال، والوسط الحسابي، والدوريات والأنماط." },
+];
+const gcdN = (a, b) => b ? gcdN(b, a % b) : a;
+/* the self-check: [stem, [the right choice, three wrong], solution, the lesson that teaches it, ok] */
+const TASIS_CHECK = [
+  ["٢٥ × ٤٤ = ؟", ["١١٠٠", "١٠٥٠", "١٠٠٠", "٩٩٠"], "٢٥ × ٤ = ١٠٠، و٤٤ = ٤ × ١١، فالناتج ١٠٠ × ١١ = ١١٠٠ بلا ضرب طويل.", "bigsum",
+    () => 25 * 44 === 1100 && 4 * 11 === 44],
+  ["٨ + ٢ × ٥ − ٦ ÷ ٣ = ؟", ["١٦", "١٤", "٢٠", "١٢"], "الضرب والقسمة قبل الجمع والطرح: ٢ × ٥ = ١٠ و٦ ÷ ٣ = ٢، ثم ٨ + ١٠ − ٢ = ١٦.", "bigsum",
+    () => 8 + 2 * 5 - 6 / 3 === 16],
+  ["٣/٤ + ٥/٨ = ؟", ["١١/٨", "٢/٣", "١", "١٥/٣٢"], "نوحّد المقامين: ٣/٤ = ٦/٨، ثم ٦/٨ + ٥/٨ = ١١/٨. وجمع البسطين والمقامين (٨/١٢ = ٢/٣) خطأ شائع.", "fractions",
+    () => 3 * 8 + 5 * 4 === 11 * 4 && 8 / gcdN(8, 12) === 2 && 12 / gcdN(8, 12) === 3],
+  ["٠٫٤ × ٠٫٠٥ = ؟", ["٠٫٠٢", "٠٫٢", "٠٫٠٠٢", "٢"], "٤ × ٥ = ٢٠، وفي العددين ثلاث خانات عشرية، فالناتج ٠٫٠٢٠ أي ٠٫٠٢.", "decimals",
+    () => 4 * 5 === 20 && Math.abs(0.4 * 0.05 - 0.02) < 1e-12],
+  ["٢^٥ × ٢^٣ = ؟", ["٢٥٦", "١٢٨", "٦٤", "٥١٢"], "عند ضرب قوتين لهما الأساس نفسه نجمع الأسين: ٢^٥ × ٢^٣ = ٢^٨ = ٢٥٦.", "powers",
+    () => 2 ** 5 * 2 ** 3 === 2 ** 8 && 2 ** 8 === 256],
+  ["√١٤٤ + √٨١ = ؟", ["٢١", "١٥", "١٩", "٢٣"], "√١٤٤ = ١٢ و√٨١ = ٩، فالمجموع ٢١. وجمع ما تحت الجذرين خطأ: √٢٢٥ = ١٥.", "roots",
+    () => Math.sqrt(144) + Math.sqrt(81) === 21 && Math.sqrt(144 + 81) === 15],
+  ["ما المضاعف المشترك الأصغر للعددين ٦ و٨؟", ["٢٤", "٤٨", "١٢", "٢"], "مضاعفات ٨ هي ٨، ١٦، ٢٤، وأولها يقبل القسمة على ٦ هو ٢٤. أما ٢ فهو القاسم المشترك الأكبر.", "lcmgcd",
+    () => 6 * 8 / gcdN(6, 8) === 24 && gcdN(6, 8) === 2 && 16 % 6 !== 0],
+  ["١٥٪ من ٢٤٠ = ؟", ["٣٦", "٢٤", "٣٠", "٤٨"], "١٠٪ من ٢٤٠ = ٢٤، و٥٪ نصفها ١٢، فالمجموع ٣٦.", "percent",
+    () => 15 * 240 / 100 === 36 && 240 / 10 === 24],
+  ["عددان النسبة بينهما ٢ : ٣ ومجموعهما ٤٥، فما العدد الأكبر؟", ["٢٧", "١٨", "٣٠", "١٥"], "الأجزاء ٢ + ٣ = ٥، والجزء الواحد ٤٥ ÷ ٥ = ٩، فالأكبر ٣ × ٩ = ٢٧ والأصغر ١٨.", "proportion",
+    () => 45 / 5 === 9 && 3 * 9 === 27 && 2 * 9 + 3 * 9 === 45],
+  ["إذا كان ٣س − ٧ = ١٤ فما قيمة س؟", ["٧", "٣", "٢١", "٥"], "نضيف ٧ إلى الطرفين: ٣س = ٢١، ثم نقسم على ٣: س = ٧.", "equations",
+    () => 3 * 7 - 7 === 14],
+  ["مستطيل طوله ١٢ سم وعرضه ٥ سم، فما طول قطره؟", ["١٣ سم", "١٧ سم", "٣٤ سم", "٦٠ سم"], "القطر وتر مثلث قائم ضلعاه ١٢ و٥: ١٢^٢ + ٥^٢ = ١٤٤ + ٢٥ = ١٦٩، و√١٦٩ = ١٣. أما ٣٤ فمحيطه و٦٠ مساحته.", "rectangle",
+    () => 12 ** 2 + 5 ** 2 === 169 && Math.sqrt(169) === 13 && 2 * (12 + 5) === 34 && 12 * 5 === 60],
+  ["ما الوسط الحسابي للأعداد ٤، ٧، ١٠، ١٥؟", ["٩", "٨٫٥", "١٠", "٣٦"], "المجموع ٤ + ٧ + ١٠ + ١٥ = ٣٦، وعددها ٤، فالوسط ٣٦ ÷ ٤ = ٩. أما ٨٫٥ فهو الوسيط.", "mean",
+    () => (4 + 7 + 10 + 15) / 4 === 9 && (7 + 10) / 2 === 8.5],
+];
+/* the 30 days: two of the tables, a lesson or two a day, a review after every six study days and
+   one of everything, then the comparisons and the mock. Adjacent lessons of one stage with the
+   fewest rules between them share a day until the study days fit. */
+function tasisPlan(M) {
+  const byKey = new Map(M.all.map(l => [l.key, l]));
+  const placed = TASIS_STAGES.flatMap(s => s.keys);
+  const lost = M.all.filter(l => !placed.includes(l.key)).map(l => l.key), twice = placed.filter((k, i) => placed.indexOf(k) !== i), none = placed.filter(k => !byKey.has(k));
+  if (lost.length || twice.length || none.length) throw new Error(`TASIS_STAGES: ${lost.length ? "no stage for " + lost.join(", ") + " " : ""}${twice.length ? "twice: " + twice.join(", ") + " " : ""}${none.length ? "no lesson " + none.join(", ") : ""}`);
+  const STUDY = 22, REVIEW_EVERY = 6;
+  const days = TASIS_STAGES.flatMap(s => s.keys.map(k => ({ stage: s, lessons: [byKey.get(k)] })));
+  const weight = d => d.lessons.reduce((n, l) => n + l.rules.length, 0);
+  while (days.length > STUDY) {
+    let best = -1;
+    for (let i = 0; i + 1 < days.length; i++) {
+      if (days[i].stage !== days[i + 1].stage || days[i].lessons.length > 1 || days[i + 1].lessons.length > 1) continue;
+      if (best < 0 || weight(days[i]) + weight(days[i + 1]) < weight(days[best]) + weight(days[best + 1])) best = i;
+    }
+    if (best < 0) throw new Error("tasisPlan: no two lessons left to share a day");
+    days.splice(best, 2, { stage: days[best].stage, lessons: [...days[best].lessons, ...days[best + 1].lessons] });
+  }
+  const plan = [{ kind: "tables1" }, { kind: "tables2" }];
+  days.forEach((d, i) => { plan.push({ kind: "study", ...d }); if ((i + 1) % REVIEW_EVERY === 0 && i + 1 < days.length) plan.push({ kind: "review" }); });
+  plan.push({ kind: "all" }, { kind: "cmp" }, { kind: "mock" });
+  if (plan.length !== 30) throw new Error(`tasisPlan: ${plan.length} days, not ٣٠`);
+  return plan.map((d, i) => ({ n: i + 1, ...d }));
+}
+function tasisPage(M, dates, cssV) {
+  const { all, totals } = M;
+  const url = TASIS_URL;
+  const byKey = new Map(all.map(l => [l.key, l]));
+  TASIS_CHECK.forEach(([q, ch, , k, ok], i) => {
+    if (!ok()) throw new Error(`TASIS_CHECK ${i + 1} «${q}»: its numbers do not compute`);
+    if (new Set(ch).size !== 4) throw new Error(`TASIS_CHECK ${i + 1}: four choices that are not four different ones`);
+    if (!byKey.has(k)) throw new Error(`TASIS_CHECK ${i + 1}: no lesson ${k}`);
+  });
+  const plan = tasisPlan(M);
+  const U = ruleUse(M);
+  const top = U.ranked.slice(0, 10);
+  const ruleHref = x => { const p = (RULE_PAGE_BY_KEY[x.key] || [])[0]; return p ? p.href : `${x.l.href}#${x.r.id}`; };
+  const lessonLink = l => `<a href="${l.href}">${esc(l.t)}</a>`;
+  /* the self-check's choices in a fixed shuffle, so the right one is not always first */
+  const SPOT = [1, 3, 0, 2, 2, 0, 3, 1, 0, 2, 1, 3];
+  const checks = TASIS_CHECK.map(([q, ch, sol, k], i) => {
+    const at = SPOT[i % SPOT.length], wrong = ch.slice(1), choices = [...wrong.slice(0, at), ch[0], ...wrong.slice(at)];
+    return { q, choices, a: at, sol, l: byKey.get(k) };
+  });
+  const h1 = "تأسيس القدرات كمي من الصفر: دورة تأسيس مجانية خطوة بخطوة";
+  const title = "تأسيس القدرات كمي من الصفر مجاناً: خطة ٣٠ يوماً | قدراتي";
+  const desc = fit([`تأسيس القدرات كمي من الصفر مجاناً: اختبار قصير يكشف مستواك، ثم ${nLessons(totals.lessons)} في خمس مراحل بالترتيب، وخطة ٣٠ يوماً، وجداول التأسيس، وأسئلة محلولة.`]);
+  const stageLessons = s => s.keys.map(k => byKey.get(k));
+  const ruleSum = ls => ls.reduce((n, l) => n + l.rules.length, 0);
+  const faq = [
+    { q: "ما هو تأسيس القدرات؟", a: "هو أن تتعلّم المهارات التي تقوم عليها أسئلة القسم الكمي قبل أن تتدرّب على أسئلة كثيرة: الحساب في رأسك، والكسور والأعداد العشرية، والأسس والجذور، والنسبة والتناسب، والمعادلات، والهندسة، والعدّ والإحصاء." },
+    { q: "كيف أبدأ تأسيس قدرات؟", a: `ابدأ باختبار التأسيس القصير في هذه الصفحة لتعرف أين تقف، ثم احفظ جداول التأسيس، ثم امشِ على المراحل الخمس بالترتيب: ${joinTitles(TASIS_STAGES.map(s => s.t))}. ولكل درس صفحة بقوانينه وأمثلته وأسئلته المحلولة.` },
+    { q: "هل توجد دورة تأسيس قدرات مجانية؟", a: `نعم. هذه الصفحة دورة تأسيس مجانية للقسم الكمي: ${nLessons(totals.lessons)}، و${nRules(totals.rules)}، و${nQsA(totals.questions, "asl")} بحلولها، ولعبة قدراتي تقدّمها دروساً قصيرة بلا تسجيل ولا اشتراك. وفي صفحة هيئة تقويم التعليم والتدريب دليل رسمي للاختبار واختبار تجريبي.` },
+    { q: "كم يحتاج تأسيس القدرات من وقت؟", a: "بالخطة في هذه الصفحة ٣٠ يوماً، بساعة إلى ساعتين في اليوم. ومن عنده أساس جيد ينهيه أسرع: اختبار تحديد المستوى في قدراتي يتخطّى به الدروس التي يعرفها." },
+    { q: "هل التأسيس ضروري قبل حل التجميعات؟", a: "إذا أخطأت في ثلاثة أسئلة أو أكثر من اختبار التأسيس في هذه الصفحة فنعم: الأسئلة الكثيرة تدرّبك على السرعة، والتأسيس يعطيك الطريقة التي تحل بها. ومن أتقن الأساس ينتقل إلى التدريب بأسلوب الاختبار مباشرة." },
+    { q: "ما الفرق بين التأسيس والتجميعات؟", a: "التأسيس يعلّمك القوانين والمهارات درساً بعد درس، والتجميعات أسئلة يجمعها الطلاب ممن اختبروا قبلهم. وأسئلة قدراتي مكتوبة على أسلوب الاختبار ومستواه، وكل سؤال معه حلّه خطوة بخطوة." },
+    { q: "هل يوجد تأسيس قدرات كمي PDF؟", a: `نعم. في أعلى هذه الصفحة زر «حمّل تأسيس القدرات كمي PDF»: ملف مجاني فيه المراحل الخمس وخطة ٣٠ يوماً وجدول الضرب والمربعات وأهم قوانين كل درس واختبار التأسيس بأجوبته. وفي صفحة قوانين القدرات كمي ملف آخر فيه ${nRules(totals.rules)} مرتّبة بالوحدة والدرس.` },
+    { q: "هل يغطي هذا التأسيس القسم اللفظي؟", a: "لا. قدراتي للقسم الكمي فقط، ولا دروس فيه بعد للتناظر اللفظي وإكمال الجمل والخطأ السياقي واستيعاب المقروء. ولا يوجد فيه بعد درس مستقل لتفسير البيانات والرسوم البيانية." },
+    { q: "هل قدراتي تابع لهيئة تقويم التعليم والتدريب؟", a: "لا. قدراتي لعبة مستقلة للتدريب على القسم الكمي، غير تابعة للهيئة، وليس «اختبارات قدراتي» التي تقدّمها الهيئة لطلاب الصفوف من الثالث إلى العاشر." },
+  ];
+  const trail = [{ name: "قدراتي", url: SITE + "/", href: "/" }, { name: "دروس القسم الكمي", url: HUB_URL, href: "/qudrat/" }, { name: "تأسيس القدرات" }];
+  const ld = [
+    { "@type": "Article", "@id": url + "#article", headline: h1, description: desc, inLanguage: "ar", url, mainEntityOfPage: url,
+      datePublished: dates.published, dateModified: dates.modified, image: imgUrls("lessons"),
+      author: { "@id": SITE + "/#org" }, publisher: { "@id": SITE + "/#org" }, isPartOf: { "@id": SITE + "/#website" },
+      about: { "@type": "Thing", name: "تأسيس القسم الكمي في اختبار القدرات العامة" }, mentions: { "@id": url + "#course" } },
+    { "@type": "Course", "@id": url + "#course", name: "تأسيس القدرات كمي من الصفر", description: desc, url, inLanguage: "ar",
+      provider: { "@id": SITE + "/#org" }, isAccessibleForFree: true, educationalLevel: "المرحلة الثانوية",
+      teaches: TASIS_STAGES.map(s => s.t),
+      syllabusSections: TASIS_STAGES.map((s, i) => ({ "@type": "Syllabus", name: `المرحلة ${toAr(i + 1)}: ${s.t}`, description: stageLessons(s).map(l => plain(l.t)).join("، ") })),
+      hasCourseInstance: { "@type": "CourseInstance", courseMode: "online", inLanguage: "ar" },
+      offers: { "@type": "Offer", price: 0, priceCurrency: "SAR", category: "Free" } },
+    ORG, WEBSITE, crumbLd(url, trail), faqLd(url, faq),
+  ];
+  const dayCell = d => {
+    if (d.kind === "tables1") return `<a href="/qudrat/tables.html#mult">جدول الضرب</a> و<a href="/qudrat/tables.html#squares">مربعات الأعداد</a>`;
+    if (d.kind === "tables2") return `<a href="/qudrat/tables.html#powers">الأسس</a> و<a href="/qudrat/tables.html#roots">الجذور</a> و<a href="/qudrat/tables.html#fractions">الكسور المشهورة</a>، ثم اختبار تحديد المستوى في <a href="${SITE}/">لعبة قدراتي</a>`;
+    if (d.kind === "review") return "مراجعة: أعد حل ما أخطأت فيه في دروس الأيام الماضية، واكتب قوانينها من ذاكرتك";
+    if (d.kind === "all") return `مراجعة شاملة: <a href="/qudrat/top-laws.html">أهم القوانين</a> و<a href="/qudrat/laws.html">ورقة القوانين</a>`;
+    if (d.kind === "cmp") return `<a href="/qudrat/comparisons.html">أسئلة المقارنة</a>: الخيارات الأربعة ومتى تكون المعطيات غير كافية`;
+    if (d.kind === "mock") return `<a href="/qudrat-mock-test.html">اختبار تجريبي</a> بمؤقّت، ثم راجع كل سؤال أخطأت فيه`;
+    return d.lessons.map(l => `${lessonLink(l)} (${nRules(l.rules.length)})`).join("، ثم ");
+  };
+  const stageOf = d => d.kind === "study" ? toAr(TASIS_STAGES.indexOf(d.stage) + 1) : d.kind.startsWith("tables") ? "الجداول" : d.kind === "cmp" || d.kind === "mock" ? "الاختبار" : "مراجعة";
+  return `${head({ title, desc, url, type: "article", ld, cssV, img: "lessons", imgAlt: h1 })}
+<body>
+<a class="skip" href="#main">انتقل إلى المحتوى</a>
+<div class="page">
+${crumbHtml(trail)}
+<main id="main">
+<article>
+  <h1>${esc(h1)}</h1>
+  <p class="lead">تأسيس القدرات هو أن تبني المهارات التي يقوم عليها القسم الكمي قبل أن تحل أسئلة كثيرة. هذه دورة تأسيس مجانية للكمي من الصفر: ${nLessons(totals.lessons)} مرتّبة في خمس مراحل، فيها ${nRules(totals.rules)} و${nQsA(totals.questions, "asl")} بحلولها، وخطة ٣٠ يوماً، وكلها بلا تسجيل ولا اشتراك.</p>
+  <p><a class="btn" href="${TASIS_PDF_HREF}" download>حمّل تأسيس القدرات كمي PDF</a></p>
+  <p class="note">هذه الصفحة للقسم الكمي. والقسم الكمي ٤٥٪ من اختبار التخصصات العلمية و٢٥٪ من اختبار التخصصات النظرية، كما في <a href="/qudrat-kami.html">دليل القسم الكمي</a> نقلاً عن صفحة الهيئة. ولا يوجد في قدراتي بعد درس مستقل لتفسير البيانات والرسوم البيانية، ولا دروس للقسم اللفظي.</p>
+  <nav class="toc" id="toc" aria-label="في هذه الصفحة"><ul>
+    <li><a href="#check">اختبر تأسيسك</a></li>
+    <li><a href="#start">من أين تبدأ؟</a></li>
+${TASIS_STAGES.map((s, i) => `    <li><a href="#${s.id}">المرحلة ${toAr(i + 1)}: ${esc(s.t)}</a></li>`).join("\n")}
+    <li><a href="#plan">خطة ٣٠ يوماً</a></li>
+    <li><a href="#laws">أهم قوانين التأسيس</a></li>
+    <li><a href="#mistakes">أخطاء تضيّع التأسيس</a></li>
+    <li><a href="#faq">أسئلة شائعة</a></li>
+  </ul></nav>
+
+  <h2 id="check">اختبر تأسيسك: ${toAr(checks.length)} سؤالاً قبل أن تبدأ</h2>
+  <p>أسئلة قصيرة من مراحل التأسيس، كل واحد منها يُحل في أقل من دقيقة بلا آلة حاسبة. اختر جوابك ثم افتح الحل. إذا أخطأت في ثلاثة أسئلة أو أكثر فابدأ من المرحلة الأولى، وإذا أخطأت في سؤال أو اثنين فابدأ بدرس كل سؤال أخطأت فيه ثم اتبع الخطة.</p>
+  <div class="qs">
+${checks.map((c, i) => `  <article class="qcard" id="check-${i + 1}">
+  <h3><span class="qn">${toAr(i + 1)})</span> ${T(c.q)}</h3>
+  <ol class="choices pick">
+${c.choices.map((x, j) => `    <li${j === c.a ? ' class="c"' : ""}>${pickInput(`tasis-${i + 1}`, j)} <span class="l">${LETTERS[j]}</span> <span>${T(x)}</span></label></li>`).join("\n")}
+  </ol>
+  <details>
+    <summary>اعرض الحل</summary>
+    <div class="ans">
+      <p class="ok">الإجابة الصحيحة: (${LETTERS[c.a]}) ${T(c.choices[c.a])}</p>
+      <p>${T(c.sol)}</p>
+      <p>درسه: <a href="${c.l.href}">${esc(c.l.h)}</a></p>
+    </div>
+  </details>
+  </article>`).join("\n")}
+  </div>
+${ctaIn("اختبار تحديد المستوى في لعبة قدراتي يفعل هذا لكل وحدة: يسألك عن الدروس، ثم يبدأ بك من أول درس تحتاجه — مجاناً وبدون تسجيل.")}
+
+  <h2 id="start">من أين تبدأ تأسيس القدرات؟</h2>
+  <ol>
+    <li>احفظ <a href="/qudrat/tables.html">جداول التأسيس</a> أولاً: جدول الضرب حتى ١٢، ومربعات الأعداد حتى ٢٥، والأسس والكسور المشهورة. هي التي تجعل الحساب في رأسك أسرع من الورقة.</li>
+    <li>امشِ على المراحل الخمس بالترتيب، فكل مرحلة تقف على التي قبلها.</li>
+    <li>في كل درس اقرأ القانون ومثاله، ثم حل أسئلة الدرس قبل أن تنظر في حلولها.</li>
+    <li>اكتب كل خطأ في دفتر، وأعد السؤال بعد يومين: الخطأ الذي لا يعود إليك لا تتعلّم منه.</li>
+    <li>في آخر التأسيس تدرّب على <a href="/qudrat/comparisons.html">أسئلة المقارنة</a> وعلى <a href="/qudrat-mock-test.html">اختبار تجريبي</a> بمؤقّت.</li>
+  </ol>
+${TASIS_STAGES.map((s, i) => { const ls = stageLessons(s); return `
+  <section class="unit" id="${s.id}" aria-labelledby="${s.id}-h">
+    <h2 id="${s.id}-h">المرحلة ${toAr(i + 1)}: ${esc(s.t)}</h2>
+    <p>${esc(s.why)} ${nLessons(ls.length)}، فيها ${nRules(ruleSum(ls))}.</p>
+    <ul class="cards two">
+${ls.map(l => `      <li><a href="${l.href}"><span class="t">${esc(l.h)}</span> <span class="m">${nRules(l.rules.length)}، و${nQs(l.questions.length)} في قدراتي</span> <span class="s">${T(bare(l.top[0].r.name))}: ${T(ruleLine(l.top[0].r))}</span></a></li>`).join("\n")}
+    </ul>
+  </section>`; }).join("\n")}
+
+  <h2 id="plan">خطة تأسيس القدرات كمي في ٣٠ يوماً</h2>
+  <p>ساعة إلى ساعتين في اليوم: اقرأ قوانين درس اليوم وأمثلتها، ثم حل أسئلته، ثم العب الدرس في قدراتي لتثبّته. بعد كل ستة أيام دراسة يوم مراجعة. وإذا كان عندك أسبوعان فقط فاجمع كل يومين من الخطة في يوم.</p>
+  <div class="tw"><table>
+    <caption>خطة تأسيس القدرات كمي في ٣٠ يوماً</caption>
+    <thead><tr><th scope="col">اليوم</th><th scope="col">المرحلة</th><th scope="col">ماذا تذاكر</th></tr></thead>
+    <tbody>
+${plan.map(d => `      <tr><th scope="row">${toAr(d.n)}</th><td>${stageOf(d)}</td><td>${dayCell(d)}</td></tr>`).join("\n")}
+    </tbody>
+  </table></div>
+
+  <h2 id="laws">أهم قوانين التأسيس</h2>
+  <p>هذه أكثر القوانين التي تحتاجها حلول أسئلة قدراتي الأصلية (${nQs(U.total)})، وهي عدّ لأسئلتنا لا لأسئلة الاختبار الرسمي. الترتيب كاملاً في <a href="/qudrat/top-laws.html">أهم قوانين القدرات كمي</a>، والقوانين كلها في <a href="/qudrat/laws.html">ورقة القوانين</a>.</p>
+  <ol>
+${top.map(x => `    <li><a href="${ruleHref(x)}">${T(bare(x.r.name))}</a>: ${T(ruleLine(x.r))} (${nQs(x.n)})</li>`).join("\n")}
+  </ol>
+
+  <h2 id="mistakes">أخطاء تضيّع التأسيس</h2>
+  <ul class="tips">
+    <li>حل أسئلة كثيرة قبل التأسيس: تحفظ أجوبة لا طرقاً، ويضيع منك أول سؤال جديد.</li>
+    <li>حفظ القانون بلا مثال: القانون يثبت حين تستعمله في سؤال، لا حين تقرؤه.</li>
+    <li>الاعتماد على الآلة الحاسبة في التدريب: لا يُسمح بها في الاختبار، فتدرّب بدونها من أول يوم.</li>
+    <li>القفز إلى الهندسة قبل الكسور والنسب: أغلب مسائلها تنتهي بكسر أو نسبة.</li>
+    <li>ترك الأخطاء بلا مراجعة: السؤال الذي أخطأت فيه هو أنفع سؤال تعيده.</li>
+  </ul>
+
+  <h2 id="faq">أسئلة شائعة عن تأسيس القدرات</h2>
+  <dl class="faq">
+${faq.map(f => `    <dt>${T(f.q)}</dt>\n    <dd>${T(f.a)}</dd>`).join("\n")}
+  </dl>
+${cta("ابدأ تأسيسك الآن", "قدراتي لعبة مجانية: دروس قصيرة بالترتيب، وأسئلة بأسلوب الاختبار، ومراجعة لأخطائك، واختبار تجريبي. بدون تسجيل.")}
+</article>
+</main>
+${foot("/qudrat/tasis.html", dates.modified)}
+</div>
+</body>
+</html>
+`;
+}
+
 /* ------------------------------------------------------------------ comparisons */
 function comparisonsPage(M, dates, cssV) {
   const { all, comparisons, insuffQs, totals, D } = M;
@@ -2362,13 +2600,109 @@ ${l.rules.map(r => `<tr><th scope="row">${T(r.name)}</th><td>${formulaCell(r)}</
 </body></html>`;
 }
 const pdfKey = M => crypto.createHash("sha1").update(pdfHtml(M) + PDF_FOOT).digest("hex").slice(0, 12);
+/* «تأسيس قدرات كمي PDF» is the first search Google lists under «تأسيس القدرات» (2026-12-24):
+   qudrat/tasis.pdf is the foundation as a booklet, printed like laws.pdf: the five stages, the 30
+   days, the two tables every stage needs, each lesson's first rules with its page's address, and the
+   self-check with its answers at the end */
+const TASIS_PDF = path.join(ROOT, "qudrat", "tasis.pdf"), TASIS_PDF_HREF = "/qudrat/tasis.pdf";
+const TASIS_PDF_FOOT = '<div style="width:100%;font:9px Arial,sans-serif;color:#777;text-align:center;direction:rtl">قدراتي — تأسيس القدرات كمي من الصفر مجاناً في learnqudrati.com</div>';
+function tasisPdfHtml(M) {
+  const { totals } = M;
+  const byKey = new Map(M.all.map(l => [l.key, l]));
+  const plan = tasisPlan(M);
+  const css = fs.readFileSync(path.join(ROOT, "css", "content.css"), "utf8").replace(/url\([^)]*baloo-bhaijaan-2\.woff2[^)]*\)/, `url(${PDF_FONT})`);
+  const host = l => SITE.replace(/^https:\/\//, "") + l.href;
+  const range = (a, b) => Array.from({ length: b - a + 1 }, (_, i) => a + i);
+  const day = d => d.kind === "tables1" ? "جدول الضرب ومربعات الأعداد (في هذا الملف)"
+    : d.kind === "tables2" ? "الأسس والجذور والكسور المشهورة، ثم اختبار تحديد المستوى في لعبة قدراتي"
+    : d.kind === "review" ? "مراجعة: أعد حل ما أخطأت فيه، واكتب القوانين من ذاكرتك"
+    : d.kind === "all" ? "مراجعة شاملة لأهم القوانين"
+    : d.kind === "cmp" ? "أسئلة المقارنة: الخيارات الأربعة ومتى تكون المعطيات غير كافية"
+    : d.kind === "mock" ? "اختبار تجريبي بمؤقّت، ثم راجع أخطاءك"
+    : d.lessons.map(l => `${esc(l.t)} (${nRules(l.rules.length)})`).join("، ثم ");
+  const stageN = d => d.kind === "study" ? toAr(TASIS_STAGES.indexOf(d.stage) + 1) : "";
+  return `<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>تأسيس القدرات كمي من الصفر — قدراتي</title>
+<style>${css}
+@page { size: A4; margin: 13mm 12mm 16mm; }
+html, body { background: #fff; }
+body { font-size: 12.5px; line-height: 1.55; margin: 0; }
+.cover { text-align: center; padding: 60mm 6mm 0; break-after: page; }
+.cover h1 { font-size: 38px; color: var(--green); margin: 0 0 6px; }
+.cover .sub { font-size: 17px; font-weight: 800; color: var(--ink); margin: 0 0 26px; }
+.cover p { font-size: 14px; margin: 0 auto 12px; max-width: 150mm; }
+.cover .site { font-size: 18px; font-weight: 800; color: #1899D6; margin: 22px 0 0; }
+.cover .note { font-size: 12px; color: var(--gray); margin-top: 28px; }
+.cover ol { padding: 0 18px 0 0; margin: 18px auto 0; font-size: 14px; max-width: 120mm; text-align: start; }
+h2.unit { font-size: 17px; color: #fff; background: var(--green); border-radius: 10px; padding: 6px 12px; margin: 0 0 8px; break-after: avoid; break-before: page; }
+h3 { font-size: 14px; margin: 12px 0 0; break-after: avoid; }
+.src { font-size: 10.5px; color: var(--gray); margin: 0 0 5px; break-after: avoid; }
+.src a { color: #1899D6; text-decoration: none; }
+.tw { border-width: 1.5px; border-radius: 10px; margin: 0 0 8px; break-inside: auto; overflow: visible; }
+table { font-size: 12px; }
+tr { break-inside: avoid; }
+th, td { padding: 4px 8px; border-top-width: 1px; }
+.grid th, .grid td { padding: 3px 4px; text-align: center; }
+.q { break-inside: avoid; margin: 0 0 8px; }
+</style></head><body>
+<section class="cover">
+  <h1>تأسيس القدرات كمي من الصفر</h1>
+  <p class="sub">خطة ٣٠ يوماً في خمس مراحل — القسم الكمي في اختبار القدرات العامة</p>
+  <p>من <b>قدراتي</b>، لعبة مجانية للتدريب على القسم الكمي: ${nLessons(totals.lessons)}، و${nRules(totals.rules)}، و${nQsA(totals.questions, "asl")} بحلولها. لكل درس صفحة فيها شرح قوانينه وأمثلتها وأسئلة محلولة، وعنوانها تحت اسمه في هذا الملف.</p>
+  <ol>
+${TASIS_STAGES.map(s => `    <li>${esc(s.t)}</li>`).join("\n")}
+  </ol>
+  <p class="site">الخطة كاملة بروابطها وتدرّب مجاناً: <a href="${TASIS_URL}">learnqudrati.com/qudrat/tasis.html</a></p>
+  <p class="note">قدراتي مشروع مستقل، غير تابع لهيئة تقويم التعليم والتدريب. أسئلته أصلية ولا تمثّل أسئلة الاختبار الفعلية.</p>
+</section>
+<h2 class="unit">خطة تأسيس القدرات كمي في ٣٠ يوماً</h2>
+<p>ساعة إلى ساعتين في اليوم: اقرأ قوانين درس اليوم وأمثلتها، ثم حل أسئلته، ثم العب الدرس في قدراتي. وإذا كان عندك أسبوعان فقط فاجمع كل يومين في يوم.</p>
+<div class="tw"><table>
+<thead><tr><th scope="col">اليوم</th><th scope="col">المرحلة</th><th scope="col">ماذا تذاكر</th></tr></thead>
+<tbody>
+${plan.map(d => `<tr><th scope="row">${toAr(d.n)}</th><td>${stageN(d)}</td><td>${day(d)}</td></tr>`).join("\n")}
+</tbody>
+</table></div>
+<h2 class="unit">جداول التأسيس</h2>
+<h3>جدول الضرب من ١ إلى ١٢</h3>
+<div class="tw"><table class="grid">
+<thead><tr><th scope="col">×</th>${range(1, 12).map(c => `<th scope="col">${toAr(c)}</th>`).join("")}</tr></thead>
+<tbody>
+${range(1, 12).map(r => `<tr><th scope="row">${toAr(r)}</th>${range(1, 12).map(c => `<td>${toAr(r * c)}</td>`).join("")}</tr>`).join("\n")}
+</tbody>
+</table></div>
+<h3>مربعات الأعداد من ١ إلى ٢٥</h3>
+<div class="tw"><table class="grid">
+<tbody>
+${[range(1, 13), range(14, 25)].map(row => `<tr><th scope="row">العدد</th>${row.map(n => `<td>${toAr(n)}</td>`).join("")}</tr>\n<tr><th scope="row">مربعه</th>${row.map(n => `<td>${toAr(n * n)}</td>`).join("")}</tr>`).join("\n")}
+</tbody>
+</table></div>
+<p class="src">والأسس والجذور والكسور المشهورة في <a href="${TABLES_URL}">learnqudrati.com/qudrat/tables.html</a></p>
+${TASIS_STAGES.map((s, i) => `<h2 class="unit">المرحلة ${toAr(i + 1)}: ${esc(s.t)}</h2>
+<p>${esc(s.why)}</p>
+${s.keys.map(k => byKey.get(k)).map(l => `<h3>${esc(l.h)}</h3>
+<p class="src">${nRules(l.rules.length)}، الشرح والأسئلة المحلولة: <a href="${l.url}">${host(l)}</a></p>
+<div class="tw"><table>
+<tbody>
+${l.top.slice(0, 3).map(x => `<tr><th scope="row">${T(x.r.name)}</th><td>${formulaCell(x.r)}</td></tr>`).join("\n")}
+</tbody>
+</table></div>`).join("\n")}`).join("\n")}
+<h2 class="unit">اختبر تأسيسك</h2>
+<p>حل الأسئلة بلا آلة حاسبة، ثم قارن بالأجوبة في آخر الصفحة. إذا أخطأت في ثلاثة أو أكثر فابدأ من المرحلة الأولى.</p>
+${TASIS_CHECK.map(([q, ch], i) => `<p class="q"><b>${toAr(i + 1)})</b> ${T(q)}</p>`).join("\n")}
+<h3>الأجوبة</h3>
+${TASIS_CHECK.map(([, ch, sol], i) => `<p class="q"><b>${toAr(i + 1)})</b> ${T(ch[0])}: ${T(sol)}</p>`).join("\n")}
+</body></html>`;
+}
+const tasisPdfKey = M => crypto.createHash("sha1").update(tasisPdfHtml(M) + TASIS_PDF_FOOT).digest("hex").slice(0, 12);
+const PDFS = [{ key: "laws.pdf", file: PDF, html: pdfHtml, foot: PDF_FOOT, sum: pdfKey }, { key: "tasis.pdf", file: TASIS_PDF, html: tasisPdfHtml, foot: TASIS_PDF_FOOT, sum: tasisPdfKey }];
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 /* Chrome's own printToPDF over the DevTools protocol (Node's WebSocket), for the footer on every page */
-async function drawPdf(M) {
+async function drawPdf(html, file, foot) {
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "qudrat-pdf-"));
   const src = path.join(tmp, "laws.html"), prof = path.join(tmp, "profile");
-  fs.writeFileSync(src, pdfHtml(M).replace(PDF_FONT, "file:///" + path.join(ROOT, FONT).replace(/\\/g, "/")));
-  console.log("printing qudrat/laws.pdf");
+  fs.writeFileSync(src, html.replace(PDF_FONT, "file:///" + path.join(ROOT, FONT).replace(/\\/g, "/")));
+  console.log("printing " + path.relative(ROOT, file));
   const ch = spawn(CHROME, ["--headless=new", "--disable-gpu", "--no-first-run", "--allow-file-access-from-files",
     `--user-data-dir=${prof}`, "--remote-debugging-port=0", "about:blank"], { stdio: "ignore" });
   try {
@@ -2392,8 +2726,8 @@ async function drawPdf(M) {
     for (const until = Date.now() + 30000; !seen.includes("Page.loadEventFired") && Date.now() < until;) await sleep(100);
     await send("Runtime.evaluate", { expression: "document.fonts.ready.then(() => document.fonts.size)", awaitPromise: true }, sessionId);
     const { data } = await send("Page.printToPDF", { printBackground: true, preferCSSPageSize: true, displayHeaderFooter: true,
-      headerTemplate: "<span></span>", footerTemplate: PDF_FOOT, marginTop: .51, marginBottom: .63, marginLeft: .47, marginRight: .47 }, sessionId);
-    fs.writeFileSync(PDF, Buffer.from(data, "base64"));
+      headerTemplate: "<span></span>", footerTemplate: foot, marginTop: .51, marginBottom: .63, marginLeft: .47, marginRight: .47 }, sessionId);
+    fs.writeFileSync(file, Buffer.from(data, "base64"));
     ws.close();
   } finally {
     ch.kill();
@@ -2585,6 +2919,7 @@ function build() {
     { file: "qudrat/top-laws.html", render: d => topLawsPage(M, d, cssV) },
     { file: "qudrat/rules/index.html", render: d => rulesIndexPage(M, d, cssV) },
     { file: "qudrat/tables.html", render: d => tablesPage(M, d, cssV) },
+    { file: "qudrat/tasis.html", render: d => tasisPage(M, d, cssV) },
     ...RULE_PAGE_LIST.map(p => ({ file: `qudrat/rules/${p.slug}.html`, render: d => rulePage(p, M, d, cssV) })),
     { file: "qudrat/comparisons.html", render: d => comparisonsPage(M, d, cssV) },
     { file: "qudrat-methods.html", render: d => methodsPage(M, d, cssV) },
@@ -2622,14 +2957,14 @@ async function main() {
     const MI = buildModel();
     drawImages(MI);
     const man = readManifest();
-    if (man["laws.pdf"] !== pdfKey(MI) || !fs.existsSync(PDF)) {
-      await drawPdf(MI);
-      fs.writeFileSync(MANIFEST, JSON.stringify(Object.assign(readManifest(), { "laws.pdf": pdfKey(MI) }), null, 1) + "\n");
+    for (const p of PDFS) if (man[p.key] !== p.sum(MI) || !fs.existsSync(p.file)) {
+      await drawPdf(p.html(MI), p.file, p.foot);
+      fs.writeFileSync(MANIFEST, JSON.stringify(Object.assign(readManifest(), { [p.key]: p.sum(MI) }), null, 1) + "\n");
     }
   }
   const { M, pages } = build();
   const manifest = readManifest();
-  const stalePdf = readManifest()["laws.pdf"] !== pdfKey(M) || !fs.existsSync(PDF);
+  const stalePdfs = PDFS.filter(p => manifest[p.key] !== p.sum(M) || !fs.existsSync(p.file)).map(p => p.key), stalePdf = stalePdfs.length > 0;
   const staleImg = imageCards(M).filter(c => manifest[c.name] !== cardKey(c) || Object.keys(IMG_SIZES).some(r => !fs.existsSync(path.join(ROOT, "qudrat", "img", `${c.name}-${r}.png`)))).map(c => c.name);
   const stale = pages.filter(p => p.changed);
   /* the counts behind «أهم القوانين» as a file anyone may download (the page's Dataset) */
@@ -2638,12 +2973,12 @@ async function main() {
   if (check) {
     for (const p of stale) console.log("out of date: " + p.file);
     for (const n of staleImg) console.log("image out of date: qudrat/img/" + n + "-*.png (run with --images)");
-    if (stalePdf) console.log("out of date: qudrat/laws.pdf (run with --images)");
+    for (const k of stalePdfs) console.log("out of date: qudrat/" + k + " (run with --images)");
     if (staleCsv) console.log("out of date: " + TOP_CSV.slice(1));
     console.log(`${pages.length} pages checked, ${stale.length} out of date; ${staleImg.length} images out of date`);
     process.exit(stale.length || staleImg.length || stalePdf || staleCsv ? 1 : 0);
   }
-  if (staleImg.length || stalePdf) { console.error(`share images or the PDF out of date or missing: ${[...staleImg, ...(stalePdf ? ["laws.pdf"] : [])].join(", ")}\nrun: node tools/build_lesson_pages.js --images`); process.exit(1); }
+  if (staleImg.length || stalePdf) { console.error(`share images or the PDF out of date or missing: ${[...staleImg, ...stalePdfs].join(", ")}\nrun: node tools/build_lesson_pages.js --images`); process.exit(1); }
   fs.mkdirSync(path.join(ROOT, "qudrat", "rules"), { recursive: true });
   for (const p of stale) fs.writeFileSync(path.join(ROOT, p.file), p.html);
   if (staleCsv) fs.writeFileSync(csvFile, csv);

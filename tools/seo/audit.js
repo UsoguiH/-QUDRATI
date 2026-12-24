@@ -1367,7 +1367,16 @@ async function cdpRender(br, url, settle) {
       const before = TALL_LOCK; let done; TALL_LOCK = new Promise(r => { done = r; }); await before; release = done;
       await send("Page.bringToFront");
       await send("Emulation.setDeviceMetricsOverride", { width: 412, height: tall, deviceScaleFactor: 1, mobile: true });
-      await sleep(2500);
+      /* until the reveals have played: no finite animation or transition still running (the
+         page's loops are left out), at least 1.5 s and at most 8 s. A fixed 2.5 s passed alone
+         and failed on a busy machine (2026-12-24, eight FAQ bubbles one after another) */
+      for (let t0 = Date.now(), still = 0; Date.now() - t0 < 8000;) {
+        await sleep(500);
+        const r = await send("Runtime.evaluate", { expression: "document.getAnimations().filter(a => a.playState === 'running' && (a.effect && a.effect.getComputedTiming().endTime) !== Infinity).length", returnByValue: true });
+        /* quiet for a whole second, since a script may start the next reveal after a pause */
+        still = r.result && r.result.result && r.result.result.value === 0 ? still + 1 : 0;
+        if (still >= 2 && Date.now() - t0 >= 1500) break;
+      }
     }
     const r = await send("Runtime.evaluate", { expression: VIS_PROBE, returnByValue: true });
     const v = r.result && r.result.result && r.result.result.value;

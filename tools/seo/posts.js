@@ -34,6 +34,22 @@ const posts = Object.entries(PAGES).map(([slug, p]) => {
   ].join("\n");
   return { slug, unit: l.unitTitle, name, text };
 });
+/* the foundation page and its PDF first (2026-12-24, the owner's first search target, notes/seo.md) */
+{
+  const n = x => String(x).replace(/\d/g, d => "٠١٢٣٤٥٦٧٨٩"[d]);
+  posts.unshift({ slug: "tasis", unit: "الخطة", name: "تأسيس القدرات كمي من الصفر", text: [
+    "تأسيس القدرات كمي من الصفر — مجاناً:",
+    `اختبار قصير يكشف مستواك، ثم ${n(M.totals.lessons)} درساً في خمس مراحل، وخطة ٣٠ يوماً، وجداول التأسيس.`,
+    "",
+    "الخطة كاملة بروابطها:",
+    "https://learnqudrati.com/qudrat/tasis.html",
+    "",
+    "ملف PDF للطباعة:",
+    "https://learnqudrati.com/qudrat/tasis.pdf",
+    "",
+    "#قدرات #تأسيس_قدرات #قدرات_كمي #اختبار_القدرات",
+  ].join("\n") });
+}
 /* the six short videos of tools/geo.html (tools/geo/shorts/<id>.mp4, recorded with learnqudrati.com
    on 2026-12-02), each with a title and a description linking the page that answers it best.
    The mp4s are not in git: `--shorts <dir>` names the folder they are in (default tools/geo/shorts) */
@@ -62,6 +78,7 @@ const WHERE = [
   ["إكس", "المقطع مع وصفه، ثم منشورات القوانين تحت، اثنان أو ثلاثة في الأسبوع."],
   ["قناة تيليجرام عامة", "أنشئ قناة عامة باسم «قدراتي» وانشر فيها منشورات القوانين. قوقل يقرأ القنوات العامة من صفحتها t.me/s/اسم-القناة."],
   ["سكريبد", `ارفع ملف «قوانين القدرات كمي» (نزّله من ${SITE}/qudrat/laws.pdf) من scribd.com ← «Upload»، بعنوان «قوانين القدرات كمي PDF — قدراتي» ورابط الموقع في الوصف.`],
+  ["ملف التأسيس", `ارفع ${SITE}/qudrat/tasis.pdf إلى سكريبد وأرسله في قروبات التيليجرام بعنوان «تأسيس القدرات كمي PDF — خطة ٣٠ يوماً — قدراتي»، ورابط ${SITE}/qudrat/tasis.html في الوصف. هو أول ما يبحثه الطالب تحت «تأسيس القدرات».`],
 ];
 const html = `<!DOCTYPE html>
 <html lang="ar" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">

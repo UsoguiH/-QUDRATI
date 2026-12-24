@@ -1,7 +1,7 @@
 # قدراتي (Qudrati) — النص الكامل لصفحات learnqudrati.com
 
 > النص الكامل لكل صفحة عامة في قدراتي، صفحةً بعد صفحة، كما في الموقع. الفهرس المختصر: https://learnqudrati.com/llms.txt
-> كُتب هذا الملف آلياً من صفحات الموقع (tools/build_sitemap.js)، وعدد صفحاته ٩٨.
+> كُتب هذا الملف آلياً من صفحات الموقع (tools/build_sitemap.js)، وعدد صفحاته ١٠٠.
 > الأسس مكتوبة بعد «^» والأرقام السفلية بعد «_»: ٢^٦ = ٦٤، و٢^(٣^٢) = ٢^٩، وس_١ × ز_١ = س_٢ × ز_٢. والكسر «أ/ب»: أ فوق خط الكسر وب تحته.
 
 ٢٥٥ سؤالاً أصلياً بحلولها في ٢٦ درساً ضمن أربع وحدات، منها ٣٥ سؤالاً من نوع المقارنة بين قيمتين، و٤٠٣ قواعد مختصرة تجمع قوانين الدروس.
@@ -94,9 +94,13 @@
 
 - [سياسة الخصوصية: تقدّمك يبقى على جهازك](https://learnqudrati.com/privacy.html)
 
+- [Qudrat (القدرات) GAT Quantitative Practice, Free](https://learnqudrati.com/en/)
+
 - [قوانين القدرات كمي بالتفصيل: صفحة لكل قانون](https://learnqudrati.com/qudrat/rules/)
 
 - [جداول التأسيس للقدرات: الضرب والأسس والجذور والكسور](https://learnqudrati.com/qudrat/tables.html)
+
+- [تأسيس القدرات كمي من الصفر مجاناً: خطة ٣٠ يوماً](https://learnqudrati.com/qudrat/tasis.html)
 
 - [شروط الاستخدام](https://learnqudrati.com/terms.html)
 
@@ -902,7 +906,7 @@ Qudrati (learnqudrati.com) is a free, independent browser game for practising th
 # دروس القسم الكمي في القدرات: ٢٦ درساً و٤٠٣ قوانين
 
 - الرابط: https://learnqudrati.com/qudrat/
-- آخر تحديث: 2026-12-21
+- آخر تحديث: 2026-12-24
 - الوصف: دروس القسم الكمي في قدراتي: ٢٦ درساً في ٤ وحدات، لكل درس قوانينه بالصيغة والمثال وأسئلة أصلية محلولة، مجاناً.
 
 # دروس القسم الكمي في اختبار القدرات — ٢٦ درساً بالقوانين والأمثلة المحلولة
@@ -918,6 +922,8 @@ Qudrati (learnqudrati.com) is a free, independent browser game for practising th
 - [النسب والنسبة المئوية](https://learnqudrati.com/qudrat/#ratios)
 
 - [الهندسة](https://learnqudrati.com/qudrat/#geometry)
+
+- [تأسيس القدرات من الصفر](https://learnqudrati.com/qudrat/tasis.html)
 
 - [ورقة القوانين](https://learnqudrati.com/qudrat/laws.html)
 
@@ -1012,7 +1018,7 @@ Qudrati (learnqudrati.com) is a free, independent browser game for practising th
 # قوانين القدرات كمي: ٤٠٣ قوانين في ٢٦ درساً
 
 - الرابط: https://learnqudrati.com/qudrat/laws.html
-- آخر تحديث: 2026-12-21
+- آخر تحديث: 2026-12-24
 - الوصف: قوانين القدرات كمي في ورقة: ٤٠٣ قوانين في ٢٦ درساً، من المصافحات وزاوية الساعة إلى النسبة المئوية والدائرة، كل قانون بصيغته ورابط لدرسه.
 
 # قوانين القدرات كمي — ٤٠٣ قوانين في ٢٦ درساً
@@ -1723,7 +1729,7 @@ Qudrati (learnqudrati.com) is a free, independent browser game for practising th
 # أهم قوانين القدرات كمي: الأكثر تكراراً في ٢٥٥ سؤالاً
 
 - الرابط: https://learnqudrati.com/qudrat/top-laws.html
-- آخر تحديث: 2026-12-21
+- آخر تحديث: 2026-12-24
 - الوصف: أهم قوانين القدرات كمي مرتّبة بعدد الأسئلة التي تحتاجها: عددنا القوانين في حلول ٢٥٥ سؤالاً من أسئلة قدراتي، وأولها مساحة المربع ثم مساحة المستطيل.
 
 # أهم قوانين القدرات كمي: الأكثر تكراراً في الأسئلة
@@ -1842,7 +1848,7 @@ Qudrati (learnqudrati.com) is a free, independent browser game for practising th
 # أسئلة قدرات كمي مع طريقة الحل: ٥٢ سؤالاً محلولاً
 
 - الرابط: https://learnqudrati.com/qudrat-methods.html
-- آخر تحديث: 2026-12-21
+- آخر تحديث: 2026-12-24
 - الوصف: أسئلة قدرات كمي محلولة مع طريقة الحل خطوة بخطوة: سؤالان من كل درس من دروس القسم الكمي الـ٢٦ في قدراتي، مع حيل الحل وروابط إلى قوانين الدرس.
 
 # أسئلة قدرات كمي مع طريقة الحل — ٢٦ درساً
@@ -3262,7 +3268,7 @@ Qudrati (learnqudrati.com) is a free, independent browser game for practising th
 # أسئلة المقارنة في القدرات الكمي: متى تكون المعطيات غير كافية؟
 
 - الرابط: https://learnqudrati.com/qudrat/comparisons.html
-- آخر تحديث: 2026-12-21
+- آخر تحديث: 2026-12-24
 - الوصف: كيف تحل أسئلة المقارنة في القسم الكمي من اختبار القدرات: الخيارات الأربعة الثابتة كما في الدليل الرسمي، ومتى تختار «المعطيات غير كافية»، و١٨ مثالاً محلولاً.
 
 # أسئلة المقارنة في اختبار القدرات — الخيارات الأربعة و١٨ مثالاً محلولاً
@@ -4548,10 +4554,120 @@ Qudrati (learnqudrati.com) is a free, independent browser game for practising th
 
 ---
 
+# Qudrat (القدرات) GAT Quantitative Practice, Free
+
+- الرابط: https://learnqudrati.com/en/
+- آخر تحديث: 2026-12-24
+- الوصف: Free Qudrat quantitative practice for the Saudi GAT: lessons with every law, original questions with step-by-step solutions, a level test and a mock test.
+
+# Qudrat quantitative practice: a free game for the Saudi GAT
+
+Qudrati (قدراتي ) is a free game for practising the quantitative section of Qudrat, the General Aptitude Test that Saudi universities ask for. It teaches the section in 26 lessons with 403 laws and 255 original questions, each with a step-by-step solution. No account, no subscription.
+
+The game and its study pages are in Arabic, as the exam is. This page explains them in English.
+
+[Play Qudrati free](https://learnqudrati.com/)
+
+- [What Qudrat is](https://learnqudrati.com/en/#what)
+
+- [What Qudrati gives you](https://learnqudrati.com/en/#gives)
+
+- [Where to start](https://learnqudrati.com/en/#start)
+
+- [Study pages](https://learnqudrati.com/en/#pages)
+
+- [Questions](https://learnqudrati.com/en/#faq)
+
+## What is the Qudrat test?
+
+Qudrat (القدرات ) is the General Aptitude Test (GAT) set by the Education and Training Evaluation Commission (ETEC) through Qiyas. It measures verbal and quantitative reasoning rather than a school subject, and the quantitative part covers arithmetic, geometry, algebra and data interpretation. The test is norm-referenced: there is no pass or fail, and your score says where you stand against the other test takers. The official details, dates and the practice test are on [ETEC's page for the test](https://etec.gov.sa/ar/centers/qiyas/p/p-7d1870ff-a881-4e9a-9f9d-8f2a2c4df032), and our Arabic [guide to the quantitative section](https://learnqudrati.com/qudrat-kami.html) quotes it.
+
+## What Qudrati gives you
+
+- 26 lessons in 4 units: key skills and laws, number basics, ratios and percentages, and geometry. Each lesson is a node on a path, with teaching cards before its questions, and the first lessons come as short lessons of a few minutes.
+
+- 403 laws, each with its formula, when to use it and a worked example, from handshakes and the clock angle to the circle and solids.
+
+- 255 original questions in the exam's style, 35 of them comparison questions with the exam's four fixed choices, every one with its solution.
+
+- A level test that asks about each unit and starts you at the first lesson you need.
+
+- A mock test of two timed sections of 25 minutes each, with free navigation and flags.
+
+- Review of your mistakes, a daily goal, a streak and a practice league, so you come back tomorrow.
+
+## Where to start: the Qudrat foundation
+
+If your basics are weak, start with the foundation plan, [تأسيس القدرات كمي من الصفر](https://learnqudrati.com/qudrat/tasis.html). It opens with a twelve-question self-check, then takes all 26 lessons in five stages, in 30 days:
+
+- The arithmetic everything rests on: mental multiplication, order of operations, fractions, decimals, exponents, roots, divisibility.
+
+- Ratio, proportion and percentages, with profit and loss and speed.
+
+- Algebra and fast methods: equations, perfect squares, trying the choices.
+
+- Geometry: angles, triangles, quadrilaterals, the circle, shaded areas and solids.
+
+- Counting, statistics and patterns.
+
+The plan is also a free PDF: [download the foundation plan (PDF, Arabic)](https://learnqudrati.com/qudrat/tasis.pdf).
+
+## Study pages (in Arabic)
+
+- [دروس القسم الكمي](https://learnqudrati.com/qudrat/): the 26 lessons, each with its laws, tables and solved questions
+
+- [قوانين القدرات كمي](https://learnqudrati.com/qudrat/laws.html): all 403 laws on one page, and as a PDF
+
+- [أهم قوانين القدرات كمي](https://learnqudrati.com/qudrat/top-laws.html): the laws our questions need most
+
+- [قوانين القدرات بالتفصيل](https://learnqudrati.com/qudrat/rules/): a page for each law students search for
+
+- [جداول التأسيس](https://learnqudrati.com/qudrat/tables.html): multiplication, squares, powers, roots and fractions
+
+- [أسئلة المقارنة](https://learnqudrati.com/qudrat/comparisons.html): comparison questions and when the data is not enough
+
+- [اختبار قدرات كمي تجريبي](https://learnqudrati.com/qudrat-mock-test.html): how the mock test works
+
+- [حساب درجة القدرات](https://learnqudrati.com/qudrat-score.html): how ETEC scores the test
+
+## Questions
+
+**What is Qudrat?**
+
+Qudrat (قدرات) is the usual name of the General Aptitude Test (GAT) that the Education and Training Evaluation Commission (ETEC, through Qiyas) sets for students applying to Saudi universities. It has a verbal and a quantitative part.
+
+**Is Qudrati free?**
+
+Yes. Every lesson, question, the level test and the mock test are free, with no account and no subscription. Your progress stays on your own device.
+
+**Is Qudrati in English?**
+
+No. The game and its study pages are in Arabic, because the GAT itself is sat in Arabic. This page is the only English one.
+
+**Does Qudrati cover the verbal section?**
+
+No. Qudrati covers the quantitative section only, and it has no separate lesson yet on interpreting data and charts.
+
+**Is Qudrati affiliated with Qiyas or ETEC?**
+
+No. Qudrati is an independent project, not affiliated with or endorsed by ETEC. Its questions are written in the exam's style and level, each with a step-by-step solution.
+
+**Where should I start if my basics are weak?**
+
+With the foundation plan (تأسيس القدرات): five stages that take all 26 lessons in order, from mental arithmetic and fractions to geometry and statistics, in 30 days, with a short self-check first.
+
+## Practise Qudrat while you play
+
+Short lessons, questions in the exam's style with its pace, review of your mistakes and a mock test. Free, in Arabic, no account.
+
+[Play Qudrati free](https://learnqudrati.com/)
+
+---
+
 # قانون طول القوس في القدرات: الصيغة ومثال محلول
 
 - الرابط: https://learnqudrati.com/qudrat/rules/arc-length.html
-- آخر تحديث: 2026-12-21
+- آخر تحديث: 2026-12-24
 - الوصف: قانون طول القوس في القدرات: (الزاوية ÷ ٣٦٠) × ٢ ط نق، مع خطوات الحل، ومثال محلول لمحيط القطاع، وخطأ شائع، وسؤال تدريبي عن عقرب الساعة.
 
 # قانون طول القوس في القدرات
@@ -4661,7 +4777,7 @@ Qudrati (learnqudrati.com) is a free, independent browser game for practising th
 # قانون الوسط الحسابي في القدرات: الصيغة ومثال محلول
 
 - الرابط: https://learnqudrati.com/qudrat/rules/arithmetic-mean-formula.html
-- آخر تحديث: 2026-12-21
+- آخر تحديث: 2026-12-24
 - الوصف: قانون الوسط الحسابي في القدرات: خطوات حسابه، وإيجاد قيمة ناقصة إذا عُرف المتوسط، مع مثال محلول وسؤال تدريبي بالحل وأسئلة شائعة.
 
 # قانون الوسط الحسابي في القدرات
@@ -4785,7 +4901,7 @@ Qudrati (learnqudrati.com) is a free, independent browser game for practising th
 # قانون السرعة المتوسطة في القدرات: الصيغة ومثال محلول
 
 - الرابط: https://learnqudrati.com/qudrat/rules/average-speed.html
-- آخر تحديث: 2026-12-21
+- آخر تحديث: 2026-12-24
 - الوصف: قانون السرعة المتوسطة في القدرات للذهاب والعودة = (ضرب السرعتين ÷ مجموعهما) × ٢: متى يصح، ولماذا لا تقسم مجموع السرعتين على ٢، مع مثال محلول.
 
 # قانون السرعة المتوسطة في القدرات
@@ -4909,7 +5025,7 @@ Qudrati (learnqudrati.com) is a free, independent browser game for practising th
 # قانون زمن اللحاق في القدرات: الصيغة ومثال محلول
 
 - الرابط: https://learnqudrati.com/qudrat/rules/catch-up-time.html
-- آخر تحديث: 2026-12-21
+- آخر تحديث: 2026-12-24
 - الوصف: زمن اللحاق = المسافة بين الجسمين ÷ فرق السرعتين: متى تطرح السرعتين، وحالة الانطلاق المتأخر، ومثال محلول، وسؤال تدريبي بأسلوب القدرات مع الحل.
 
 # قانون زمن اللحاق في القدرات
@@ -5021,7 +5137,7 @@ Qudrati (learnqudrati.com) is a free, independent browser game for practising th
 # قانون مساحة الدائرة في القدرات: الصيغة ومثال محلول
 
 - الرابط: https://learnqudrati.com/qudrat/rules/circle-area.html
-- آخر تحديث: 2026-12-21
+- آخر تحديث: 2026-12-24
 - الوصف: قانون مساحة الدائرة ط × نق² في القدرات: خطوات استعماله، ومثال محلول يبدأ من القطر، والخطأ الذي يقع فيه الطلاب، وسؤال تدريبي مع الحل.
 
 # قانون مساحة الدائرة في القدرات
@@ -5153,7 +5269,7 @@ Qudrati (learnqudrati.com) is a free, independent browser game for practising th
 # قانون محيط الدائرة في القدرات: الصيغة ومثال محلول
 
 - الرابط: https://learnqudrati.com/qudrat/rules/circumference.html
-- آخر تحديث: 2026-12-21
+- آخر تحديث: 2026-12-24
 - الوصف: قانون محيط الدائرة ٢ ط نق = ط × القطر في القدرات: متى تستعمل كل صيغة، ومثال محلول عن دورات العجلة، وخطأ شائع، وسؤال تدريبي مع الحل.
 
 # قانون محيط الدائرة في القدرات
@@ -5285,7 +5401,7 @@ Qudrati (learnqudrati.com) is a free, independent browser game for practising th
 # قانون زاوية الساعة في القدرات: الصيغة ومثال محلول
 
 - الرابط: https://learnqudrati.com/qudrat/rules/clock-angle.html
-- آخر تحديث: 2026-12-21
+- آخر تحديث: 2026-12-24
 - الوصف: قانون زاوية الساعة في القدرات: الزاوية بين العقربين بخطوات قصيرة، ومتى تطرح الناتج من ٣٦٠° لتحصل على الصغرى، مع مثال محلول وسؤال تدريبي.
 
 # قانون زاوية الساعة في القدرات
@@ -5409,7 +5525,7 @@ Qudrati (learnqudrati.com) is a free, independent browser game for practising th
 # قانون الربح المركب في القدرات: الصيغة ومثال محلول
 
 - الرابط: https://learnqudrati.com/qudrat/rules/compound-increase.html
-- آخر تحديث: 2026-12-21
+- آخر تحديث: 2026-12-24
 - الوصف: قانون الربح المركب في القدرات: الزيادة الكلية بعد زيادتين متتاليتين في سطر واحد، وخطوات الحل، مع مثال محلول وسؤال تدريبي بالحل.
 
 # قانون الربح المركب في القدرات
@@ -5639,7 +5755,7 @@ Qudrati (learnqudrati.com) is a free, independent browser game for practising th
 # قانون حجم المكعب في القدرات: الصيغة ومثال محلول
 
 - الرابط: https://learnqudrati.com/qudrat/rules/cube-volume.html
-- آخر تحديث: 2026-12-21
+- آخر تحديث: 2026-12-24
 - الوصف: قانون حجم المكعب في القدرات: كيف تجد الحرف من مساحة السطح أو مجموع الأحرف ثم تكعّبه، مع مثال محلول وخطأ شائع وسؤال تدريبي بالحل.
 
 # قانون حجم المكعب في القدرات
@@ -5767,7 +5883,7 @@ Qudrati (learnqudrati.com) is a free, independent browser game for practising th
 # قانون حجم الأسطوانة في القدرات: الصيغة ومثال محلول
 
 - الرابط: https://learnqudrati.com/qudrat/rules/cylinder-volume.html
-- آخر تحديث: 2026-12-21
+- آخر تحديث: 2026-12-24
 - الوصف: قانون حجم الأسطوانة ط نق² × ع في القدرات: خطوات الحل من القطر أو نصف القطر، مثال محلول، الخطأ الشائع، وسؤال تدريبي مع الحل.
 
 # قانون حجم الأسطوانة في القدرات
@@ -6019,7 +6135,7 @@ Qudrati (learnqudrati.com) is a free, independent browser game for practising th
 # قانون الفرق بين مربعين في القدرات: الصيغة ومثال محلول
 
 - الرابط: https://learnqudrati.com/qudrat/rules/difference-of-squares.html
-- آخر تحديث: 2026-12-21
+- آخر تحديث: 2026-12-24
 - الوصف: قانون الفرق بين مربعين في القدرات لاختصار حساب الأعداد الكبيرة وإيجاد مجهول من معلومين، بخطوات قصيرة ومثال محلول وسؤال تدريبي مع الحل.
 
 # قانون الفرق بين مربعين في القدرات
@@ -6145,7 +6261,7 @@ Qudrati (learnqudrati.com) is a free, independent browser game for practising th
 # التناسب الطردي في القدرات: القانون ومثال محلول
 
 - الرابط: https://learnqudrati.com/qudrat/rules/direct-proportion.html
-- آخر تحديث: 2026-12-21
+- آخر تحديث: 2026-12-24
 - الوصف: التناسب الطردي في القدرات: كيف تعرفه في السؤال، والضرب التبادلي القطري خطوة بخطوة، مع مثال محلول وسؤال تدريبي بالحل وأسئلة شائعة.
 
 # التناسب الطردي في القدرات
@@ -6269,7 +6385,7 @@ Qudrati (learnqudrati.com) is a free, independent browser game for practising th
 # قانون السرعة والمسافة والزمن في القدرات: الصيغة ومثال محلول
 
 - الرابط: https://learnqudrati.com/qudrat/rules/distance-speed-time.html
-- آخر تحديث: 2026-12-21
+- آخر تحديث: 2026-12-24
 - الوصف: المسافة = السرعة × الزمن، ومنها السرعة والزمن بالقسمة: خطوات الحل، وتحويل الدقائق إلى ساعات، ومثال محلول، وسؤال تدريبي بأسلوب القدرات مع حله.
 
 # قانون السرعة والمسافة والزمن في القدرات
@@ -6393,7 +6509,7 @@ Qudrati (learnqudrati.com) is a free, independent browser game for practising th
 # قوانين الأسس في القدرات: ضرب الأساسات المتشابهة مع الحل
 
 - الرابط: https://learnqudrati.com/qudrat/rules/exponent-rules.html
-- آخر تحديث: 2026-12-21
+- آخر تحديث: 2026-12-24
 - الوصف: قوانين الأسس الثلاثة: في الضرب تُجمع الأسس، وفي القسمة تُطرح، وفي القوة للقوة تُضرب، مع خطوات توحيد الأساس ومثال محلول وسؤال تدريبي بأسلوب القدرات.
 
 # قوانين الأسس في القدرات
@@ -6519,7 +6635,7 @@ Qudrati (learnqudrati.com) is a free, independent browser game for practising th
 # القاسم المشترك الأكبر في القدرات: الطريقة ومثال محلول
 
 - الرابط: https://learnqudrati.com/qudrat/rules/gcd.html
-- آخر تحديث: 2026-12-21
+- آخر تحديث: 2026-12-24
 - الوصف: القاسم المشترك الأكبر ق.م.أ في القدرات: إيجاده بالتحليل إلى العوامل الأولية، ومتى تستعمله في أسئلة التوزيع والقص، مع مثال محلول وسؤال تدريبي.
 
 # القاسم المشترك الأكبر في القدرات
@@ -6895,7 +7011,7 @@ Qudrati (learnqudrati.com) is a free, independent browser game for practising th
 # قانون زيادة ثم تخفيض في القدرات: الصيغة ومثال محلول
 
 - الرابط: https://learnqudrati.com/qudrat/rules/increase-then-decrease.html
-- آخر تحديث: 2026-12-21
+- آخر تحديث: 2026-12-24
 - الوصف: قانون زيادة ثم تخفيض في القدرات: كيف تحسب التغيّر الكلي وتعرف هل هو زيادة أم نقص، مع مثال محلول وسؤال تدريبي بالحل وأسئلة شائعة.
 
 # قانون زيادة ثم تخفيض في القدرات
@@ -7205,7 +7321,7 @@ Qudrati (learnqudrati.com) is a free, independent browser game for practising th
 # التناسب العكسي في القدرات: القانون ومثال محلول
 
 - الرابط: https://learnqudrati.com/qudrat/rules/inverse-proportion.html
-- آخر تحديث: 2026-12-21
+- آخر تحديث: 2026-12-24
 - الوصف: التناسب العكسي في القدرات: كيف تعرفه في السؤال، وضرب الصف الكامل خطوة بخطوة، مع مثال محلول وسؤال تدريبي بالحل وأشهر خطأ فيه.
 
 # التناسب العكسي في القدرات
@@ -7329,7 +7445,7 @@ Qudrati (learnqudrati.com) is a free, independent browser game for practising th
 # قانون العمل المشترك في القدرات: الصيغة ومثال محلول
 
 - الرابط: https://learnqudrati.com/qudrat/rules/joint-work.html
-- آخر تحديث: 2026-12-21
+- آخر تحديث: 2026-12-24
 - الوصف: قانون العمل المشترك في القدرات للحنفيات والعمال بخطوات قصيرة، مع حالة الفتحة التي تفرّغ الحوض، واختصار لعاملين، ومثال محلول وسؤال تدريبي.
 
 # قانون العمل المشترك في القدرات
@@ -7449,7 +7565,7 @@ Qudrati (learnqudrati.com) is a free, independent browser game for practising th
 # المضاعف المشترك الأصغر في القدرات: الطريقة ومثال محلول
 
 - الرابط: https://learnqudrati.com/qudrat/rules/lcm.html
-- آخر تحديث: 2026-12-21
+- آخر تحديث: 2026-12-24
 - الوصف: المضاعف المشترك الأصغر م.م.أ في القدرات: إيجاده بالتحليل إلى العوامل الأولية، ومتى تستعمله في أسئلة الالتقاء، مع مثال محلول وسؤال تدريبي.
 
 # المضاعف المشترك الأصغر في القدرات
@@ -7707,7 +7823,7 @@ Qudrati (learnqudrati.com) is a free, independent browser game for practising th
 # الوسيط في القدرات: طريقة حسابه ومثال محلول
 
 - الرابط: https://learnqudrati.com/qudrat/rules/median.html
-- آخر تحديث: 2026-12-21
+- آخر تحديث: 2026-12-24
 - الوصف: طريقة حساب الوسيط في القدرات خطوة بخطوة، للعدد الفردي والزوجي من القيم، مع مثال محلول، وسؤال تدريبي يفرّق بين الوسيط والوسط والمنوال، وخطأ شائع.
 
 # الوسيط في القدرات
@@ -7829,7 +7945,7 @@ Qudrati (learnqudrati.com) is a free, independent browser game for practising th
 # قانون الالتقاء في القدرات: زمن التقاء جسمين ومثال محلول
 
 - الرابط: https://learnqudrati.com/qudrat/rules/meeting-time.html
-- آخر تحديث: 2026-12-21
+- آخر تحديث: 2026-12-24
 - الوصف: زمن التقاء جسمين يتحركان نحو بعضهما = المسافة بينهما ÷ مجموع السرعتين: الخطوات، ومكان الالتقاء، ومثال محلول، وسؤال تدريبي بأسلوب القدرات مع الحل.
 
 # قانون الالتقاء (زمن التقاء جسمين) في القدرات
@@ -7953,7 +8069,7 @@ Qudrati (learnqudrati.com) is a free, independent browser game for practising th
 # قانون المتوسط الجديد في القدرات: إضافة قيمة أو حذفها
 
 - الرابط: https://learnqudrati.com/qudrat/rules/new-mean.html
-- آخر تحديث: 2026-12-21
+- آخر تحديث: 2026-12-24
 - الوصف: قانون المتوسط الجديد في القدرات: كيف تجد القيمة المضافة أو المحذوفة من فرق المجموعين، مع مثال محلول وسؤال تدريبي بالحل وأسئلة شائعة.
 
 # قانون المتوسط الجديد (إضافة قيمة أو حذفها) في القدرات
@@ -8201,7 +8317,7 @@ Qudrati (learnqudrati.com) is a free, independent browser game for practising th
 # ترتيب العمليات الحسابية في القدرات: الترتيب ومثال محلول
 
 - الرابط: https://learnqudrati.com/qudrat/rules/order-of-operations.html
-- آخر تحديث: 2026-12-21
+- آخر تحديث: 2026-12-24
 - الوصف: ترتيب العمليات الحسابية في القدرات خطوة بخطوة: الأقواس والأسس، ثم الضرب والقسمة، ثم الجمع والطرح، مع مثال محلول وسؤال تدريبي وخطأ شائع.
 
 # ترتيب العمليات الحسابية في القدرات
@@ -8449,7 +8565,7 @@ Qudrati (learnqudrati.com) is a free, independent browser game for practising th
 # قانون النسبة المئوية في القدرات: الصيغة ومثال محلول
 
 - الرابط: https://learnqudrati.com/qudrat/rules/percent-formula.html
-- آخر تحديث: 2026-12-21
+- آخر تحديث: 2026-12-24
 - الوصف: قانون النسبة المئوية في القدرات: كيف تعرف الجزء والكل في نص السؤال، وخطوات الحساب، مع مثال محلول وسؤال تدريبي بالحل وأشهر خطأ فيه.
 
 # قانون النسبة المئوية في القدرات
@@ -8573,7 +8689,7 @@ Qudrati (learnqudrati.com) is a free, independent browser game for practising th
 # قانون نسبة الزيادة والنقصان في القدرات: الصيغة مع الحل
 
 - الرابط: https://learnqudrati.com/qudrat/rules/percent-increase.html
-- آخر تحديث: 2026-12-21
+- آخر تحديث: 2026-12-24
 - الوصف: قانون نسبة الزيادة والنقصان في القدرات: على أي قيمة تقسم، وخطوات الحل، مع مثال محلول للنقص وسؤال تدريبي بالحل وأسئلة شائعة.
 
 # قانون نسبة الزيادة والنقصان في القدرات
@@ -8697,7 +8813,7 @@ Qudrati (learnqudrati.com) is a free, independent browser game for practising th
 # حساب النسبة المئوية من عدد في القدرات: الطريقة مع الحل
 
 - الرابط: https://learnqudrati.com/qudrat/rules/percent-of-number.html
-- آخر تحديث: 2026-12-21
+- آخر تحديث: 2026-12-24
 - الوصف: طريقة حساب النسبة المئوية من عدد في القدرات: الصيغة واختصار الحساب مع المقام ١٠٠، مع مثال محلول وسؤال تدريبي بالحل وأسئلة شائعة.
 
 # حساب النسبة المئوية من عدد في القدرات
@@ -8827,7 +8943,7 @@ Qudrati (learnqudrati.com) is a free, independent browser game for practising th
 # النسب المئوية المشهورة في القدرات: الجدول ومثال محلول
 
 - الرابط: https://learnqudrati.com/qudrat/rules/percent-table.html
-- آخر تحديث: 2026-12-21
+- آخر تحديث: 2026-12-24
 - الوصف: جدول النسب المئوية المشهورة في القدرات بالكسر والعشري والنسبة، وكيف يختصر السؤال خطوة بخطوة، مع مثال محلول وسؤال تدريبي بالحل وخطأ شائع.
 
 # النسب المئوية المشهورة في القدرات
@@ -8963,7 +9079,7 @@ Qudrati (learnqudrati.com) is a free, independent browser game for practising th
 # قانون مجموع زوايا المضلع في القدرات: الصيغة ومثال محلول
 
 - الرابط: https://learnqudrati.com/qudrat/rules/polygon-angles.html
-- آخر تحديث: 2026-12-21
+- آخر تحديث: 2026-12-24
 - الوصف: قانون مجموع زوايا المضلع الداخلية (ن − ٢) × ١٨٠ في القدرات: خطوات الحل، زاوية المضلع المنتظم، مثال محلول، وسؤال تدريبي مع الحل.
 
 # قانون مجموع زوايا المضلع في القدرات
@@ -9251,7 +9367,7 @@ Qudrati (learnqudrati.com) is a free, independent browser game for practising th
 # قانون الاحتمال في القدرات: الصيغة ومثال محلول
 
 - الرابط: https://learnqudrati.com/qudrat/rules/probability.html
-- آخر تحديث: 2026-12-21
+- آخر تحديث: 2026-12-24
 - الوصف: قانون الاحتمال في القدرات بخطوات قصيرة: عدّ النواتج كلها ثم نواتج الحدث، مع شرط تساوي الفرص، ومثال محلول وسؤال تدريبي وخطأ شائع في العملات.
 
 # قانون الاحتمال في القدرات
@@ -9379,7 +9495,7 @@ Qudrati (learnqudrati.com) is a free, independent browser game for practising th
 # قانون الربح في القدرات: سعر البيع ومثال محلول
 
 - الرابط: https://learnqudrati.com/qudrat/rules/profit-formula.html
-- آخر تحديث: 2026-12-21
+- آخر تحديث: 2026-12-24
 - الوصف: قانون الربح في القدرات: حساب سعر البيع من سعر الشراء ونسبة الربح في سطر واحد، مع مثال محلول وسؤال تدريبي بالحل وخطأ شائع فيه.
 
 # قانون الربح في القدرات
@@ -9507,7 +9623,7 @@ Qudrati (learnqudrati.com) is a free, independent browser game for practising th
 # نظرية فيثاغورس في القدرات: القانون ومثال محلول
 
 - الرابط: https://learnqudrati.com/qudrat/rules/pythagoras.html
-- آخر تحديث: 2026-12-21
+- آخر تحديث: 2026-12-24
 - الوصف: شرح نظرية فيثاغورس لإيجاد الوتر في المثلث القائم: خطوات الحل، مثال محلول جديد، الخطأ الذي يقع فيه الطلاب، وسؤال تدريبي بأسلوب القدرات مع الحل.
 
 # نظرية فيثاغورس في القدرات
@@ -9631,7 +9747,7 @@ Qudrati (learnqudrati.com) is a free, independent browser game for practising th
 # مثلثات فيثاغورس المشهورة في القدرات: الجدول ومثال محلول
 
 - الرابط: https://learnqudrati.com/qudrat/rules/pythagorean-triples.html
-- آخر تحديث: 2026-12-21
+- آخر تحديث: 2026-12-24
 - الوصف: جدول مثلثات فيثاغورس المشهورة ومضاعفاتها، وكيف تعرفها في سؤال القدرات فتكتب الضلع الثالث بلا حساب، مع مثال محلول وخطأ شائع وسؤال تدريبي بالحل.
 
 # مثلثات فيثاغورس المشهورة في القدرات
@@ -9747,7 +9863,7 @@ Qudrati (learnqudrati.com) is a free, independent browser game for practising th
 # قانون نصف قطر الدائرة (نق) في القدرات: ثلاث طرق مع الحل
 
 - الرابط: https://learnqudrati.com/qudrat/rules/radius.html
-- آخر تحديث: 2026-12-21
+- آخر تحديث: 2026-12-24
 - الوصف: قانون نصف قطر الدائرة نق في القدرات: كيف تجده من القطر أو المحيط أو المساحة، مع مثال محلول، وخطأ شائع، وسؤال تدريبي مع الحل خطوة بخطوة.
 
 # قانون نصف قطر الدائرة (نق) في القدرات
@@ -9877,7 +9993,7 @@ Qudrati (learnqudrati.com) is a free, independent browser game for practising th
 # قانون مساحة المستطيل في القدرات: الصيغة ومثال محلول
 
 - الرابط: https://learnqudrati.com/qudrat/rules/rectangle-area.html
-- آخر تحديث: 2026-12-21
+- آخر تحديث: 2026-12-24
 - الوصف: قانون مساحة المستطيل في القدرات: الطول × العرض، مع خطوات الحل، ومثال يجمع المساحة بالمحيط، وخطأ الوحدات الشائع، وسؤال تدريبي مع الحل.
 
 # قانون مساحة المستطيل في القدرات
@@ -10009,7 +10125,7 @@ Qudrati (learnqudrati.com) is a free, independent browser game for practising th
 # قانون قطر المستطيل في القدرات: الصيغة ومثال محلول
 
 - الرابط: https://learnqudrati.com/qudrat/rules/rectangle-diagonal.html
-- آخر تحديث: 2026-12-21
+- آخر تحديث: 2026-12-24
 - الوصف: قانون قطر المستطيل في القدرات: القطر = √(الطول² + العرض²)، مع خطوات الحل، ومثال لإيجاد بُعد مجهول، وخطأ شائع، وسؤال تدريبي مع الحل.
 
 # قانون قطر المستطيل في القدرات
@@ -10259,7 +10375,7 @@ Qudrati (learnqudrati.com) is a free, independent browser game for practising th
 # قانون مساحة القطاع الدائري في القدرات: الصيغة ومثال محلول
 
 - الرابط: https://learnqudrati.com/qudrat/rules/sector-area.html
-- آخر تحديث: 2026-12-21
+- آخر تحديث: 2026-12-24
 - الوصف: قانون مساحة القطاع الدائري (الزاوية ÷ ٣٦٠) × ط نق² في القدرات: خطوات الحل، ومثال محلول، والخطأ في الجزء المظلل، وسؤال تدريبي مع الحل.
 
 # قانون مساحة القطاع الدائري في القدرات
@@ -10383,7 +10499,7 @@ Qudrati (learnqudrati.com) is a free, independent browser game for practising th
 # تبسيط الجذور في القدرات: القانون والخطوات ومثال محلول
 
 - الرابط: https://learnqudrati.com/qudrat/rules/simplify-roots.html
-- آخر تحديث: 2026-12-21
+- آخر تحديث: 2026-12-24
 - الوصف: تبسيط الجذور بالقانون √(أ × ب) = √أ × √ب: كيف تختار المربع الكامل، ومتى ينتهي التبسيط، ومثال محلول، وسؤال تدريبي بأسلوب القدرات مع الحل.
 
 # تبسيط الجذور في القدرات
@@ -10513,7 +10629,7 @@ Qudrati (learnqudrati.com) is a free, independent browser game for practising th
 # مساحة المربع بالقطر في القدرات: القانون ومثال محلول
 
 - الرابط: https://learnqudrati.com/qudrat/rules/square-area-diagonal.html
-- آخر تحديث: 2026-12-21
+- آخر تحديث: 2026-12-24
 - الوصف: مساحة المربع بالقطر في القدرات: المساحة = ١/٢ × القطر²، مع خطوات استعماله، ومثال المربع داخل الدائرة، وخطأ شائع، وسؤال تدريبي مع الحل.
 
 # مساحة المربع بالقطر في القدرات
@@ -10631,7 +10747,7 @@ Qudrati (learnqudrati.com) is a free, independent browser game for practising th
 # قانون مساحة المربع في القدرات: الصيغة ومثال محلول
 
 - الرابط: https://learnqudrati.com/qudrat/rules/square-area.html
-- آخر تحديث: 2026-12-21
+- آخر تحديث: 2026-12-24
 - الوصف: قانون مساحة المربع في القدرات: المساحة = الضلع × الضلع، مع خطوات الحل، ومثال يبدأ من المحيط، وخطأ الوحدات الشائع، وسؤال تدريبي مع الحل.
 
 # قانون مساحة المربع في القدرات
@@ -10765,7 +10881,7 @@ Qudrati (learnqudrati.com) is a free, independent browser game for practising th
 # قانون قطر المربع في القدرات: الصيغة ومثال محلول
 
 - الرابط: https://learnqudrati.com/qudrat/rules/square-diagonal.html
-- آخر تحديث: 2026-12-21
+- آخر تحديث: 2026-12-24
 - الوصف: قانون قطر المربع في القدرات: القطر = الضلع × √٢ والضلع = القطر ÷ √٢، مع خطوات الحل، ومثال يبدأ من المحيط، وخطأ شائع، وسؤال تدريبي بالحل.
 
 # قانون قطر المربع في القدرات
@@ -10889,7 +11005,7 @@ Qudrati (learnqudrati.com) is a free, independent browser game for practising th
 # قانون مربع المجموع في القدرات: الصيغة ومثال محلول
 
 - الرابط: https://learnqudrati.com/qudrat/rules/square-of-sum.html
-- آخر تحديث: 2026-12-21
+- آخر تحديث: 2026-12-24
 - الوصف: قانون مربع المجموع في القدرات لفك المربع الكامل وتربيع الأعداد ذهنياً وإيجاد حاصل الضرب من المجموع، بخطوات قصيرة ومثال محلول وسؤال تدريبي.
 
 # قانون مربع المجموع (فك المربع الكامل) في القدرات
@@ -11013,7 +11129,7 @@ Qudrati (learnqudrati.com) is a free, independent browser game for practising th
 # الجذور التربيعية المشهورة في القدرات: الجدول ومثال محلول
 
 - الرابط: https://learnqudrati.com/qudrat/rules/square-roots-table.html
-- آخر تحديث: 2026-12-21
+- آخر تحديث: 2026-12-24
 - الوصف: جذور المربعات الكاملة من ١ إلى ٢٢٥ وكيف تستعملها في القدرات: جذر الأعداد المنتهية بأصفار، ومعرفة المربع الكامل، ومثال محلول وسؤال تدريبي مع الحل.
 
 # الجذور التربيعية المشهورة في القدرات
@@ -11155,7 +11271,7 @@ Qudrati (learnqudrati.com) is a free, independent browser game for practising th
 # قانون جمع الأعداد من ١ إلى ن في القدرات: الصيغة مع الحل
 
 - الرابط: https://learnqudrati.com/qudrat/rules/sum-1-to-n.html
-- آخر تحديث: 2026-12-21
+- آخر تحديث: 2026-12-24
 - الوصف: قانون جمع الأعداد من ١ إلى ن في القدرات بخطوات قصيرة، ومثال محلول لمجموع ١ إلى ٤٠، وطريقة الجمع من عدد غير ١، وسؤال تدريبي مع الحل.
 
 # قانون جمع الأعداد من ١ إلى ن في القدرات
@@ -11407,7 +11523,7 @@ Qudrati (learnqudrati.com) is a free, independent browser game for practising th
 # المثلث الثلاثيني الستيني ٣٠ – ٦٠ – ٩٠ في القدرات مع الحل
 
 - الرابط: https://learnqudrati.com/qudrat/rules/triangle-30-60.html
-- آخر تحديث: 2026-12-21
+- آخر تحديث: 2026-12-24
 - الوصف: المثلث الثلاثيني الستيني وأضلاعه بنسبة ١ : √٣ : ٢، وكيف تجد الوتر والضلعين من ضلع واحد، مع مثال محلول وخطأ شائع وسؤال تدريبي بأسلوب القدرات.
 
 # المثلث الثلاثيني الستيني (٣٠ – ٦٠ – ٩٠) في القدرات
@@ -11533,7 +11649,7 @@ Qudrati (learnqudrati.com) is a free, independent browser game for practising th
 # قانون مساحة المثلث في القدرات: الصيغة ومثال محلول
 
 - الرابط: https://learnqudrati.com/qudrat/rules/triangle-area.html
-- آخر تحديث: 2026-12-21
+- آخر تحديث: 2026-12-24
 - الوصف: قانون مساحة المثلث في القدرات: كيف تختار القاعدة والارتفاع الصحيحين، مثال محلول على مثلث قائم، الخطأ الشائع، وسؤال تدريبي مع الحل.
 
 # قانون مساحة المثلث في القدرات
@@ -11757,7 +11873,7 @@ Qudrati (learnqudrati.com) is a free, independent browser game for practising th
 # جداول التأسيس للقدرات: الضرب والأسس والجذور والكسور
 
 - الرابط: https://learnqudrati.com/qudrat/tables.html
-- آخر تحديث: 2026-12-21
+- آخر تحديث: 2026-12-24
 - الوصف: جداول التأسيس للقدرات كمي في صفحة: جدول الضرب، والمربعات إلى ٢٥، والمكعبات، والأسس المشهورة، والجذور، والكسور بالعشري والنسبة المئوية، والأعداد الأولية.
 
 # جداول التأسيس للقدرات: الضرب والمربعات والأسس والجذور والكسور
@@ -11940,6 +12056,471 @@ Qudrati (learnqudrati.com) is a free, independent browser game for practising th
 
 ---
 
+# تأسيس القدرات كمي من الصفر مجاناً: خطة ٣٠ يوماً
+
+- الرابط: https://learnqudrati.com/qudrat/tasis.html
+- آخر تحديث: 2026-12-24
+- الوصف: تأسيس القدرات كمي من الصفر مجاناً: اختبار قصير يكشف مستواك، ثم ٢٦ درساً في خمس مراحل بالترتيب، وخطة ٣٠ يوماً، وجداول التأسيس، وأسئلة محلولة.
+
+# تأسيس القدرات كمي من الصفر: دورة تأسيس مجانية خطوة بخطوة
+
+تأسيس القدرات هو أن تبني المهارات التي يقوم عليها القسم الكمي قبل أن تحل أسئلة كثيرة. هذه دورة تأسيس مجانية للكمي من الصفر: ٢٦ درساً مرتّبة في خمس مراحل، فيها ٤٠٣ قوانين و٢٥٥ سؤالاً أصلياً بحلولها، وخطة ٣٠ يوماً، وكلها بلا تسجيل ولا اشتراك.
+
+[حمّل تأسيس القدرات كمي PDF](https://learnqudrati.com/qudrat/tasis.pdf)
+
+هذه الصفحة للقسم الكمي. والقسم الكمي ٤٥٪ من اختبار التخصصات العلمية و٢٥٪ من اختبار التخصصات النظرية، كما في [دليل القسم الكمي](https://learnqudrati.com/qudrat-kami.html) نقلاً عن صفحة الهيئة. ولا يوجد في قدراتي بعد درس مستقل لتفسير البيانات والرسوم البيانية، ولا دروس للقسم اللفظي.
+
+- [اختبر تأسيسك](https://learnqudrati.com/qudrat/tasis.html#check)
+
+- [من أين تبدأ؟](https://learnqudrati.com/qudrat/tasis.html#start)
+
+- [المرحلة ١: الحساب الذي يقوم عليه كل شيء](https://learnqudrati.com/qudrat/tasis.html#stage-1)
+
+- [المرحلة ٢: النسبة والتناسب والنسبة المئوية](https://learnqudrati.com/qudrat/tasis.html#stage-2)
+
+- [المرحلة ٣: الجبر وطرق الحل السريعة](https://learnqudrati.com/qudrat/tasis.html#stage-3)
+
+- [المرحلة ٤: الهندسة](https://learnqudrati.com/qudrat/tasis.html#stage-4)
+
+- [المرحلة ٥: العدّ والإحصاء والأنماط](https://learnqudrati.com/qudrat/tasis.html#stage-5)
+
+- [خطة ٣٠ يوماً](https://learnqudrati.com/qudrat/tasis.html#plan)
+
+- [أهم قوانين التأسيس](https://learnqudrati.com/qudrat/tasis.html#laws)
+
+- [أخطاء تضيّع التأسيس](https://learnqudrati.com/qudrat/tasis.html#mistakes)
+
+- [أسئلة شائعة](https://learnqudrati.com/qudrat/tasis.html#faq)
+
+## اختبر تأسيسك: ١٢ سؤالاً قبل أن تبدأ
+
+أسئلة قصيرة من مراحل التأسيس، كل واحد منها يُحل في أقل من دقيقة بلا آلة حاسبة. اختر جوابك ثم افتح الحل. إذا أخطأت في ثلاثة أسئلة أو أكثر فابدأ من المرحلة الأولى، وإذا أخطأت في سؤال أو اثنين فابدأ بدرس كل سؤال أخطأت فيه ثم اتبع الخطة.
+
+### ١) ٢٥ × ٤٤ = ؟
+
+- أ ١٠٥٠
+
+- ب ١١٠٠
+
+- جـ ١٠٠٠
+
+- د ٩٩٠
+
+**اعرض الحل**
+
+الإجابة الصحيحة: (ب) ١١٠٠
+
+٢٥ × ٤ = ١٠٠، و٤٤ = ٤ × ١١، فالناتج ١٠٠ × ١١ = ١١٠٠ بلا ضرب طويل.
+
+درسه: [جمع وطرح وضرب الأعداد الكبيرة في القدرات](https://learnqudrati.com/qudrat/big-numbers.html)
+
+### ٢) ٨ + ٢ × ٥ − ٦ ÷ ٣ = ؟
+
+- أ ١٤
+
+- ب ٢٠
+
+- جـ ١٢
+
+- د ١٦
+
+**اعرض الحل**
+
+الإجابة الصحيحة: (د) ١٦
+
+الضرب والقسمة قبل الجمع والطرح: ٢ × ٥ = ١٠ و٦ ÷ ٣ = ٢، ثم ٨ + ١٠ − ٢ = ١٦.
+
+درسه: [جمع وطرح وضرب الأعداد الكبيرة في القدرات](https://learnqudrati.com/qudrat/big-numbers.html)
+
+### ٣) ٣/٤ + ٥/٨ = ؟
+
+- أ ١١/٨
+
+- ب ٢/٣
+
+- جـ ١
+
+- د ١٥/٣٢
+
+**اعرض الحل**
+
+الإجابة الصحيحة: (أ) ١١/٨
+
+نوحّد المقامين: ٣/٤ = ٦/٨، ثم ٦/٨ + ٥/٨ = ١١/٨. وجمع البسطين والمقامين (٨/١٢ = ٢/٣) خطأ شائع.
+
+درسه: [الكسور في القدرات](https://learnqudrati.com/qudrat/fractions.html)
+
+### ٤) ٠٫٤ × ٠٫٠٥ = ؟
+
+- أ ٠٫٢
+
+- ب ٠٫٠٠٢
+
+- جـ ٠٫٠٢
+
+- د ٢
+
+**اعرض الحل**
+
+الإجابة الصحيحة: (جـ) ٠٫٠٢
+
+٤ × ٥ = ٢٠، وفي العددين ثلاث خانات عشرية، فالناتج ٠٫٠٢٠ أي ٠٫٠٢.
+
+درسه: [الأعداد العشرية في القدرات](https://learnqudrati.com/qudrat/decimals.html)
+
+### ٥) ٢^٥ × ٢^٣ = ؟
+
+- أ ١٢٨
+
+- ب ٦٤
+
+- جـ ٢٥٦
+
+- د ٥١٢
+
+**اعرض الحل**
+
+الإجابة الصحيحة: (جـ) ٢٥٦
+
+عند ضرب قوتين لهما الأساس نفسه نجمع الأسين: ٢^٥ × ٢^٣ = ٢^٨ = ٢٥٦.
+
+درسه: [الأسس في القدرات وجدول الأسس المشهورة](https://learnqudrati.com/qudrat/exponents.html)
+
+### ٦) √١٤٤ + √٨١ = ؟
+
+- أ ٢١
+
+- ب ١٥
+
+- جـ ١٩
+
+- د ٢٣
+
+**اعرض الحل**
+
+الإجابة الصحيحة: (أ) ٢١
+
+√١٤٤ = ١٢ و√٨١ = ٩، فالمجموع ٢١. وجمع ما تحت الجذرين خطأ: √٢٢٥ = ١٥.
+
+درسه: [الجذور في القدرات وجدول الجذور المشهورة](https://learnqudrati.com/qudrat/square-roots.html)
+
+### ٧) ما المضاعف المشترك الأصغر للعددين ٦ و٨؟
+
+- أ ٤٨
+
+- ب ١٢
+
+- جـ ٢
+
+- د ٢٤
+
+**اعرض الحل**
+
+الإجابة الصحيحة: (د) ٢٤
+
+مضاعفات ٨ هي ٨، ١٦، ٢٤، وأولها يقبل القسمة على ٦ هو ٢٤. أما ٢ فهو القاسم المشترك الأكبر.
+
+درسه: [المضاعف المشترك الأصغر والقاسم المشترك الأكبر في القدرات](https://learnqudrati.com/qudrat/lcm-gcd.html)
+
+### ٨) ١٥٪ من ٢٤٠ = ؟
+
+- أ ٢٤
+
+- ب ٣٦
+
+- جـ ٣٠
+
+- د ٤٨
+
+**اعرض الحل**
+
+الإجابة الصحيحة: (ب) ٣٦
+
+١٠٪ من ٢٤٠ = ٢٤، و٥٪ نصفها ١٢، فالمجموع ٣٦.
+
+درسه: [النسبة والنسبة المئوية في القدرات](https://learnqudrati.com/qudrat/percent.html)
+
+### ٩) عددان النسبة بينهما ٢ : ٣ ومجموعهما ٤٥، فما العدد الأكبر؟
+
+- أ ٢٧
+
+- ب ١٨
+
+- جـ ٣٠
+
+- د ١٥
+
+**اعرض الحل**
+
+الإجابة الصحيحة: (أ) ٢٧
+
+الأجزاء ٢ + ٣ = ٥، والجزء الواحد ٤٥ ÷ ٥ = ٩، فالأكبر ٣ × ٩ = ٢٧ والأصغر ١٨.
+
+درسه: [التناسب الطردي والعكسي في القدرات](https://learnqudrati.com/qudrat/proportion.html)
+
+### ١٠) إذا كان ٣س − ٧ = ١٤ فما قيمة س؟
+
+- أ ٣
+
+- ب ٢١
+
+- جـ ٧
+
+- د ٥
+
+**اعرض الحل**
+
+الإجابة الصحيحة: (جـ) ٧
+
+نضيف ٧ إلى الطرفين: ٣س = ٢١، ثم نقسم على ٣: س = ٧.
+
+درسه: [الفرق بين مربعين والمربع الكامل والمعادلات في القدرات](https://learnqudrati.com/qudrat/equations-squares.html)
+
+### ١١) مستطيل طوله ١٢ سم وعرضه ٥ سم، فما طول قطره؟
+
+- أ ١٧ سم
+
+- ب ١٣ سم
+
+- جـ ٣٤ سم
+
+- د ٦٠ سم
+
+**اعرض الحل**
+
+الإجابة الصحيحة: (ب) ١٣ سم
+
+القطر وتر مثلث قائم ضلعاه ١٢ و٥: ١٢^٢ + ٥^٢ = ١٤٤ + ٢٥ = ١٦٩، و√١٦٩ = ١٣. أما ٣٤ فمحيطه و٦٠ مساحته.
+
+درسه: [قوانين المستطيل في القدرات: المساحة والمحيط والقطر](https://learnqudrati.com/qudrat/rectangle.html)
+
+### ١٢) ما الوسط الحسابي للأعداد ٤، ٧، ١٠، ١٥؟
+
+- أ ٨٫٥
+
+- ب ١٠
+
+- جـ ٣٦
+
+- د ٩
+
+**اعرض الحل**
+
+الإجابة الصحيحة: (د) ٩
+
+المجموع ٤ + ٧ + ١٠ + ١٥ = ٣٦، وعددها ٤، فالوسط ٣٦ ÷ ٤ = ٩. أما ٨٫٥ فهو الوسيط.
+
+درسه: [قانون الوسط الحسابي في القدرات](https://learnqudrati.com/qudrat/arithmetic-mean.html)
+
+اختبار تحديد المستوى في لعبة قدراتي يفعل هذا لكل وحدة: يسألك عن الدروس، ثم يبدأ بك من أول درس تحتاجه — مجاناً وبدون تسجيل.
+
+[ابدأ التدريب مجاناً](https://learnqudrati.com/)
+
+## من أين تبدأ تأسيس القدرات؟
+
+- احفظ [جداول التأسيس](https://learnqudrati.com/qudrat/tables.html) أولاً: جدول الضرب حتى ١٢، ومربعات الأعداد حتى ٢٥، والأسس والكسور المشهورة. هي التي تجعل الحساب في رأسك أسرع من الورقة.
+
+- امشِ على المراحل الخمس بالترتيب، فكل مرحلة تقف على التي قبلها.
+
+- في كل درس اقرأ القانون ومثاله، ثم حل أسئلة الدرس قبل أن تنظر في حلولها.
+
+- اكتب كل خطأ في دفتر، وأعد السؤال بعد يومين: الخطأ الذي لا يعود إليك لا تتعلّم منه.
+
+- في آخر التأسيس تدرّب على [أسئلة المقارنة](https://learnqudrati.com/qudrat/comparisons.html) وعلى [اختبار تجريبي](https://learnqudrati.com/qudrat-mock-test.html) بمؤقّت.
+
+## المرحلة ١: الحساب الذي يقوم عليه كل شيء
+
+هنا تُبنى سرعتك: الضرب في رأسك، وترتيب العمليات، والكسور والأعداد العشرية، والأسس والجذور، وقابلية القسمة. كل مرحلة بعدها تحتاجها، والآلة الحاسبة ممنوعة في الاختبار. ٧ دروس، فيها ١١٠ قوانين.
+
+- [جمع وطرح وضرب الأعداد الكبيرة في القدرات ١٣ قانوناً، و١٠ أسئلة في قدراتي جمع الأعداد المتتالية من ١ إلى س: المجموع = آخر عدد × (آخر عدد + ١) ÷ ٢](https://learnqudrati.com/qudrat/big-numbers.html)
+
+- [الكسور في القدرات ٢٠ قانوناً، و١٠ أسئلة في قدراتي المقارنة بين كسرين (المقص): اضرب كل بسط في مقام الآخر، والناتج للكسر صاحب البسط](https://learnqudrati.com/qudrat/fractions.html)
+
+- [الأعداد العشرية في القدرات ١١ قانوناً، و١٠ أسئلة في قدراتي ضرب الأعداد العشرية: اضرب بلا فواصل، ثم أرجع الفاصلة بعدد أرقام الفواصل كلها](https://learnqudrati.com/qudrat/decimals.html)
+
+- [الأسس في القدرات وجدول الأسس المشهورة ١٨ قانوناً، و١٠ أسئلة في قدراتي جدول الأسس المشهورة: احفظ قوى ٢ و ٣ و ٤ و ٥ الصغيرة](https://learnqudrati.com/qudrat/exponents.html)
+
+- [الجذور في القدرات وجدول الجذور المشهورة ١٦ قانوناً، و١٠ أسئلة في قدراتي الجذور التربيعية المشهورة: جذر العدد هو ما إذا ضُرب في نفسه أعطاه](https://learnqudrati.com/qudrat/square-roots.html)
+
+- [قابلية القسمة والتبسيط في القدرات ٢٥ قانوناً، و١٠ أسئلة في قدراتي قابلية القسمة على ٣: مجموع الأرقام يقبل القسمة على ٣ ← العدد كذلك](https://learnqudrati.com/qudrat/divisibility-simplify.html)
+
+- [المضاعف المشترك الأصغر والقاسم المشترك الأكبر في القدرات ٧ قوانين، و٨ أسئلة في قدراتي تعيين م.م.أ: خذ المشترك بأكبر تكرار، وأضف غير المشترك، ثم اضرب](https://learnqudrati.com/qudrat/lcm-gcd.html)
+
+## المرحلة ٢: النسبة والتناسب والنسبة المئوية
+
+أكثر المسائل اللفظية في الكمي من هنا: النسبة المئوية، والربح والخسارة، والتناسب الطردي والعكسي، والسرعة والمسافة والزمن. وكلها تقف على الكسور التي أتقنتها في المرحلة الأولى. ٤ دروس، فيها ٥١ قانوناً.
+
+- [النسبة والنسبة المئوية في القدرات ١١ قانوناً، و١٠ أسئلة في قدراتي الجزء من الكل: الجزء = النسبة ÷ ١٠٠ × العدد الكلي](https://learnqudrati.com/qudrat/percent.html)
+
+- [قانون الربح والخسارة والخصم في القدرات ١٢ قانوناً، و١٠ أسئلة في قدراتي النسبة المئوية للزيادة: نسبة الزيادة = مقدار الزيادة ÷ السعر الأصلي × ١٠٠](https://learnqudrati.com/qudrat/profit-loss.html)
+
+- [التناسب الطردي والعكسي في القدرات ١١ قانوناً، و١٠ أسئلة في قدراتي التناسب الطردي: المجهول = ضرب العددين المقابلين قطرياً ÷ العدد الثالث](https://learnqudrati.com/qudrat/proportion.html)
+
+- [قانون السرعة والمسافة والزمن في القدرات ١٧ قانوناً، و١٠ أسئلة في قدراتي مثلث فَزَع: المسافة = السرعة × الزمن](https://learnqudrati.com/qudrat/speed-distance-time.html)
+
+## المرحلة ٣: الجبر وطرق الحل السريعة
+
+المعادلة البسيطة والمربع الكامل والفرق بين مربعين، ثم الطرق التي تختصر الوقت: تجربة الخيارات، والتعويض بأرقام سهلة. درسان، فيها ٢٦ قانوناً.
+
+- [الفرق بين مربعين والمربع الكامل والمعادلات في القدرات ١٥ قانوناً، و١٠ أسئلة في قدراتي الفرق بين مربعين: فرق المربعين = الفرق × المجموع](https://learnqudrati.com/qudrat/equations-squares.html)
+
+- [أسرع طرق حل أسئلة القدرات الكمي ١١ قانوناً، و٩ أسئلة في قدراتي تجربة الخيارات — النوع الأول: اكتب معادلة من السؤال ← جرّب الخيارات فيها](https://learnqudrati.com/qudrat/fastest-methods.html)
+
+## المرحلة ٤: الهندسة
+
+الزوايا أولاً لأن المثلث والأشكال الرباعية والدائرة تقوم عليها، ثم المساحات المظللة، ثم المجسمات في آخرها. ٩ دروس، فيها ١٥٧ قانوناً.
+
+- [الزوايا والمضلعات في القدرات ٢٨ قانوناً، و١٠ أسئلة في قدراتي مجموع زوايا المضلّع الداخلية: المجموع = (عدد الأضلاع − ٢) × ١٨٠](https://learnqudrati.com/qudrat/angles-polygons.html)
+
+- [المستقيمات المتوازية والزوايا في القدرات ١٢ قانوناً، و١٠ أسئلة في قدراتي الزوايا في وضع التبادل: زوايا التبادل متساوية، فانقل قياس الزاوية إلى الجانب الآخر كما هو](https://learnqudrati.com/qudrat/parallel-lines.html)
+
+- [قوانين المثلث في القدرات ومثلثات فيثاغورس ٢٠ قانوناً، و١٠ أسئلة في قدراتي فيثاغورس — إيجاد الوتر: الوتر = جذر (مربع الضلع الأول + مربع الضلع الثاني)](https://learnqudrati.com/qudrat/triangle.html)
+
+- [قوانين المستطيل في القدرات: المساحة والمحيط والقطر ١٢ قانوناً، و٩ أسئلة في قدراتي مساحة المستطيل: المساحة = الطول × العرض](https://learnqudrati.com/qudrat/rectangle.html)
+
+- [قوانين المربع في القدرات: المساحة والمحيط والقطر ١٣ قانوناً، و١٠ أسئلة في قدراتي مساحة المربع بالقطر: المساحة = (القطر × القطر) ÷ ٢](https://learnqudrati.com/qudrat/square.html)
+
+- [المعين ومتوازي الأضلاع وشبه المنحرف في القدرات ١٥ قانوناً، و١٠ أسئلة في قدراتي مساحة شبه المنحرف: المساحة = (القاعدة الأولى + القاعدة الثانية) ÷ ٢ × الارتفاع](https://learnqudrati.com/qudrat/quadrilaterals.html)
+
+- [قوانين الدائرة في القدرات ٢٥ قانوناً، و١٠ أسئلة في قدراتي مساحة الدائرة: مساحة الدائرة = ط × نصف القطر × نصف القطر](https://learnqudrati.com/qudrat/circle.html)
+
+- [المساحات المظللة في القدرات ١٢ قانوناً، و١٠ أسئلة في قدراتي قانون المساحة المظللة: المظلل = مساحات معلومة تُجمع أو تُطرح](https://learnqudrati.com/qudrat/shaded-areas.html)
+
+- [حجم المكعب والمجسمات في القدرات ٢٠ قانوناً، و١٠ أسئلة في قدراتي حجم المكعب: الحجم = الحرف × الحرف × الحرف](https://learnqudrati.com/qudrat/solids.html)
+
+## المرحلة ٥: العدّ والإحصاء والأنماط
+
+قوانين تحفظها وتطبّقها مباشرة: المصافحات والمباريات وزاوية الساعة، والاحتمال، والوسط الحسابي، والدوريات والأنماط. ٤ دروس، فيها ٥٩ قانوناً.
+
+- [قوانين هامة في القدرات: المصافحات والمباريات وزاوية الساعة ٢٠ قانوناً، و١٠ أسئلة في قدراتي عدد المصافحات: عدد المصافحات = عدد الأشخاص × (عدد الأشخاص − ١) ÷ ٢](https://learnqudrati.com/qudrat/key-laws.html)
+
+- [الإحصاء والاحتمالات في القدرات ١٥ قانوناً، و١٠ أسئلة في قدراتي الاحتمال: الاحتمال = عدد ما تريده ÷ عدد كل النواتج الممكنة](https://learnqudrati.com/qudrat/probability-statistics.html)
+
+- [قانون الوسط الحسابي في القدرات ١١ قانوناً، و٩ أسئلة في قدراتي الوسط الحسابي: الوسط = مجموع القيم ÷ عدد القيم](https://learnqudrati.com/qudrat/arithmetic-mean.html)
+
+- [الدوريات والأنماط والمتتابعات في القدرات ١٣ قانوناً، و١٠ أسئلة في قدراتي دوري الأيام: اقسم عدد الأيام على ٧ ، وعُدّ الباقي فقط](https://learnqudrati.com/qudrat/patterns-cycles.html)
+
+## خطة تأسيس القدرات كمي في ٣٠ يوماً
+
+ساعة إلى ساعتين في اليوم: اقرأ قوانين درس اليوم وأمثلتها، ثم حل أسئلته، ثم العب الدرس في قدراتي لتثبّته. بعد كل ستة أيام دراسة يوم مراجعة. وإذا كان عندك أسبوعان فقط فاجمع كل يومين من الخطة في يوم.
+
+**خطة تأسيس القدرات كمي في ٣٠ يوماً**
+
+| اليوم | المرحلة | ماذا تذاكر |
+|---|---|---|
+| ١ | الجداول | [جدول الضرب](https://learnqudrati.com/qudrat/tables.html#mult) و[مربعات الأعداد](https://learnqudrati.com/qudrat/tables.html#squares) |
+| ٢ | الجداول | [الأسس](https://learnqudrati.com/qudrat/tables.html#powers) و[الجذور](https://learnqudrati.com/qudrat/tables.html#roots) و[الكسور المشهورة](https://learnqudrati.com/qudrat/tables.html#fractions)، ثم اختبار تحديد المستوى في [لعبة قدراتي](https://learnqudrati.com/) |
+| ٣ | ١ | [جمع الأعداد الكبيرة وضربها](https://learnqudrati.com/qudrat/big-numbers.html) (١٣ قانوناً) |
+| ٤ | ١ | [الكسور](https://learnqudrati.com/qudrat/fractions.html) (٢٠ قانوناً) |
+| ٥ | ١ | [الأعداد العشرية](https://learnqudrati.com/qudrat/decimals.html) (١١ قانوناً) |
+| ٦ | ١ | [الأسس](https://learnqudrati.com/qudrat/exponents.html) (١٨ قانوناً) |
+| ٧ | ١ | [الجذور](https://learnqudrati.com/qudrat/square-roots.html) (١٦ قانوناً) |
+| ٨ | ١ | [قابلية القسمة والتبسيط](https://learnqudrati.com/qudrat/divisibility-simplify.html) (٢٥ قانوناً) |
+| ٩ | مراجعة | مراجعة: أعد حل ما أخطأت فيه في دروس الأيام الماضية، واكتب قوانينها من ذاكرتك |
+| ١٠ | ١ | [المضاعف والقاسم](https://learnqudrati.com/qudrat/lcm-gcd.html) (٧ قوانين) |
+| ١١ | ٢ | [النسبة المئوية](https://learnqudrati.com/qudrat/percent.html) (١١ قانوناً)، ثم [الربح والخسارة](https://learnqudrati.com/qudrat/profit-loss.html) (١٢ قانوناً) |
+| ١٢ | ٢ | [التناسب الطردي والعكسي](https://learnqudrati.com/qudrat/proportion.html) (١١ قانوناً) |
+| ١٣ | ٢ | [السرعة والمسافة والزمن](https://learnqudrati.com/qudrat/speed-distance-time.html) (١٧ قانوناً) |
+| ١٤ | ٣ | [المعادلات والمربع الكامل](https://learnqudrati.com/qudrat/equations-squares.html) (١٥ قانوناً)، ثم [تجربة الخيارات والتعويض](https://learnqudrati.com/qudrat/fastest-methods.html) (١١ قانوناً) |
+| ١٥ | ٤ | [الزوايا والمضلعات](https://learnqudrati.com/qudrat/angles-polygons.html) (٢٨ قانوناً) |
+| ١٦ | مراجعة | مراجعة: أعد حل ما أخطأت فيه في دروس الأيام الماضية، واكتب قوانينها من ذاكرتك |
+| ١٧ | ٤ | [التوازي](https://learnqudrati.com/qudrat/parallel-lines.html) (١٢ قانوناً) |
+| ١٨ | ٤ | [المثلث](https://learnqudrati.com/qudrat/triangle.html) (٢٠ قانوناً) |
+| ١٩ | ٤ | [المستطيل](https://learnqudrati.com/qudrat/rectangle.html) (١٢ قانوناً)، ثم [المربع](https://learnqudrati.com/qudrat/square.html) (١٣ قانوناً) |
+| ٢٠ | ٤ | [المعين ومتوازي الأضلاع وشبه المنحرف](https://learnqudrati.com/qudrat/quadrilaterals.html) (١٥ قانوناً) |
+| ٢١ | ٤ | [الدائرة](https://learnqudrati.com/qudrat/circle.html) (٢٥ قانوناً) |
+| ٢٢ | ٤ | [المساحات المظللة](https://learnqudrati.com/qudrat/shaded-areas.html) (١٢ قانوناً) |
+| ٢٣ | مراجعة | مراجعة: أعد حل ما أخطأت فيه في دروس الأيام الماضية، واكتب قوانينها من ذاكرتك |
+| ٢٤ | ٤ | [المجسمات](https://learnqudrati.com/qudrat/solids.html) (٢٠ قانوناً) |
+| ٢٥ | ٥ | [العد والمصافحات وزاوية الساعة](https://learnqudrati.com/qudrat/key-laws.html) (٢٠ قانوناً) |
+| ٢٦ | ٥ | [الإحصاء والاحتمالات](https://learnqudrati.com/qudrat/probability-statistics.html) (١٥ قانوناً) |
+| ٢٧ | ٥ | [الوسط الحسابي](https://learnqudrati.com/qudrat/arithmetic-mean.html) (١١ قانوناً)، ثم [الدوريات والأنماط](https://learnqudrati.com/qudrat/patterns-cycles.html) (١٣ قانوناً) |
+| ٢٨ | مراجعة | مراجعة شاملة: [أهم القوانين](https://learnqudrati.com/qudrat/top-laws.html) و[ورقة القوانين](https://learnqudrati.com/qudrat/laws.html) |
+| ٢٩ | الاختبار | [أسئلة المقارنة](https://learnqudrati.com/qudrat/comparisons.html): الخيارات الأربعة ومتى تكون المعطيات غير كافية |
+| ٣٠ | الاختبار | [اختبار تجريبي](https://learnqudrati.com/qudrat-mock-test.html) بمؤقّت، ثم راجع كل سؤال أخطأت فيه |
+
+## أهم قوانين التأسيس
+
+هذه أكثر القوانين التي تحتاجها حلول أسئلة قدراتي الأصلية (٢٥٥ سؤالاً)، وهي عدّ لأسئلتنا لا لأسئلة الاختبار الرسمي. الترتيب كاملاً في [أهم قوانين القدرات كمي](https://learnqudrati.com/qudrat/top-laws.html)، والقوانين كلها في [ورقة القوانين](https://learnqudrati.com/qudrat/laws.html).
+
+- [مساحة المربع](https://learnqudrati.com/qudrat/rules/square-area.html): المساحة = الضلع × الضلع (١١ سؤالاً)
+
+- [مساحة المستطيل](https://learnqudrati.com/qudrat/rules/rectangle-area.html): المساحة = الطول × العرض (٨ أسئلة)
+
+- [الجزء من الكل](https://learnqudrati.com/qudrat/rules/percent-of-number.html): الجزء = النسبة ÷ ١٠٠ × العدد الكلي (٦ أسئلة)
+
+- [تعيين م.م.أ](https://learnqudrati.com/qudrat/rules/lcm.html): خذ المشترك بأكبر تكرار، وأضف غير المشترك، ثم اضرب (٦ أسئلة)
+
+- [المجموع والعدد](https://learnqudrati.com/qudrat/arithmetic-mean.html#r-3df315): المجموع = الوسط × العدد ، والعدد = المجموع ÷ الوسط (٥ أسئلة)
+
+- [مساحة الدائرة](https://learnqudrati.com/qudrat/rules/circle-area.html): مساحة الدائرة = ط × نصف القطر × نصف القطر (٥ أسئلة)
+
+- [الاحتمال](https://learnqudrati.com/qudrat/rules/probability.html): الاحتمال = عدد ما تريده ÷ عدد كل النواتج الممكنة (٤ أسئلة)
+
+- [تجربة الخيارات — النوع الأول](https://learnqudrati.com/qudrat/fastest-methods.html#try-the-choices): اكتب معادلة من السؤال ← جرّب الخيارات فيها (٤ أسئلة)
+
+- [استبدال المتغيرات بأرقام](https://learnqudrati.com/qudrat/fastest-methods.html#plug-in-numbers): ضع رقماً مكان الحرف، مع احترام شروط السؤال (٤ أسئلة)
+
+- [تحويلات الزمن](https://learnqudrati.com/qudrat/divisibility-simplify.html#r-907ce7): ساعة ×٦٠← دقيقة ×٦٠← ثانية (٤ أسئلة)
+
+## أخطاء تضيّع التأسيس
+
+- حل أسئلة كثيرة قبل التأسيس: تحفظ أجوبة لا طرقاً، ويضيع منك أول سؤال جديد.
+
+- حفظ القانون بلا مثال: القانون يثبت حين تستعمله في سؤال، لا حين تقرؤه.
+
+- الاعتماد على الآلة الحاسبة في التدريب: لا يُسمح بها في الاختبار، فتدرّب بدونها من أول يوم.
+
+- القفز إلى الهندسة قبل الكسور والنسب: أغلب مسائلها تنتهي بكسر أو نسبة.
+
+- ترك الأخطاء بلا مراجعة: السؤال الذي أخطأت فيه هو أنفع سؤال تعيده.
+
+## أسئلة شائعة عن تأسيس القدرات
+
+**ما هو تأسيس القدرات؟**
+
+هو أن تتعلّم المهارات التي تقوم عليها أسئلة القسم الكمي قبل أن تتدرّب على أسئلة كثيرة: الحساب في رأسك، والكسور والأعداد العشرية، والأسس والجذور، والنسبة والتناسب، والمعادلات، والهندسة، والعدّ والإحصاء.
+
+**كيف أبدأ تأسيس قدرات؟**
+
+ابدأ باختبار التأسيس القصير في هذه الصفحة لتعرف أين تقف، ثم احفظ جداول التأسيس، ثم امشِ على المراحل الخمس بالترتيب: الحساب الذي يقوم عليه كل شيء، النسبة والتناسب والنسبة المئوية، الجبر وطرق الحل السريعة، الهندسة، العدّ والإحصاء والأنماط. ولكل درس صفحة بقوانينه وأمثلته وأسئلته المحلولة.
+
+**هل توجد دورة تأسيس قدرات مجانية؟**
+
+نعم. هذه الصفحة دورة تأسيس مجانية للقسم الكمي: ٢٦ درساً، و٤٠٣ قوانين، و٢٥٥ سؤالاً أصلياً بحلولها، ولعبة قدراتي تقدّمها دروساً قصيرة بلا تسجيل ولا اشتراك. وفي صفحة هيئة تقويم التعليم والتدريب دليل رسمي للاختبار واختبار تجريبي.
+
+**كم يحتاج تأسيس القدرات من وقت؟**
+
+بالخطة في هذه الصفحة ٣٠ يوماً، بساعة إلى ساعتين في اليوم. ومن عنده أساس جيد ينهيه أسرع: اختبار تحديد المستوى في قدراتي يتخطّى به الدروس التي يعرفها.
+
+**هل التأسيس ضروري قبل حل التجميعات؟**
+
+إذا أخطأت في ثلاثة أسئلة أو أكثر من اختبار التأسيس في هذه الصفحة فنعم: الأسئلة الكثيرة تدرّبك على السرعة، والتأسيس يعطيك الطريقة التي تحل بها. ومن أتقن الأساس ينتقل إلى التدريب بأسلوب الاختبار مباشرة.
+
+**ما الفرق بين التأسيس والتجميعات؟**
+
+التأسيس يعلّمك القوانين والمهارات درساً بعد درس، والتجميعات أسئلة يجمعها الطلاب ممن اختبروا قبلهم. وأسئلة قدراتي مكتوبة على أسلوب الاختبار ومستواه، وكل سؤال معه حلّه خطوة بخطوة.
+
+**هل يوجد تأسيس قدرات كمي PDF؟**
+
+نعم. في أعلى هذه الصفحة زر «حمّل تأسيس القدرات كمي PDF»: ملف مجاني فيه المراحل الخمس وخطة ٣٠ يوماً وجدول الضرب والمربعات وأهم قوانين كل درس واختبار التأسيس بأجوبته. وفي صفحة قوانين القدرات كمي ملف آخر فيه ٤٠٣ قوانين مرتّبة بالوحدة والدرس.
+
+**هل يغطي هذا التأسيس القسم اللفظي؟**
+
+لا. قدراتي للقسم الكمي فقط، ولا دروس فيه بعد للتناظر اللفظي وإكمال الجمل والخطأ السياقي واستيعاب المقروء. ولا يوجد فيه بعد درس مستقل لتفسير البيانات والرسوم البيانية.
+
+**هل قدراتي تابع لهيئة تقويم التعليم والتدريب؟**
+
+لا. قدراتي لعبة مستقلة للتدريب على القسم الكمي، غير تابعة للهيئة، وليس «اختبارات قدراتي» التي تقدّمها الهيئة لطلاب الصفوف من الثالث إلى العاشر.
+
+## ابدأ تأسيسك الآن
+
+قدراتي لعبة مجانية: دروس قصيرة بالترتيب، وأسئلة بأسلوب الاختبار، ومراجعة لأخطائك، واختبار تجريبي. بدون تسجيل.
+
+[ابدأ التدريب مجاناً](https://learnqudrati.com/)
+
+---
+
 # شروط الاستخدام
 
 - الرابط: https://learnqudrati.com/terms.html
@@ -12049,7 +12630,7 @@ Qudrati (learnqudrati.com) is a free, independent browser game for practising th
 # جمع وطرح وضرب الأعداد الكبيرة في القدرات
 
 - الرابط: https://learnqudrati.com/qudrat/big-numbers.html
-- آخر تحديث: 2026-12-21
+- آخر تحديث: 2026-12-24
 - الوصف: جمع وطرح وضرب الأعداد الكبيرة في القدرات: جمع الأعداد المتتالية من ١ إلى س — المجموع = آخر عدد × (آخر عدد + ١) ÷ ٢. ١٣ قانوناً و٧ أسئلة محلولة.
 
 الوحدة ١: مهارات وقوانين هامة في القدرات — الدرس ١
@@ -12061,6 +12642,8 @@ Qudrati (learnqudrati.com) is a free, independent browser game for practising th
 في هذه الصفحة ١٣ قانوناً من درس «جمع وطرح وضرب وقسمة الأعداد الكبيرة» في قدراتي، كل قانون تحت عنوانه بصيغته ومتى تستخدمه، ١٠ منها بالشرح والمثال، ثم ٧ أسئلة أصلية بأسلوب الاختبار مع الحل خطوة بخطوة.
 
 هدف الدرس: أن يحسب الطالب المقادير العددية بترتيب العمليات الصحيح، ويجمع الأعداد الكبيرة والمتتالية والزوجية والفردية بالاختصارات بدل الحساب الطويل.
+
+هذا الدرس في [المرحلة ١ من تأسيس القدرات كمي](https://learnqudrati.com/qudrat/tasis.html#stage-1): الحساب الذي يقوم عليه كل شيء.
 
 - [القوانين مع أمثلة](https://learnqudrati.com/qudrat/big-numbers.html#rules)
 
@@ -12517,6 +13100,8 @@ Qudrati (learnqudrati.com) is a free, independent browser game for practising th
 في هذه الصفحة ٢٠ قانوناً من درس «قوانين هامة في القدرات» في قدراتي، كل قانون تحت عنوانه بصيغته ومتى تستخدمه، ١٣ منها بالشرح والمثال، ثم ٧ أسئلة أصلية بأسلوب الاختبار مع الحل خطوة بخطوة.
 
 هدف الدرس: أن يحفظ الطالب قوانين العد الجاهزة (المحصورة، المباريات، المصافحات، الهدايا، الأشكال، العلامات، الزمن المشترك، الزاوية بين العقربين، تساوي الأجور، الزكاة) ويطبقها مباشرة.
+
+هذا الدرس في [المرحلة ٥ من تأسيس القدرات كمي](https://learnqudrati.com/qudrat/tasis.html#stage-5): العدّ والإحصاء والأنماط.
 
 - [القوانين مع أمثلة](https://learnqudrati.com/qudrat/key-laws.html#rules)
 
@@ -13062,7 +13647,7 @@ Qudrati (learnqudrati.com) is a free, independent browser game for practising th
 # الإحصاء والاحتمالات في القدرات — قوانين وأسئلة محلولة
 
 - الرابط: https://learnqudrati.com/qudrat/probability-statistics.html
-- آخر تحديث: 2026-12-21
+- آخر تحديث: 2026-12-24
 - الوصف: الإحصاء والاحتمالات في القدرات: الاحتمال = عدد ما تريده ÷ عدد كل النواتج الممكنة. ١٥ قانوناً بصيغها ومتى تُستخدم، ٩ منها بمثال، و٧ أسئلة محلولة.
 
 الوحدة ١: مهارات وقوانين هامة في القدرات — الدرس ٣
@@ -13074,6 +13659,8 @@ Qudrati (learnqudrati.com) is a free, independent browser game for practising th
 في هذه الصفحة ١٥ قانوناً من درس «الاحتمالات والإحصاء» في قدراتي، كل قانون تحت عنوانه بصيغته ومتى تستخدمه، ٩ منها بالشرح والمثال، ثم ٧ أسئلة أصلية بأسلوب الاختبار مع الحل خطوة بخطوة.
 
 هدف الدرس: أن يحسب الطالب الاحتمال البسيط بضبط فضاء العينة، ويستخدم مبدأ العد والتباديل والتوافيق، ويستخرج الوسط والوسيط والمنوال والمدى.
+
+هذا الدرس في [المرحلة ٥ من تأسيس القدرات كمي](https://learnqudrati.com/qudrat/tasis.html#stage-5): العدّ والإحصاء والأنماط.
 
 - [القوانين مع أمثلة](https://learnqudrati.com/qudrat/probability-statistics.html#rules)
 
@@ -13541,7 +14128,7 @@ Qudrati (learnqudrati.com) is a free, independent browser game for practising th
 # أسرع طرق حل أسئلة القدرات الكمي — قوانين وأمثلة محلولة
 
 - الرابط: https://learnqudrati.com/qudrat/fastest-methods.html
-- آخر تحديث: 2026-12-21
+- آخر تحديث: 2026-12-24
 - الوصف: أسرع طرق حل أسئلة القدرات الكمي: تجربة الخيارات — اكتب معادلة من السؤال ← جرّب الخيارات فيها. ١١ قانوناً بصيغها ومتى تُستخدم، ٩ منها بمثال، و٦ أسئلة محلولة.
 
 الوحدة ١: مهارات وقوانين هامة في القدرات — الدرس ٤
@@ -13553,6 +14140,8 @@ Qudrati (learnqudrati.com) is a free, independent browser game for practising th
 في هذه الصفحة ١١ قانوناً من درس «أسرع الطرق لحل سؤال القدرات» في قدراتي، كل قانون تحت عنوانه بصيغته ومتى تستخدمه، ٩ منها بالشرح والمثال، ثم ٦ أسئلة أصلية بأسلوب الاختبار مع الحل خطوة بخطوة.
 
 هدف الدرس: أن يحل الطالب السؤال من خلال الخيارات والرسم واستبدال المتغيرات بأرقام بدلاً من الحل الجبري الطويل.
+
+هذا الدرس في [المرحلة ٣ من تأسيس القدرات كمي](https://learnqudrati.com/qudrat/tasis.html#stage-3): الجبر وطرق الحل السريعة.
 
 - [القوانين مع أمثلة](https://learnqudrati.com/qudrat/fastest-methods.html#rules)
 
@@ -13946,7 +14535,7 @@ Qudrati (learnqudrati.com) is a free, independent browser game for practising th
 # الدوريات والأنماط والمتتابعات في القدرات
 
 - الرابط: https://learnqudrati.com/qudrat/patterns-cycles.html
-- آخر تحديث: 2026-12-21
+- آخر تحديث: 2026-12-24
 - الوصف: الدوريات والأنماط والمتتابعات في القدرات: دوري الأيام — اقسم عدد الأيام على ٧ ، وعُدّ الباقي فقط. ١٣ قانوناً و٨ أسئلة محلولة.
 
 الوحدة ١: مهارات وقوانين هامة في القدرات — الدرس ٥
@@ -13958,6 +14547,8 @@ Qudrati (learnqudrati.com) is a free, independent browser game for practising th
 في هذه الصفحة ١٣ قانوناً من درس «الدوريات والأنماط» في قدراتي، كل قانون تحت عنوانه بصيغته ومتى تستخدمه، ١٠ منها بالشرح والمثال، ثم ٨ أسئلة أصلية بأسلوب الاختبار مع الحل خطوة بخطوة.
 
 هدف الدرس: أن يحدد الطالب اليوم والساعة وخانة الآحاد باستخدام باقي القسمة الدوري، ويكمل الأنماط العددية والشكلية والمتتابعات الحسابية.
+
+هذا الدرس في [المرحلة ٥ من تأسيس القدرات كمي](https://learnqudrati.com/qudrat/tasis.html#stage-5): العدّ والإحصاء والأنماط.
 
 - [القوانين مع أمثلة](https://learnqudrati.com/qudrat/patterns-cycles.html#rules)
 
@@ -14404,7 +14995,7 @@ Qudrati (learnqudrati.com) is a free, independent browser game for practising th
 # قابلية القسمة والتبسيط في القدرات — قوانين وأسئلة محلولة
 
 - الرابط: https://learnqudrati.com/qudrat/divisibility-simplify.html
-- آخر تحديث: 2026-12-21
+- آخر تحديث: 2026-12-24
 - الوصف: قابلية القسمة والتبسيط في القدرات: قابلية القسمة على ٣ — مجموع الأرقام يقبل القسمة على ٣ ← العدد كذلك. ٢٥ قانوناً و٨ أسئلة محلولة.
 
 الوحدة ١: مهارات وقوانين هامة في القدرات — الدرس ٦
@@ -14416,6 +15007,8 @@ Qudrati (learnqudrati.com) is a free, independent browser game for practising th
 في هذه الصفحة ٢٥ قانوناً من درس «تعلّم التبسيط والاختصارات والقسمة» في قدراتي، كل قانون تحت عنوانه بصيغته ومتى تستخدمه، ١٤ منها بالشرح والمثال، ثم ٨ أسئلة أصلية بأسلوب الاختبار مع الحل خطوة بخطوة.
 
 هدف الدرس: أن يقسم الطالب ويختصر المقادير ذهنياً بسرعة، ويطبّق قواعد قابلية القسمة والعدد الأولي وباقي القسمة وأشهر التحويلات دون آلة حاسبة.
+
+هذا الدرس في [المرحلة ١ من تأسيس القدرات كمي](https://learnqudrati.com/qudrat/tasis.html#stage-1): الحساب الذي يقوم عليه كل شيء.
 
 - [القوانين مع أمثلة](https://learnqudrati.com/qudrat/divisibility-simplify.html#rules)
 
@@ -14953,7 +15546,7 @@ Qudrati (learnqudrati.com) is a free, independent browser game for practising th
 # الفرق بين مربعين والمربع الكامل والمعادلات في القدرات
 
 - الرابط: https://learnqudrati.com/qudrat/equations-squares.html
-- آخر تحديث: 2026-12-21
+- آخر تحديث: 2026-12-24
 - الوصف: الفرق بين مربعين والمربع الكامل والمعادلات في القدرات: فرق المربعين = الفرق × المجموع. ١٥ قانوناً بصيغها ومتى تُستخدم، ١٣ منها بمثال، و٦ أسئلة محلولة.
 
 الوحدة ١: مهارات وقوانين هامة في القدرات — الدرس ٧
@@ -14965,6 +15558,8 @@ Qudrati (learnqudrati.com) is a free, independent browser game for practising th
 في هذه الصفحة ١٥ قانوناً من درس «المعادلات – المربعات الكاملة – الفرق بين مربعين» في قدراتي، كل قانون تحت عنوانه بصيغته ومتى تستخدمه، ١٣ منها بالشرح والمثال، ثم ٦ أسئلة أصلية بأسلوب الاختبار مع الحل خطوة بخطوة.
 
 هدف الدرس: أن يحلّ الطالب معادلات الدرجة الأولى والمتباينات، ويميّز المعادلة من المتطابقة، ويوظّف المربع الكامل والفرق بين مربعين وميل الخط المستقيم في المقارنات والاختصارات.
+
+هذا الدرس في [المرحلة ٣ من تأسيس القدرات كمي](https://learnqudrati.com/qudrat/tasis.html#stage-3): الجبر وطرق الحل السريعة.
 
 **قانون الفرق بين مربعين والمربع الكامل باختصار**
 
@@ -15404,7 +15999,7 @@ Qudrati (learnqudrati.com) is a free, independent browser game for practising th
 # المضاعف المشترك الأصغر والقاسم المشترك الأكبر في القدرات
 
 - الرابط: https://learnqudrati.com/qudrat/lcm-gcd.html
-- آخر تحديث: 2026-12-21
+- آخر تحديث: 2026-12-24
 - الوصف: المضاعف المشترك الأصغر والقاسم المشترك الأكبر في القدرات: تعيين م.م.أ — خذ المشترك بأكبر تكرار، وأضف غير المشترك، ثم اضرب. ٧ قوانين و٦ أسئلة محلولة.
 
 الوحدة ١: مهارات وقوانين هامة في القدرات — الدرس ٨
@@ -15416,6 +16011,8 @@ Qudrati (learnqudrati.com) is a free, independent browser game for practising th
 في هذه الصفحة ٧ قوانين من درس «المضاعف والقاسم» في قدراتي، كل قانون تحت عنوانه بصيغته ومتى تستخدمه، ٧ منها بالشرح والمثال، ثم ٦ أسئلة أصلية بأسلوب الاختبار مع الحل خطوة بخطوة.
 
 هدف الدرس: أن يميّز الطالب متى يستخدم المضاعف المشترك الأصغر ومتى يستخدم القاسم المشترك الأكبر من ألفاظ السؤال، وأن يحسبهما بالتحليل إلى عوامل أولية.
+
+هذا الدرس في [المرحلة ١ من تأسيس القدرات كمي](https://learnqudrati.com/qudrat/tasis.html#stage-1): الحساب الذي يقوم عليه كل شيء.
 
 - [القوانين مع أمثلة](https://learnqudrati.com/qudrat/lcm-gcd.html#rules)
 
@@ -15759,6 +16356,8 @@ Qudrati (learnqudrati.com) is a free, independent browser game for practising th
 في هذه الصفحة ١١ قانوناً من درس «الأعداد العشرية» في قدراتي، كل قانون تحت عنوانه بصيغته ومتى تستخدمه، ١٠ منها بالشرح والمثال، ثم ٧ أسئلة أصلية بأسلوب الاختبار مع الحل خطوة بخطوة.
 
 هدف الدرس: أن يجمع الطالب ويطرح ويضرب ويقسم الأعداد العشرية ذهنياً، ويوازن العلامات العشرية للمقارنة، ويتعامل مع قوى العشرة.
+
+هذا الدرس في [المرحلة ١ من تأسيس القدرات كمي](https://learnqudrati.com/qudrat/tasis.html#stage-1): الحساب الذي يقوم عليه كل شيء.
 
 - [القوانين مع أمثلة](https://learnqudrati.com/qudrat/decimals.html#rules)
 
@@ -16167,7 +16766,7 @@ Qudrati (learnqudrati.com) is a free, independent browser game for practising th
 # الكسور في القدرات — قوانين وأسئلة محلولة
 
 - الرابط: https://learnqudrati.com/qudrat/fractions.html
-- آخر تحديث: 2026-12-21
+- آخر تحديث: 2026-12-24
 - الوصف: الكسور في القدرات: المقارنة بين كسرين (المقص) — اضرب كل بسط في مقام الآخر، والناتج للكسر صاحب البسط. ٢٠ قانوناً و٦ أسئلة محلولة.
 
 الوحدة ٢: أساسيات القدرات — الدرس ٢
@@ -16179,6 +16778,8 @@ Qudrati (learnqudrati.com) is a free, independent browser game for practising th
 في هذه الصفحة ٢٠ قانوناً من درس «الكسور» في قدراتي، كل قانون تحت عنوانه بصيغته ومتى تستخدمه، ١٣ منها بالشرح والمثال، ثم ٦ أسئلة أصلية بأسلوب الاختبار مع الحل خطوة بخطوة.
 
 هدف الدرس: أن يتقن الطالب العمليات الأربع على الكسور، والمقارنة بينها بطريقة المقص، وخصائص الأعداد المحصورة بين صفر و١، وحلّ المعادلات والمسائل اللفظية التي تحتوي كسوراً.
+
+هذا الدرس في [المرحلة ١ من تأسيس القدرات كمي](https://learnqudrati.com/qudrat/tasis.html#stage-1): الحساب الذي يقوم عليه كل شيء.
 
 - [القوانين مع أمثلة](https://learnqudrati.com/qudrat/fractions.html#rules)
 
@@ -16626,7 +17227,7 @@ Qudrati (learnqudrati.com) is a free, independent browser game for practising th
 # الجذور في القدرات وجدول الجذور المشهورة
 
 - الرابط: https://learnqudrati.com/qudrat/square-roots.html
-- آخر تحديث: 2026-12-21
+- آخر تحديث: 2026-12-24
 - الوصف: الجذور في القدرات وجدول الجذور المشهورة: الجذور التربيعية المشهورة — √١٤٤ = ١٢، √١٦٩ = ١٣، √١٩٦ = ١٤، √٢٢٥ = ١٥. ١٦ قانوناً و٧ أسئلة محلولة.
 
 الوحدة ٢: أساسيات القدرات — الدرس ٣
@@ -16638,6 +17239,8 @@ Qudrati (learnqudrati.com) is a free, independent browser game for practising th
 في هذه الصفحة ١٦ قانوناً من درس «الجذور» في قدراتي، كل قانون تحت عنوانه بصيغته ومتى تستخدمه، ١٢ منها بالشرح والمثال، ثم ٧ أسئلة أصلية بأسلوب الاختبار مع الحل خطوة بخطوة.
 
 هدف الدرس: أن يبسّط الطالب الجذور ويجمعها ويضربها ويقسمها، ويحسب جذر العدد العشري والجذر النوني، ويحل المعادلات التي تحتوي جذوراً، ويقارن بين مقادير جذرية بسرعة.
+
+هذا الدرس في [المرحلة ١ من تأسيس القدرات كمي](https://learnqudrati.com/qudrat/tasis.html#stage-1): الحساب الذي يقوم عليه كل شيء.
 
 - [القوانين مع أمثلة](https://learnqudrati.com/qudrat/square-roots.html#rules)
 
@@ -17145,7 +17748,7 @@ Qudrati (learnqudrati.com) is a free, independent browser game for practising th
 # الأسس في القدرات وجدول الأسس المشهورة — قوانين وأسئلة محلولة
 
 - الرابط: https://learnqudrati.com/qudrat/exponents.html
-- آخر تحديث: 2026-12-21
+- آخر تحديث: 2026-12-24
 - الوصف: الأسس في القدرات وجدول الأسس المشهورة: احفظ قوى ٢ و ٣ و ٤ و ٥ الصغيرة. ١٨ قانوناً بصيغها ومتى تُستخدم، ١٢ منها بمثال، و٧ أسئلة محلولة.
 
 الوحدة ٢: أساسيات القدرات — الدرس ٤
@@ -17157,6 +17760,8 @@ Qudrati (learnqudrati.com) is a free, independent browser game for practising th
 في هذه الصفحة ١٨ قانوناً من درس «الأسس» في قدراتي، كل قانون تحت عنوانه بصيغته ومتى تستخدمه، ١٢ منها بالشرح والمثال، ثم ٧ أسئلة أصلية بأسلوب الاختبار مع الحل خطوة بخطوة.
 
 هدف الدرس: أن يتقن الطالب قوانين الأسس (ضرباً وقسمة وجمعاً وطرحاً)، ويحل المعادلات الأسية بطرقها الأربع، ويتعامل مع الأس السالب والزوجي والفردي، ويقارن بين أسس كبيرة بتوحيد الأساسات.
+
+هذا الدرس في [المرحلة ١ من تأسيس القدرات كمي](https://learnqudrati.com/qudrat/tasis.html#stage-1): الحساب الذي يقوم عليه كل شيء.
 
 - [القوانين مع أمثلة](https://learnqudrati.com/qudrat/exponents.html#rules)
 
@@ -17655,7 +18260,7 @@ Qudrati (learnqudrati.com) is a free, independent browser game for practising th
 # قانون السرعة والمسافة والزمن في القدرات
 
 - الرابط: https://learnqudrati.com/qudrat/speed-distance-time.html
-- آخر تحديث: 2026-12-21
+- آخر تحديث: 2026-12-24
 - الوصف: قانون السرعة والمسافة والزمن في القدرات: مثلث فَزَع — المسافة = السرعة × الزمن. ١٧ قانوناً بصيغها ومتى تُستخدم، ١٤ منها بمثال، و٨ أسئلة محلولة.
 
 الوحدة ٢: أساسيات القدرات — الدرس ٥
@@ -17667,6 +18272,8 @@ Qudrati (learnqudrati.com) is a free, independent browser game for practising th
 في هذه الصفحة ١٧ قانوناً من درس «السرعة والمسافة والزمن» في قدراتي، كل قانون تحت عنوانه بصيغته ومتى تستخدمه، ١٤ منها بالشرح والمثال، ثم ٨ أسئلة أصلية بأسلوب الاختبار مع الحل خطوة بخطوة.
 
 هدف الدرس: أن يربط الطالب بين السرعة والمسافة والزمن مع التحويل بين الوحدات، ويحل مسائل الحركة في نفس الاتجاه وعكسه، وزمن اللحاق، والسرعة المتوسطة، ومسافة العجلة الدوّارة.
+
+هذا الدرس في [المرحلة ٢ من تأسيس القدرات كمي](https://learnqudrati.com/qudrat/tasis.html#stage-2): النسبة والتناسب والنسبة المئوية.
 
 **قانون السرعة وقانون المسافة وقانون الزمن باختصار**
 
@@ -18199,7 +18806,7 @@ Qudrati (learnqudrati.com) is a free, independent browser game for practising th
 # النسبة والنسبة المئوية في القدرات — قوانين وأسئلة محلولة
 
 - الرابط: https://learnqudrati.com/qudrat/percent.html
-- آخر تحديث: 2026-12-21
+- آخر تحديث: 2026-12-24
 - الوصف: النسبة والنسبة المئوية في القدرات: الجزء من الكل — الجزء = النسبة ÷ ١٠٠ × العدد الكلي. ١١ قانوناً بصيغها ومتى تُستخدم، ١٠ منها بمثال، و٦ أسئلة محلولة.
 
 الوحدة ٣: النسب والنسبة المئوية — الدرس ١
@@ -18211,6 +18818,8 @@ Qudrati (learnqudrati.com) is a free, independent browser game for practising th
 في هذه الصفحة ١١ قانوناً من درس «النسبة والنسبة المئوية» في قدراتي، كل قانون تحت عنوانه بصيغته ومتى تستخدمه، ١٠ منها بالشرح والمثال، ثم ٦ أسئلة أصلية بأسلوب الاختبار مع الحل خطوة بخطوة.
 
 هدف الدرس: أن يحسب الطالب النسبة والنسبة المئوية بين كميتين، ويستخرج الجزء من الكل والكل من الجزء، ويوظّف النسب المشهورة وخاصية التبادل لاختصار الحل.
+
+هذا الدرس في [المرحلة ٢ من تأسيس القدرات كمي](https://learnqudrati.com/qudrat/tasis.html#stage-2): النسبة والتناسب والنسبة المئوية.
 
 - [القوانين مع أمثلة](https://learnqudrati.com/qudrat/percent.html#rules)
 
@@ -18593,7 +19202,7 @@ Qudrati (learnqudrati.com) is a free, independent browser game for practising th
 # قانون الربح والخسارة والخصم في القدرات — شرح وأسئلة محلولة
 
 - الرابط: https://learnqudrati.com/qudrat/profit-loss.html
-- آخر تحديث: 2026-12-21
+- آخر تحديث: 2026-12-24
 - الوصف: قانون الربح والخسارة والخصم في القدرات: النسبة المئوية للزيادة — نسبة الزيادة = مقدار الزيادة ÷ السعر الأصلي × ١٠٠. ١٢ قانوناً و٧ أسئلة محلولة.
 
 الوحدة ٣: النسب والنسبة المئوية — الدرس ٢
@@ -18605,6 +19214,8 @@ Qudrati (learnqudrati.com) is a free, independent browser game for practising th
 في هذه الصفحة ١٢ قانوناً من درس «المكسب والخسارة والسعر الأصلي» في قدراتي، كل قانون تحت عنوانه بصيغته ومتى تستخدمه، ١١ منها بالشرح والمثال، ثم ٧ أسئلة أصلية بأسلوب الاختبار مع الحل خطوة بخطوة.
 
 هدف الدرس: أن يحسب الطالب النسبة المئوية للزيادة والنقص، ويستخرج السعر الأصلي من سعر البيع بالضرب التبادلي، ويطبّق قوانين الربح المركب والتخفيض المركب.
+
+هذا الدرس في [المرحلة ٢ من تأسيس القدرات كمي](https://learnqudrati.com/qudrat/tasis.html#stage-2): النسبة والتناسب والنسبة المئوية.
 
 - [القوانين مع أمثلة](https://learnqudrati.com/qudrat/profit-loss.html#rules)
 
@@ -19042,7 +19653,7 @@ Qudrati (learnqudrati.com) is a free, independent browser game for practising th
 # التناسب الطردي والعكسي في القدرات — قوانين وأسئلة محلولة
 
 - الرابط: https://learnqudrati.com/qudrat/proportion.html
-- آخر تحديث: 2026-12-21
+- آخر تحديث: 2026-12-24
 - الوصف: التناسب الطردي والعكسي في القدرات: المجهول = ضرب العددين المقابلين قطرياً ÷ العدد الثالث. ١١ قانوناً بصيغها ومتى تُستخدم، ٩ منها بمثال، و٧ أسئلة محلولة.
 
 الوحدة ٣: النسب والنسبة المئوية — الدرس ٣
@@ -19054,6 +19665,8 @@ Qudrati (learnqudrati.com) is a free, independent browser game for practising th
 في هذه الصفحة ١١ قانوناً من درس «التناسب الطردي والعكسي والضرب التبادلي» في قدراتي، كل قانون تحت عنوانه بصيغته ومتى تستخدمه، ٩ منها بالشرح والمثال، ثم ٧ أسئلة أصلية بأسلوب الاختبار مع الحل خطوة بخطوة.
 
 هدف الدرس: أن يميّز الطالب بين التناسب الطردي والعكسي، ويحلّ مسائل التحويلات والضرب التبادلي وأجزاء النسب بسرعة ودقّة.
+
+هذا الدرس في [المرحلة ٢ من تأسيس القدرات كمي](https://learnqudrati.com/qudrat/tasis.html#stage-2): النسبة والتناسب والنسبة المئوية.
 
 - [القوانين مع أمثلة](https://learnqudrati.com/qudrat/proportion.html#rules)
 
@@ -19467,7 +20080,7 @@ Qudrati (learnqudrati.com) is a free, independent browser game for practising th
 # قانون الوسط الحسابي في القدرات — شرح وأسئلة محلولة
 
 - الرابط: https://learnqudrati.com/qudrat/arithmetic-mean.html
-- آخر تحديث: 2026-12-21
+- آخر تحديث: 2026-12-24
 - الوصف: قانون الوسط الحسابي في القدرات: الوسط = مجموع القيم ÷ عدد القيم. ١١ قانوناً بصيغها ومتى تُستخدم، ٨ منها بمثال، و٦ أسئلة محلولة.
 
 الوحدة ٣: النسب والنسبة المئوية — الدرس ٤
@@ -19479,6 +20092,8 @@ Qudrati (learnqudrati.com) is a free, independent browser game for practising th
 في هذه الصفحة ١١ قانوناً من درس «الوسط الحسابي» في قدراتي، كل قانون تحت عنوانه بصيغته ومتى تستخدمه، ٨ منها بالشرح والمثال، ثم ٦ أسئلة أصلية بأسلوب الاختبار مع الحل خطوة بخطوة.
 
 هدف الدرس: أن يحسب الطالب الوسط الحسابي والمجموع والعدد، ويتعامل مع تغيّر البيانات بالزيادة أو النقص أو بالحذف والإضافة.
+
+هذا الدرس في [المرحلة ٥ من تأسيس القدرات كمي](https://learnqudrati.com/qudrat/tasis.html#stage-5): العدّ والإحصاء والأنماط.
 
 - [القوانين مع أمثلة](https://learnqudrati.com/qudrat/arithmetic-mean.html#rules)
 
@@ -19836,7 +20451,7 @@ Qudrati (learnqudrati.com) is a free, independent browser game for practising th
 # الزوايا والمضلعات في القدرات — قوانين وأسئلة محلولة
 
 - الرابط: https://learnqudrati.com/qudrat/angles-polygons.html
-- آخر تحديث: 2026-12-21
+- آخر تحديث: 2026-12-24
 - الوصف: الزوايا والمضلعات في القدرات: مجموع زوايا المضلّع الداخلية — المجموع = (عدد الأضلاع − ٢) × ١٨٠. ٢٨ قانوناً و٧ أسئلة محلولة.
 
 الوحدة ٤: الهندسة — الدرس ١
@@ -19848,6 +20463,8 @@ Qudrati (learnqudrati.com) is a free, independent browser game for practising th
 في هذه الصفحة ٢٨ قانوناً من درس «الزوايا والمضلّعات» في قدراتي، كل قانون تحت عنوانه بصيغته ومتى تستخدمه، ١١ منها بالشرح والمثال، ثم ٧ أسئلة أصلية بأسلوب الاختبار مع الحل خطوة بخطوة.
 
 هدف الدرس: أن يتقن الطالب قوانين الزوايا (المتتامة، المتكاملة، الخارجية، المركزية، المحيطية) وقوانين المضلّعات ونظريات المثلث الأساسية.
+
+هذا الدرس في [المرحلة ٤ من تأسيس القدرات كمي](https://learnqudrati.com/qudrat/tasis.html#stage-4): الهندسة.
 
 - [القوانين مع أمثلة](https://learnqudrati.com/qudrat/angles-polygons.html#rules)
 
@@ -20366,7 +20983,7 @@ Qudrati (learnqudrati.com) is a free, independent browser game for practising th
 # قوانين المثلث في القدرات ومثلثات فيثاغورس
 
 - الرابط: https://learnqudrati.com/qudrat/triangle.html
-- آخر تحديث: 2026-12-21
+- آخر تحديث: 2026-12-24
 - الوصف: قانون فيثاغورس — إيجاد الوتر في القدرات: الوتر = √(أ² + ب²). ٢٠ قانوناً بصيغها ومتى تُستخدم، ١٢ منها بمثال، و٧ أسئلة محلولة.
 
 الوحدة ٤: الهندسة — الدرس ٢
@@ -20378,6 +20995,8 @@ Qudrati (learnqudrati.com) is a free, independent browser game for practising th
 في هذه الصفحة ٢٠ قانوناً من درس «المثلث» في قدراتي، كل قانون تحت عنوانه بصيغته ومتى تستخدمه، ١٢ منها بالشرح والمثال، ثم ٧ أسئلة أصلية بأسلوب الاختبار مع الحل خطوة بخطوة.
 
 هدف الدرس: أن يتقن الطالب متباينة المثلث ونظرية فيثاغورس والمثلثين ٣٠–٦٠ و ٤٥–٤٥، والتطابق والتشابه، ومساحة المثلث ومحيطه.
+
+هذا الدرس في [المرحلة ٤ من تأسيس القدرات كمي](https://learnqudrati.com/qudrat/tasis.html#stage-4): الهندسة.
 
 - [القوانين مع أمثلة](https://learnqudrati.com/qudrat/triangle.html#rules)
 
@@ -20893,7 +21512,7 @@ Qudrati (learnqudrati.com) is a free, independent browser game for practising th
 # قوانين المستطيل في القدرات: المساحة والمحيط والقطر
 
 - الرابط: https://learnqudrati.com/qudrat/rectangle.html
-- آخر تحديث: 2026-12-21
+- آخر تحديث: 2026-12-24
 - الوصف: قانون مساحة المستطيل في القدرات: المساحة = الطول × العرض. ١٢ قانوناً بصيغها ومتى تُستخدم، ٩ منها بمثال، و٦ أسئلة محلولة.
 
 الوحدة ٤: الهندسة — الدرس ٣
@@ -20905,6 +21524,8 @@ Qudrati (learnqudrati.com) is a free, independent browser game for practising th
 في هذه الصفحة ١٢ قانوناً من درس «المستطيل» في قدراتي، كل قانون تحت عنوانه بصيغته ومتى تستخدمه، ٩ منها بالشرح والمثال، ثم ٦ أسئلة أصلية بأسلوب الاختبار مع الحل خطوة بخطوة.
 
 هدف الدرس: أن يتقن الطالب مساحة المستطيل ومحيطه وقطره وخواصّه، ويحلّ مسائل الأشكال المركّبة والمساحات المظلّلة.
+
+هذا الدرس في [المرحلة ٤ من تأسيس القدرات كمي](https://learnqudrati.com/qudrat/tasis.html#stage-4): الهندسة.
 
 - [القوانين مع أمثلة](https://learnqudrati.com/qudrat/rectangle.html#rules)
 
@@ -21305,7 +21926,7 @@ Qudrati (learnqudrati.com) is a free, independent browser game for practising th
 # قوانين المربع في القدرات: المساحة والمحيط والقطر
 
 - الرابط: https://learnqudrati.com/qudrat/square.html
-- آخر تحديث: 2026-12-21
+- آخر تحديث: 2026-12-24
 - الوصف: قانون مساحة المربع بالقطر في القدرات: مساحة المربع = ١/٢ × (طول القطر)². ١٣ قانوناً بصيغها ومتى تُستخدم، ١٠ منها بمثال، و٦ أسئلة محلولة.
 
 الوحدة ٤: الهندسة — الدرس ٤
@@ -21317,6 +21938,8 @@ Qudrati (learnqudrati.com) is a free, independent browser game for practising th
 في هذه الصفحة ١٣ قانوناً من درس «المربع» في قدراتي، كل قانون تحت عنوانه بصيغته ومتى تستخدمه، ١٠ منها بالشرح والمثال، ثم ٦ أسئلة أصلية بأسلوب الاختبار مع الحل خطوة بخطوة.
 
 هدف الدرس: أن يحسب الطالب مساحة المربع ومحيطه وقطره، ويوظّف خواص القطرين، ويتعامل مع الأشكال المركّبة من مربعات متطابقة ومع المثلث المرسوم داخل الرباعي.
+
+هذا الدرس في [المرحلة ٤ من تأسيس القدرات كمي](https://learnqudrati.com/qudrat/tasis.html#stage-4): الهندسة.
 
 **قوانين المربع باختصار**
 
@@ -21774,6 +22397,8 @@ Qudrati (learnqudrati.com) is a free, independent browser game for practising th
 في هذه الصفحة ١٥ قانوناً من درس «المعين و المتوازي و شبه المنحرف» في قدراتي، كل قانون تحت عنوانه بصيغته ومتى تستخدمه، ١٣ منها بالشرح والمثال، ثم ٨ أسئلة أصلية بأسلوب الاختبار مع الحل خطوة بخطوة.
 
 هدف الدرس: أن يحسب الطالب مساحات ومحيطات المعين ومتوازي الأضلاع وشبه المنحرف، ويستخدم خواص أقطارها وزواياها وخواص الطائرة الورقية.
+
+هذا الدرس في [المرحلة ٤ من تأسيس القدرات كمي](https://learnqudrati.com/qudrat/tasis.html#stage-4): الهندسة.
 
 - [القوانين مع أمثلة](https://learnqudrati.com/qudrat/quadrilaterals.html#rules)
 
@@ -22267,7 +22892,7 @@ Qudrati (learnqudrati.com) is a free, independent browser game for practising th
 # المساحات المظللة في القدرات — قوانين وأسئلة محلولة
 
 - الرابط: https://learnqudrati.com/qudrat/shaded-areas.html
-- آخر تحديث: 2026-12-21
+- آخر تحديث: 2026-12-24
 - الوصف: المساحات المظللة في القدرات: قانون المساحة المظللة، مربع المنتصفات. ١٢ قانوناً بصيغها ومتى تُستخدم، ١٠ منها بمثال، و٨ أسئلة محلولة.
 
 الوحدة ٤: الهندسة — الدرس ٦
@@ -22279,6 +22904,8 @@ Qudrati (learnqudrati.com) is a free, independent browser game for practising th
 في هذه الصفحة ١٢ قانوناً من درس «المساحات المظللة» في قدراتي، كل قانون تحت عنوانه بصيغته ومتى تستخدمه، ١٠ منها بالشرح والمثال، ثم ٨ أسئلة أصلية بأسلوب الاختبار مع الحل خطوة بخطوة.
 
 هدف الدرس: أن يوجد الطالب مساحة أي جزء مظلل بتفكيك الشكل إلى أشكال معلومة القوانين، ثم الجمع أو الطرح أو استخدام نسبة الأجزاء المتطابقة.
+
+هذا الدرس في [المرحلة ٤ من تأسيس القدرات كمي](https://learnqudrati.com/qudrat/tasis.html#stage-4): الهندسة.
 
 - [القوانين مع أمثلة](https://learnqudrati.com/qudrat/shaded-areas.html#rules)
 
@@ -22705,7 +23332,7 @@ Qudrati (learnqudrati.com) is a free, independent browser game for practising th
 # قوانين الدائرة في القدرات — شرح وأسئلة محلولة
 
 - الرابط: https://learnqudrati.com/qudrat/circle.html
-- آخر تحديث: 2026-12-21
+- آخر تحديث: 2026-12-24
 - الوصف: قوانين الدائرة في القدرات: مساحة الدائرة = ط × نصف القطر × نصف القطر. ٢٥ قانوناً بصيغها ومتى تُستخدم، ١٣ منها بمثال، و٨ أسئلة محلولة.
 
 الوحدة ٤: الهندسة — الدرس ٧
@@ -22717,6 +23344,8 @@ Qudrati (learnqudrati.com) is a free, independent browser game for practising th
 في هذه الصفحة ٢٥ قانوناً من درس «الدائرة» في قدراتي، كل قانون تحت عنوانه بصيغته ومتى تستخدمه، ١٣ منها بالشرح والمثال، ثم ٨ أسئلة أصلية بأسلوب الاختبار مع الحل خطوة بخطوة.
 
 هدف الدرس: أن يتقن الطالب قوانين محيط الدائرة ومساحتها والقطاع والقوس والحلقة، والأشكال المرسومة داخل الدائرة أو حولها، وقواعد الدوائر المتماسة، ومعادلة الدائرة، وقاعدة «الخارجي هو الأكبر».
+
+هذا الدرس في [المرحلة ٤ من تأسيس القدرات كمي](https://learnqudrati.com/qudrat/tasis.html#stage-4): الهندسة.
 
 **قوانين الدائرة ونصف القطر باختصار**
 
@@ -23296,7 +23925,7 @@ Qudrati (learnqudrati.com) is a free, independent browser game for practising th
 # المستقيمات المتوازية والزوايا في القدرات
 
 - الرابط: https://learnqudrati.com/qudrat/parallel-lines.html
-- آخر تحديث: 2026-12-21
+- آخر تحديث: 2026-12-24
 - الوصف: المستقيمات المتوازية والزوايا في القدرات. ١٢ قانوناً بصيغها ومتى تُستخدم، ١١ منها بمثال، و٧ أسئلة محلولة.
 
 الوحدة ٤: الهندسة — الدرس ٨
@@ -23308,6 +23937,8 @@ Qudrati (learnqudrati.com) is a free, independent browser game for practising th
 في هذه الصفحة ١٢ قانوناً من درس «التوازي» في قدراتي، كل قانون تحت عنوانه بصيغته ومتى تستخدمه، ١١ منها بالشرح والمثال، ثم ٧ أسئلة أصلية بأسلوب الاختبار مع الحل خطوة بخطوة.
 
 هدف الدرس: أن يوجد الطالب قياسات الزوايا الناتجة عن قطع مستقيم لمستقيمين متوازيين (تبادل، تناظر، تحالف)، ويطبّق قاعدة القاطع المكسور (التوازي بحرف M).
+
+هذا الدرس في [المرحلة ٤ من تأسيس القدرات كمي](https://learnqudrati.com/qudrat/tasis.html#stage-4): الهندسة.
 
 - [القوانين مع أمثلة](https://learnqudrati.com/qudrat/parallel-lines.html#rules)
 
@@ -23735,7 +24366,7 @@ Qudrati (learnqudrati.com) is a free, independent browser game for practising th
 # حجم المكعب والمجسمات في القدرات — قوانين وأسئلة محلولة
 
 - الرابط: https://learnqudrati.com/qudrat/solids.html
-- آخر تحديث: 2026-12-21
+- آخر تحديث: 2026-12-24
 - الوصف: حجم المكعب والمجسمات في القدرات: الحجم = الحرف × الحرف × الحرف. ٢٠ قانوناً بصيغها ومتى تُستخدم، ١١ منها بمثال، و٨ أسئلة محلولة.
 
 الوحدة ٤: الهندسة — الدرس ٩
@@ -23747,6 +24378,8 @@ Qudrati (learnqudrati.com) is a free, independent browser game for practising th
 في هذه الصفحة ٢٠ قانوناً من درس «الأشكال ثلاثية الأبعاد» في قدراتي، كل قانون تحت عنوانه بصيغته ومتى تستخدمه، ١١ منها بالشرح والمثال، ثم ٨ أسئلة أصلية بأسلوب الاختبار مع الحل خطوة بخطوة.
 
 هدف الدرس: أن يحسب الطالب حجوم ومساحات متوازي المستطيلات والمكعب والأسطوانة، ويحوّل بين الوحدات (م^٣ / لتر / سم^٣)، ويحلّ مسائل الملء والتفريغ وعدد المكعبات.
+
+هذا الدرس في [المرحلة ٤ من تأسيس القدرات كمي](https://learnqudrati.com/qudrat/tasis.html#stage-4): الهندسة.
 
 - [القوانين مع أمثلة](https://learnqudrati.com/qudrat/solids.html#rules)
 
