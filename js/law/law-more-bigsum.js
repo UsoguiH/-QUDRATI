@@ -8,8 +8,20 @@
   /* «ترتيب العمليات»: its example and the four steps that work it, shared by the proof and by a step tapped under it */
   const OPS_EX = ['١٠', '−', '(', '١', '+', '٢', ')', '²', '÷', '٣'];
   const OPS_ST = [[2, 7, '٣', 'القوس أول: ١ + ٢ = ٣'], [2, 4, '٩', 'بعده الأس: ٣² = ٩'], [2, 5, '٣', 'بعدها القسمة: ٩ ÷ ٣ = ٣'], [0, 3, '٧', 'وآخر شي الطرح: ١٠ − ٣ = ٧']];
+  /* the proof's beats: the example rising, each step lit before it is worked, and its number held after; a little slower since
+     2026-12-21 (the user: «even explanation after that make it little bit slower»; they were 700, 900, 700 and 760) */
+  const OPS_T = { rise: 820, look: 1100, tap: 850, hold: 940 };
   const opsTok = t => `<span class="${t === '²' ? 'sup' : /[−+÷()]/.test(t) ? 'o' : ''}">${C.fx(t)}</span>`;
   const S = 'green';
+  /* the answer ٧, in the drawing and in its row of the card, plays the typed answer's jump, the steps' last value's (app.js typedFx
+     "tile": the squash, the slab in the air, the band, two sparkles; the user, 2026-12-21: «its animation like the inline animation
+     you create yesterday»); without the app it pulses as before */
+  const ansJump = el => { const f = window.__QI && window.__QI.typedFx; if (typeof f === 'function') { try { f(el, 'tile'); return; } catch (e) {} } pulse(el); };
+  /* both ٧ jump together and the answer's sound lands with them: correct.mp3 opens on 205ms of silence and its second note is 333ms
+     in, the word tile's jump (AD_JUMP, 650ms) lands 450ms in, so the sound starts 117ms into the jump and its second note meets the
+     landing, as the lesson's answer card has its second note on its own landing; the buzz is the landing too (the user, 2026-12-21:
+     «the sounds animation make it louder little bit and match the movment»: it started with the jump, quieter, at .34) */
+  const ANS_SND = 117, ANS_LAND = 450, ANS_VOL = .5;
 
   const rules = [
     /* a rule said as a sentence, not «name = …» (the user, 2026-11-08: «make the law say دور الازواج اللي مجموعها ١٠ ١٠٠ ١٠٠٠») */
@@ -98,23 +110,23 @@
         <div class="ex-st">${['القوس', 'الأس', '× ÷', '+ −'].map(t => `<span>${t}</span>`).join('<i>←</i>')}</div></div>`,
       async run(st, c) {
         const ex = $(st, '.ex'), stp = $$(st, '.ex-st span');
-        H.rise($$(st, '.ex span'), 0, 45); await c.wait(700);
+        H.rise($$(st, '.ex span'), 0, 45); await c.wait(OPS_T.rise);
         const steps = OPS_ST;
         for (let i = 0; i < steps.length; i++) {
           const [a, b, v, cap] = steps[i], sp = [...ex.children].slice(a, b);
           stp.forEach((x, j) => x.classList.toggle('on', j === i)); pulse(stp[i]);
           sp.forEach(x => x.classList.add('hl')); c.s('t' + (i + 1), 1, .42); c.cap(cap);
-          await c.wait(900);
+          await c.wait(OPS_T.look);
           const r = document.createElement('span'); r.className = 'res'; r.textContent = v;
           ex.insertBefore(r, sp[0]); sp.forEach(x => x.remove()); pop(r, 340); c.s('drop', up(i), .35);
-          c.val(i + 1, v, r); await c.wait(760);
+          c.val(i + 1, v, r); await c.wait(OPS_T.hold);
           r.classList.remove('res');
         }
         stp.forEach(x => x.classList.remove('on'));
         /* the answer plays one sound, the card's own as ٧ lands in it (the user, 2026-12-20: «the sound here please remove it … just keep
            duoilngo answer sound only») */
-        const last = ex.firstElementChild; last.classList.add('ans'); pulse(last);
-        await c.wait(300); c.val(0, '٧', last); await c.wait(300);
+        const last = ex.firstElementChild; last.classList.add('ans'); ansJump(last); c.val(0, '٧', last);
+        await c.wait(600);
       },
       /* a step under the drawing is a button (the user, 2026-12-19: «when i touch anyone of these … go back to its operation», then
          «i cant click»): the example comes back as it stood before that step, the step lights, and it is worked again, its number
@@ -127,14 +139,13 @@
         stp.forEach((x, j) => x.classList.toggle('on', j === i)); pulse(stp[i]);
         const [a, b, v, cap] = OPS_ST[i], sp = [...ex.children].slice(a, b);
         sp.forEach(x => x.classList.add('hl')); c.s('t' + (i + 1), 1, .42); c.cap(cap);
-        await c.wait(700);
+        await c.wait(OPS_T.tap);
         const r = document.createElement('span'); r.className = 'res'; r.textContent = v;
         ex.insertBefore(r, sp[0]); sp.forEach(x => x.remove()); pop(r, 340); c.s('drop', up(i), .35);
-        c.val(i + 1, v, r); await c.wait(760);
+        c.val(i + 1, v, r); await c.wait(OPS_T.hold);
         r.classList.remove('res');
         if (i < OPS_ST.length - 1) return;
-        stp.forEach(x => x.classList.remove('on')); r.classList.add('ans'); pulse(r);
-        await c.wait(300); c.val(0, v, r);
+        stp.forEach(x => x.classList.remove('on')); r.classList.add('ans'); ansJump(r); c.val(0, v, r);
       },
     },
     /* the proof in «مجموع ١ إلى ن»'s grammar (the user, 2026-11-16: «do the same thing you did to 1 to n law exactly»): the example
@@ -583,8 +594,9 @@
      step by step with the explain, not all of them appear immediately»): the boy says what the step is while its row rises, its
      disc lit; the rail draws down to it; the next comes once he has said it, each a little sooner and said a little quicker
      than the one before (the user, 2026-12-20: «make 1 2 3 4 each time a little bit faster … people want something faster»),
-     and then a light runs down the four */
-  const OP4_PACE = [1, .82, .68, .58];
+     and then a light runs down the four; ٣ and ٤ came out too fast at .68 and .58 (the user, 2026-12-21: «the third and forth
+     one make them slower … now they are very fast») */
+  const OP4_PACE = [1, .82, .8, .78];
   const OP4_SAY = ['أول شي *القوس*: اللي داخله تحسبه قبل أي شي.', 'بعده *الأس*: يعني ٣² = ٣ × ٣.', 'بعدها *الضرب والقسمة*: اللي يجي أول من اليمين.', 'وآخر شي *الجمع والطرح*: برضو من اليمين.'];
   const op4Guided = (fc, t) => {
     fc._kbT = (fc._kbT || 0) + 1;
@@ -664,13 +676,14 @@
     /* a number of the proof: its row's disc fills, the sign steps out of the way, and the number glides up into the empty place
        and settles there; the answer (slot 0) settles beside the title, and a little later the rule comes back as it was */
     val(fc, slot, text, src) {
-      if (src) pulse(src);
+      if (src && slot) pulse(src);   /* the answer is jumping already (ansJump) */
       const tk = fc._kbT, rows = $$(fc, '.op4-r');
       if (slot === 0) {
         const r = rows[rows.length - 1], v = r && $(r, '.op4-v'); if (!v) return;
         rows.forEach(x => { x.classList.remove('on'); x.classList.add('dn'); });
-        v.classList.add('ans'); if (!C.hushed(fc)) snd('right', 1, .34); buzz(10);
-        anim(v, [{ transform: 'none' }, { transform: 'translateY(-7px) scale(.94, 1.08)', offset: .4 }, { transform: 'translateY(1px) scale(1.08, .92)', offset: .7 }, { transform: 'none' }], { duration: 480, easing: 'ease-out' });
+        v.classList.add('ans'); ansJump(v);
+        if (!C.hushed(fc)) later(ANS_SND, () => { if (fc._kbT === tk) snd('right', 1, ANS_VOL); });
+        later(ANS_LAND, () => { if (fc._kbT === tk) buzz(10); });
         later(2700, () => { if (fc._kbT === tk && fc.isConnected) op4Back(fc); });
         return;
       }

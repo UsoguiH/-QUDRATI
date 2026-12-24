@@ -53,6 +53,8 @@ window.QLEARN = window.QLEARN || {};
      it a little harder») */
   const opsParPow = R => { const b = R.int(2, 5), k = R.int(2, 3), c = R.int(k + 2, 9); return [b, c, c - k]; };
   const opsDiv = R => { for (;;) { const b = R.int(2, 4), c = R.int(2, 3); if (b !== c) return [b * c * R.int(2, 3), b, c]; } };
+  /* «قارن»: a ÷ b × c against b × c ÷ a, the same three numbers, with a = b × m and c = m × t so both come out whole (m² t and t) */
+  const opsCmp = R => { for (;;) { const m = R.int(2, 3), t = R.int(2, 3), b = R.int(2, 6), c = m * t; if (b !== c && b !== t) return [b * m, b, c, m, t]; } };
   /* lesson 2's draws. `mate`: a number with a partner to s — to ١٠٠ two digits (٣٧)، to ١٠٠٠ a round ten (٦٤٠) — never
      half of s, never ending in the ٠ that would leave nothing to pair */
   const mate = (R, s) => { for (;;) { const v = s === 100 ? R.int(12, 88) : R.int(12, 88) * 10; if ((s === 100 ? v : v / 10) % 10 && v * 2 !== s) return v; } };
@@ -145,46 +147,56 @@ window.QLEARN = window.QLEARN || {};
               ok: "القوس ← الأس ← الضرب والقسمة ← الجمع والطرح"
             };
           },
-          /* 2. the bracket, with a power on it: the bracket, then its power, then the product (the wrong one multiplies first) */
+          /* 2. the bracket, with a power on it: the bracket, then its power, then the product; the wrong ones multiply first or
+             forget the power. Three choices, never two (the user, 2026-12-21: «two now is very low choices but three is better») */
           R => {
-            const [b, c, d] = opsParPow(R), k = c - d, v = b * k * k, w = (b * k) * (b * k);
+            const [b, c, d] = opsParPow(R), k = c - d, v = b * k * k, w = (b * k) * (b * k), x = b * k;
             return {
               t: "pick", q: "كم الناتج؟", big: `${R.ar(b)} × (${R.ar(c)} − ${R.ar(d)})²`,
-              ch: [R.ar(v), R.ar(w)], a: R.ar(v),
-              why: { [R.ar(w)]: `هذا لو ضربت قبل الأس. ابدأ بالقوس: ${R.ar(c)} − ${R.ar(d)} = ${R.ar(k)} ، بعدين الأس: ${R.ar(k)}² = ${R.ar(k * k)} ، بعدين × ${R.ar(b)}` },
+              ch: [R.ar(v), R.ar(w), R.ar(x)], a: R.ar(v),
+              why: { [R.ar(w)]: `هذا لو ضربت قبل الأس. ابدأ بالقوس: ${R.ar(c)} − ${R.ar(d)} = ${R.ar(k)} ، بعدين الأس: ${R.ar(k)}² = ${R.ar(k * k)} ، بعدين × ${R.ar(b)}`,
+                     [R.ar(x)]: `نسيت الأس. ابدأ بالقوس: ${R.ar(c)} − ${R.ar(d)} = ${R.ar(k)} ، بعدين الأس: ${R.ar(k)}² = ${R.ar(k * k)} ، بعدين × ${R.ar(b)}` },
               ok: `${R.ar(c)} − ${R.ar(d)} = ${R.ar(k)} ، ${R.ar(k)}² = ${R.ar(k * k)} ، بعدين × ${R.ar(b)}`
             };
           },
           /* the same three numbers three ways, matched to their results: the order alone changes the answer (the user,
              2026-12-04, on tools/flow4's version 2: «i very love its idea that there are all the same numbers but they are very
              very very different … add it to qudrati»; 2026-12-05: «matching always is 4 but just for me make it here just 3»,
-             on ٥، ٣، ٢ as that version has them: «like these numbers exactly»). A wrong pair says where its sum starts */
+             on ٥، ٣، ٢ as that version has them: «like these numbers exactly»; four for an hour on 2026-12-21, then three again:
+             «this one return it to 3»). A wrong pair says where its sum starts */
           {
             t: "pairs", q: "وصّل كل مسألة بناتجها", sub: "نفس الأرقام — والترتيب يغيّر الناتج",
             p: [["٥ + ٣ × ٢", "١١"], ["(٥ + ٣) × ٢", "١٦"], ["٥ × (٣ + ٢)", "٢٥"]],
             hint: ["ابدأ بالضرب: ٣ × ٢ أول", "ابدأ بالقوس: ٥ + ٣ أول", "ابدأ بالقوس: ٣ + ٢ أول"]
           },
-          /* 3. the power, and only on its own number */
+          /* 3. multiplication and division: the one on the right first (before the comparison since 2026-12-21: «replace between this one and this one») */
           R => {
-            const [a, b, c] = opsPow(R), v = a + b * b * c, w = a + (b * c) * (b * c);
-            return {
-              t: "pick", q: "كم الناتج؟", big: `${R.ar(a)} + ${R.ar(b)}² × ${R.ar(c)}`,
-              ch: [R.ar(v), R.ar(w)], a: R.ar(v),
-              why: { [R.ar(w)]: `هذا لو ربّعت ${R.ar(b)} × ${R.ar(c)}. ابدأ بالأس، وهو للـ${R.ar(b)} بس: ${R.ar(b)}² = ${R.ar(b * b)} ، بعدين × ${R.ar(c)}` },
-              ok: `${R.ar(b)}² = ${R.ar(b * b)} ، بعدين × ${R.ar(c)} ، بعدين + ${R.ar(a)}`
-            };
-          },
-          /* 4. multiplication and division: the one on the right first */
-          R => {
-            const [a, b, c] = opsDiv(R), v = a / b * c, w = a / (b * c);
+            const [a, b, c] = opsDiv(R), v = a / b * c, w = a / (b * c), x = a / b;
             return {
               t: "pick", q: "كم الناتج؟", big: `${R.ar(a)} ÷ ${R.ar(b)} × ${R.ar(c)}`,
-              ch: [R.ar(v), R.ar(w)], a: R.ar(v),
-              why: { [R.ar(w)]: `هذا لو ضربت أول. ابدأ من اليمين: ${R.ar(a)} ÷ ${R.ar(b)} = ${R.ar(a / b)} ، بعدين × ${R.ar(c)}` },
+              ch: [R.ar(v), R.ar(w), R.ar(x)], a: R.ar(v),
+              why: { [R.ar(w)]: `هذا لو ضربت أول. ابدأ من اليمين: ${R.ar(a)} ÷ ${R.ar(b)} = ${R.ar(a / b)} ، بعدين × ${R.ar(c)}`,
+                     [R.ar(x)]: `وقفت في نص الطريق: ${R.ar(a)} ÷ ${R.ar(b)} = ${R.ar(x)} ، بعدين × ${R.ar(c)}` },
               ok: `${R.ar(a)} ÷ ${R.ar(b)} = ${R.ar(a / b)} ، بعدين × ${R.ar(c)}`
             };
           },
-          /* «تدريب صعب»: the whole rule in one problem, one decision a step, each from two (the wrong one the slip) */
+          /* 4. the exam's comparison, after the division it uses (the user, 2026-12-21, sending a book's ١٦ ÷ ٨ × ٤ against ٨ × ٤ ÷ ١٦ in place of
+             «٣ + ٢² × ٢»: «replace this question with this one but change numbers but same idea»): the same three numbers, the
+             division first in one and last in the other; worked from the right, the one that divides first is the bigger, and the
+             slip (multiplying first) makes the other look bigger */
+          R => {
+            const A = R.ar, C = ["القيمة الأولى أكبر", "القيمة الثانية أكبر", "القيمتان متساويتان", "المعطيات غير كافية"];
+            const [a, b, c, m, t] = opsCmp(R), X = `${A(a)} ÷ ${A(b)} × ${A(c)}`, Y = `${A(b)} × ${A(c)} ÷ ${A(a)}`, flip = R.int(0, 1) === 1;
+            const how = `من اليمين: ${X} = ${A(m * m * t)} ، و${Y} = ${A(t)}`;
+            return {
+              t: "pick", q: "قارن بين القيمتين:", cmp: flip ? [Y, X] : [X, Y],
+              ch: C, a: C[flip ? 1 : 0], keep: true,
+              why: { [C[flip ? 0 : 1]]: `هذا لو ضربت قبل القسمة. ${how}`, [C[3]]: `كل الأعداد معطاة، فالمعطيات كافية. ${how}`, _: how },
+              ok: how
+            };
+          },
+          /* «تدريب صعب»: the whole rule in one problem, one decision a step, each from two (the wrong one the slip). Three for an
+             hour on 2026-12-21, then two again: «just this one make it 2 like preivous exactly» */
           {
             t: "steps", hard: true, q: "احسبها خطوة خطوة",
             steps: [

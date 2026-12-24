@@ -203,10 +203,11 @@
            first node, #learn3 = the third, #learn-skills.keylaws-2 = any node's any
            lesson. #learnwin finishes the first one and shows its win screen (#learnwinmiss
            with two misses); #learnmore
-           goes on to the progress screen after it. */
-        const m = /^learn(?:-([a-z]+)\.([a-z]+))?-?(\d+)?(winmiss|win|more)?$/.exec(h) || [];
+           goes on to the progress screen after it. @N opens the lesson on its Nth screen (#learn-skills.keylaws-3@11). */
+        const m = /^learn(?:-([a-z]+)\.([a-z]+))?-?(\d+)?(winmiss|win|more)?(?:@(\d+))?$/.exec(h) || [];
         const dk = m[1] || "skills", lk = m[2] || "bigsum", li = m[3] ? parseInt(m[3], 10) - 1 : 0;
         A.startLearn(dk, lk, li);
+        if (m[5] && +m[5] > 1) A.debugLearnGo((it, i) => i === +m[5] - 1);
         if (m[4]) A.debugLearnFinish(m[4] === "winmiss" ? 2 : 0);   // #learnwinmiss: two missed, the green banner
         if (m[4] === "more") A.winMore();   // #learnmore: the «تقدّمك اليوم» screen after it
       } else if (h.indexOf("les-") === 0) {

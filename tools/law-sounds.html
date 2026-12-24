@@ -71,31 +71,20 @@
   </div>
   <div class="side">
     <div class="card">
-      <h2>الحين (الجولة الرابعة)</h2>
+      <h2>الحين (الجولة الثامنة)</h2>
       <ol>
-        <li><b>لحن البطاقة الذهبية صار سريع مع اندفاعها.</b> في الجولة الثالثة وزّعت نغماته على الطيران كله، فصارت بطيئة كأنها تعلّق. الحين: <b>سحبة واضحة</b> لما تطير من الكلمة، وهي تنقلب ما فيه صوت، وأول ما يرجع وجهها و<b>تندفع للعنوان</b> يطلع اللحن كله بسرعة (نغمة كل ٦٩ مللي ثانية، أسرع من لحن بريليانت نفسه بمرة ونص)، و<b>أقوى نغمة لما توصل</b>، وبعدها لمعاته مع هزّة العنوان.</li>
-        <li><b>الخط الصغير تحت كل كلمة</b> رجع لصوته القديم (الطقّة اللي تطلع).</li>
-        <li><b>نغمات الخطوات أوطى</b> بـ٣ ديسيبل. الجواب الأخير ما تغيّر، فصار أعلى منها بوضوح.</li>
+        <li><b>الطيران رجع على صوت الوصول الأصلي بس</b>: نغمات اللحن وهي تندفع للعنوان، والضربة لما توصل البطاقة. «لمعة» شلتها.</li>
+        <li><b>ما يوقف فجأة</b>: صوت الوصول يرن ويخفت لحاله لين يسكت، ما فيه قطع.</li>
+        <li><b>أوطى</b> بـ٣ ديسيبل من قبل.</li>
+        <li>البطاقة تطير من الكلمة بدون صوت، والصوت يبدأ لما تندفع.</li>
       </ol>
     </div>
     <div class="card">
-      <h2>من قبل (الجولة الثانية)</h2>
+      <h2>الأرقام (مقاسة في التطبيق)</h2>
       <ol>
-        <li><b>الجواب الأخير صار أقوى صوت في البرهان.</b> قبل كان صوت الجواب الصح أوطى من نغمات البرهان نفسها، فالنهاية تطلع ضعيفة (هذا اللي حطيت عليه دايرة). الحين بنفس قوّته في الدروس، ويجي بعد آخر نغمة كأنه نهاية اللحن.</li>
-        <li><b>كل الأصوات على مقام واحد.</b> بريليانت كاتب أصواته أوطى من صوت جوابنا بثلاث أنصاف درجات، فرفعتها ثلاث أنصاف درجات، وصار كل شي يركب على الجواب.</li>
-        <li><b>الرقم وهو يدخل البطاقة</b> (ترتيب العمليات): طقّة صغيرة لما يستقر في صفّه، قبل النغمة اللي بعدها بشوي.</li>
-        <li>البرهان يعلى نغمة نغمة.</li>
-        <li>المربعات وهي تتبادل سحبة، والرسمة وهي تطلع نقرات خفيفة.</li>
-      </ol>
-    </div>
-    <div class="card">
-      <h2>الأرقام (مقاسة)</h2>
-      <ol>
-        <li>السحبة مع طيران البطاقة (١ م ث)، ونغمات اللحن الخمس في اندفاعها وآخرها مع وصولها، كل نغمة بفرق ٦ مللي ثانية أو أقل (في السجل تحت الجوال تطلع كل نغمة وحركتها).</li>
-        <li>نغمات الخطوات: أعلى نغمة صارت أوطى من الجواب الأخير بـ٤٫٤ ديسيبل، وكانت أوطى منه بـ١٫٤ بس.</li>
-        <li>طقّة الرقم: مع استقراره في الصف بالضبط (٠ إلى ١ م ث)، أربع مرات في ترتيب العمليات.</li>
-        <li>ما فيه صوتين على نفس الضربة، غير نقرات كلام فهيم الخفيفة.</li>
-        <li>التطبيق ما زال يشغّل «الحين» لين تقول لي تبي «لحن القانون».</li>
+        <li>النغمات الأربع مع اندفاع البطاقة (٧٠٤، ٧٧٣، ٨٤٢، ٩١٢ مللي ثانية)، والضربة بعد ما توصل البطاقة بـ٣ مللي ثانية.</li>
+        <li>بعدها الصوت يخفت لحاله على ثانية وشوي لين يسكت.</li>
+        <li>التطبيق ما زال يشغّل «الحين» (الجوال اليمين) لين تقول لي تبي «لحن القانون».</li>
       </ol>
     </div>
   </div>
@@ -113,16 +102,17 @@
   document.getElementById('lads').innerHTML = LADS.map((l, i) => `<div class="lad${i === 6 ? ' picked' : ''}"><span class="n">${'١٢٣٤٥٦٧'[i]}</span><span class="nm">${l[0]}${i === 6 ? ' — اخترته' : ''}<small>${l[1]}</small></span></div>`).join('');
 
   /* what a sound and a motion are called on the page */
-  const NAME = { 'bri/hint': 'جرس', correct: 'صوت الجواب الصح', 'bri/drag-started': 'سحبة', 'bri/drag-released': 'نزلة', 'bri/highlight-node': 'لمعة',
+  const NAME = { 'bri/hint': 'جرس', correct: 'صوت الجواب الصح', 'bri/drag-started': 'سحبة', 'bri/drag-released': 'نزلة', 'bri/highlight-node': 'بريق',
     'bri/toggle-on': 'زر', 'bri/toggle-off': 'زر نازل', 'bri/lightweight-choice': 'نقرة', 'bri/incorrect': 'غلط', 'bri/assessment-click-option-1': 'طقّة',
-    'bri/router-koji-recommendation': 'لحن البطاقة' };
+    'bri/router-koji-recommendation': 'لحن البطاقة', 'bri/welcome-to-leagues': 'لمعة' };
   /* where a file's own hit is: the log reads it there, not where the file starts. «لحن القانون» plays the koji run a note a slice
      (its notes at 24, 150, 275 and 397ms of the file, its accent at 525), each slice from 4ms before its note */
   const KOJI = 'bri/router-koji-recommendation', KOJI_ON = [24, 150, 275, 397, 525];
   const kojiNote = r => KOJI_ON.findIndex(o => o >= r.off * 1000 - .5);
-  const hitOf = r => r.f === KOJI ? (KOJI_ON[kojiNote(r)] - r.off * 1000) / r.rate : 0;
+  const HIT = { 'bri/welcome-to-leagues': 540, 'bri/highlight-node': 5 };   /* where each lands, ms into the file: «لمعة» by its top note */
+  const hitOf = r => r.f === KOJI ? (KOJI_ON[kojiNote(r)] - r.off * 1000) / r.rate : HIT[r.f] ? (HIT[r.f] - r.off * 1000) / r.rate : 0;
   /* the flight's beats, read off the app's own keyframes (LAWCORE.NW_BEATS) */
-  const BEAT = { lift: 'البطاقة تطير', edge: 'البطاقة على حرفها', face: 'يرجع وجهها وتندفع', rush: 'تندفع للعنوان', land: 'البطاقة توصل' };
+  const BEAT = { lift: 'البطاقة تطير', edge: 'البطاقة على حرفها', face: 'يرجع وجهها وتندفع', rush: 'تندفع للعنوان', land: 'البطاقة توصل', spring: 'تنط وتتسع', tilt: 'البطاقة تميل', back: 'ترجع مكانها', sway: 'تتأرجح' };
   const MOVE = [[/nw-fly|nw-sheet/, 'البطاقة الذهبية تطير'], [/nw-c|nw-f|nw-b/, 'البطاقة الذهبية تنزل'], [/kb-u/, 'خط تحت كلمة'], [/kb-m|kb-w|kb-n/, 'كلمة القانون'],
     [/kb-ch/, 'الخيارات'], [/lw-memo|btn/, 'الزر'], [/op4-r/, 'سطر البطاقة'], [/op4-v ans|op4-v.*ans/, 'الجواب'], [/op4-v/, 'الرقم يدخل صفّه'], [/res/, 'الناتج'], [/stage|cell «|SPAN|^o\b|sup/, 'الرسمة'],
     [/cell on/, 'المربع يضوي'], [/p1|p2|n1|n2/, '١٠٠ تحت الزوج'], [/dcap/, 'الشرح'], [/band|mul/, 'الرسمة'], [/^d u|u1|u2/, 'الرقم يضوي'], [/s1|s2/, 'الخطوة'], [/pr/, 'الناتج']];
@@ -198,7 +188,7 @@
       let nm = NAME[r.f] || r.f, tag = '';
       if (r.f === 'bri/hint') { const st = 12 * Math.log2(r.rate); const n = p.song ? SONG_ST.findIndex(x => Math.abs(x - st) < .3) + 1 : Math.round(st / 2) + 1; tag = `<span class="note">${ar(n || '؟')}</span>`; }
       if (r.f === 'correct') tag = '<span class="note ans">✓</span>';
-      if (r.f === KOJI) { const n = kojiNote(r); tag = `<span class="note">${n === 4 ? 'أقوى نغمة' : 'نغمة ' + ar(n + 1)}</span>`; }
+      if (r.f === KOJI) { const n = kojiNote(r); tag = `<span class="note">${n < 4 ? 'نغمة ' + ar(n + 1) : 'ضربة الوصول'}</span>`; }
       return `<div class="row"><span class="t">${(r.t / 1000).toFixed(1)}</span><span>${nm}${tag}</span><span class="on">${near.t < 1e8 ? moveName(near) + ' ' : ''}<b class="${ok ? 'ok' : 'far'}">${near.t < 1e8 ? (gap >= 0 ? '+' : '−') + ar(Math.abs(gap)) : ''}</b></span></div>`;
     }).join('');
     p.log.innerHTML = html;

@@ -318,7 +318,7 @@
     let n = 0, marked = false;
     return {
       alive,
-      wait: ms => new Promise(res => setTimeout(() => { if (alive()) res(); }, ms)),
+      wait: ms => new Promise(res => c.later(ms, () => { if (alive()) res(); })),   /* on the screen's clock, so a tap speeds it up */
       s: (k, r, v) => {
         if (!alive()) return;
         if (k === 'hint' || k === 'sum') { c.snd('right', 1, .4); if (fc) fc._hush = Date.now(); }
@@ -1090,8 +1090,22 @@
        whoever wants to watch it (the user, 2026-12-04, on the button locked 12.6 seconds in lesson 1, 16 and 26 in lesson 3:
        «زر كمّل مقفول ١٢ ثانية»). The button still hops when the proof ends, and the drawing replays on a tap only after that */
     let shown = false;
+    /* faster for whoever has no patience for it (the user, 2026-12-21: «they are all in tiktok so they doesnt have patience»):
+       while the rule is still playing, its card coming in or its drawing running (`playing`), a touch anywhere but a button plays
+       it at ×٢ under TikTok's kind of badge, and the next touch back at normal speed; it goes back to normal by itself the moment
+       the screen waits for the student («حفظته», «وش الناقص؟») or the drawing ends. The first «كمّل» while it plays does not
+       leave and speeds nothing up: it asks, with swagger, whether they are ready for the next one, and the second press goes on
+       («just second click go to next screen not making it faster»). A rule played through, or remembered in a review, goes on at
+       once */
+    let playing = !review, charged = 0;
+    const ff = speedUp(scr, go);
+    const halt = () => { playing = false; ff.stop(); };
     const open = () => { go.disabled = false; };
-    const cue = () => { shown = true; go.disabled = false; c.later(500, () => { if (scr.isConnected) c.sayInto(tx, R.cue, 0); }); c.jump(go, 400); };
+    const cue = () => {
+      shown = true; halt(); go.disabled = false;
+      c.later(500, () => { if (scr.isConnected) c.sayInto(tx, R.cue, 0); });
+      c.jump(go, 400);
+    };
     let t2 = t;
     if (!review) {
       const ic = scr.querySelector('.nw-ic'), ws = [...scr.querySelectorAll('.tx .w')], wi = Math.max(0, ws.findIndex(w => w.querySelector('em')));
@@ -1108,21 +1122,21 @@
            a surprise (the user, 2026-11-16: «the law على طول يروح … make him very angry and frustrated») */
         fc._study = () => new Promise(res => {
           if (!scr.isConnected) return;
-          study = res;
+          study = res; halt();
           pk.innerHTML = `<p class="lw-memo"><span class="lw-memo-ic" aria-hidden="true">${EYE_IC}</span><span>${c.fx('ركّز فيه زين — بخبّي كلمة منه وأسألك عنها')}</span></p>`;
           c.anim(pk.firstChild, c.RISE, { duration: 320, easing: c.XO });
           go.textContent = 'حفظته'; go.disabled = false; c.jump(go, 150);
         });
         /* once the card asks for its missing word, فهيم stops showing the rule he just said, so the answer is not read off his bubble (QA, 2026-11-08) */
-        fc._asked = () => { if (scr.isConnected) c.sayInto(tx, 'وش *الناقص* في القانون؟', 0); };
+        fc._asked = () => { halt(); if (scr.isConnected) c.sayInto(tx, 'وش *الناقص* في القانون؟', 0); };
         fc._missed = (rv, n) => { if (scr.isConnected && n === 1) c.sayInto(tx, 'قريب! تذكّر *القانون* اللي شفته.', 0); };
         /* once the word is in, فهيم moves on with the proof instead of asking for six more seconds (QA, 2026-11-08) */
-        fc._got = () => { if (scr.isConnected) c.sayInto(tx, 'صح! *شوف* من وين يجي.', 0); };
+        fc._got = () => { playing = true; if (scr.isConnected) c.sayInto(tx, 'صح! *شوف* من وين يجي.', 0); };
       }
       /* the order rule's steps come in one at a time with his line for each, and «كمّل» is live while they do: a button is never
          held behind an animation (the user, 2026-12-04) */
       if (op4) { fc._say = (text, d, step) => (scr.isConnected ? c.sayInto(tx, text, d, true, step) : 0); c.later(t2, open); }
-      cardOf(fc).intro(fc, R, t2).then(() => { if (!fc.isConnected) return; ready(); st.style.visibility = ''; open(); proof(scr, R, cue); });
+      cardOf(fc).intro(fc, R, t2).then(() => { if (!fc.isConnected) return; ready(); st.style.visibility = ''; open(); playing = true; proof(scr, R, cue); });
     } else {
       const tag = scr.querySelector('.lw-rv');
       c.anim(tag, [{ opacity: 0, transform: 'translateX(10px)' }, { opacity: 1, transform: 'none' }], { duration: 330, delay: 250, easing: 'cubic-bezier(.14,.76,0,1)', fill: 'backwards' });
@@ -1135,7 +1149,7 @@
           c.sayInto(tx, playedIn(R.key) ? c.pick(['صح! *تذكرته* من أول مرة.', 'كفو! ما *نسيته*.', 'بالضبط! *ثابت* عندك.']) : c.pick(['صح! *عرفته* من أول مرة.', 'كفو! *تعرفه* زين.']), 150);
           go.disabled = false; c.jump(go, 700);
           if (onRemember) onRemember();
-        } else { c.sayInto(tx, c.pick(['ولا يهمك، شوفه مرة ثانية.', 'قريب! خلّنا نشوفه مرة ثانية.']), 100); c.later(350, () => { open(); proof(scr, R, cue); }); }
+        } else { playing = true; c.sayInto(tx, c.pick(['ولا يهمك، شوفه مرة ثانية.', 'قريب! خلّنا نشوفه مرة ثانية.']), 100); c.later(350, () => { open(); proof(scr, R, cue); }); }
       });
     }
     /* on the order rule's screen each step under the drawing is a button that works that step again (law-more-bigsum.js, dia.ops.step),
@@ -1147,19 +1161,59 @@
       if (sp) { const i = [...st.querySelectorAll(chips)].indexOf(sp); if (!shown) cue(); proofStep(scr, R, i); return; }
       if (shown && !fc._op4) { c.snd('tap'); proof(scr, R, cue); }
     };
+    scr.addEventListener('pointerdown', e => {
+      if (!playing || e.button > 0 || e.target.closest('button, a, input, .kb-ch, .lw-ffb' + (chips ? ', ' + chips : ''))) return;
+      ff.tap();
+    });
     go.onclick = () => {
       if (go.disabled) return;
       c.snd('tap');
       if (study) {
-        const res = study; study = null;
+        const res = study; study = null; playing = true;
         go.disabled = true; go.textContent = 'كمّل';
         const memo = pk.firstChild;
         if (memo) { c.anim(memo, [{ opacity: 1 }, { opacity: 0, transform: 'translateY(-6px)' }], { duration: 200, fill: 'forwards' }); c.later(210, () => { if (memo.parentNode) memo.remove(); }); }
         c.later(memo ? 120 : 0, res);
         return;
       }
+      if (playing && !shown && !charged) { charged = 1; ff.arm(); return; }
       onGo();
     };
+  }
+  /* the two faces of «faster» (play), both on the page's own time (.lw-keep), never on the screen's clock: TikTok's speed badge at the
+     top while a touch plays the rule at ×٢, and the first «كمّل» asking, with some swagger, whether they are ready for what comes next */
+  const FF_IC = '<svg class="lw-ff-ic" viewBox="0 0 26 16" aria-hidden="true"><path d="M1.5 2.2v11.6L11 8z"/><path d="M13.5 2.2v11.6L23 8z"/></svg>';
+  /* not «متأكد؟», which doubts them: it hypes them up for the next one (the user, 2026-12-21: «are you sure you want to get next
+     screen but in a style of charsmitic not تشكيك») */
+  const ARM_SAY = 'جاهز؟ يلا!';   /* «جاهز للي بعده؟ يلا!» until the same evening: «make this shorter and better» */
+  function speedUp(scr, go) {
+    const c = C();
+    let badge = null;
+    const out = el => { const a = el.animate([{ opacity: 1 }, { opacity: 0, transform: 'translate(-50%, -8px) scale(.9)' }], { duration: 200, easing: 'ease-in', fill: 'forwards' }); a.onfinish = () => el.remove(); };
+    const self = {
+      /* a touch: ×٢ with its badge, and the next touch back to normal (the user, 2026-12-21: «make it 2x only and when he click again
+         it become normal») */
+      tap() {
+        if (badge) { self.stop(); c.buzz(6); return; }
+        c.setSpeed(2); c.buzz(8);
+        badge = document.createElement('div'); badge.className = 'lw-ffb lw-keep'; badge.setAttribute('aria-hidden', 'true'); scr.appendChild(badge);
+        badge.innerHTML = `${FF_IC}<b dir="ltr">${c.toAr(2)}×</b>`;
+        badge.animate([{ opacity: 0, transform: 'translate(-50%, 0) scale(.6)' }, { opacity: 1, transform: 'translate(-50%, 0) scale(1.08)', offset: .6 }, { opacity: 1, transform: 'translate(-50%, 0) scale(1)' }],
+          { duration: 280, easing: 'ease-out' });
+      },
+      stop() { c.setSpeed(1); if (badge) { out(badge); badge = null; } },
+      /* the first «كمّل» while the rule still plays: nothing speeds up and nothing leaves; a light washes the button, its words roll
+         over to ARM_SAY, it hops on the `on` sound, and a shine keeps crossing it until the second press goes on */
+      arm() {
+        go.classList.add('lw-arm', 'lw-keep');
+        go.innerHTML = `<span class="lw-chg-w" aria-hidden="true"></span><span class="lw-chg-t">${ARM_SAY}</span><span class="lw-arm-sh" aria-hidden="true"></span>`;
+        go.firstChild.animate([{ opacity: .9 }, { opacity: 0 }], { duration: 420, easing: 'ease-out', fill: 'forwards' });
+        go.children[1].animate([{ opacity: 0, transform: 'translateY(60%) scale(.9)' }, { opacity: 1, transform: 'translateY(-6%) scale(1.06)', offset: .65 }, { opacity: 1, transform: 'none' }],
+          { duration: 320, easing: 'ease-out' });
+        c.jump(go, 0); c.snd('on', 1.2, .35); c.buzz(14);
+      },
+    };
+    return self;
   }
 
   /* ───── «تقدّمك اليوم»: the rule joins the set ───── */

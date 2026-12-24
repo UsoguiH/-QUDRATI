@@ -1074,3 +1074,21 @@ html[data-law-hue="5"] .law .kb13.hide .k:not(.ca) .kb-m::before, html[data-law-
 .lfo .lf-b.inc .kb-m { background: #F2FAFF; box-shadow: none; }
 .lfo .lf-b.inc .kb-m::before { content: ""; position: absolute; inset: 0; border-radius: inherit; border: 2px dashed var(--blue); }
 .lfo .lf-b.inc .kb-w { opacity: 0; }
+/* «faster» on a new rule's screen (law.js speedUp; the user, 2026-12-21: «they are all in tiktok so they doesnt have patience»):
+   a touch plays it at ×٢ under TikTok's own kind of badge, and the first «كمّل» asks whether they are ready for the next one */
+.lw-ffb { position: fixed; top: calc(env(safe-area-inset-top, 0px) + 66px); left: 50%; z-index: 40; transform: translate(-50%, 0);
+  display: flex; align-items: center; gap: 5px; padding: 5px 10px 5px 9px; border-radius: 999px; direction: ltr; pointer-events: none;
+  background: var(--blue); color: #fff; font-size: 13px; font-weight: 800; line-height: 1; }
+.lw-ffb b { font-weight: 800; }
+.lw-ff-ic { display: block; width: 18px; height: 11px; fill: currentColor; direction: ltr; }
+.lw-ff-ic path { animation: lwFfRun .62s linear infinite; }
+.lw-ff-ic path + path { animation-delay: .16s; }
+@keyframes lwFfRun { 0%, 100% { opacity: .4; } 40% { opacity: 1; } }
+#lwGo.lw-arm { position: relative; overflow: hidden; isolation: isolate; }
+.lw-chg-w { position: absolute; inset: 0; z-index: -1; border-radius: inherit; background: currentColor; opacity: 0; pointer-events: none; }
+.lw-chg-t { display: inline-flex; align-items: center; justify-content: center; gap: 9px; font-size: 17px; font-weight: 800; }
+/* a band of light crosses the waiting button every 1.8s, as a highlighted button does, by transform so the GPU runs it */
+.lw-arm-sh { position: absolute; top: 0; bottom: 0; left: 0; width: 34%; z-index: -1; pointer-events: none;
+  background: linear-gradient(100deg, transparent, color-mix(in srgb, currentColor 32%, transparent) 50%, transparent);
+  transform: translateX(-110%) skewX(-18deg); animation: lwArmSh 1.8s .5s cubic-bezier(.45,0,.25,1) infinite; }
+@keyframes lwArmSh { 0% { transform: translateX(-110%) skewX(-18deg); } 55%, 100% { transform: translateX(330%) skewX(-18deg); } }

@@ -804,7 +804,7 @@ function chestTip(msg) {
   if (!host) { toast(msg.replace(/<[^>]+>/g, "")); return; }
   host.querySelectorAll(".chest-tip").forEach(e => e.remove());
   const tip = document.createElement("span"); tip.className = "chest-tip"; tip.setAttribute("role", "status");
-  tip.innerHTML = msg + '<svg class="ct-tail" viewBox="0 0 32 19" aria-hidden="true"><path d="M1 0H31C25 2.5 20.5 8 17.6 15.2 16.8 17.2 15.2 17.2 14.4 15.2 11.5 8 7 2.5 1 0Z" fill="#fff"/><path d="M1 0C7 2.5 11.5 8 14.4 15.2 15.2 17.2 16.8 17.2 17.6 15.2 20.5 8 25 2.5 31 0" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  tip.innerHTML = msg + '<svg class="ct-tail" viewBox="0 0 32 19" aria-hidden="true"><path class="ct-f" d="M1 0H31C25 2.5 20.5 8 17.6 15.2 16.8 17.2 15.2 17.2 14.4 15.2 11.5 8 7 2.5 1 0Z"/><path d="M1 0C7 2.5 11.5 8 14.4 15.2 15.2 17.2 16.8 17.2 17.6 15.2 20.5 8 25 2.5 31 0" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   host.appendChild(tip);
   clearTimeout(chestTipT);
   chestTipT = setTimeout(() => { tip.classList.add("out"); setTimeout(() => tip.remove(), 240); }, 2600);
@@ -4602,12 +4602,36 @@ function rfBody(c, verdict, unfill, tile) {
     <div class="ln-eq rf-box${words ? " rf-words" : " rf-num"}">${ex}<div class="rf-lines" id="lnEq">${learnFillEq(c, verdict, unfill)}</div></div>
     ${rfNow(c) ? tiles + hint : hint + tiles}`;   /* «كمّل الخطوة» has no button: its help goes under the tiles, so a miss never moves them mid-tap (QA, 2026-11-08) */
 }
+/* the exam's comparison in a short lesson, its four fixed answers as Duolingo Math's big choice cards (the user, 2026-12-21:
+   «make the buttons here like duoilngo math and very amazing», then, on the small bar drawings over the words: «dont add these
+   please remove it i just want the duoilngo math big UI only»): the two values wear a colour each, the first blue and the second
+   purple (as «جرّب» marks أ and ب); picking an answer steps the box it calls bigger forward while the other steps back, and the
+   «؟» between the boxes turns into the sign it says, its wide side to the bigger one (as both «<» and the mirrored «>» of Arabic
+   print have it); the verdict leaves them as the right answer says (cmpLean) */
+const CMP_KIND = { [CMP_CHOICES[0]]: "a", [CMP_CHOICES[1]]: "b", [CMP_CHOICES[2]]: "eq", [CMP_CHOICES[3]]: "na" };
+const CMP_MID = {
+  a: '<svg viewBox="0 0 24 24" class="k-a"><path d="M17 5 7 12l10 7"/></svg>',
+  b: '<svg viewBox="0 0 24 24" class="k-b"><path d="M7 5l10 7-10 7"/></svg>',
+  eq: '<svg viewBox="0 0 24 24" class="k-eq"><path d="M6 9.5h12M6 15h12"/></svg>',
+  na: '<i>؟</i>'
+};
+function cmpLean(label, verdict) {
+  const w = document.querySelector(".ln-area .cmp-wrap.cmp-dm"), k = CMP_KIND[label]; if (!w || !k) return;
+  const was = w.dataset.pick; w.dataset.pick = k;
+  if (verdict != null) w.classList.add(verdict ? "ok" : "fix");
+  const mid = w.querySelector(".cmp-mid"); if (!mid || was === k) return;
+  mid.innerHTML = CMP_MID[k];
+  if (mid.animate && !motionReduced()) mid.animate([{ transform: "scale(.3)", opacity: 0 }, { transform: "scale(1.18)", opacity: 1, offset: .6 }, { transform: "none", opacity: 1 }],
+    { duration: 320, easing: "ease-out" });
+}
 function learnBody(it) {
   /* `sub`: one quiet line under the ask that says what the screen is about («نفس الأرقام — والترتيب يغيّر الناتج») */
   const q = it.q && it.t !== "bank" ? `<div class="ln-q${it.sub ? " has-sub" : ""}">${learnFmt(it.q)}</div>${it.sub ? `<div class="ln-sub">${learnFmt(it.sub)}</div>` : ""}` : "";
-  const big = it.cmp ? `<div class="cmp-wrap${it.grp ? " cmp-long" : ""}">
-      <div class="cmp-box"><div class="cmp-t">القيمة الأولى</div><div class="cmp-v">${it.grp ? grpLine(it.cmp[0]) : learnFmt(it.cmp[0])}</div></div>
-      <div class="cmp-box"><div class="cmp-t">القيمة الثانية</div><div class="cmp-v">${learnFmt(it.cmp[1])}</div></div></div>`
+  const dmc = it.cmp && !it.grp && it._ch && it._ch.length === 4 && it._ch.every(c => CMP_KIND[c]);
+  const big = it.cmp ? `<div class="cmp-wrap${it.grp ? " cmp-long" : ""}${dmc ? " cmp-dm" : ""}">
+      <div class="cmp-box cmp-a"><div class="cmp-t">القيمة الأولى</div><div class="cmp-v">${it.grp ? grpLine(it.cmp[0]) : learnFmt(it.cmp[0])}</div></div>
+      ${dmc ? '<span class="cmp-mid" aria-hidden="true"><i>؟</i></span>' : ""}
+      <div class="cmp-box cmp-b"><div class="cmp-t">القيمة الثانية</div><div class="cmp-v">${learnFmt(it.cmp[1])}</div></div></div>`
     : it.big ? `<div class="ln-big${learnFs(it.big)}${it.grp ? " gp-line" + (/[٠-٩]{3}/.test(it.big) ? " gp-3" : "") : ""}">${it.grp ? grpLine(it.big) : it.big.indexOf("_") >= 0 ? flowSlot(it.big, it, false) : SES && SES.flow ? flowFmt(it.big) : learnFmt(it.big)}</div>` : "";
   /* "@skills.keylaws:9" borrows a card figure from teach-figures.js */
   const svgFig = it.fig && it.fig[0] === "@" ? (window.QTEACH_FIG || {})[it.fig.slice(1)] : it.fig;
@@ -4631,10 +4655,12 @@ function learnBody(it) {
     case "pick": {
       const short = it._ch.every(c => String(c).length <= 7);
       /* the exam's four fixed comparison answers stand two by two: as a list of four the screen was fitted down to 83% */
-      const cls = short ? ` ch-grid n${it._ch.length} dm-sq` : it.cmp ? " ch-grid ch-cmp" : "";
+      const dmc = it.cmp && it._ch.length === 4 && it._ch.every(c => CMP_KIND[c]);
+      const cls = short ? ` ch-grid n${it._ch.length} dm-sq` : it.cmp ? ` ch-grid ch-cmp${dmc ? " cmp-dm" : ""}` : "";
       /* Duolingo's «مفهوم جديد»: the rule as one sentence with one blank, over the worked example it names (FLOW) */
       const say = it.say ? `<div class="ln-say" dir="rtl">${flowSlot(it.say, it, false)}</div>` : "";
-      return q + say + big + (it.grp && !it.cmp ? '<div class="gp-made" id="gpMade" aria-live="polite"></div>' : "") + fig + learnChoices(it._ch.map(c => `<span class="ch-txt">${SES && SES.flow ? flowFmt(c) : learnFmt(c)}</span>`), cls);
+      return q + say + big + (it.grp && !it.cmp ? '<div class="gp-made" id="gpMade" aria-live="polite"></div>' : "") + fig
+        + learnChoices(it._ch.map(c => `<span class="ch-txt">${SES && SES.flow ? flowFmt(c) : learnFmt(c)}</span>`), cls);
     }
     case "multi":
       return q + big + fig + learnChoices(it._ch.map(c => `<span class="mc-box" aria-hidden="true">${MC_TICK}</span><span class="ch-txt" dir="rtl">${flowFmt(c)}</span>`), " ch-grid ln-multi")
@@ -4673,7 +4699,7 @@ function learnBody(it) {
       const col = (side, order) => order.map(k =>
         `<button class="ln-pr${learnFs(it.p[k][side === "a" ? 0 : 1]).replace("fs-m", "fs-s")}" data-side="${side}" data-k="${k}" onclick="A.lPair('${side}',${k})">${learnFmt(it.p[k][side === "a" ? 0 : 1])}</button>`).join("");
       return q + `<div class="ln-pairs"><div class="ln-col">${col("a", it._r)}</div><div class="ln-col">${col("b", it._l)}</div></div>`
-        + (it.hint ? `<div class="tc-why" id="prWhy" role="status"></div>` : "");
+        + (it.hint ? `<div class="tc-why why-stack" id="prWhy" role="status">${whyStack(it.hint)}</div>` : "");
     }
     case "pairup": {
       /* the sum as it is written, five numbers a row, the second row opening on its «+», and «= ؟» under them: the numbers are
@@ -4682,7 +4708,7 @@ function learnBody(it) {
       const tok = v => `<button class="ln-pr pu-n" data-k="${k}" onclick="A.lPu(${k++})">${toAr(v)}</button>`, op = '<span class="pu-op">+</span>';
       const rows = [it.n.slice(0, 5), it.n.slice(5)].map((r, j) => `<div class="pu-row">${j ? op : ""}${r.map(tok).join(op)}</div>`).join("");
       return q + `<div class="pu-eq">${rows}<div class="pu-row pu-end"><span class="pu-op">=</span><span class="pu-sum" id="puSum" aria-live="polite">؟</span></div></div>
-        <div class="tc-why" id="prWhy" role="status"></div>`;
+        <div class="tc-why why-stack" id="prWhy" role="status">${whyStack(it.hint)}</div>`;
     }
     case "bank":
       return it.q ? questionBody(it.q, SES.sel, false, null, null) : `<div class="ln-q">هذا السؤال غير متاح.</div>`;
@@ -4726,6 +4752,18 @@ function renderLearn() {
   fit();
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
   SES.qStart = Date.now();
+}
+/* a Match's help line («ابدأ بالضرب: ٣ × ٢ أول», under «وصّل» and the ten-number sum) holds every hint of its question from the
+   start, stacked in one cell and hidden, and a miss shows its own: the line is always as tall as its tallest hint, at any zoom and
+   with any font, so showing or clearing one never moves anything. Written into an empty line, a hint grew it by 19px, fitNow zoomed
+   the whole screen down, and the next right pair emptied it and zoomed it back up (the user, 2026-12-21, on a phone: «choices each
+   time i answer getting smaller and bigger»; measured .97 → .92 → .97 at 390 × 640). Answering never changes a step's size */
+const whyStack = hints => (hints || []).map((t, k) => `<span class="why-i" data-k="${k}"><span class="sl-x">✕</span><span>${learnFmt(t)}</span></span>`).join("");
+function whyShow(wl, k) {
+  if (!wl) return;
+  wl.querySelectorAll(".why-i.on").forEach(x => x.classList.remove("on"));
+  const x = k == null ? null : wl.querySelector(`.why-i[data-k="${k}"]`);
+  if (x) { void x.offsetWidth; x.classList.add("on"); }
 }
 function learnPaint() {
   const it = SES.queue[SES.idx];
@@ -4818,7 +4856,7 @@ A.lPair = function (side, k) {
   [A1, B1].forEach(x => x.classList.remove("sel"));
   const wl = document.getElementById("prWhy");
   if (it.p[a][1] === it.p[b][1]) {
-    if (wl) wl.innerHTML = "";
+    whyShow(wl, null);
     it.ui.matched.push(a + "a", b + "b");
     [A1, B1].forEach(x => { x.classList.add("ok"); x.disabled = true; });
     /* a matched pair plays Duolingo's right-answer wave, as the fill's chips do
@@ -4843,7 +4881,7 @@ A.lPair = function (side, k) {
     pairMiss([A1, B1]);
     setTimeout(() => [A1, B1].forEach(x => x.classList.remove("bad")), 520);
     /* where that sum starts (the user, 2026-12-05: «every question he get wrong, you give him hint of what he should start with») */
-    if (wl && it.hint && it.hint[a]) { wl.innerHTML = `<span class="sl-x">✕</span><span>${learnFmt(it.hint[a])}</span>`; wl.classList.remove("go"); void wl.offsetWidth; wl.classList.add("go"); }
+    if (it.hint && it.hint[a]) whyShow(wl, a);
   }
 };
 const sndTap = () => beep([[520, .04]]);
@@ -4864,7 +4902,7 @@ A.lPu = function (k) {
   const A1 = el(p), B1 = el(k), wl = document.getElementById("prWhy"), tot = document.getElementById("puSum");
   [A1, B1].forEach(x => x.classList.remove("sel"));
   if (it.n[p] + it.n[k] === it.sum) {
-    if (wl) wl.innerHTML = "";
+    whyShow(wl, null);
     it.ui.done.push(p, k);
     const n = it.ui.done.length / 2, last = it.ui.done.length === it.n.length;
     [A1, B1].forEach(x => { x.classList.add("ok"); x.disabled = true; });
@@ -4885,7 +4923,7 @@ A.lPu = function (k) {
     [A1, B1].forEach(x => { x.classList.remove("bad"); void x.offsetWidth; x.classList.add("bad"); });
     pairMiss([A1, B1]);
     setTimeout(() => [A1, B1].forEach(x => x.classList.remove("bad")), 520);
-    if (wl && it.hint && it.hint[p]) { wl.innerHTML = `<span class="sl-x">✕</span><span>${learnFmt(it.hint[p])}</span>`; wl.classList.remove("go"); void wl.offsetWidth; wl.classList.add("go"); }
+    if (it.hint && it.hint[p]) whyShow(wl, p);
   }
 };
 
@@ -5273,6 +5311,7 @@ function learnCheck() {
       else b.classList.add("dim");
     });
     card = choices[ok ? right : SES.sel];
+    if (it.t === "pick" && it.cmp) cmpLean(it.a, ok);   /* the values settle as the right answer says */
     /* a blank in the line takes the right answer once it is given */
     const slot = ok && document.querySelector(".ln-area .ln-slot:not(.live)");
     if (slot) { slot.innerHTML = flowFmt(it.a); slot.classList.add("right"); }
@@ -5906,6 +5945,9 @@ A.pick = function (i) {
   SES.sel = i; snd("choice-select", null, "assessment-click-option-" + (Math.min(i, 3) + 1));
   document.querySelectorAll(".choice").forEach((b, j) => b.classList.toggle("sel", j === i));
   paintRadios(i);
+  /* a short lesson's comparison: the two values lean the way the pick says (cmpLean) */
+  const it = SES.queue && SES.queue[SES.idx];
+  if (it && it.cmp && it._ch) cmpLean(it._ch[i]);
   const cb = document.getElementById("checkBtn"); if (cb) cb.disabled = false;
 };
 

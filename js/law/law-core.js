@@ -69,10 +69,10 @@
   const LAD = (() => { try { if (/(^|\/)preview\.html$/.test(location.pathname)) { const v = +new URLSearchParams(location.search).get('lawsnd'); if (v >= 1 && v <= LADDERS.length) return v - 1; } } catch (e) {} return 6; })();
   const FILES = { tap: SB + 'bri/lightweight-choice', click: SB + 'bri/assessment-click-option-1', hint: SB + 'bri/highlight-node', on: SB + 'bri/toggle-on', off: SB + 'bri/toggle-off',
     right: SB + 'correct', wrong: SB + 'bri/incorrect', start: SB + 'bri/start-lesson', drop: SB + 'bri/drag-released', done: SB + 'lesson-complete', sum: SB + 'bri/highlight-node',
-    ...(SONG ? { lift: SB + 'bri/drag-started', koji: SB + 'bri/router-koji-recommendation' } : {}) };   /* loaded only where «لحن القانون» plays */
+    ...(SONG ? { koji: SB + 'bri/router-koji-recommendation' } : {}) };   /* loaded only where «لحن القانون» plays */
   LADDERS[LAD].files.forEach((f, i) => { FILES['L' + (i + 1)] = SB + 'bri/' + f; });
   /* Brilliant made its drop and its shimmer 8–9 dB under its clicks: each is brought up to them */
-  const GAIN = { drop: 3.2, hint: 3.6, sum: 4.4, lift: 6 };   /* drag-started peaks at −41 dB: at .5 it sits where «جرّب»'s swap lift does */
+  const GAIN = { drop: 3.2, hint: 3.6, sum: 4.4 };
   let ctx = null; const bufs = {};
   function audio() {
     if (ctx) return;
@@ -87,13 +87,10 @@
     if (SONG && L.files.length === 1) { const j = Math.min(Math.max(1, n | 0), SONG_ST.length); return snd('L1', Math.pow(2, SONG_ST[j - 1] / 12), vol * L.gain * SONG_GAIN * (1 + .06 * (j - 1))); }
     snd('L' + i, Math.pow(1.1225, Math.min(6, Math.max(0, n - i))), vol * L.gain);
   }
-  let sndAt = -1e9;
   function snd(k, rate = 1, vol = .5, from = 0, dur = 0) {
     if (/^t[1-9]$/.test(k)) return ladder(+k.slice(1), vol);
     if (mute || !ctx || ctx.state !== 'running' || !bufs[k]) return;
-    const now = performance.now();
-    if (SONG && k === 'lift' && now - sndAt < 40) return;
-    if (k !== 'tap') sndAt = now;   /* a typing tap or a tile's tick never keeps a swish from its motion */
+    if (SPEED >= 4 && k === 'tap') return;   /* played fast, فهيم's typing and the counting ticks would only be a rattle */
     if (SONG && k === 'right') vol = .75;   /* a right answer here as loud as in a lesson (playCorrect) */
     const s = ctx.createBufferSource(), g = ctx.createGain();
     s.buffer = bufs[k]; s.playbackRate.value = rate; g.gain.value = vol * (GAIN[k] || 1); s.connect(g); g.connect(ctx.destination);
@@ -120,9 +117,29 @@
   /* ?slow=4 plays the lesson four times slower, to set it beside Duolingo's file played the same way */
   const SLOW = 1;
   document.documentElement.style.setProperty('--nwsl', SLOW);
-  const later = (ms, f) => { TL.t.push(setTimeout(f, ms * SLOW)); };
-  const wipe = () => { RUN++; TL.t.forEach(clearTimeout); TL.t = []; TL.a.forEach(a => { try { a.cancel(); } catch (e) {} }); TL.a = []; };
-  const anim = (el, kf, o) => { if (reduce || !el) return null; const a = el.animate(kf, o); if (SLOW > 1) a.playbackRate = 1 / SLOW; TL.a.push(a); return a; };
+  /* the clock a rule screen keeps its time on: every wait (later) and every motion (anim) is counted on it, so a tap can play the
+     rest of the screen faster and everything still lands together, sounds on their steps (the user, 2026-12-21: «when user touch
+     the screen it gets faster … because they are all in tiktok so they doesnt have patience»). SPEED is how fast it runs; a
+     wait set before a change keeps its place on the clock, and what moves on the screen, the app's own effects too, is played at
+     the new speed. What carries .lw-keep (the button's charge, the speed badge) stays on the page's own time */
+  let SPEED = 1, V0 = 0, R0 = 0;
+  const vnow = () => V0 + (performance.now() - R0) * SPEED;
+  const fire = it => { const i = TL.t.indexOf(it); if (i >= 0) TL.t.splice(i, 1); it.f(); };
+  const later = (ms, f) => { const it = { at: vnow() + ms * SLOW, f }; it.id = setTimeout(() => fire(it), ms * SLOW / SPEED); TL.t.push(it); };
+  const kept = a => { const t = a.effect && a.effect.target; return !!(t && t.closest && t.closest('.lw-keep')); };
+  const pace = a => { try { if (!kept(a) && a.playbackRate !== SPEED / SLOW) a.updatePlaybackRate(SPEED / SLOW); } catch (e) {} };
+  let paceRaf = 0;
+  function setSpeed(r) {
+    if (r === SPEED) return;
+    V0 = vnow(); R0 = performance.now(); SPEED = r;
+    TL.t.forEach(it => { clearTimeout(it.id); it.id = setTimeout(() => fire(it), Math.max(0, (it.at - V0) / r)); });
+    TL.a.forEach(pace);
+    if (cur && cur.getAnimations) cur.getAnimations({ subtree: true }).forEach(pace);
+    /* what starts while it runs fast (a jump app.js plays, a CSS animation) is caught on the next frame */
+    if (r !== 1 && !paceRaf) { const tick = () => { if (SPEED === 1) { paceRaf = 0; return; } if (cur && cur.isConnected) cur.getAnimations({ subtree: true }).forEach(pace); paceRaf = requestAnimationFrame(tick); }; paceRaf = requestAnimationFrame(tick); }
+  }
+  const wipe = () => { RUN++; TL.t.forEach(it => clearTimeout(it.id)); TL.t = []; TL.a.forEach(a => { try { a.cancel(); } catch (e) {} }); TL.a = []; setSpeed(1); };
+  const anim = (el, kf, o) => { if (reduce || !el) return null; const a = el.animate(kf, o); if (SPEED !== 1 || SLOW > 1) a.playbackRate = SPEED / SLOW; TL.a.push(a); return a; };
   const show = (el, on = true) => { if (el) el.style.opacity = on ? 1 : 0; };
   /* a line drawn in from the right and wiped off to the left, with its origin held on the left and the growth carried by a
      translate, so the GPU runs it (an animated transform-origin keeps the page's main thread busy for as long as it waits) */
@@ -1097,12 +1114,38 @@
      the run plays at speed through the rush only, its five notes (onsets in the file 24, 150, 275, 397, accent 525ms; a slice from
      4ms before its note to 4ms before the next) evenly from the moment the card's face is back to its landing, 69ms apart, half
      again the run's own pace, so it climbs as fast as the card flies in; the accent plays on whole, its next note (106ms) and
-     twinkles (231, 332ms) meeting the header's tuck (+120) and spring back (+300). NW_BEATS names the beats for a lab's log */
+     twinkles (231, 332ms) meeting the header's tuck (+120) and spring back (+300).
+     Round 5 (2026-12-21; on the takeoff: «this sounds here is bad … please make first sounds better and amazing»; on the landing:
+     «make its sounds little bit quiter», «make the sounds arrival at end exactly math»): the swish was drag-started, a hiss peaking at
+     −43 dB raised six times. Three takeoffs were offered (?lawfly=1…3), each peaking at −26 to
+     −27 dB (50ms RMS), under the run's first note (−23.3): ١ streak-charge's riser at .643, cut 4ms before its hit (452ms in the file),
+     so it swells from the turn (−42 dB at 250ms) into the run's first note at 700, where its hit would have been; ٢ welcome-to-leagues
+     at SONG_UP, its chord (102ms in the file) opening as the card springs wide (100ms), faded out by 690; ٣ highlight-node at SONG_UP,
+     its two blips (5, 62ms in the file) on the spring (100) and the widest squash (150). The landing is three slices on the header's
+     own moves (nwHit): the accent (525ms in the file) on the hit, 3 dB under round 4 (−23.9); the second strike (649ms) on
+     the gold card's tilt (+120, it came 16ms early); the twinkles (800, 925ms) on its spring back (+300) and its sway (+405 against
+     +400), ended at +509, before it settles (+560). Round 4 also rang a twinkle at +231 while the card held still.
+     Round 6 (the same day: «i dont like the voice at end … make it like before but لمعه i like it»): the takeoff is ٢, «لمعة», alone
+     (NW_LIFT); the landing is round 4's again, the accent played on whole with its tail, kept 3 dB quieter (.57).
+     Round 7 (the same day: «can you make it just second voice but its ending is exactly at landing the coin on arrival, and make it
+     quiter, its load now»): the flight plays «لمعة» alone, the koji run and its accent are gone (NW_GLOW). welcome-to-leagues is a
+     rising line (its chord at 107ms in the file, then 191, 375, 470, and its top note, the line's end, rising in at 535 to 545 and
+     ringing on): at SONG_UP, as it was liked, it starts 521ms into the flight so its top note (540ms, 454 at that rate) lands with
+     the card (NW_LAND), its chord as the card finishes turning (611) and its last note but one in the rush (916); its tail rings while
+     the header takes the card and is faded out by 1362, before the rule's first bell (about 420ms after the landing). 3 dB quieter than round 6 (.18: the chord −30 dB,
+     50ms RMS). To start it at the takeoff it would have to play at half speed, an octave down.
+     Round 8 (the same day: «no i want the other one the original one the one i said arrival and dont make it stop sounds i want it to
+     be quiter until it stops, but now its like i pause the sounds and its vanish»): round 7 had taken the wrong voice; the second
+     voice was the koji run. The flight plays it alone as in round 6 (NW_KOJI: its notes through the rush, its accent on the landing
+     with its whole tail, left to ring out as the file fades), 3 dB quieter again (the notes .57, the accent .4: −26.3 and −26.9 dB,
+     50ms RMS); «لمعة» is gone and nothing is cut short. The card leaves the word in silence.
+     NW_BEATS names the beats for a lab's log */
   const NW_EDGE = (() => { const k = NW_SPIN.findIndex(p => p[1] >= 90), [t0, a0] = NW_SPIN[k - 1], [t1, a1] = NW_SPIN[k]; return Math.round(t0 + (t1 - t0) * (90 - a0) / (a1 - a0)); })();
   const KOJI_ON = [.024, .150, .275, .397, .525];
   const NW_RUSH = KOJI_ON.map((o, i) => Math.round(NW_T1 + i * (NW_LAND - NW_T1) / (KOJI_ON.length - 1)));
-  const NW_KOJI = NW_RUSH.map((at, i) => [at, KOJI_ON[i] - .004, i < KOJI_ON.length - 1 ? KOJI_ON[i + 1] - KOJI_ON[i] : 0]);
-  const NW_BEATS = [[0, 'lift'], [NW_EDGE, 'edge'], [NW_T1, 'face'], ...NW_RUSH.slice(1, -1).map(t => [t, 'rush']), [NW_LAND, 'land']];
+  const NW_KOJI = NW_RUSH.map((at, i) => i < KOJI_ON.length - 1 ? [at, KOJI_ON[i] - .004, KOJI_ON[i + 1] - KOJI_ON[i], .57] : [at, KOJI_ON[i] - .004, 0, .4]);
+  const NW_BEATS = [[0, 'lift'], [100, 'spring'], [NW_EDGE, 'edge'], [NW_T1, 'face'], ...NW_RUSH.slice(1, -1).map(t => [t, 'rush']), [NW_LAND, 'land'],
+    [NW_LAND + 120, 'tilt'], [NW_LAND + 300, 'back'], [NW_LAND + 400, 'sway']];
   /* the flight from the new word to the header's icon */
   function nwFly(from, ic) {
     if (!from || !ic || !cur || reduce) { if (ic) nwHit(ic); return; }
@@ -1110,14 +1153,14 @@
     const S = [a.left + a.width / 2 - box.left, a.top + a.height / 2 - box.top], E = [z.left + z.width / 2 - box.left, z.top + z.height / 2 - box.top];
     const D = [E[0] - S[0], E[1] - S[1]], N = [D[1], -D[0]];
     const c = nwCard(S, D, N, NW_SP); cur.appendChild(c); nwGo(c);
-    if (SONG) { snd('lift', 1, 1); NW_KOJI.forEach(([at, from, dur]) => later(at - Math.round(4 / SONG_UP), () => snd('koji', SONG_UP, .8, from, dur))); }
+    if (SONG) NW_KOJI.forEach(([at, from, dur, v]) => later(at - Math.round(4 / SONG_UP), () => snd('koji', SONG_UP, v, from, dur)));
     else { snd('on', 1.25, .28); later(330, () => snd('tap', 1.9, .14)); }
     later(NW_LAND, () => { c.remove(); nwHit(ic); });
   }
 
   window.LAWCORE = { RULES, DIA, G, CARD: CARDS[13], kbWave, kbBack, kbIn, kbAsk, kbFit, stopA, XO, nwTag, nwShuffle, nwSprite, nwFly, nwHit, NW_LAND, NW_BEATS, NW_LES,
     SONG, sayInto, snd, ladder, hushed, audio, buzz, anim, later, wipe, RISE, POP, PULSE, SHAKE, JUMP, jump, pulse, pop, fx, A, toAr, shuffle, pick, rnd, up, fit, flyFrom, show, at$, FH,
-    setCur: el => { cur = el; }, setL: v => { L = v; }, setNW: v => { NW_SP = v; }, setReduce: v => { reduce = !!v; }, setMute: v => { mute = !!v; },
+    setCur: el => { cur = el; }, setSpeed, get speed() { return SPEED; }, setL: v => { L = v; }, setNW: v => { NW_SP = v; }, setReduce: v => { reduce = !!v; }, setMute: v => { mute = !!v; },
     run: () => ++RUN, alive: t => t === RUN, get reduce() { return reduce; },
     four, fr, gcd, NS, pts, scaleOf, XIO, SB };
 })();
