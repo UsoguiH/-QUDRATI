@@ -187,8 +187,8 @@
   },
   "https://learnqudrati.com/": {
    "lastmod": "2026-12-21",
-   "hash": "b1d005b02c0f6791",
-   "at": "2026-12-21T00:18:45.889Z"
+   "hash": "b0fe157e67843039",
+   "at": "2026-12-24T19:31:23.611Z"
   },
   "https://learnqudrati.com/qudrat-kami.html": {
    "lastmod": "2026-12-15",
@@ -631,9 +631,9 @@
    "at": "2026-12-21T00:18:45.889Z"
   },
   "https://learnqudrati.com/welcome": {
-   "lastmod": "2026-12-21",
-   "hash": "af7db11b25db996d",
-   "at": "2026-12-21T00:18:45.889Z"
+   "lastmod": "2026-12-24",
+   "hash": "5bc6d569c5c7e567",
+   "at": "2026-12-24T19:31:23.611Z"
   }
  },
  "log": [
@@ -677,6 +677,13 @@
    "endpoint": "https://api.indexnow.org/indexnow",
    "status": 200,
    "urls": 90,
+   "skipped": 0
+  },
+  {
+   "at": "2026-12-24T19:31:23.611Z",
+   "endpoint": "https://api.indexnow.org/indexnow",
+   "status": 200,
+   "urls": 2,
    "skipped": 0
   }
  ]

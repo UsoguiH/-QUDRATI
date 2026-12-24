@@ -3,7 +3,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://learnqudrati.com/</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <image:image>
       <image:loc>https://learnqudrati.com/assets/og.png</image:loc>
     </image:image>
@@ -89,12 +89,20 @@
     <lastmod>2026-12-21</lastmod>
   </url>
   <url>
+    <loc>https://learnqudrati.com/qudrat/rules/count-squares.html</loc>
+    <lastmod>2026-12-24</lastmod>
+  </url>
+  <url>
     <loc>https://learnqudrati.com/qudrat/rules/cube-volume.html</loc>
     <lastmod>2026-12-21</lastmod>
   </url>
   <url>
     <loc>https://learnqudrati.com/qudrat/rules/cylinder-volume.html</loc>
     <lastmod>2026-12-21</lastmod>
+  </url>
+  <url>
+    <loc>https://learnqudrati.com/qudrat/rules/decimal-multiplication.html</loc>
+    <lastmod>2026-12-24</lastmod>
   </url>
   <url>
     <loc>https://learnqudrati.com/qudrat/rules/difference-of-squares.html</loc>
@@ -117,8 +125,12 @@
     <lastmod>2026-12-21</lastmod>
   </url>
   <url>
+    <loc>https://learnqudrati.com/qudrat/rules/gifts.html</loc>
+    <lastmod>2026-12-24</lastmod>
+  </url>
+  <url>
     <loc>https://learnqudrati.com/qudrat/rules/handshakes.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-24</lastmod>
   </url>
   <url>
     <loc>https://learnqudrati.com/qudrat/rules/increase-then-decrease.html</loc>
@@ -126,7 +138,7 @@
   </url>
   <url>
     <loc>https://learnqudrati.com/qudrat/rules/</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-24</lastmod>
   </url>
   <url>
     <loc>https://learnqudrati.com/qudrat/rules/inverse-proportion.html</loc>
@@ -142,7 +154,7 @@
   </url>
   <url>
     <loc>https://learnqudrati.com/qudrat/rules/matches.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-24</lastmod>
   </url>
   <url>
     <loc>https://learnqudrati.com/qudrat/rules/median.html</loc>
@@ -157,8 +169,16 @@
     <lastmod>2026-12-21</lastmod>
   </url>
   <url>
+    <loc>https://learnqudrati.com/qudrat/rules/numbers-between.html</loc>
+    <lastmod>2026-12-24</lastmod>
+  </url>
+  <url>
     <loc>https://learnqudrati.com/qudrat/rules/order-of-operations.html</loc>
     <lastmod>2026-12-21</lastmod>
+  </url>
+  <url>
+    <loc>https://learnqudrati.com/qudrat/rules/parallelogram-area.html</loc>
+    <lastmod>2026-12-24</lastmod>
   </url>
   <url>
     <loc>https://learnqudrati.com/qudrat/rules/percent-formula.html</loc>
@@ -182,7 +202,7 @@
   </url>
   <url>
     <loc>https://learnqudrati.com/qudrat/rules/powers-table.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-24</lastmod>
   </url>
   <url>
     <loc>https://learnqudrati.com/qudrat/rules/probability.html</loc>
@@ -211,6 +231,10 @@
   <url>
     <loc>https://learnqudrati.com/qudrat/rules/rectangle-diagonal.html</loc>
     <lastmod>2026-12-21</lastmod>
+  </url>
+  <url>
+    <loc>https://learnqudrati.com/qudrat/rules/rhombus-area.html</loc>
+    <lastmod>2026-12-24</lastmod>
   </url>
   <url>
     <loc>https://learnqudrati.com/qudrat/rules/sector-area.html</loc>
@@ -245,12 +269,20 @@
     <lastmod>2026-12-21</lastmod>
   </url>
   <url>
+    <loc>https://learnqudrati.com/qudrat/rules/trapezoid-area.html</loc>
+    <lastmod>2026-12-24</lastmod>
+  </url>
+  <url>
     <loc>https://learnqudrati.com/qudrat/rules/triangle-30-60.html</loc>
     <lastmod>2026-12-21</lastmod>
   </url>
   <url>
     <loc>https://learnqudrati.com/qudrat/rules/triangle-area.html</loc>
     <lastmod>2026-12-21</lastmod>
+  </url>
+  <url>
+    <loc>https://learnqudrati.com/qudrat/rules/zakat.html</loc>
+    <lastmod>2026-12-24</lastmod>
   </url>
   <url>
     <loc>https://learnqudrati.com/qudrat/tables.html</loc>
@@ -266,7 +298,7 @@
   </url>
   <url>
     <loc>https://learnqudrati.com/qudrat/key-laws.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-24</lastmod>
   </url>
   <url>
     <loc>https://learnqudrati.com/qudrat/probability-statistics.html</loc>
@@ -294,7 +326,7 @@
   </url>
   <url>
     <loc>https://learnqudrati.com/qudrat/decimals.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-24</lastmod>
   </url>
   <url>
     <loc>https://learnqudrati.com/qudrat/fractions.html</loc>
@@ -346,7 +378,7 @@
   </url>
   <url>
     <loc>https://learnqudrati.com/qudrat/quadrilaterals.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-24</lastmod>
   </url>
   <url>
     <loc>https://learnqudrati.com/qudrat/shaded-areas.html</loc>

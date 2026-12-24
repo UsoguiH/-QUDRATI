@@ -1338,8 +1338,9 @@ function cdpBrowser() {
     })();
   });
 }
+let TALL_LOCK = Promise.resolve();
 async function cdpRender(br, url, settle) {
-  let tab = null, ws = null;
+  let tab = null, ws = null, release = null;
   try {
     tab = await (await fetch(`http://127.0.0.1:${br.port}/json/new?about:blank`, { method: "PUT" })).json();
     ws = new WebSocket(tab.webSocketDebuggerUrl);
@@ -1353,11 +1354,27 @@ async function cdpRender(br, url, settle) {
     await send("Page.navigate", { url });
     for (let i = 0; i < 150 && !events.includes("Page.loadEventFired"); i++) await sleep(200);
     await sleep(settle);
+    /* Google's renderer never scrolls: it lays the page out in a viewport as tall as the page, so
+       text that appears as it comes into view (/welcome's cards and chat, 2026-12-24) is shown to it.
+       Do the same before the probe, or every such reveal reads as hidden text */
+    /* only a page whose own scripts reveal text on view needs it, and it must be the tab in front
+       while it plays (four tabs render at once, and a tab behind the others runs no frames, so a
+       reveal driven by requestAnimationFrame never finishes): one such page at a time */
+    const hr = await send("Runtime.evaluate", { expression: "[Math.max(document.documentElement.scrollHeight, document.body ? document.body.scrollHeight : 0), [...document.scripts].some(s => /IntersectionObserver|\"scroll\"/.test(s.textContent))]", returnByValue: true });
+    const [ph, reveals] = (hr.result && hr.result.result && hr.result.result.value) || [0, false];
+    const tall = Math.min(Math.max(915, Number(ph) || 915), 16000);
+    if (reveals && tall > 915) {
+      const before = TALL_LOCK; let done; TALL_LOCK = new Promise(r => { done = r; }); await before; release = done;
+      await send("Page.bringToFront");
+      await send("Emulation.setDeviceMetricsOverride", { width: 412, height: tall, deviceScaleFactor: 1, mobile: true });
+      await sleep(2500);
+    }
     const r = await send("Runtime.evaluate", { expression: VIS_PROBE, returnByValue: true });
     const v = r.result && r.result.result && r.result.result.value;
     return v && v.html ? v : null;
   } catch (e) { return null; }
   finally {
+    if (release) release();
     try { if (ws) ws.close(); } catch (e) { }
     if (tab) try { await fetch(`http://127.0.0.1:${br.port}/json/close/${tab.id}`); } catch (e) { }
   }

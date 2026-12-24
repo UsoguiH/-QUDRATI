@@ -653,7 +653,7 @@
   {
    "id": "gifts",
    "query": "قانون عدد الهدايا قدرات",
-   "page": "/qudrat/key-laws.html",
+   "page": "/qudrat/rules/gifts.html",
    "intent": "one rule",
    "expect": {
     "rule": {
@@ -680,7 +680,7 @@
   {
    "id": "between",
    "query": "قانون الاعداد المحصورة قدرات",
-   "page": "/qudrat/key-laws.html",
+   "page": "/qudrat/rules/numbers-between.html",
    "intent": "one rule",
    "expect": {
     "rule": {
@@ -704,7 +704,7 @@
   {
    "id": "squares",
    "query": "كم عدد المربعات في الشكل قدرات",
-   "page": "/qudrat/key-laws.html",
+   "page": "/qudrat/rules/count-squares.html",
    "intent": "one rule",
    "expect": {
     "rule": {
