@@ -42,7 +42,7 @@
     { files: ['hint'], gain: 4.6 },   /* 3 dB under «وصّل»'s loudness: «make it little bit quiter» */
   ];
   /* «لحن القانون» (2026-12-20; the owner: «make the sound of the laws very engaging … people gets excited on law page just from
-     sounds»), on preview.html?lawsong=1 until the owner picks it. Measured: our right answer is two notes in F♯ major (F♯6 1485 Hz,
+     sounds»), the app's since 2026-12-24 (preview.html?lawsong=0: the old ladder). Measured: our right answer is two notes in F♯ major (F♯6 1485 Hz,
      then A♯6 1871 Hz), and Brilliant's hint bell is F, G♯, A♯ and D♯5, all in F♯ major too; the ladder's whole tones took its steps
      2 to 4 out of that key (+2 brings G and C, +4 A, C, D and G), so the proof wandered off before the right answer closed it. The
      bell stays wholly in the key only at +0, +3, +5, +10 and +12 semitones (SONG_ST: its D♯ climbs D♯ F♯ G♯ C♯ D♯, the pentatonic of
@@ -64,7 +64,7 @@
      sound like before», «make the sound of the law … when steps happen quiter»): the flight's koji run is played in slices
      (NW_KOJI, beside nwFly, round 4); the terms' underline clicks as it did before
      «لحن القانون» (kbIn); the steps are 3 dB quieter (SONG_GAIN: −25.3 LUFS at their loudest, 4.4 dB under the answer's −20.9) */
-  const SONG = (() => { try { return /(^|\/)preview\.html$/.test(location.pathname) && new URLSearchParams(location.search).get('lawsong') === '1'; } catch (e) { return false; } })();
+  const SONG = (() => { try { return !(/(^|\/)preview\.html$/.test(location.pathname) && new URLSearchParams(location.search).get('lawsong') === '0'); } catch (e) { return true; } })();
   const SONG_ST = [0, 3, 5, 10, 12], SONG_UP = Math.pow(2, 3 / 12), SONG_GAIN = .71;
   const LAD = (() => { try { if (/(^|\/)preview\.html$/.test(location.pathname)) { const v = +new URLSearchParams(location.search).get('lawsnd'); if (v >= 1 && v <= LADDERS.length) return v - 1; } } catch (e) {} return 6; })();
   const FILES = { tap: SB + 'bri/lightweight-choice', click: SB + 'bri/assessment-click-option-1', hint: SB + 'bri/highlight-node', on: SB + 'bri/toggle-on', off: SB + 'bri/toggle-off',

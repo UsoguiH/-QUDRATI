@@ -52,18 +52,18 @@
 <body>
 <header>
   <h1>صوت القوانين</h1>
-  <p class="lead">جوالين، الاثنين التطبيق نفسه بحركته. اليمين هو صوت القوانين اليوم، واليسار «لحن القانون» اللي سوّيته. اضغط أي قانون تحت أي جوال، وتقدر تضغط «حفظته» وتجاوب بنفسك، أو خلّ «يجاوب لحاله» مفعّل. تحت كل جوال يطلع كل صوت اشتغل وعلى أي حركة جا، وكم مللي ثانية بينهم.</p>
+  <p class="lead">جوالين، الاثنين التطبيق نفسه بحركته. اليمين صوت القوانين القديم، واليسار «لحن القانون»، صوتها في التطبيق من ٢٤ ديسمبر. اضغط أي قانون تحت أي جوال، وتقدر تضغط «حفظته» وتجاوب بنفسك، أو خلّ «يجاوب لحاله» مفعّل. تحت كل جوال يطلع كل صوت اشتغل وعلى أي حركة جا، وكم مللي ثانية بينهم.</p>
 </header>
 <div class="wrap">
   <div class="col" data-p="now">
-    <div class="tag"><i style="background:#afafaf"></i>الحين <small>جرس التلميح (٧)، مثل التطبيق اليوم</small></div>
+    <div class="tag"><i style="background:#afafaf"></i>القديم <small>جرس التلميح (٧)، قبل ٢٤ ديسمبر</small></div>
     <div class="phone"><iframe allow="autoplay" title="الحين"></iframe></div>
     <div class="rules"><button data-r="tens">الأعداد المكمّلة</button><button data-r="ops">ترتيب العمليات</button><button data-r="last">آخر رقم</button></div>
     <label class="auto"><input type="checkbox" checked> يضغط «حفظته» ويجاوب لحاله</label>
     <div class="card"><div class="log">اضغط قانون.</div><div class="stat"></div></div>
   </div>
   <div class="col" data-p="song">
-    <div class="tag"><i style="background:#58cc02"></i>لحن القانون <small>الجديد</small></div>
+    <div class="tag"><i style="background:#58cc02"></i>لحن القانون <small>في التطبيق</small></div>
     <div class="phone"><iframe allow="autoplay" title="لحن القانون"></iframe></div>
     <div class="rules"><button data-r="tens">الأعداد المكمّلة</button><button data-r="ops">ترتيب العمليات</button><button data-r="last">آخر رقم</button></div>
     <label class="auto"><input type="checkbox" checked> يضغط «حفظته» ويجاوب لحاله</label>
@@ -125,7 +125,7 @@
     load(p);
     col.querySelectorAll('button[data-r]').forEach(b => b.onclick = () => open(p, b.dataset.r, b));
   });
-  function load(p) { p.ph.src = '../preview.html?' + (p.song ? 'lawsong=1&' : '') + 't=' + Date.now() + '#path'; }
+  function load(p) { p.ph.src = '../preview.html?' + (p.song ? '' : 'lawsong=0&') + 't=' + Date.now() + '#path'; }
 
   /* every sound the phone starts (named by the file it was fetched from) and every motion it runs */
   function hook(p) {
