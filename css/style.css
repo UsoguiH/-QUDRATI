@@ -4828,6 +4828,10 @@ body:has(.ask-veil, .method-veil, .chest-veil, .streak-veil, .lesson-pop-veil, .
 .wl-badges { margin-bottom: 0; animation-delay: .7s; }
 .wl-cta { display: flex; flex-direction: column; gap: 10px; width: 100%; max-width: 420px; margin: 0 auto; animation: fadeUp .4s .8s ease backwards; }
 .wl-cta .btn { height: 50px; font-size: 17px; }
+/* the homepage's links to the pages that rank (2026-12-25, renderWelcome): quiet, under the button */
+.wl-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 2px 14px; width: 100%; max-width: 420px; margin: 14px auto 0; animation: fadeUp .4s .9s ease backwards; }
+.wl-links a { padding: 3px 2px; font-size: 14px; font-weight: 700; line-height: 22px; color: var(--ink); text-decoration: underline; text-decoration-color: var(--divider); text-underline-offset: 5px; }
+.wl-links a:hover { color: var(--blue-dk); text-decoration-color: currentColor; }
 /* arriving from the loading screen (splashOut in app.js): the coins and the name
    are its copies until they land, then these take over; the line, the chips and
    the button come in as Brilliant reveals, a fade and a rise on its curve */
@@ -4839,8 +4843,8 @@ body:has(.ask-veil, .method-veil, .chest-veil, .streak-veil, .lesson-pop-veil, .
 .wl-in .welcome-hero, .wl-in .wl-title { animation: none; visibility: hidden; }
 .wl-in.wl-landed .welcome-hero { visibility: visible; animation: welcomeFloat 4.2s 1.2s ease-in-out infinite; }
 .wl-in.wl-landed .wl-title { visibility: visible; }
-.wl-in .wl-sub, .wl-in .wl-badges, .wl-in .wl-cta { animation: wlRise calc(1s * var(--qs-k, 1)) cubic-bezier(.22,1,.36,1) backwards, wlFade calc(.7s * var(--qs-k, 1)) ease-out backwards; animation-delay: calc(var(--wl-d) * var(--qs-k, 1)); }
-.wl-in .wl-sub { --wl-d: .46s; } .wl-in .wl-badges { --wl-d: .54s; } .wl-in .wl-cta { --wl-d: .62s; }
+.wl-in .wl-sub, .wl-in .wl-badges, .wl-in .wl-cta, .wl-in .wl-links { animation: wlRise calc(1s * var(--qs-k, 1)) cubic-bezier(.22,1,.36,1) backwards, wlFade calc(.7s * var(--qs-k, 1)) ease-out backwards; animation-delay: calc(var(--wl-d) * var(--qs-k, 1)); }
+.wl-in .wl-sub { --wl-d: .46s; } .wl-in .wl-badges { --wl-d: .54s; } .wl-in .wl-cta { --wl-d: .62s; } .wl-in .wl-links { --wl-d: .72s; }
 /* a look whose ground gathers itself into «ابدأ الآن» (--qs-exit: cta in the look): the button is where the
    ground lands, so it does not rise in; it shows once the ground is on its face and grows its lip and label */
 .wl-in.wl-morph .wl-cta { animation: none; }
@@ -5060,7 +5064,7 @@ body:has(.ask-veil, .method-veil, .chest-veil, .streak-veil, .lesson-pop-veil, .
 .pl-facts .pl-honest { font-size: 12.5px; font-weight: 600; }
 
 :root[data-motion="reduced"] .ob-opt.sel .lv-needle, :root[data-motion="reduced"] .ob-opt.sel .lv-arc, :root[data-motion="reduced"] .wl-title, :root[data-motion="reduced"] .wl-sub,
-:root[data-motion="reduced"] .wl-cta, :root[data-motion="reduced"] .ob-stage, :root[data-motion="reduced"] .ob-opt,
+:root[data-motion="reduced"] .wl-cta, :root[data-motion="reduced"] .wl-links, :root[data-motion="reduced"] .ob-stage, :root[data-motion="reduced"] .ob-opt,
 :root[data-motion="reduced"] .ob-fork, :root[data-motion="reduced"] .ob-note, :root[data-motion="reduced"] .ob-input, :root[data-motion="reduced"] .ob-profile .ob-cta > *,
 :root[data-motion="reduced"] .screen-place .q-area, :root[data-motion="reduced"] .pl-head, :root[data-motion="reduced"] .pl-badge,
 :root[data-motion="reduced"] .pl-urow { animation: none; }

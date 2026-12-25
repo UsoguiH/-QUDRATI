@@ -1681,6 +1681,12 @@ qdW(function () {
     tags.forEach(function (t) { t.style.setProperty("--tw", 0); t.style.setProperty("--ti", 0); });
     var s0 = c.s, t0 = c.t;
     return {
+      /* straight to the end, no motion: for a window taller than any screen (below) */
+      now: function () {
+        b.classList.remove("is-typing"); b.style.clipPath = ""; b.style.transform = ""; dots.style.opacity = 0;
+        ps.forEach(function (p) { p.style.opacity = ""; p.style.transform = ""; });
+        tags.forEach(function (t) { t.style.setProperty("--tw", 1); t.style.setProperty("--ti", 1); });
+      },
       enter: function () {
         b.classList.add("is-typing");
         run([[0, .35, "back", function (e) { b.style.transform = "scale(" + e.toFixed(4) + ")"; }]]);
@@ -1742,6 +1748,9 @@ qdW(function () {
   });
   function check() {
     var H = innerHeight;
+    /* a window taller than any phone or desktop is a renderer's (Google's makes it as tall as the page and
+       snapshots soon after): the answers stand as they end, so no snapshot catches them mid-reveal, hidden */
+    if (H > 2400) { waiting.forEach(function (x) { x.r.now(); }); waiting = []; removeEventListener("scroll", onScroll); removeEventListener("resize", onScroll); return; }
     waiting = waiting.filter(function (x) {
       var y = x.m.getBoundingClientRect().bottom;
       if (!x.entered && y <= H * .96) { x.entered = true; x.r.enter(); }

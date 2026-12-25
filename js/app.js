@@ -9913,6 +9913,8 @@ function bankSize() {
   return n;
 }
 const BACK_SVG = `<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>`;
+/* the links under «ابدأ الآن» (the owner, 2026-12-25): the game is the domain's root, and without them
+   Google rendered it as 19 words and no link, so none of the root's weight reached the pages that rank */
 function renderWelcome() {
   $app.innerHTML = `<div class="screen screen-full wl-screen">
     <div class="wl-body">
@@ -9924,6 +9926,7 @@ function renderWelcome() {
     <div class="wl-cta">
       <button class="btn" onclick="A.obStart()">ابدأ الآن</button>
     </div>
+    <nav class="wl-links" aria-label="صفحات قدراتي"><a href="/qudrat/tasis.html">تأسيس القدرات من الصفر</a><a href="/qudrat/">دروس القسم الكمي</a><a href="/qudrat/laws.html">قوانين القدرات</a><a href="/welcome">تعرّف على قدراتي</a></nav>
   </div>`;
   window.scrollTo(0, 0);
 }
