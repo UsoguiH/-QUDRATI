@@ -186,9 +186,9 @@
    "at": "2026-11-17T11:26:42.373Z"
   },
   "https://learnqudrati.com/": {
-   "lastmod": "2026-12-24",
-   "hash": "3994c6cc0388dfed",
-   "at": "2026-12-24T23:49:15.984Z"
+   "lastmod": "2026-12-25",
+   "hash": "0f241f84bef49fde",
+   "at": "2026-12-25T00:44:40.493Z"
   },
   "https://learnqudrati.com/qudrat-kami.html": {
    "lastmod": "2026-12-15",
@@ -631,9 +631,9 @@
    "at": "2026-12-24T23:49:15.984Z"
   },
   "https://learnqudrati.com/welcome": {
-   "lastmod": "2026-12-24",
-   "hash": "86b07f2fd0e2fa20",
-   "at": "2026-12-25T00:03:55.673Z"
+   "lastmod": "2026-12-25",
+   "hash": "0243b4feb4d2b911",
+   "at": "2026-12-25T00:44:40.493Z"
   },
   "https://learnqudrati.com/qudrat/rules/count-squares.html": {
    "lastmod": "2026-12-24",
@@ -682,8 +682,8 @@
   },
   "https://learnqudrati.com/qudrat/tasis.html": {
    "lastmod": "2026-12-25",
-   "hash": "4a1301db9538f377",
-   "at": "2026-12-25T00:03:55.673Z"
+   "hash": "92bb019f46b3bb70",
+   "at": "2026-12-25T00:44:40.493Z"
   }
  },
  "log": [
@@ -752,6 +752,13 @@
   },
   {
    "at": "2026-12-25T00:03:55.673Z",
+   "endpoint": "https://api.indexnow.org/indexnow",
+   "status": 200,
+   "urls": 3,
+   "skipped": 0
+  },
+  {
+   "at": "2026-12-25T00:44:40.493Z",
    "endpoint": "https://api.indexnow.org/indexnow",
    "status": 200,
    "urls": 3,
