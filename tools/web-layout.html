@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>قدراتي على الكمبيوتر — قبل وبعد</title>
+<style>
+  @font-face { font-family: "Baloo Bhaijaan 2 Web"; src: url("../qudrat/assets/baloo-bhaijaan-2.woff2") format("woff2"); font-weight: 400 800; }
+  :root { --ink: #3C3C3C; --gray: #777; --line: #E5E5E5; --green: #58CC02; --red: #FF4B4B; --blue: #1CB0F6; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: "Baloo Bhaijaan 2 Web", system-ui, sans-serif; color: var(--ink); background: #F7F7F7; }
+  header { position: sticky; top: 0; z-index: 5; background: #fff; border-bottom: 2px solid var(--line); padding: 14px 24px; display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
+  h1 { margin: 0; font-size: 22px; font-weight: 800; }
+  header p { margin: 0; color: var(--gray); font-weight: 600; font-size: 15px; }
+  .mode { margin-inline-start: auto; display: flex; gap: 6px; }
+  .mode button { font: inherit; font-weight: 800; font-size: 15px; padding: 6px 14px; border: 2px solid var(--line); border-bottom-width: 4px; border-radius: 12px; background: #fff; color: var(--ink); cursor: pointer; }
+  .mode button.on { border-color: #84D8FF; background: #DDF4FF; color: #1899D6; }
+  main { max-width: 1900px; margin: 0 auto; padding: 20px 24px 60px; display: grid; gap: 28px; }
+  section { background: #fff; border: 2px solid var(--line); border-radius: 18px; padding: 14px 16px 18px; }
+  section h2 { margin: 0 0 4px; font-size: 19px; font-weight: 800; }
+  section .why { margin: 0 0 12px; color: var(--gray); font-weight: 600; font-size: 15px; }
+  section .why a { color: #1899D6; font-weight: 800; }
+  .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .one { display: none; }
+  body.big .pair { grid-template-columns: 1fr; }
+  figure { margin: 0; }
+  figcaption { font-weight: 800; font-size: 14px; margin-bottom: 6px; display: flex; align-items: center; gap: 8px; }
+  figcaption i { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+  .b i { background: var(--red); } .a i { background: var(--green); }
+  img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 10px; cursor: zoom-in; }
+  .zoom { position: fixed; inset: 0; z-index: 10; background: rgba(0,0,0,.82); display: none; place-items: center; padding: 20px; cursor: zoom-out; }
+  .zoom.on { display: grid; }
+  .zoom img { max-width: 100%; max-height: 100%; width: auto; border: 0; cursor: zoom-out; }
+</style>
+</head>
+<body>
+<header>
+  <h1>قدراتي على الكمبيوتر — قبل وبعد</h1>
+  <p>كل صورة لقطة حقيقية على شاشة ١٩٢٠ × ٩١١. اضغط أي صورة لتكبيرها.</p>
+  <div class="mode"><button class="on" data-m="side">جنب بعض</button><button data-m="big">تحت بعض</button></div>
+</header>
+<main id="list"></main>
+<div class="zoom" id="zoom"><img alt=""></div>
+<script>
+const SHOTS = [
+  ["welcome", "welcome", "شاشة البداية", "«ابدأ الآن» كان تحت الشاشة بعيد عن البقية؛ الحين الكل مجموعة وحدة في النص، وأكبر شوي."],
+  ["hello", "ob-hello", "فهيم يرحّب", "زر «المتابعة» كان بعرض الشاشة كلها (١٨٨٠ بكسل)؛ الحين بعرض العمود، فوق شريط سفلي بخط."],
+  ["taste", "ob-taste", "«جرّب»", "الفقاعة والإجابات كانت من طرف الشاشة لطرفها؛ الحين عمود في النص."],
+  ["value", "ob-value", "وش هو قدراتي؟", "الصفوف كانت ممدودة والأيقونات على الطرف."],
+  ["level", "ob-level", "كم تعرف عن القسم الكمي؟", "الخيارات كانت بعرض الشاشة."],
+  ["goal", "ob-goal", "الهدف اليومي", "نفس المشكلة، ونفس الحل."],
+  ["start", "ob-start", "من وين تبدأ", "البطاقتين كانت ممدودة."],
+  ["signin", "signin", "سوّ ملفك", "زر «سوّ ملفي» كان بعرض الشاشة."],
+  ["signhow", "signin-how", "سجّل دخولك", "خانة الإيميل كانت بعرض الشاشة، والمحتوى فوق؛ الحين في النص."],
+  ["lesson", "lesson", "سؤال في درس", "شريط «تحقق» كان مربع عايم؛ الحين شريط بعرض الشاشة والزر بعرض العمود."],
+  ["fb", "fb", "بعد الإجابة", "ورقة الإجابة الحمراء كانت مربع ضيق؛ الحين بعرض الشاشة، و«متابعة» في مكان «تحقق» بالضبط."],
+  ["learntype", "learntype", "درس قصير", "زر «القانون» كان على طرف الشاشة؛ الحين على طرف العمود."],
+  ["path", "path", "المسار", "«فهيم يتحدّاك» كان أعرض من المسار، والشعار في القائمة نص؛ الحين شعارك المرسوم."]
+];
+const list = document.getElementById("list");
+list.innerHTML = SHOTS.map(([k, hash, t, why]) => `<section>
+  <h2>${t}</h2>
+  <p class="why">${why} <a href="../preview.html#${hash}" target="_blank">افتحها حيّة</a></p>
+  <div class="pair">
+    <figure class="b"><figcaption><i></i>قبل</figcaption><img src="web-layout/${k}-before.jpg" alt="قبل: ${t}" loading="lazy"></figure>
+    <figure class="a"><figcaption><i></i>بعد</figcaption><img src="web-layout/${k}-after.jpg" alt="بعد: ${t}" loading="lazy"></figure>
+  </div>
+</section>`).join("");
+const zoom = document.getElementById("zoom"), zi = zoom.querySelector("img");
+list.addEventListener("click", e => { if (e.target.tagName === "IMG") { zi.src = e.target.src; zoom.classList.add("on"); } });
+zoom.addEventListener("click", () => zoom.classList.remove("on"));
+addEventListener("keydown", e => { if (e.key === "Escape") zoom.classList.remove("on"); });
+document.querySelectorAll(".mode button").forEach(b => b.onclick = () => {
+  document.querySelectorAll(".mode button").forEach(x => x.classList.toggle("on", x === b));
+  document.body.classList.toggle("big", b.dataset.m === "big");
+});
+</script>
+</body>
+</html>
