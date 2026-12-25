@@ -939,7 +939,7 @@ ${trail.map((c, i) => i === 0
 </ol></nav>`;
 }
 
-function head({ title, desc, url, type, ld, cssV, img, imgAlt }) {
+function head({ title, desc, url, type, ld, cssV, img, imgAlt, extra }) {
   const json = JSON.stringify({ "@context": "https://schema.org", "@graph": ld }, null, 1);
   if (json.includes("</")) throw new Error("json-ld would close its script tag");
   const og = `${SITE}/qudrat/img/${img}-16x9.png`;
@@ -975,7 +975,7 @@ function head({ title, desc, url, type, ld, cssV, img, imgAlt }) {
 <script type="application/ld+json">
 ${json}
 </script>
-</head>`;
+${extra || ""}</head>`;
 }
 
 /* the site's public pages, in the footer of every generated page */
@@ -2135,6 +2135,29 @@ function tasisPlan(M) {
   if (plan.length !== 30) throw new Error(`tasisPlan: ${plan.length} days, not ٣٠`);
   return plan.map((d, i) => ({ n: i + 1, ...d }));
 }
+/* «مخطط التأسيس» (2026-12-25, notes/seo.md): tools/tasis/planner.js and planner.css, inlined into the
+   page with its data (the self-check's lessons and stages, the 30 days); the page reads the same
+   without them */
+const TASIS_PLANNER_CSS = fs.readFileSync(path.join(ROOT, "tools", "tasis", "planner.css"), "utf8").replace(/\r\n/g, "\n");
+function tasisPlanner(M, plan, checks, dayCell) {
+  const src = fs.readFileSync(path.join(ROOT, "tools", "tasis", "planner.js"), "utf8").replace(/\r\n/g, "\n");
+  if (!src.includes("/*DATA*/null")) throw new Error("tools/tasis/planner.js: no /*DATA*/null to fill");
+  const stageIx = s => TASIS_STAGES.indexOf(s);
+  const data = {
+    site: SITE, url: TASIS_URL, font: FONT_URL,
+    stages: TASIS_STAGES.map(s => ({ t: s.t })),
+    checks: checks.map(c => ({ s: TASIS_STAGES.findIndex(s => s.keys.includes(c.l.key)), t: c.l.t, href: c.l.href })),
+    reviewHtml: dayCell({ kind: "review" }),
+    plan: plan.map(d => d.kind === "study"
+      ? { k: "study", s: stageIx(d.stage), L: d.lessons.map(l => ({ t: l.t, href: l.href, r: l.rules.length })) }
+      : { k: d.kind, s: -1, html: dayCell(d) }),
+  };
+  if (data.checks.some(c => c.s < 0)) throw new Error("tasisPlanner: a self-check lesson in no stage");
+  const json = JSON.stringify(data).replace(/</g, "\\u003c");
+  const out = src.replace("/*DATA*/null", json);
+  if (/<\/script/i.test(out)) throw new Error("tasisPlanner: the script would close its own tag");
+  return out.trim();
+}
 function tasisPage(M, dates, cssV) {
   const { all, totals } = M;
   const url = TASIS_URL;
@@ -2156,14 +2179,15 @@ function tasisPage(M, dates, cssV) {
     return { q, choices, a: at, sol, l: byKey.get(k) };
   });
   const h1 = "تأسيس القدرات كمي من الصفر: دورة تأسيس مجانية خطوة بخطوة";
-  const title = "تأسيس القدرات كمي من الصفر مجاناً: خطة ٣٠ يوماً | قدراتي";
-  const desc = fit([`تأسيس القدرات كمي من الصفر مجاناً: اختبار قصير يكشف مستواك، ثم ${nLessons(totals.lessons)} في خمس مراحل بالترتيب، وخطة ٣٠ يوماً، وجداول التأسيس، وأسئلة محلولة.`]);
+  const title = "تأسيس القدرات كمي من الصفر: اختبار مستوى وجدول مذاكرة | قدراتي";
+  const desc = fit([`تأسيس القدرات كمي من الصفر مجاناً: اختبار قصير يكشف مستواك، وجدول مذاكرة يُصنع لك بتاريخ اختبارك ويُضاف إلى تقويم جوالك، و${nLessons(totals.lessons)} في خمس مراحل، وملزمة PDF.`]);
   const stageLessons = s => s.keys.map(k => byKey.get(k));
   const ruleSum = ls => ls.reduce((n, l) => n + l.rules.length, 0);
   const faq = [
     { q: "ما هو تأسيس القدرات؟", a: "هو أن تتعلّم المهارات التي تقوم عليها أسئلة القسم الكمي قبل أن تتدرّب على أسئلة كثيرة: الحساب في رأسك، والكسور والأعداد العشرية، والأسس والجذور، والنسبة والتناسب، والمعادلات، والهندسة، والعدّ والإحصاء." },
     { q: "كيف أبدأ تأسيس قدرات؟", a: `ابدأ باختبار التأسيس القصير في هذه الصفحة لتعرف أين تقف، ثم احفظ جداول التأسيس، ثم امشِ على المراحل الخمس بالترتيب: ${joinTitles(TASIS_STAGES.map(s => s.t))}. ولكل درس صفحة بقوانينه وأمثلته وأسئلته المحلولة.` },
     { q: "هل توجد دورة تأسيس قدرات مجانية؟", a: `نعم. هذه الصفحة دورة تأسيس مجانية للقسم الكمي: ${nLessons(totals.lessons)}، و${nRules(totals.rules)}، و${nQsA(totals.questions, "asl")} بحلولها، ولعبة قدراتي تقدّمها دروساً قصيرة بلا تسجيل ولا اشتراك. وفي صفحة هيئة تقويم التعليم والتدريب دليل رسمي للاختبار واختبار تجريبي.` },
+    { q: "كيف أسوي جدول مذاكرة للقدرات؟", a: "في «اصنع جدول مذاكرتك» في هذه الصفحة: اكتب تاريخ اختبارك أو اختر كم يوماً عندك، فيصنع لك قدراتي جدولاً يوماً بيوم من دروس التأسيس بالتاريخ الميلادي والهجري، وتضيفه إلى تقويم جوالك فيذكّرك كل يوم برابط درسه. وإن حللت اختبار التأسيس قبله بُني الجدول على نتيجتك." },
     { q: "كم يحتاج تأسيس القدرات من وقت؟", a: "بالخطة في هذه الصفحة ٣٠ يوماً، بساعة إلى ساعتين في اليوم. ومن عنده أساس جيد ينهيه أسرع: اختبار تحديد المستوى في قدراتي يتخطّى به الدروس التي يعرفها." },
     { q: "هل التأسيس ضروري قبل حل التجميعات؟", a: "إذا أخطأت في ثلاثة أسئلة أو أكثر من اختبار التأسيس في هذه الصفحة فنعم: الأسئلة الكثيرة تدرّبك على السرعة، والتأسيس يعطيك الطريقة التي تحل بها. ومن أتقن الأساس ينتقل إلى التدريب بأسلوب الاختبار مباشرة." },
     { q: "ما الفرق بين التأسيس والتجميعات؟", a: "التأسيس يعلّمك القوانين والمهارات درساً بعد درس، والتجميعات أسئلة يجمعها الطلاب ممن اختبروا قبلهم. وأسئلة قدراتي مكتوبة على أسلوب الاختبار ومستواه، وكل سؤال معه حلّه خطوة بخطوة." },
@@ -2196,7 +2220,7 @@ function tasisPage(M, dates, cssV) {
     return d.lessons.map(l => `${lessonLink(l)} (${nRules(l.rules.length)})`).join("، ثم ");
   };
   const stageOf = d => d.kind === "study" ? toAr(TASIS_STAGES.indexOf(d.stage) + 1) : d.kind.startsWith("tables") ? "الجداول" : d.kind === "cmp" || d.kind === "mock" ? "الاختبار" : "مراجعة";
-  return `${head({ title, desc, url, type: "article", ld, cssV, img: "lessons", imgAlt: h1 })}
+  return `${head({ title, desc, url, type: "article", ld, cssV, img: "lessons", imgAlt: h1, extra: `<style>\n${TASIS_PLANNER_CSS}</style>\n` })}
 <body>
 <a class="skip" href="#main">انتقل إلى المحتوى</a>
 <div class="page">
@@ -2204,11 +2228,12 @@ ${crumbHtml(trail)}
 <main id="main">
 <article>
   <h1>${esc(h1)}</h1>
-  <p class="lead">تأسيس القدرات هو أن تبني المهارات التي يقوم عليها القسم الكمي قبل أن تحل أسئلة كثيرة. هذه دورة تأسيس مجانية للكمي من الصفر: ${nLessons(totals.lessons)} مرتّبة في خمس مراحل، فيها ${nRules(totals.rules)} و${nQsA(totals.questions, "asl")} بحلولها، وخطة ٣٠ يوماً، وكلها بلا تسجيل ولا اشتراك.</p>
+  <p class="lead">تأسيس القدرات هو أن تبني المهارات التي يقوم عليها القسم الكمي قبل أن تحل أسئلة كثيرة. هذه دورة تأسيس مجانية للكمي من الصفر: ${nLessons(totals.lessons)} مرتّبة في خمس مراحل، فيها ${nRules(totals.rules)} و${nQsA(totals.questions, "asl")} بحلولها، وخطة ٣٠ يوماً، وكلها بلا تسجيل ولا اشتراك. وبعد اختبار التأسيس <a href="#planner">اصنع جدول مذاكرتك</a> بتاريخ اختبارك.</p>
   <p><a class="btn" href="${TASIS_PDF_HREF}" download>حمّل ملزمة تأسيس القدرات كمي PDF</a></p>
   <p class="note">هذه الصفحة للقسم الكمي. والقسم الكمي ٤٥٪ من اختبار التخصصات العلمية و٢٥٪ من اختبار التخصصات النظرية، كما في <a href="/qudrat-kami.html">دليل القسم الكمي</a> نقلاً عن صفحة الهيئة. ولا يوجد في قدراتي بعد درس مستقل لتفسير البيانات والرسوم البيانية، ولا دروس للقسم اللفظي.</p>
   <nav class="toc" id="toc" aria-label="في هذه الصفحة"><ul>
     <li><a href="#check">اختبر تأسيسك</a></li>
+    <li><a href="#planner">اصنع جدول مذاكرتك</a></li>
     <li><a href="#start">من أين تبدأ؟</a></li>
 ${TASIS_STAGES.map((s, i) => `    <li><a href="#${s.id}">المرحلة ${toAr(i + 1)}: ${esc(s.t)}</a></li>`).join("\n")}
     <li><a href="#plan">جدول المذاكرة: ٣٠ يوماً</a></li>
@@ -2219,7 +2244,7 @@ ${TASIS_STAGES.map((s, i) => `    <li><a href="#${s.id}">المرحلة ${toAr(i
 
   <h2 id="check">اختبر تأسيسك: ${toAr(checks.length)} سؤالاً قبل أن تبدأ</h2>
   <p>أسئلة قصيرة من مراحل التأسيس، كل واحد منها يُحل في أقل من دقيقة بلا آلة حاسبة. اختر جوابك ثم افتح الحل. إذا أخطأت في ثلاثة أسئلة أو أكثر فابدأ من المرحلة الأولى، وإذا أخطأت في سؤال أو اثنين فابدأ بدرس كل سؤال أخطأت فيه ثم اتبع الخطة.</p>
-  <div class="qs">
+  <div class="qs" id="checkQs">
 ${checks.map((c, i) => `  <article class="qcard" id="check-${i + 1}">
   <h3><span class="qn">${toAr(i + 1)})</span> ${T(c.q)}</h3>
   <ol class="choices pick">
@@ -2235,6 +2260,30 @@ ${c.choices.map((x, j) => `    <li${j === c.a ? ' class="c"' : ""}>${pickInput(`
   </details>
   </article>`).join("\n")}
   </div>
+  <div class="tl" id="score" hidden>
+    <button type="button" class="tl-btn" id="scoreBtn">احسب نتيجتي واعرف من أين أبدأ</button>
+    <div class="tl-out" id="scoreOut" aria-live="polite"></div>
+  </div>
+
+  <h2 id="planner">اصنع جدول مذاكرتك للقدرات</h2>
+  <p>اكتب تاريخ اختبارك أو اختر كم يوماً عندك، فيصنع لك قدراتي جدول مذاكرة يوماً بيوم من دروس التأسيس، بالتاريخ الميلادي والهجري. وإذا حللت اختبار التأسيس فوق يُبنى الجدول على نتيجتك: المرحلة التي أجبت أسئلتها كلها صح تصير مراجعة سريعة، والدرس الذي أخطأت في سؤاله يأخذ وقته. يُحفظ الجدول في جهازك، وتضيفه إلى تقويم جوالك فيذكّرك كل يوم برابط درسه، وتطبعه.</p>
+  <noscript><p class="note">إن لم يظهر لك الجدول هنا فالجدول الثابت لثلاثين يوماً تحت في <a href="#plan">جدول مذاكرة تأسيس القدرات</a>.</p></noscript>
+  <form class="tl" id="pl" hidden>
+    <fieldset><legend>كم يوماً عندك قبل الاختبار؟</legend>
+      <div class="tl-chips">
+        <label><input type="radio" name="plDays" value="14"> أسبوعان</label>
+        <label><input type="radio" name="plDays" value="30" checked> شهر</label>
+        <label><input type="radio" name="plDays" value="45"> شهر ونصف</label>
+        <label><input type="radio" name="plDays" value="60"> شهران</label>
+      </div>
+    </fieldset>
+    <div class="tl-row">
+      <div><label class="f" for="plExam">أو اكتب تاريخ اختبارك</label><input type="date" id="plExam"></div>
+      <div><label class="f" for="plHour">وقت التذكير</label><select id="plHour"><option value="16">٤ العصر</option><option value="19" selected>٧ المساء</option><option value="21">٩ الليل</option></select></div>
+    </div>
+    <button type="submit" class="tl-btn">اصنع جدولي</button>
+  </form>
+  <div class="tl tl-res" id="plOut" aria-live="polite"></div>
 ${ctaIn("اختبار تحديد المستوى في لعبة قدراتي يفعل هذا لكل وحدة: يسألك عن الدروس، ثم يبدأ بك من أول درس تحتاجه — مجاناً وبدون تسجيل.")}
 
   <h2 id="start">من أين تبدأ تأسيس القدرات؟</h2>
@@ -2288,6 +2337,9 @@ ${cta("ابدأ تأسيسك الآن", "قدراتي لعبة مجانية: د�
 </main>
 ${foot("/qudrat/tasis.html", dates.modified)}
 </div>
+<script>
+${tasisPlanner(M, plan, checks, dayCell)}
+</script>
 </body>
 </html>
 `;
