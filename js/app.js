@@ -586,7 +586,7 @@ function renderSidebar() {
   el.innerHTML = `
     <div class="sb-logo">
       <img src="assets/app-icon/favicon-96.png" width="34" height="34" alt="" aria-hidden="true">
-      <span>قدراتي</span>
+      ${WORDMARK ? `<span class="sb-mark"><span class="qs-sr">قدراتي</span>${WORDMARK}</span>` : `<span>قدراتي</span>`}
     </div>
     <div class="sb-nav">
       ${NAV.map(n => `<button class="sb-item${view === n.k ? " active" : ""}" onclick="A.go('${n.k}')"

@@ -6124,3 +6124,62 @@ html[data-motion="reduced"] .sl-part { transition: none; }
 .stat-xp.gf-done { animation: gfDone .55s cubic-bezier(.3, 1.6, .5, 1); }
 @keyframes gfBump { 0% { scale: 1; } 40% { scale: 1.22; } 100% { scale: 1; } }
 @keyframes gfDone { 0% { scale: 1; } 35% { scale: 1.35; } 70% { scale: .94; } 100% { scale: 1; } }
+
+/* ============================================================
+   THE WEB: the full-screen steps on a window, not a phone
+   (the owner, 2026-12-25: «the web version layout and UI is not good»). The tab pages had a rail, an
+   aside and a reading column; the steps had none, so on a desktop «المتابعة» ran the whole window,
+   and فهيم's bubble and the answers ran edge to edge. Every step is now a column in the middle of the
+   window, and its foot is a bar across the window with a line over it and its buttons the column's
+   width: a lesson's «تحقق» bar and its sheet both, so «متابعة» still stands where «تحقق» stood.
+   ============================================================ */
+@media (min-width: 768px) {
+  /* the first run and signing in: the bar, the step and the foot share one column */
+  .ob-screen { --obw: 600px; }
+  .ob-top, .ob-stage { width: 100%; max-width: var(--obw); margin-inline: auto; }
+  .ob-top { height: 72px; }
+  /* the step stands in the middle of the room, not at its top (auto margins: a tall step still starts at the top) */
+  .ob-stage > :first-child { margin-top: auto; }
+  .ob-stage > :last-child { margin-bottom: auto; }
+  .ob-cta:not(.ts-up) {
+    border-top: 2px solid var(--line);
+    padding-inline: max(20px, calc(50% - var(--obw) / 2 + 20px));
+    padding-top: 18px;
+  }
+  .ob-cta:not(.ts-up):empty { border-top: 0; }   /* the name step keeps its button under its fields: no bar for nothing */
+  .ob-cta:not(.ts-up)::before { display: none; }   /* the short phone's fade over the step would paint over the line */
+  .si-how, .si-name, .si-pass, .si-done { justify-content: center; padding-top: 0; }
+  /* «جرّب»: its sheet and the button it hides under keep the same column */
+  .ob-cta.ts-up .feedback.ts-fb { padding-inline: max(20px, calc(50% - var(--obw) / 2)); }
+  .ts-cta .ts-wait { left: max(20px, calc(50% - var(--obw) / 2)); right: max(20px, calc(50% - var(--obw) / 2)); }
+  .obs-duo { height: 150px; }
+  .obt-bubble { max-width: 460px; }
+
+  /* the welcome screen: the name, the line, the chips and «ابدأ الآن» as one group in the middle, a size up */
+  .wl-screen { justify-content: center; }
+  .wl-body { flex: 0 0 auto; }
+  .welcome-hero { width: 300px; }
+  .wl-mark .qs-word { width: 184px; }
+  .wl-sub { font-size: 20px; max-width: 440px; }
+  .wl-cta { max-width: 380px; margin-top: 36px; }
+  .wl-cta .btn { height: 54px; }
+
+  /* a lesson's foot: «تحقق» and the verdict sheet are bars across the window, their buttons the column's width */
+  .screen-full .action-bar:not(.win-action) {
+    left: 0; right: 0; transform: none; max-width: none;
+    padding-inline: max(16px, calc(50% - var(--col-max) / 2 + 16px));
+    border-radius: 0; box-shadow: none; border-top: 2px solid var(--line);
+  }
+  .screen-full .feedback:not(.ts-fb) {
+    left: 0; right: 0; max-width: none;
+    padding-inline: max(16px, calc(50% - var(--col-max) / 2 + 16px));
+    border-radius: 0; box-shadow: none;
+  }
+  /* what sat on the window's edge goes back to the column's: the rule chip, the level test's unit */
+  .screen-session .lw-peek { margin-inline-start: max(16px, calc(50% - var(--col-max) / 2 + 16px)); }
+  .pl-unit { width: 100%; max-width: var(--col-max); margin-inline: auto; }
+  /* the sidebar carries the owner's drawn «قدراتي», as the welcome title does (the same paths, its own size) */
+  .sb-mark .qs-word { display: block; width: 104px; height: auto; overflow: visible; }
+  /* «فهيم يتحدّاك» is as wide as the path under it */
+  .fq { width: calc(100% - 32px); max-width: var(--path-max); margin-inline: auto; }
+}
