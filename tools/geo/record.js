@@ -4,7 +4,7 @@
    speaks to headless Chrome, which draws each frame at its exact time (short.html's render(t)), and ffmpeg
    encodes them. Needs the dev server (node tools/serve.js), Chrome and ffmpeg on the PATH.
 
-     node tools/geo/record.js                 # all six into tools/geo/shorts/, each with its cover <id>.jpg
+     node tools/geo/record.js                 # all seven into tools/geo/shorts/, each with its cover <id>.jpg
      node tools/geo/record.js square circle   # only these
      node tools/geo/record.js --frame=9 speed # one png of second 9 instead (tools/geo/shorts/speed-9.png)
 
@@ -14,7 +14,7 @@ const fs = require("fs"), os = require("os"), path = require("path"), { spawn, e
 const ROOT = path.join(__dirname, "..", ".."), OUT = path.join(__dirname, "shorts");
 const CHROME = process.env.CHROME || "C:/Program Files/Google/Chrome/Application/chrome.exe";
 const BASE = process.env.BASE || "http://localhost:8080";
-const IDS = ["square", "circle", "speed", "squares", "powers", "proportion"];
+const IDS = ["square", "circle", "speed", "squares", "powers", "proportion", "tasis"];
 const FPS = 30, W = 1080, H = 1920;
 const args = process.argv.slice(2);
 const frameAt = (args.find(a => a.startsWith("--frame=")) || "").slice(8);

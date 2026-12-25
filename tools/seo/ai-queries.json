@@ -1496,7 +1496,7 @@
    "expect": {
     "text": [
      "المرحلة ١",
-     "خطة تأسيس القدرات كمي في ٣٠ يوماً"
+     "جدول مذاكرة تأسيس القدرات: خطة ٣٠ يوماً"
     ]
    }
   },
@@ -1508,7 +1508,43 @@
    "intent": "a free PDF of the foundation",
    "expect": {
     "text": [
-     "حمّل تأسيس القدرات كمي PDF"
+     "حمّل ملزمة تأسيس القدرات كمي PDF"
+    ]
+   },
+   "alt": [
+    "ملزمة تأسيس قدرات كمي",
+    "تأسيس قدرات كمي pdf مجاني"
+   ]
+  },
+  {
+   "id": "tasis-plan",
+   "query": "جدول مذاكرة القدرات في شهر",
+   "alt": [
+    "خطة مذاكرة قدرات",
+    "جدول مذاكره القدرات لمدة شهرين"
+   ],
+   "source": "Google Saudi's autocomplete, 2026-12-25",
+   "page": "/qudrat/tasis.html",
+   "intent": "a day-by-day study table for a month or two",
+   "expect": {
+    "text": [
+     "جدول مذاكرة تأسيس القدرات: خطة ٣٠ يوماً",
+     "وإذا كان عندك شهران"
+    ]
+   }
+  },
+  {
+   "id": "tasis-best-course",
+   "query": "أفضل دورة تأسيس قدرات",
+   "alt": [
+    "دورة تأسيس قدرات مجانية"
+   ],
+   "source": "Google Saudi's related searches under «تأسيس القدرات» (2026-12-24) and its autocomplete (2026-12-25)",
+   "page": "/qudrat-resources.html",
+   "intent": "which foundation course to take, free first",
+   "expect": {
+    "text": [
+     "ما أفضل دورة تأسيس قدرات مجانية؟"
     ]
    }
   },

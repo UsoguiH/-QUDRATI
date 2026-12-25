@@ -17,3 +17,13 @@ What was built for it:
 - tools/seo/ai-queries.json: «تأسيس القدرات», «تأسيس قدرات كمي PDF» and «qudrat» are tracked, and «تأسيس كمي قدرات» now expects /qudrat/tasis.html.
 
 What only the owner can do, and why it matters more than anything on the page: the pages above can win relevance, but the sites in the top three also have years of links and brand searches. Request indexing in Search Console for /qudrat/tasis.html and /en/ the day they deploy. A YouTube playlist named «تأسيس القدرات كمي» (YouTube holds a place in the first five for both «تأسيس» searches), with the six videos of tools/geo/shorts/ and each description linking the lesson's page. Posting the foundation page and its PDF where students share files (Telegram groups, X), and asking the outreach list of tools/seo-plan.html to link it.
+
+## 2026-12-25: deployed, then the searches around «تأسيس»
+
+860e392 went live (Vercel READY on main); /qudrat/tasis.html, /qudrat/tasis.pdf and /en/ answered 200 with no noindex, /welcome carried its hreflang, the sitemap 100 URLs, and IndexNow took the changed URLs (200).
+
+Google Saudi's autocomplete that night (suggestqueries, hl=ar, gl=sa; what people type, never a volume): «تاسيس القدرات من الصفر», «تأسيس قدرات كمي pdf», «تأسيس قدرات كمي مجاني», «تأسيس قدرات الجامعيين», «ملزمة تأسيس قدرات كمي», «أفضل دورة تأسيس قدرات», «جدول مذاكره القدرات في شهر» / «لمدة شهرين», «خطة مذاكرة قدرات»; and many teachers' names (اينشتاين، المنصف، عماد الجزيري، ايهاب، فهد التميمي), which are their own brands and are not targeted. For «qudrat»: «qudrat test», «qudrat test dates», «qudrat test sample», «qudrat test in english».
+
+What changed for them: the PDF is «ملزمة تأسيس القدرات كمي» on its button, in its FAQ and in its own title; the plan is «جدول مذاكرة تأسيس القدرات: خطة ٣٠ يوماً» and says how to take it over two months; a tenth FAQ answers the university test honestly (ours is the secondary-school GAT's quantitative section; read the university test's own guide); /welcome's «كل التفاصيل» links the foundation in its text; qudrat-resources.html answers «ما أفضل دورة تأسيس قدرات مجانية؟» (its dateModified stays 12-15, the day its prices were read); tools/seo/perf.json watches the foundation page in Lighthouse.
+
+A seventh short video, tools/geo/shorts/tasis.mp4 (22 s, the five stages and the plan, recorded by tools/geo/record.js from tools/geo/short.html?id=tasis), with its YouTube title «تأسيس القدرات كمي من الصفر مجاناً — خطة ٣٠ يوماً» and a description linking the page in tools/seo-posts.html, beside the step of making the public playlist «تأسيس القدرات كمي من الصفر» with all seven. Uploading them is the owner's.

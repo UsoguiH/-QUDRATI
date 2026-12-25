@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!-- One short video of a rule, 1080 × 1920, for YouTube Shorts / TikTok / Reels (the GEO check of 2026-11-17, tools/geo.html).
-     ?id=square|circle|speed|squares|powers|proportion. Nothing here runs on a clock: render(t) draws the frame at t seconds,
+     ?id=square|circle|speed|squares|powers|proportion|tasis. Nothing here runs on a clock: render(t) draws the frame at t seconds,
      so tools/geo/record.js can step it frame by frame into an mp4. Opened by hand it plays itself (?t=7 holds one frame).
      The rules, numbers and examples are the lesson pages' own. Silent on purpose: the sound is added when posting.
      Everything sits between y = 150 and y = 1560: the apps draw their own buttons and captions over the rest. -->
@@ -41,6 +41,7 @@ body { font-family: "Baloo Bhaijaan 2", system-ui, sans-serif; color: var(--ink)
 /* the power stands at the upper left of its base, as Arabic maths prints it and as the lesson pages draw it */
 sup { unicode-bidi: isolate; font-size: .62em; line-height: 0; position: relative; top: -.55em; vertical-align: baseline; margin-inline-start: 2px; }
 
+.tight .row { margin: 12px 0; }
 .ex { background: #fff; border: 5px solid var(--line); border-bottom-width: 14px; border-radius: 40px; padding: 30px 36px 34px; }
 .ex .lab { display: inline-block; font-size: 38px; color: #fff; background: var(--blue); border-radius: 16px; padding: 2px 22px 0; margin-bottom: 10px; }
 .ex .row { font-size: 58px; }
@@ -60,8 +61,8 @@ sup { unicode-bidi: isolate; font-size: .62em; line-height: 0; position: relativ
 <div class="abs brand" id="brand"><img src="/assets/app-icon/icon-512.png" alt=""><b>قدراتي</b><span id="tag"></span></div>
 <div class="abs hook" id="hook"></div>
 <div class="abs name" id="name"></div>
-<div class="abs rule" id="rule"><span class="lab">القاعدة</span><div id="ruleRows"></div></div>
-<div class="abs ex" id="ex"><span class="lab">مثال</span><div id="exRows"></div><div class="ans"><b id="ans"></b></div></div>
+<div class="abs rule" id="rule"><span class="lab" id="ruleLab">القاعدة</span><div id="ruleRows"></div></div>
+<div class="abs ex" id="ex"><span class="lab" id="exLab">مثال</span><div id="exRows"></div><div class="ans"><b id="ans"></b></div></div>
 <div class="abs end" id="end"><img src="/assets/app-icon/icon-512.png" alt=""><h1>قدراتي</h1><div class="url">learnqudrati.com</div><p id="endLine"></p><p>مجاناً — بدون تسجيل</p></div>
 <script>
 /* *…* marks a term (a blue chip), as js/data/learn.js marks them; a line of `hook` starting with «!» is the stressed one */
@@ -89,7 +90,12 @@ var SHORTS = {
   proportion: { tag: "قدرات كمي", name: "التناسب الطردي",
     hook: ["تزيد هذه فتزيد تلك؟", "!طردي.", "اضرب قطرياً واقسم."],
     rule: ["*المجهول* =", "*ضرب القطرين* ÷ *العدد الثالث*"],
-    ex: ["٤٥ علبة في ٣ دقائق", "كم علبة في ١٢ دقيقة؟", "( ٤٥ × ١٢ ) ÷ ٣"], ans: "= ١٨٠ علبة", end: "التناسب الطردي والعكسي بأسئلته" }
+    ex: ["٤٥ علبة في ٣ دقائق", "كم علبة في ١٢ دقيقة؟", "( ٤٥ × ١٢ ) ÷ ٣"], ans: "= ١٨٠ علبة", end: "التناسب الطردي والعكسي بأسئلته" },
+  /* the foundation page's video (2026-12-25, for «تأسيس القدرات», notes/seo.md): its five stages and its plan, from qudrat/tasis.html */
+  tasis: { tag: "قدرات كمي", name: "تأسيس القدرات كمي من الصفر", lab: "المراحل", exLab: "الخطة",
+    hook: ["تبي تأسيس القدرات", "من الصفر؟", "!امشِ على خمس مراحل."],
+    rule: ["١ ← *الحساب* والكسور والأسس", "٢ ← *النسبة* والتناسب", "٣ ← *الجبر* والحل السريع", "٤ ← *الهندسة*", "٥ ← *العدّ* والإحصاء"],
+    ex: ["٣٠ يوماً، ومراجعة كل ستة أيام"], ans: "مجاناً، ومعها PDF", end: "خطة تأسيس القدرات كمي كاملة", tight: 1 }
 };
 var Q = new URLSearchParams(location.search), S = SHORTS[Q.get("id")] || SHORTS.square;
 var $ = function (id) { return document.getElementById(id); };
@@ -107,6 +113,8 @@ function rowHtml(line) {
     return '<span class="tk' + (k.chip ? " chip" : k.op ? " op" : "") + '">' + t + "</span>";
   }).join("") + "</div>";
 }
+if (S.tight) { $("rule").classList.add("tight"); $("ex").classList.add("tight"); }
+if (S.lab) $("ruleLab").textContent = S.lab; if (S.exLab) $("exLab").textContent = S.exLab;
 $("tag").textContent = S.tag; $("name").textContent = S.name; $("ans").textContent = S.ans; $("endLine").textContent = S.end;
 $("hook").innerHTML = S.hook.map(function (h) { return h[0] === "!" ? '<div class="em">' + esc(h.slice(1)) + "</div>" : "<div>" + esc(h) + "</div>"; }).join("");
 $("ruleRows").innerHTML = S.rule.map(rowHtml).join("");

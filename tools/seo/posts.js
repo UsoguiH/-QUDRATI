@@ -50,7 +50,7 @@ const posts = Object.entries(PAGES).map(([slug, p]) => {
     "#قدرات #تأسيس_قدرات #قدرات_كمي #اختبار_القدرات",
   ].join("\n") });
 }
-/* the six short videos of tools/geo.html (tools/geo/shorts/<id>.mp4, recorded with learnqudrati.com
+/* the six short videos of tools/geo.html and the foundation page's (2026-12-25) (tools/geo/shorts/<id>.mp4, recorded with learnqudrati.com
    on 2026-12-02), each with a title and a description linking the page that answers it best.
    The mp4s are not in git: `--shorts <dir>` names the folder they are in (default tools/geo/shorts) */
 const ai = process.argv.indexOf("--shorts");
@@ -58,6 +58,7 @@ const SHORTS = ai > 0 ? process.argv[ai + 1] : path.join(ROOT, "tools", "geo", "
 const TAGS = "#قدرات #قدرات_كمي #القدرات_العامة #قياس";
 const SITE = "https://learnqudrati.com";
 const VIDEOS = [
+  ["tasis", "تأسيس القدرات كمي من الصفر مجاناً — خطة ٣٠ يوماً", "خمس مراحل بالترتيب: الحساب، ثم النسبة والتناسب، ثم الجبر، ثم الهندسة، ثم العدّ والإحصاء. الخطة كاملة مع اختبار يكشف مستواك وملزمة PDF مجاناً في قدراتي:", "/qudrat/tasis.html"],
   ["square", "مساحة المربع بالقطر في أقل من نصف دقيقة — قدرات كمي", "أعطاك قطر المربع وطلب المساحة؟ المساحة = القطر × القطر ÷ ٢. القانون وأسئلته المحلولة مجاناً في قدراتي:", "/qudrat/rules/square-area-diagonal.html"],
   ["circle", "محيط الدائرة ومساحتها بدون لخبطة — قدرات كمي", "المحيط = ٢ × ط × نصف القطر، والمساحة = ط × نصف القطر × نصف القطر. كل قوانين الدائرة بأمثلتها مجاناً في قدراتي:", "/qudrat/circle.html"],
   ["speed", "مثلث فَزَع: السرعة والمسافة والزمن — قدرات كمي", "غطِّ المطلوب بإصبعك فيظهر لك القانون. السرعة والمسافة والزمن بأسئلتها المحلولة مجاناً في قدراتي:", "/qudrat/rules/distance-speed-time.html"],
@@ -72,7 +73,8 @@ const VIDEOS = [
 const ar = n => String(n).replace(/\d/g, d => "٠١٢٣٤٥٦٧٨٩"[d]);
 const copyBtn = (label, sel) => `<button onclick="navigator.clipboard.writeText(this.closest('.p').querySelector('${sel}').textContent);this.textContent='نُسخ'">${label}</button>`;
 const WHERE = [
-  ["يوتيوب شورتس — ابدأ به", "ارفع المقاطع الستة من studio.youtube.com ← «إنشاء» ← «تحميل فيديوهات». العنوان في خانة العنوان والوصف في خانة الوصف، والمقطع العمودي يصير «شورتس» وحده. يوتيوب مصدر في ست من سبع إجابات ذكاء اصطناعي لبحث القوانين، وقوقل يعرض مقاطعه في النتائج."],
+  ["يوتيوب شورتس — ابدأ به", "ارفع المقاطع السبعة من studio.youtube.com ← «إنشاء» ← «تحميل فيديوهات». العنوان في خانة العنوان والوصف في خانة الوصف، والمقطع العمودي يصير «شورتس» وحده. يوتيوب مصدر في ست من سبع إجابات ذكاء اصطناعي لبحث القوانين، وقوقل يعرض مقاطعه في النتائج."],
+  ["قائمة تشغيل «تأسيس القدرات»", "بعد الرفع: studio.youtube.com ← «المحتوى» ← «قوائم التشغيل» ← «قائمة تشغيل جديدة» باسم «تأسيس القدرات كمي من الصفر»، عامة، ووصفها رابط learnqudrati.com/qudrat/tasis.html. حط فيها المقاطع السبعة، أولها مقطع التأسيس. قائمة تشغيل يوتيوب في المركز الرابع لبحث «تأسيس القدرات» اليوم."],
   ["تيك توك", "نفس المقطع، والوصف في خانة الوصف، واختر صوتاً من التطبيق لأن المقاطع صامتة. الرابط هناك لا يُضغط، لكن «قدراتي» وعنوان الموقع يُقرآن ويُبحث عنهما."],
   ["إنستقرام ريلز", "نفس المقطع والوصف، وضع learnqudrati.com في البايو لأن الروابط في الوصف لا تُضغط."],
   ["إكس", "المقطع مع وصفه، ثم منشورات القوانين تحت، اثنان أو ثلاثة في الأسبوع."],
