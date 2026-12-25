@@ -187,8 +187,8 @@
   },
   "https://learnqudrati.com/": {
    "lastmod": "2026-12-25",
-   "hash": "0f241f84bef49fde",
-   "at": "2026-12-25T00:44:40.493Z"
+   "hash": "3f5cdffaa7b6f13d",
+   "at": "2026-12-25T01:06:10.690Z"
   },
   "https://learnqudrati.com/qudrat-kami.html": {
    "lastmod": "2026-12-15",
@@ -632,8 +632,8 @@
   },
   "https://learnqudrati.com/welcome": {
    "lastmod": "2026-12-25",
-   "hash": "0243b4feb4d2b911",
-   "at": "2026-12-25T00:44:40.493Z"
+   "hash": "0d685af0986f98a2",
+   "at": "2026-12-25T01:06:10.690Z"
   },
   "https://learnqudrati.com/qudrat/rules/count-squares.html": {
    "lastmod": "2026-12-24",
@@ -762,6 +762,13 @@
    "endpoint": "https://api.indexnow.org/indexnow",
    "status": 200,
    "urls": 3,
+   "skipped": 0
+  },
+  {
+   "at": "2026-12-25T01:06:10.690Z",
+   "endpoint": "https://api.indexnow.org/indexnow",
+   "status": 200,
+   "urls": 2,
    "skipped": 0
   }
  ]
